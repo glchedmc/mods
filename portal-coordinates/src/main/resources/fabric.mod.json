@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "portal_linker",
+	"version": "${version}",
+	"name": "Portal Coordinates",
+	"description": "Shows the matching Nether or Overworld coordinates for a portal, remembers portals you have seen, and points to the linked location.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Portal Coordinates",
+			"class": "dev.glchd.portallinker.HubControl"
+		}
+	},
+	"entrypoints": {
+		"client": ["dev.glchd.portallinker.PortalMod"],
+		"modmenu": ["dev.glchd.portallinker.ModMenuCompat"]
+	},
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
