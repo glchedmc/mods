@@ -1,0 +1,88 @@
+plugins {
+	id "net.fabricmc.fabric-loom" version "${loom_version}"
+}
+
+version = "${mod_version}+mc${minecraft_version}"
+group = maven_group
+
+base {
+	archivesName = "voice-changer"
+}
+
+repositories {
+	mavenCentral()
+}
+
+loom {
+	mods {
+		"voice_changer" {
+			sourceSet sourceSets.main
+		}
+	}
+}
+
+dependencies {
+	// Mod Menu API, compile-only stub (soft dependency, not bundled)
+	compileOnly files("libs/modmenu-api-stub.jar")
+	// Simple Voice Chat API (henkelmax, maven.maxhenkel.de), compile only: SVC itself ships it at runtime
+	compileOnly files("libs/voicechat-api-2.6.27.jar")
+	// SVC itself, compile only, for the optional mic-test mixin's target types
+	compileOnly files(svc_jar)
+	minecraft "com.mojang:minecraft:${minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+	if (!project.hasProperty("nosvc")) {
+		runtimeOnly files(svc_jar)
+	}
+}
+
+processResources {
+	def ver = project.version
+	def mc = project.minecraft_dep
+	inputs.property "version", ver
+	inputs.property "mc", mc
+	filesMatching("fabric.mod.json") {
+		expand "version": ver, "mc": mc
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+	it.options.encoding = "UTF-8"
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+	from("LICENSE") {
+		rename { "${it}_${project.name}" }
+	}
+}
+
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "voice_changer_test"
+		enableGameTests = false
+		enableClientGameTests = true
+		eula = true
+	}
+}
+
+// ./gradlew runClientGameTest -Pallmods -> every shared mod too (see /workspace/voice-changer-test/allmods-<mc>)
+if (project.hasProperty("allmods")) {
+	dependencies {
+		runtimeOnly fileTree(dir: "/workspace/voice-changer-test/allmods-${minecraft_version}", include: "*.jar")
+	}
+}
+
+loom {
+	runs {
+		configureEach {
+			vmArg "-Dvc.test.tag=${project.hasProperty('allmods') ? 'allmods' : (project.hasProperty('nosvc') ? 'nosvc' : 'single')}-${minecraft_version}"
+		}
+	}
+}

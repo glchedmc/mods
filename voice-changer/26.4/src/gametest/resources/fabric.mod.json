@@ -1,0 +1,13 @@
+{
+	"schemaVersion": 1,
+	"id": "voice_changer_test",
+	"version": "1.0.0",
+	"name": "Voice Changer game test",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-client-gametest": ["dev.glchd.voicechanger.test.VoiceChangerGameTest"]
+	},
+	"depends": {
+		"voice_changer": "*"
+	}
+}
