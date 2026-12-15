@@ -1,0 +1,13 @@
+{
+	"schemaVersion": 1,
+	"id": "chunk_loader_test",
+	"version": "1.0.0",
+	"name": "Chunk Loader game test",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-client-gametest": ["dev.glchd.chunkloader.test.ChunkLoaderGameTest"]
+	},
+	"depends": {
+		"chunk_loader": "*"
+	}
+}

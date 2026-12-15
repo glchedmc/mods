@@ -1,0 +1,32 @@
+{
+	"schemaVersion": 1,
+	"id": "chunk_loader",
+	"version": "${version}",
+	"name": "Chunk Loader",
+	"description": "Keep chunks loaded and ticking while you are far away or in another dimension, so iron farms, redstone and pearl stasis keep working. Menu: add the chunk you stand in, or every chunk in your render distance. Works in singleplayer, on a LAN world you host, and on a server that has the mod.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"icon": "assets/chunk_loader/icon.png",
+	"environment": "*",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Chunk Loader",
+			"class": "dev.glchd.chunkloader.client.HubControl"
+		}
+	},
+	"entrypoints": {
+		"main": ["dev.glchd.chunkloader.ChunkLoaderMod"],
+		"client": ["dev.glchd.chunkloader.client.ChunkLoaderClient"],
+		"modmenu": ["dev.glchd.chunkloader.client.ModMenuCompat"]
+	},
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "${mc}",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
