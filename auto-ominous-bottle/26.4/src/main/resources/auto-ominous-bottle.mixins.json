@@ -1,0 +1,13 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "dev.glchd.autoominous.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": [],
+	"client": [
+		"BossHealthOverlayAccessor"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

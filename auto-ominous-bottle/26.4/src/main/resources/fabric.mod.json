@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "auto_ominous_bottle",
+	"version": "${version}",
+	"name": "Auto Ominous Bottle",
+	"description": "AFK raid farm helper. Waits for the raid to finish, plays a sound, waits your chosen delay, then drinks an ominous bottle to start the next raid. Swaps a bottle in from your inventory with a normal click if needed. Server-safe: only vanilla use-item, hotbar and click packets.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"environment": "client",
+	"entrypoints": {
+		"modmenu": ["dev.glchd.autoominous.ModMenuCompat"],
+		"client": ["dev.glchd.autoominous.AutoOminousMod"]
+	},
+	"mixins": ["auto-ominous-bottle.mixins.json"],
+	"suggests": {
+		"modmenu": "*"
+	},
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Auto Ominous Bottle",
+			"class": "dev.glchd.autoominous.HubControl"
+		}
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

@@ -1,0 +1,13 @@
+{
+	"schemaVersion": 1,
+	"id": "auto-ominous-bottle-test",
+	"version": "1.0.0",
+	"name": "Auto Ominous Bottle client game test",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-client-gametest": ["dev.glchd.autoominous.test.AutoOminousClientGameTest"]
+	},
+	"depends": {
+		"auto_ominous_bottle": "*"
+	}
+}
