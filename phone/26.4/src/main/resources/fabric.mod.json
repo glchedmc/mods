@@ -1,0 +1,32 @@
+{
+	"schemaVersion": 1,
+	"id": "phone",
+	"version": "${version}",
+	"name": "Phone",
+	"description": "An iPhone-style phone for Minecraft. Press G: lock screen, home screen, Messages, FaceTime, Contacts, Camera, Photos, Clock, Calculator and Settings. Text and call friends who also have the mod, on any server, no server mod needed. Friends only.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"icon": "assets/phone/icon.png",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Phone",
+			"class": "dev.glchd.phone.client.HubControl"
+		}
+	},
+	"entrypoints": {
+		"client": ["dev.glchd.phone.client.PhoneClient"],
+		"modmenu": ["dev.glchd.phone.client.ModMenuCompat"]
+	},
+	"suggests": {
+		"modmenu": "*",
+		"voicechat": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "${mc}",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

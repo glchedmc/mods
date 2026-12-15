@@ -1,0 +1,166 @@
+package dev.glchd.phone.client;
+
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import net.fabricmc.loader.api.FabricLoader;
+
+/** Everything the phone remembers, saved in config/phone/phone.json: settings, friends, requests, conversations. */
+public final class PhoneData {
+	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
+	private static PhoneData instance = new PhoneData();
+	private static boolean dirty;
+	private static long lastSave;
+
+	public static final String[] WHISPER_CMDS = {"msg", "w", "tell", "m"};
+	public static final int MAX_MSGS = 200;
+	public static final int MAX_REQUESTS = 20;
+
+	// ---- settings
+	/** Master switch (Mod Hub): off = key does nothing and phone messages are left alone in chat. */
+	public boolean enabled = true;
+	public boolean toasts = true;
+	public boolean sounds = true;
+	public boolean use24h = false;
+	public boolean skipLock = false;
+	public int wallpaper = 0;
+	public int whisperCmd = 0;
+	/** Drop phone messages unless the chat line is a private message that names only the sender. */
+	public boolean strictSender = true;
+
+	// ---- people (key = lower-case Minecraft name, value = name as typed)
+	public Map<String, String> friends = new LinkedHashMap<>();
+	public Map<String, String> incoming = new LinkedHashMap<>();
+	public Map<String, String> outgoing = new LinkedHashMap<>();
+	public Map<String, String> blocked = new LinkedHashMap<>();
+	public Map<String, Conv> convs = new LinkedHashMap<>();
+
+	/** Camera app settings (Camera > Set). */
+	public static final class Cam {
+		public boolean front = true;
+		/** 0 low, 1 medium, 2 high: size of the saved photo compared with what is on screen. */
+		public int quality = 1;
+		public int fps = 3;
+		public float dist = 1.6f;
+		public float height = 0f;
+		public int fov = 70;
+		public boolean mirror = true;
+		public boolean grid = true;
+		public boolean sound = true;
+		/** 0 off, 1 = 3 s, 2 = 10 s. */
+		public int timer = 0;
+		public boolean flash = true;
+		/** 0 none, 1 black and white, 2 warm, 3 cool. */
+		public int filter = 0;
+		public boolean hideHud = true;
+		/** Friend live view: how many chunks away a friend can be. */
+		public int liveDist = 8;
+	}
+
+	public static final int[] FPS = {5, 10, 15, 20, 30, 60};
+	public Cam cam = new Cam();
+
+	public static final class Msg {
+		public String t = "";
+		public boolean mine;
+		public long ts;
+		/** false = could not be sent (friend offline). */
+		public boolean ok = true;
+	}
+
+	public static final class Conv {
+		public List<Msg> msgs = new ArrayList<>();
+		public int unread;
+	}
+
+	public static PhoneData get() {
+		return instance;
+	}
+
+	public static String key(String name) {
+		return name.toLowerCase(Locale.ROOT);
+	}
+
+	public boolean isFriend(String name) {
+		return friends.containsKey(key(name));
+	}
+
+	public String friendName(String key) {
+		String n = friends.get(key);
+		return n == null ? key : n;
+	}
+
+	public Conv conv(String name) {
+		return convs.computeIfAbsent(key(name), k -> new Conv());
+	}
+
+	public void addMessage(String name, String text, boolean mine, boolean ok) {
+		Conv c = conv(name);
+		Msg m = new Msg();
+		m.t = text;
+		m.mine = mine;
+		m.ok = ok;
+		m.ts = System.currentTimeMillis();
+		c.msgs.add(m);
+		while (c.msgs.size() > MAX_MSGS) {
+			c.msgs.remove(0);
+		}
+		if (!mine) {
+			c.unread++;
+		}
+		touch();
+	}
+
+	public int totalUnread() {
+		int n = 0;
+		for (Conv c : convs.values()) {
+			n += c.unread;
+		}
+		return n;
+	}
+
+	public void touch() {
+		dirty = true;
+	}
+
+	private static Path file() {
+		return FabricLoader.getInstance().getConfigDir().resolve("phone").resolve("phone.json");
+	}
+
+	public static void load() {
+		try {
+			Path f = file();
+			if (Files.exists(f)) {
+				PhoneData d = GSON.fromJson(Files.readString(f), PhoneData.class);
+				if (d != null) {
+					instance = d;
+				}
+			}
+		} catch (Exception ignored) {
+		}
+	}
+
+	public static void save() {
+		try {
+			Path f = file();
+			Files.createDirectories(f.getParent());
+			Files.writeString(f, GSON.toJson(instance));
+			dirty = false;
+			lastSave = System.currentTimeMillis();
+		} catch (Exception ignored) {
+		}
+	}
+
+	/** Called every client tick: writes the file at most every 5 seconds after a change. */
+	public static void tickSave() {
+		if (dirty && System.currentTimeMillis() - lastSave > 5000) {
+			save();
+		}
+	}
+}
