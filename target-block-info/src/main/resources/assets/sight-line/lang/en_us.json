@@ -1,0 +1,8 @@
+{
+	"key.category.sight-line.hud": "Target Block Info",
+	"key.sight-line.toggle": "Toggle Target Block Info HUD",
+	"key.sight-line.menu": "Open Target Block Info Menu",
+	"hud.sight-line.distance": "Target Block Info: %s blocks",
+	"hud.sight-line.target": "%s (%s, %s, %s)",
+	"hud.sight-line.out_of_range": "Target Block Info: out of range"
+}
