@@ -1,0 +1,37 @@
+{
+	"schemaVersion": 1,
+	"id": "arc-mark",
+	"version": "${version}",
+	"name": "Projectile Landing Marker",
+	"description": "Predicts where aimed and in-flight projectiles will land, and marks the spot with a naturally occluded gizmo. Toggle with a keybind (default K).",
+	"authors": ["GLCHD", "Grok"],
+	"contact": {
+		"sources": "https://github.com/glchedmc/modder-mods/tree/main/mods/arc-mark"
+	},
+	"license": "MIT",
+	"icon": "assets/arc-mark/icon.png",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Projectile Landing Marker",
+			"class": "mc.glched.arcmark.HubControl"
+		}
+	},
+	"entrypoints": {
+		"modmenu": ["mc.glched.arcmark.ModMenuCompat"],
+		"client": ["mc.glched.arcmark.ArcMarkClient"]
+	},
+	"mixins": [
+		"arc-mark.mixins.json"
+	],
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

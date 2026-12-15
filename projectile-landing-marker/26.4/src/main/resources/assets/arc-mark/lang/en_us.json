@@ -1,0 +1,8 @@
+{
+	"modmenu.nameTranslation.arc-mark": "Projectile Landing Marker",
+	"key.category.arc-mark.main": "Projectile Landing Marker",
+	"key.arc-mark.toggle": "Toggle Landing Markers",
+	"key.arc-mark.menu": "Open Projectile Landing Marker Menu",
+	"arc-mark.toggled.on": "Projectile Landing Marker: landing markers on",
+	"arc-mark.toggled.off": "Projectile Landing Marker: landing markers off"
+}
