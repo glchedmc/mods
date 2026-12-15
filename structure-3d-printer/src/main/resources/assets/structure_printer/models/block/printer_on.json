@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "structure_printer:block/printer_top",
+    "front": "structure_printer:block/printer_front_on",
+    "side": "structure_printer:block/printer_side"
+  }
+}

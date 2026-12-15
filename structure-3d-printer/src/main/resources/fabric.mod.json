@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "structure_printer",
+  "version": "${version}",
+  "name": "Structure 3D Printer",
+  "description": "A giant 3D printer for schematics. Load a .litematic / .schem / .nbt file (or a Schematic SD Card), feed it materials from chests next to it, and it prints the structure layer by layer with a moving gantry. Must be installed on the server (or in singleplayer) and on every player's game.",
+  "authors": [
+    "GLCHD",
+    "Grok"
+  ],
+  "license": "MIT",
+  "icon": "assets/structure_printer/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.glchd.structureprinter.StructurePrinterMod"
+    ],
+    "client": [
+      "dev.glchd.structureprinter.client.PrinterClient"
+    ],
+    "modmenu": [
+      "dev.glchd.structureprinter.client.ModMenuCompat"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  },
+  "suggests": {
+    "modmenu": "*"
+  },
+  "custom": {
+    "mod_hub:control": {
+      "version": 1,
+      "name": "Structure 3D Printer",
+      "class": "dev.glchd.structureprinter.client.HubControl"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "G": "minecraft:gold_ingot",
+    "R": "minecraft:redstone",
+    "I": "minecraft:iron_ingot",
+    "Q": "minecraft:quartz"
+  },
+  "pattern": [
+    " G ",
+    "RIR",
+    " Q "
+  ],
+  "result": {
+    "id": "structure_printer:schematic_card",
+    "count": 2
+  }
+}
