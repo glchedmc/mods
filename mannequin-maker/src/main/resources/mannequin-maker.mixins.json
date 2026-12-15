@@ -1,0 +1,13 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "dev.glchd.mannequin.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": [
+		"MannequinAccessor"
+	],
+	"client": [],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
