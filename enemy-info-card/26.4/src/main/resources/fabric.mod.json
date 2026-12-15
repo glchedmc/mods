@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "enemy_info",
+	"version": "${version}",
+	"name": "Enemy Info Card",
+	"description": "Look at a player to see a dark card with their name, health if visible, armor, held items and distance.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Enemy Info Card",
+			"class": "dev.glchd.enemyinfo.HubControl"
+		}
+	},
+	"entrypoints": {
+		"client": ["dev.glchd.enemyinfo.EnemyMod"],
+		"modmenu": ["dev.glchd.enemyinfo.ModMenuCompat"]
+	},
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
