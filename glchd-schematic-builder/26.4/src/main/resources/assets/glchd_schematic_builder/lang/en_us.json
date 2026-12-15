@@ -1,0 +1,7 @@
+{
+	"key.glchd_schematic_builder.open_menu": "Open GLCHD Schematic Builder",
+	"key.glchd_schematic_builder.tool_mode": "Schematic tool: next mode (while holding it)",
+	"key.glchd_schematic_builder.swap_block": "Swap the block you look at to the block in your hand",
+	"key.glchd_schematic_builder.toggle_ghost": "Show / hide the schematic ghost",
+	"key.category.glchd_schematic_builder.main": "GLCHD Schematic Builder"
+}
