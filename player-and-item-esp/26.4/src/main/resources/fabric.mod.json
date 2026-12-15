@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "id": "playeresp",
+  "version": "${version}",
+  "name": "Player and Item ESP",
+  "description": "Simple client-side Player ESP for Minecraft 26.3. Highlights players, the mob types you pick and dropped items with boxes, labels and tracers through walls.",
+  "authors": ["GLCHD", "Grok"],
+  "contact": {},
+  "license": "MIT",
+  "environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Player and Item ESP",
+			"class": "com.glchd.playeresp.HubControl"
+		}
+	},
+  "entrypoints": {
+		"modmenu": ["com.glchd.playeresp.ModMenuCompat"],
+    "client": ["com.glchd.playeresp.PlayerEspClient"]
+  },
+  "mixins": ["playeresp.mixins.json"],
+  "suggests": {
+  	"modmenu": "*"
+  },
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.4",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

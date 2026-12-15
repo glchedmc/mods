@@ -1,0 +1,9 @@
+{
+  "key.category.playeresp.esp": "Player and Item ESP",
+  "key.playeresp.toggle": "Open Player and Item ESP Menu",
+  "key.playeresp.hostile": "Toggle Hostile",
+  "key.playeresp.passive": "Toggle Passive",
+  "key.playeresp.neutral": "Toggle Neutral",
+  "key.playeresp.items": "Toggle Items",
+  "key.playeresp.master": "Toggle Player and Item ESP"
+}
