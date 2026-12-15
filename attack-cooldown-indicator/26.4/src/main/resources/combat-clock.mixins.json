@@ -1,0 +1,14 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "dev.glchd.combatclock.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": [],
+	"client": [
+		"HudMixin",
+		"OptionInstanceMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

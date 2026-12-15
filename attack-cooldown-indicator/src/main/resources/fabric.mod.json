@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "combat_clock",
+	"version": "${version}",
+	"name": "Attack Cooldown Indicator",
+	"description": "A clear attack-cooldown indicator by the crosshair, with optional crit and shield-disable hints and the held weapon's full-charge damage.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Attack Cooldown Indicator",
+			"class": "dev.glchd.combatclock.HubControl"
+		}
+	},
+	"entrypoints": {
+		"modmenu": ["dev.glchd.combatclock.ModMenuCompat"],
+		"client": ["dev.glchd.combatclock.ClockMod"]
+	},
+	"mixins": ["combat-clock.mixins.json"],
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
