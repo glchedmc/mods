@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "villager_trades",
+	"version": "${version}",
+	"name": "Villager Trade Lookup",
+	"description": "Look at a villager to see its profession, level and trades without opening the trade menu. Open a villager once to learn and cache its trades.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Villager Trade Lookup",
+			"class": "dev.glchd.villagertrades.HubControl"
+		}
+	},
+	"entrypoints": {
+		"modmenu": ["dev.glchd.villagertrades.ModMenuCompat"],
+		"client": ["dev.glchd.villagertrades.TradeMod"]
+	},
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
