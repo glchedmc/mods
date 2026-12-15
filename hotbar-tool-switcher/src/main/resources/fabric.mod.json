@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "quick_draw",
+	"version": "${version}",
+	"name": "Hotbar Tool Switcher",
+	"description": "Switches to the fastest hotbar tool when you start mining, and can swap to the best sword or axe when you attack. Client-side, works on servers.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Hotbar Tool Switcher",
+			"class": "dev.glchd.quickdraw.HubControl"
+		}
+	},
+	"entrypoints": {
+		"modmenu": ["dev.glchd.quickdraw.ModMenuCompat"],
+		"client": ["dev.glchd.quickdraw.QuickDrawMod"]
+	},
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
