@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "tool_snap",
+	"version": "${version}",
+	"name": "Auto Tool Switch",
+	"description": "When you start mining, switches to the best tool in your hotbar, or swaps one in from your inventory into the slot you were using. Uses normal clicks, so it works on servers.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Auto Tool Switch",
+			"class": "dev.glchd.toolsnap.HubControl"
+		}
+	},
+	"entrypoints": {
+		"modmenu": ["dev.glchd.toolsnap.ModMenuCompat"],
+		"client": ["dev.glchd.toolsnap.ToolSnapMod"]
+	},
+	"mixins": ["tool-snap.mixins.json"],
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
