@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "donut_pay",
+	"version": "${version}",
+	"name": "Donut Pay Tracker",
+	"description": "Client-side payment log and auction board for Donut SMP: who paid you, how much, and a stream-friendly bid timer with an item showcase.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Donut Pay Tracker",
+			"class": "dev.glchd.donutpay.HubControl"
+		}
+	},
+	"entrypoints": {
+		"client": ["dev.glchd.donutpay.DonutPayMod"],
+		"modmenu": ["dev.glchd.donutpay.ModMenuCompat"]
+	},
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
