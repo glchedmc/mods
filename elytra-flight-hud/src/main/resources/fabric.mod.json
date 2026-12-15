@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "elytra_hud",
+	"version": "${version}",
+	"name": "Elytra Flight HUD",
+	"description": "While gliding, shows speed, altitude, pitch, elytra durability, firework count, and a predicted crash warning.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Elytra Flight HUD",
+			"class": "dev.glchd.elytrahud.HubControl"
+		}
+	},
+	"entrypoints": {
+		"client": ["dev.glchd.elytrahud.ElytraMod"],
+		"modmenu": ["dev.glchd.elytrahud.ModMenuCompat"]
+	},
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
