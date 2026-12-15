@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "fall_damage",
+	"version": "${version}",
+	"name": "Fall Damage Predictor",
+	"description": "HUD and crosshair readout of the hearts you would lose if you fell from here, accounting for enchantments, effects and landing blocks.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Fall Damage Predictor",
+			"class": "dev.glchd.falldamage.HubControl"
+		}
+	},
+	"entrypoints": {
+		"client": ["dev.glchd.falldamage.FallDamageMod"],
+		"modmenu": ["dev.glchd.falldamage.ModMenuCompat"]
+	},
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
