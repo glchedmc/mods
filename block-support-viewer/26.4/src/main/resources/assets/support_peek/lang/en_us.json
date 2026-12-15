@@ -1,0 +1,7 @@
+{
+	"key.category.support_peek.main": "Block Support Viewer",
+	"key.support_peek.toggle_hud": "Toggle Block Support Viewer HUD",
+	"key.support_peek.toggle_tags": "Show tags & blockstate",
+	"key.support_peek.toggle_outline": "Toggle support outlines",
+	"key.support_peek.open_menu": "Open Block Support Viewer menu"
+}

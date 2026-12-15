@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "support_peek",
+	"version": "${version}",
+	"name": "Block Support Viewer",
+	"description": "Look at a block to see what is under it and holding it up: gravity status for sand, gravel, concrete powder, anvils and more, the whole support column, gaps, tags and blockstate.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Block Support Viewer",
+			"class": "dev.glchd.supportpeek.HubControl"
+		}
+	},
+	"entrypoints": {
+		"modmenu": ["dev.glchd.supportpeek.ModMenuCompat"],
+		"client": ["dev.glchd.supportpeek.SupportPeekMod"]
+	},
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

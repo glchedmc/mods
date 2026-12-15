@@ -1,0 +1,13 @@
+{
+	"schemaVersion": 1,
+	"id": "support-peek-test",
+	"version": "1.0.0",
+	"name": "Block Support Viewer game test",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-gametest": ["dev.glchd.supportpeek.test.SupportPeekGameTest"]
+	},
+	"depends": {
+		"support_peek": "*"
+	}
+}
