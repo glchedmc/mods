@@ -205,6 +205,14 @@ public class BuilderScreen extends ThemedScreen {
 				moved();
 			}, ThemedScreen_loaded(), null, "Flip it: off, left-right, front-back"));
 
+		bigButtons(mv, new Btn("snap", () -> "Smart snap: " + (SmartSnap.on ? "ON" : "off"), () -> {
+			SmartSnap.toggle();
+			if (SmartSnap.on) {
+				Minecraft.getInstance().gui.setScreen(null);
+			}
+		}, ThemedScreen_loaded(), () -> SmartSnap.on, "The ghost follows your crosshair and sits on the floor, wall or ceiling you look at. Scroll or [ ] turn it, click locks it"));
+		keyInfo(mv, "Smart snap key", SchematicBuilderMod.SNAP_KEY);
+
 		var lay = section("LAYERS (BUILD FLOOR BY FLOOR)");
 		segmented(lay, "Show", new String[]{"All layers", "One layer", "Up to layer"}, () -> loaded() ? pl().layerMode.ordinal() : 0, v -> {
 			if (loaded()) {
