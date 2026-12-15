@@ -1,0 +1,13 @@
+{
+	"schemaVersion": 1,
+	"id": "grove-guess-test",
+	"version": "1.0.0",
+	"name": "Sapling Growth Preview client game test",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-client-gametest": ["mc.glched.groveguess.test.GroveGuessClientGameTest"]
+	},
+	"depends": {
+		"grove-guess": "*"
+	}
+}

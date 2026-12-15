@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "grove-guess",
+	"version": "${version}",
+	"name": "Sapling Growth Preview",
+	"description": "A client preview of whether a sapling or similar plant can grow at the targeted placement spot, with a typical tree-envelope wireframe.",
+	"authors": ["GLCHD", "Grok"],
+	"contact": {
+		"sources": "https://github.com/glchedmc/modder-mods/tree/main/mods/grove-guess"
+	},
+	"license": "MIT",
+	"icon": "assets/grove-guess/icon.png",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Sapling Growth Preview",
+			"class": "mc.glched.groveguess.HubControl"
+		}
+	},
+	"entrypoints": {
+		"client": ["mc.glched.groveguess.GroveGuessClient"]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
