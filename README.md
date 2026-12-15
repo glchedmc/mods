@@ -33,6 +33,7 @@ Requirements: Java 25, Fabric Loader 0.20.1 or newer, Fabric API, and optionally
 | [Mob Spawn Timer](mob-spawn-timer/) | Shows the mob type and countdown to the next spawn on spawners in loaded chunks, plus an optional activation-range sphere. | 26.3, 26.4 |
 | [Mod Hub](mod-hub/) | Press F8 for a list of only your own mods: an ON/OFF switch and a Settings button for each one. | 26.3, 26.4 |
 | [No Weather](no-weather/) | Removes all weather. | 26.3, 26.4 |
+| [Phone](phone/) | An iPhone-style phone for Minecraft. | 26.3, 26.4 |
 | [Player and Item ESP](player-and-item-esp/) | Simple client-side Player ESP for Minecraft 26.3. | 26.3, 26.4 |
 | [Portal Coordinates](portal-coordinates/) | Shows the matching Nether or Overworld coordinates for a portal, remembers portals you have seen, and points to the linked location. | 26.3, 26.4 |
 | [Projectile Landing Marker](projectile-landing-marker/) | Predicts where aimed and in-flight projectiles will land, and marks the spot with a naturally occluded gizmo. | 26.3, 26.4 |
