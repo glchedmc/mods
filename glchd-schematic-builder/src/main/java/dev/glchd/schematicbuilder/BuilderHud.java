@@ -24,6 +24,11 @@ public final class BuilderHud {
 	public static List<HudPanel.Line> lines(Minecraft mc) {
 		BuilderConfig c = BuilderConfig.get();
 		List<HudPanel.Line> lines = new ArrayList<>();
+		if (SmartSnap.on && SchematicBuilderMod.placement != null) {
+			String sf = SmartSnap.surface;
+			lines.add(HudPanel.Line.title("Smart snap · " + (sf.isEmpty() ? "aim at a surface" : sf)));
+			lines.add(HudPanel.Line.of("Scroll or [ ] turn  ·  Click locks  ·  " + SchematicBuilderMod.SNAP_KEY.getTranslatedKeyMessage().getString() + " off", Ui.C_SUB));
+		}
 		if (Wand.holding()) {
 			lines.add(HudPanel.Line.title("Schematic tool · " + Wand.mode.label));
 			lines.add(HudPanel.Line.of("Corner 1: " + Selection.pos(Selection.c1), 0xFF7DDC9A));

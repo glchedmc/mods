@@ -42,6 +42,7 @@ public class SchematicBuilderMod implements ClientModInitializer {
 	public static KeyMapping TOOL_MODE;
 	public static KeyMapping TOGGLE_GHOST;
 	public static KeyMapping SWAP_KEY;
+	public static KeyMapping SNAP_KEY;
 
 	public static @Nullable Placement placement;
 	public static String lastMessage = "";
@@ -59,13 +60,18 @@ public class SchematicBuilderMod implements ClientModInitializer {
 		TOOL_MODE = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.glchd_schematic_builder.tool_mode", InputConstants.KEY_R, CATEGORY));
 		TOGGLE_GHOST = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.glchd_schematic_builder.toggle_ghost", InputConstants.UNKNOWN.getValue(), CATEGORY));
 		SWAP_KEY = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.glchd_schematic_builder.swap_block", InputConstants.KEY_EQUALS, CATEGORY));
+		SNAP_KEY = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.glchd_schematic_builder.smart_snap", InputConstants.KEY_DOWN, CATEGORY));
 		HudElementRegistry.addLast(Identifier.fromNamespaceAndPath(MOD_ID, "hud"), BuilderHud::render);
 		LevelRenderEvents.BEFORE_GIZMOS.register(ctx -> GhostRenderer.emit());
 		LevelRenderEvents.COLLECT_SUBMITS.register(ctx -> GhostRenderer.submit(ctx.levelState(), ctx.poseStack(), ctx.submitNodeCollector()));
 		ClientTickEvents.END_CLIENT_TICK.register(SchematicBuilderMod::onTick);
 		ClientPlayConnectionEvents.JOIN.register((h, s, mc) -> mc.execute(SchematicBuilderMod::onJoin));
+		net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents.CLIENT_STOPPING.register(mc -> savePlacement());
 		ClientPlayConnectionEvents.DISCONNECT.register((h, mc) -> mc.execute(() -> {
+			savePlacement();
+			SmartSnap.on = false;
 			placement = null;
+			lastHash = 0;
 			worldKey = "";
 			Selection.clear();
 			Selection.cancelQueue();
@@ -301,9 +307,22 @@ public class SchematicBuilderMod implements ClientModInitializer {
 		BuilderConfig.save();
 	}
 
+	private static int lastHash;
+	private static int dirtyTicks;
+	private static int keyCheck;
+
+	private static int placementHash(Placement p) {
+		return java.util.Objects.hash(p.s.file.toString(), p.origin(), p.rotation(), p.mirror(), p.visible, p.layerMode, p.layer, p.hideBelow);
+	}
+
 	private static void onJoin() {
 		Minecraft mc = Minecraft.getInstance();
 		avoidLitematicaKey(mc);
+		restoreForWorld(mc);
+	}
+
+	/** Brings back the placement saved for this world / server / dimension (config dir), if any. */
+	private static void restoreForWorld(Minecraft mc) {
 		worldKey = currentWorldKey(mc);
 		BuilderConfig.SavedPlacement sp = BuilderConfig.get().placements.get(worldKey);
 		if (sp == null || sp.file.isEmpty()) {
@@ -325,6 +344,7 @@ public class SchematicBuilderMod implements ClientModInitializer {
 			p.clampLayers();
 			applySavedSwaps(p);
 			placement = p;
+			lastHash = placementHash(p);
 			LOGGER.info("Restored placement of {} at {}", s.name, p.origin());
 		} catch (Exception e) {
 			LOGGER.warn("Could not restore placement {}: {}", f, e.toString());
@@ -345,9 +365,33 @@ public class SchematicBuilderMod implements ClientModInitializer {
 		if (!mc.options.keyUse.isDown()) {
 			useLatch = false;
 		}
-		if (mc.player != null && worldKey.isEmpty()) {
-			worldKey = currentWorldKey(mc);
+		if (mc.player != null && mc.level != null) {
+			if (worldKey.isEmpty()) {
+				restoreForWorld(mc);
+			} else if (++keyCheck >= 20) {
+				keyCheck = 0;
+				String now = currentWorldKey(mc);
+				if (!now.equals(worldKey)) {
+					// another dimension: keep this one's placement, load the other one's
+					savePlacement();
+					SmartSnap.on = false;
+					placement = null;
+					GhostRenderer.clear();
+					restoreForWorld(mc);
+				}
+			}
 		}
+		Placement sp0 = placement;
+		if (sp0 != null && !worldKey.isEmpty()) {
+			int h = placementHash(sp0);
+			if (h != lastHash) {
+				lastHash = h;
+				dirtyTicks = 10;
+			} else if (dirtyTicks > 0 && --dirtyTicks == 0) {
+				savePlacement();
+			}
+		}
+		SmartSnap.tick(mc);
 		if (mc.gui.screen() == null) {
 			while (OPEN_MENU.consumeClick()) {
 				if (mc.player != null) {
@@ -365,6 +409,11 @@ public class SchematicBuilderMod implements ClientModInitializer {
 					swapLooked(held != null ? held : swapToBlock());
 				}
 			}
+			while (SNAP_KEY.consumeClick()) {
+				if (c.enabled && mc.player != null) {
+					SmartSnap.toggle();
+				}
+			}
 			while (TOGGLE_GHOST.consumeClick()) {
 				if (c.enabled && placement != null) {
 					placement.visible = !placement.visible;
@@ -373,7 +422,7 @@ public class SchematicBuilderMod implements ClientModInitializer {
 				}
 			}
 		} else {
-			while (OPEN_MENU.consumeClick() || TOOL_MODE.consumeClick() || TOGGLE_GHOST.consumeClick() || SWAP_KEY.consumeClick()) {
+			while (OPEN_MENU.consumeClick() || TOOL_MODE.consumeClick() || TOGGLE_GHOST.consumeClick() || SWAP_KEY.consumeClick() || SNAP_KEY.consumeClick()) {
 			}
 		}
 		if (mc.player == null || mc.level == null) {

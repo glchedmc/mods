@@ -18,14 +18,15 @@ GLCHD's simple schematic mod (like Litematica, made easy). Load .litematic or .s
 |---|---|
 | Open GLCHD Schematic Builder | M |
 | Schematic tool: next mode (while holding it) | R |
+| Smart snap: ghost follows the crosshair | Down arrow |
 | Swap the block you look at to the block in your hand | Equals |
 
 All keys can be rebound in Options > Controls > Key Binds. You can also open the config screen from Mod Menu or Mod Hub.
 
 ## Supported versions
 
-- Minecraft 26.3 (project at the repo root; mod version 1.2.0)
-- Minecraft 26.4 (project in the `26.4/` folder; mod version 1.2.0)
+- Minecraft 26.3 (project at the repo root; mod version 1.3.0)
+- Minecraft 26.4 (project in the `26.4/` folder; mod version 1.3.0)
 
 ## Requirements
 

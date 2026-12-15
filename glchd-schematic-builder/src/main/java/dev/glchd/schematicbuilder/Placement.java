@@ -103,6 +103,20 @@ public final class Placement {
 		invalidate();
 	}
 
+	/** Moves the placement without blanking the colours: every block shows as missing until it is checked again (smart snap). */
+	public void snapTo(BlockPos o) {
+		origin = o.immutable();
+		markAllMissing();
+	}
+
+	public void markAllMissing() {
+		java.util.Arrays.fill(status, MISSING);
+		extra.clear();
+		cursor = 0;
+		extraCursor = 0;
+		version++;
+	}
+
 	public void setMirror(Mirror m) {
 		mirror = m;
 		rebuildPalette();
