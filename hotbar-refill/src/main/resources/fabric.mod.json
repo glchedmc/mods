@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "refill_rush",
+	"version": "${version}",
+	"name": "Hotbar Refill",
+	"description": "Refills a hotbar or offhand slot from your inventory when a stack runs out or a tool breaks, using normal clicks so it works on servers. Tools can also be swapped out just before they break.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Hotbar Refill",
+			"class": "dev.glchd.refillrush.HubControl"
+		}
+	},
+	"entrypoints": {
+		"modmenu": ["dev.glchd.refillrush.ModMenuCompat"],
+		"client": ["dev.glchd.refillrush.RefillRushMod"]
+	},
+	"mixins": ["refill-rush.mixins.json"],
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
