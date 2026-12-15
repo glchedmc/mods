@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "clear-skies",
+	"version": "${version}",
+	"name": "No Weather",
+	"description": "Removes all weather. No rain, snow, thunderstorms, or lightning, and no weather visuals or sounds. Clear skies always.",
+	"authors": ["GLCHD", "Grok"],
+	"contact": {
+		"sources": "https://github.com/glchedmc/modder-mods/tree/main/mods/clear-skies"
+	},
+	"license": "MIT",
+	"icon": "assets/clear-skies/icon.png",
+	"environment": "*",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "No Weather",
+			"class": "mc.glched.clearskies.HubControl"
+		}
+	},
+	"entrypoints": {
+		"modmenu": ["mc.glched.clearskies.ModMenuCompat"],
+		"main": ["mc.glched.clearskies.ClearSkies"],
+		"client": ["mc.glched.clearskies.ClearSkiesClient"]
+	},
+	"mixins": [
+		"clear-skies.mixins.json"
+	],
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

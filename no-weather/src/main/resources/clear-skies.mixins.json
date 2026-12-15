@@ -1,0 +1,19 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "mc.glched.clearskies.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": [
+		"LevelMixin",
+		"ServerLevelMixin",
+		"WeatherDataMixin",
+		"MinecraftServerMixin"
+	],
+	"client": [
+		"ClientLevelMixin",
+		"WeatherEffectRendererMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}
