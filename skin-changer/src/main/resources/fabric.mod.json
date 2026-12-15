@@ -1,0 +1,32 @@
+{
+	"schemaVersion": 1,
+	"id": "skin_changer",
+	"version": "${version}",
+	"name": "Skin Changer",
+	"description": "Change your Minecraft skin in game: a skin library (import PNGs, fetch any player's skin by name), a simple 3D editor where you paint right on the model, and Apply to change your real skin through Mojang. Also a local-only preview.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"icon": "assets/skin_changer/icon.png",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Skin Changer",
+			"class": "dev.glchd.skinchanger.HubControl"
+		}
+	},
+	"entrypoints": {
+		"client": ["dev.glchd.skinchanger.SkinChanger"],
+		"modmenu": ["dev.glchd.skinchanger.ModMenuCompat"]
+	},
+	"mixins": ["skin-changer.mixins.json"],
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "${mc}",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

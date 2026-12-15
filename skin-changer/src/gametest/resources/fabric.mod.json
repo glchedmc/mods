@@ -1,0 +1,13 @@
+{
+	"schemaVersion": 1,
+	"id": "skin_changer_test",
+	"version": "1.0.0",
+	"name": "Skin Changer game test",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-client-gametest": ["dev.glchd.skinchanger.test.SkinChangerGameTest"]
+	},
+	"depends": {
+		"skin_changer": "*"
+	}
+}
