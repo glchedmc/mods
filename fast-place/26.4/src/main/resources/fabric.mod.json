@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "swift_hand",
+	"version": "${version}",
+	"name": "Fast Place",
+	"description": "Removes the vanilla right-click delay so holding use places blocks much faster. Not an auto clicker: it only acts while you are holding the use key. Some server anti-cheats may flag fast placing.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Fast Place",
+			"class": "dev.glchd.swifthand.HubControl"
+		}
+	},
+	"entrypoints": {
+		"modmenu": ["dev.glchd.swifthand.ModMenuCompat"],
+		"client": ["dev.glchd.swifthand.SwiftHandMod"]
+	},
+	"mixins": ["swift-hand.mixins.json"],
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
