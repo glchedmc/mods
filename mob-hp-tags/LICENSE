@@ -1,0 +1,17 @@
+This project is dual-licensed:
+
+- Everything EXCEPT the files listed below: MIT License - do whatever you
+  want, no warranty.
+
+- src/client/java/com/mobhealthtags/mod/client/HealthTagsState.java and
+  src/client/java/com/mobhealthtags/mod/mixin/EntityRendererMixin.java,
+  LivingEntityRendererMixin.java, MobRendererMixin.java are adapted from
+  Wurst-Imperium/Wurst7 (https://github.com/Wurst-Imperium/Wurst7),
+  Copyright (c) 2014-2026 Wurst-Imperium and contributors, licensed under
+  GNU GPL v3 (https://www.gnu.org/licenses/gpl-3.0.txt). Those files, and
+  anything that statically links against them, are bound by GPLv3 terms
+  if you distribute this mod - fine for personal/local use; something to
+  sort out before publishing.
+
+  EntityMixin.java is original work (not derived from Wurst - their
+  equivalent feature never attempts this).
