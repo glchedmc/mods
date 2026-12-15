@@ -1,0 +1,13 @@
+{
+	"schemaVersion": 1,
+	"id": "mod-hub-test",
+	"version": "1.0.0",
+	"name": "Mod Hub client game test",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-client-gametest": ["dev.glchd.modhub.test.HubClientGameTest"]
+	},
+	"depends": {
+		"mod_hub": "*"
+	}
+}

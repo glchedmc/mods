@@ -1,0 +1,23 @@
+{
+	"schemaVersion": 1,
+	"id": "mod_hub",
+	"version": "${version}",
+	"name": "Mod Hub",
+	"description": "Press F8 for a list of only your own mods: an ON/OFF switch and a Settings button for each one. Get Mods finds and installs mods from Modrinth, CurseForge or Google Drive without leaving the game (restart to load them).",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"environment": "client",
+	"entrypoints": {
+		"modmenu": ["dev.glchd.modhub.ModMenuCompat"],
+		"client": ["dev.glchd.modhub.ModHubClient"]
+	},
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

@@ -1,0 +1,84 @@
+plugins {
+	id "net.fabricmc.fabric-loom" version "${loom_version}"
+}
+
+version = "${mod_version}+mc${minecraft_version}"
+group = maven_group
+
+base {
+	archivesName = "mod-hub"
+}
+
+repositories {
+	mavenCentral()
+}
+
+loom {
+	mods {
+		"mod_hub" {
+			sourceSet sourceSets.main
+		}
+	}
+}
+
+dependencies {
+	// Mod Menu API, compile-only stub (soft dependency, not bundled)
+	compileOnly files("libs/modmenu-api-stub.jar")
+	minecraft "com.mojang:minecraft:${minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+	// WebP decoder for Modrinth mod icons (pure Java, bundled inside the jar)
+	include(implementation("com.twelvemonkeys.imageio:imageio-webp:3.12.0"))
+	include(implementation("com.twelvemonkeys.imageio:imageio-core:3.12.0"))
+	include(implementation("com.twelvemonkeys.imageio:imageio-metadata:3.12.0"))
+	include(implementation("com.twelvemonkeys.common:common-lang:3.12.0"))
+	include(implementation("com.twelvemonkeys.common:common-io:3.12.0"))
+	include(implementation("com.twelvemonkeys.common:common-image:3.12.0"))
+}
+
+processResources {
+	def ver = project.version
+	inputs.property "version", ver
+	filesMatching("fabric.mod.json") {
+		expand "version": ver
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+	it.options.encoding = "UTF-8"
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+	withSourcesJar()
+}
+
+jar {
+	from("LICENSE") {
+		rename { "${it}_${project.name}" }
+	}
+}
+
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "mod-hub-test"
+		enableGameTests = false
+		enableClientGameTests = true
+		eula = true
+	}
+}
+
+loom {
+	runs {
+		configureEach {
+			// load the rebuilt mods from /workspace/mod-hub-test/mods for the client test
+			vmArg "-Dfabric.addMods=/workspace/mod-hub-test/mods"
+			vmArg "-Xmx3G"
+			// Get Mods test: install into a throwaway folder, never the run's real mods folder
+			vmArg "-Dmodhub.modsDir=/workspace/mod-hub-test/getmods-mods"
+		}
+	}
+}
