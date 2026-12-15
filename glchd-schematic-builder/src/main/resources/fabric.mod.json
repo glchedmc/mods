@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "glchd_schematic_builder",
+	"version": "${version}",
+	"name": "GLCHD Schematic Builder",
+	"description": "GLCHD's simple schematic mod (like Litematica, made easy). Load .litematic or .schem files from your schematics folder with one click, see a coloured ghost (missing, wrong block, correct), move / rotate / mirror it with big buttons, build floor by floor with layers, check a materials list against your inventory, and swap any block for the block you build with (stairs, slabs and walls follow) so you never see red for a block you chose. Select areas with buttons or a held tool (stick, or golden hoe when Litematica is installed), save them as .litematic, and in singleplayer or as op delete or fill them. Never places blocks for you.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"environment": "client",
+	"entrypoints": {
+		"modmenu": ["dev.glchd.schematicbuilder.ModMenuCompat"],
+		"client": ["dev.glchd.schematicbuilder.SchematicBuilderMod"]
+	},
+	"mixins": ["glchd-schematic-builder.mixins.json"],
+	"suggests": {
+		"modmenu": "*"
+	},
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "GLCHD Schematic Builder",
+			"class": "dev.glchd.schematicbuilder.HubControl"
+		}
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
