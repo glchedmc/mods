@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "item_despawn",
+	"version": "${version}",
+	"name": "Item Despawn Timer",
+	"description": "Countdown above dropped items showing how long until they despawn, using the client-tracked age.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Item Despawn Timer",
+			"class": "dev.glchd.despawntimer.HubControl"
+		}
+	},
+	"entrypoints": {
+		"client": ["dev.glchd.despawntimer.DespawnMod"],
+		"modmenu": ["dev.glchd.despawntimer.ModMenuCompat"]
+	},
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
