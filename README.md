@@ -46,6 +46,16 @@ Requirements: Java 25, Fabric Loader 0.20.1 or newer, Fabric API, and optionally
 | [Wall Builder](wall-builder/) | Build walls, bridges, floors, pillars, rooms and stairs with two right-clicks. | 26.3, 26.4 |
 | [XP Rate Tracker](xp-rate-tracker/) | Tracks XP per minute and per hour, session total, level progress, and time until your next or target level. | 26.3, 26.4 |
 
+## Older mods and experiments
+
+| Folder | What it is |
+|---|---|
+| [chaos-tools](chaos-tools/) | Chaos Tools: custom enchantments (Debt, Diet, Permit, Consequence) for Minecraft 26.2, server-authoritative |
+| [mob-hp-tags](mob-hp-tags/) | Mob Health Tags: shows a health name tag on every mob (README only, source not included) |
+| [modder-mods](modder-mods/) | Placeholder README from the old modder-mods repo (the econ pack zip is not included) |
+
+Binary files (jars, zips, gradle-wrapper.jar) from these old repos could not be copied through the GitHub connector and are not here.
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
