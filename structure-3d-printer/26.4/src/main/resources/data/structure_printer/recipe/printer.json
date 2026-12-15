@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "key": {
+    "I": "minecraft:iron_block",
+    "C": "minecraft:crafter",
+    "R": "minecraft:redstone_block",
+    "D": "minecraft:diamond",
+    "P": "minecraft:piston"
+  },
+  "pattern": [
+    "ICI",
+    "RDR",
+    "IPI"
+  ],
+  "result": {
+    "id": "structure_printer:printer"
+  }
+}

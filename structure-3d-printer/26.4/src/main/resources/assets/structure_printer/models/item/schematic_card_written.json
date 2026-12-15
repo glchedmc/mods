@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "structure_printer:item/schematic_card_written"
+  }
+}
