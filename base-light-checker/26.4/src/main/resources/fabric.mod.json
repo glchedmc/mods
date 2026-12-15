@@ -1,0 +1,26 @@
+{
+	"schemaVersion": 1,
+	"id": "base_light",
+	"version": "${version}",
+	"name": "Base Light Checker",
+	"description": "Marks every block surface around you where hostile mobs could spawn: block light 0, a valid solid top face, and two blocks of empty clearance. Night-only (sky-lit) spots can use a second colour.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"environment": "client",
+	"entrypoints": {
+		"modmenu": ["dev.glchd.baselight.ModMenuCompat"],
+		"client": ["dev.glchd.baselight.BaseLightMod"]
+	},
+	"mixins": [
+		"base-light-checker.mixins.json"
+	],
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
