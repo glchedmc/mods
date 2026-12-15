@@ -1,0 +1,40 @@
+{
+	"schemaVersion": 1,
+	"id": "sort_storm",
+	"version": "${version}",
+	"name": "Inventory & Chest Sorter",
+	"description": "Smart inventory organizer with a per-slot layout editor (items, armor type and material, enchantments, offhand) and PvP, Building, Normal and Custom presets, fast planned chest sorting with normal clicks so it works on servers, and a built-in search that highlights matching items in any inventory or chest, even inside shulker boxes.",
+	"authors": [
+		"GLCHD",
+		"Grok"
+	],
+	"license": "MIT",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Inventory & Chest Sorter",
+			"class": "dev.glchd.sortstorm.HubControl"
+		}
+	},
+	"entrypoints": {
+		"modmenu": [
+			"dev.glchd.sortstorm.ModMenuCompat"
+		],
+		"client": [
+			"dev.glchd.sortstorm.SortStormMod"
+		]
+	},
+	"mixins": [
+		"sort-storm.mixins.json"
+	],
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
