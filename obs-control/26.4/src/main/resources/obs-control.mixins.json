@@ -1,0 +1,14 @@
+{
+	"required": false,
+	"minVersion": "0.8",
+	"package": "dev.glchd.obscontrol.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": [],
+	"client": [
+		"ToastManagerMixin",
+		"EntityEventMixin"
+	],
+	"injectors": {
+		"defaultRequire": 0
+	}
+}

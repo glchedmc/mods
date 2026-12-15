@@ -1,0 +1,12 @@
+{
+	"key.category.obs_control.main": "OBS Studio Control",
+	"key.obs_control.clip": "Clip that (save replay buffer)",
+	"key.obs_control.record": "Start / stop recording",
+	"key.obs_control.pause": "Pause / resume recording",
+	"key.obs_control.stream": "Start / stop streaming",
+	"key.obs_control.next_scene": "Next scene",
+	"key.obs_control.prev_scene": "Previous scene",
+	"key.obs_control.mic": "Toggle mic mute",
+	"key.obs_control.shorts_frame": "Toggle 9:16 Shorts frame",
+	"key.obs_control.menu": "Open OBS Studio Control menu"
+}

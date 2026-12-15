@@ -1,0 +1,32 @@
+{
+	"schemaVersion": 1,
+	"id": "obs_control",
+	"version": "${version}",
+	"name": "OBS Studio Control",
+	"description": "Control OBS Studio from Minecraft: record, stream, switch scenes and clip the last two minutes with one key. Auto-clips deaths, totem pops, advancements, kills and close calls. Client-only.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"icon": "assets/obs_control/icon.png",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "OBS Studio Control",
+			"class": "dev.glchd.obscontrol.HubControl"
+		}
+	},
+	"entrypoints": {
+		"client": ["dev.glchd.obscontrol.ObsControlMod"],
+		"modmenu": ["dev.glchd.obscontrol.ModMenuCompat"]
+	},
+	"mixins": ["obs-control.mixins.json"],
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

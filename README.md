@@ -54,6 +54,7 @@ Requirements: Java 25, Fabric Loader 0.20.1 or newer, Fabric API, and optionally
 | [chaos-tools](chaos-tools/) | Chaos Tools: custom enchantments (Debt, Diet, Permit, Consequence) for Minecraft 26.2, server-authoritative |
 | [mob-hp-tags](mob-hp-tags/) | Mob Health Tags: shows a health name tag on every mob (README only, source not included) |
 | [modder-mods](modder-mods/) | Placeholder README from the old modder-mods repo (the econ pack zip is not included) |
+| [OBS Studio Control](obs-control/) | Control OBS Studio from the game: record, stream, switch scenes and clip the last 2 minutes with one key. Auto-clips deaths, totem pops, advancements, kills and close calls. Includes a 9:16 Shorts frame. | 26.3, 26.4 |
 
 Binary files (jars, zips, gradle-wrapper.jar) from these old repos could not be copied through the GitHub connector and are not here.
 
