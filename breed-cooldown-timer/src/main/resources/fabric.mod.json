@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "breed_timer",
+	"version": "${version}",
+	"name": "Breed Cooldown Timer",
+	"description": "Shows growth and breeding-cooldown countdowns over nearby animals. Timers start when the client sees love hearts and a baby spawn.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Breed Cooldown Timer",
+			"class": "dev.glchd.breedtimer.HubControl"
+		}
+	},
+	"entrypoints": {
+		"modmenu": ["dev.glchd.breedtimer.ModMenuCompat"],
+		"client": ["dev.glchd.breedtimer.BreedMod"]
+	},
+	"mixins": ["breed-cooldown-timer.mixins.json"],
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
