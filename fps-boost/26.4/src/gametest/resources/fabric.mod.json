@@ -1,0 +1,13 @@
+{
+	"schemaVersion": 1,
+	"id": "fps_boost_test",
+	"version": "1.0.0",
+	"name": "FPS Boost game test",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-client-gametest": ["dev.glchd.fpsboost.test.FpsBoostGameTest"]
+	},
+	"depends": {
+		"fps_boost": "*"
+	}
+}

@@ -1,0 +1,35 @@
+{
+	"schemaVersion": 1,
+	"id": "fps_boost",
+	"version": "${version}",
+	"name": "FPS Boost",
+	"description": "One-click FPS presets, a live FPS and frame-time overlay, auto render distance, and client-side culling of far particles, entities and block entities. Client only, vanilla packets only.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"icon": "assets/fps_boost/icon.png",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "FPS Boost",
+			"class": "dev.glchd.fpsboost.HubControl"
+		}
+	},
+	"entrypoints": {
+		"client": ["dev.glchd.fpsboost.FpsBoost"],
+		"modmenu": ["dev.glchd.fpsboost.ModMenuCompat"]
+	},
+	"mixins": ["fps_boost.mixins.json"],
+	"suggests": {
+		"modmenu": "*",
+		"sodium": "*",
+		"distanthorizons": "*",
+		"dynamic_fps": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
