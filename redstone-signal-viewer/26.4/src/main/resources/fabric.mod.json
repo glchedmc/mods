@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "redstone_signal",
+	"version": "${version}",
+	"name": "Redstone Signal Viewer",
+	"description": "Look at redstone dust, comparators, repeaters and other components to see signal strength, mode, delay and the power a block is receiving.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Redstone Signal Viewer",
+			"class": "dev.glchd.redstonesignal.HubControl"
+		}
+	},
+	"entrypoints": {
+		"modmenu": ["dev.glchd.redstonesignal.ModMenuCompat"],
+		"client": ["dev.glchd.redstonesignal.SignalMod"]
+	},
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
