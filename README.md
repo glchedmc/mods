@@ -1,2 +1,51 @@
-# mods
-Fabric mods for Minecraft 26.3 and 26.4 by GLCHD and Grok
+# GLCHD Minecraft mods
+
+Fabric mods for Minecraft Java Edition 26.3 and 26.4 by GLCHD and Grok. Each mod is its own folder with its own README. The 26.3 project is at the folder root and the 26.4 port is in that folder's `26.4/` subfolder.
+
+Requirements: Java 25, Fabric Loader 0.20.1 or newer, Fabric API, and optionally Mod Menu. Build a mod with `./gradlew build` inside its folder (or inside `<mod>/26.4/`). Binary files such as `gradle-wrapper.jar`, mod icons and jars in `libs/` are not stored in this repo; see each mod's README.
+
+| Mod | What it does | Versions |
+|---|---|---|
+| [Attack Cooldown Indicator](attack-cooldown-indicator/) | A clear attack-cooldown indicator by the crosshair, with optional crit and shield-disable hints and the held weapon's full-charge damage. | 26.3, 26.4 |
+| [Auto Eat](auto-eat/) | Eats for you when your hunger gets low. | 26.3, 26.4 |
+| [Auto Ominous Bottle](auto-ominous-bottle/) | AFK raid farm helper. | 26.3, 26.4 |
+| [Auto Tool Switch](auto-tool-switch/) | When you start mining, switches to the best tool in your hotbar, or swaps one in from your inventory into the slot you were using. | 26.3, 26.4 |
+| [Base Light Checker](base-light-checker/) | Marks every block surface around you where hostile mobs could spawn: block light 0, a valid solid top face, and two blocks of empty clearance. | 26.4 |
+| [Block Support Viewer](block-support-viewer/) | Look at a block to see what is under it and holding it up: gravity status for sand, gravel, concrete powder, anvils and more, the whole support column, gaps, tags and blockstate. | 26.3, 26.4 |
+| [Breed Cooldown Timer](breed-cooldown-timer/) | Shows growth and breeding-cooldown countdowns over nearby animals. | 26.3, 26.4 |
+| [Chest ESP](chest-esp/) | Draws colored box outlines around chests, trapped chests, ender chests, barrels, and shulker boxes through walls, using only storage the client already has loaded. | 26.3, 26.4 |
+| [Chunk Loader](chunk-loader/) | Keep chunks loaded and ticking while you are far away or in another dimension, so iron farms, redstone and pearl stasis keep working. | 26.3, 26.4 |
+| [Coordinate Hider](coordinate-hider/) | Hides or disguises XYZ, chunk and targeted-block coordinates on the F3 screen (and other HUDs where possible) so you can stream without leaking your base. | 26.3, 26.4 |
+| [Donut Pay Tracker](donut-pay-tracker/) | Client-side payment log and auction board for Donut SMP: who paid you, how much, and a stream-friendly bid timer with an item showcase. | 26.3, 26.4 |
+| [Elytra Flight HUD](elytra-flight-hud/) | While gliding, shows speed, altitude, pitch, elytra durability, firework count, and a predicted crash warning. | 26.3, 26.4 |
+| [Enemy Info Card](enemy-info-card/) | Look at a player to see a dark card with their name, health if visible, armor, held items and distance. | 26.3, 26.4 |
+| [Fall Damage Predictor](fall-damage-predictor/) | HUD and crosshair readout of the hearts you would lose if you fell from here, accounting for enchantments, effects and landing blocks. | 26.3, 26.4 |
+| [Fast Place](fast-place/) | Removes the vanilla right-click delay so holding use places blocks much faster. | 26.3, 26.4 |
+| [FPS Boost](fps-boost/) | One-click FPS presets, a live FPS and frame-time overlay, auto render distance, and client-side culling of far particles, entities and block entities. | 26.3, 26.4 |
+| [Full Chunk Render](full-chunk-render/) | Builds every chunk section in your render distance, all the way down to the bottom of the deepslate, so caves and dug-out spaces never pop in or show holes. | 26.3, 26.4 |
+| [GLCHD Schematic Builder](glchd-schematic-builder/) | GLCHD's simple schematic mod (like Litematica, made easy). | 26.3, 26.4 |
+| [Horse Stats](horse-stats/) | Shows the speed, jump, health and taming of a horse, donkey, mule, llama or camel you look at or ride. | 26.3, 26.4 |
+| [Hotbar Refill](hotbar-refill/) | Refills a hotbar or offhand slot from your inventory when a stack runs out or a tool breaks, using normal clicks so it works on servers. | 26.3, 26.4 |
+| [Hotbar Tool Switcher](hotbar-tool-switcher/) | Switches to the fastest hotbar tool when you start mining, and can swap to the best sword or axe when you attack. | 26.3, 26.4 |
+| [Inventory & Chest Sorter](inventory-chest-sorter/) | Smart inventory organizer with a per-slot layout editor (items, armor type and material, enchantments, offhand) and PvP, Building, Normal and Custom presets, fast planned chest sorting with normal clicks so it works on servers, and a built-in search that highlights matching items in any inventory or chest, even inside shulker boxes. | 26.3, 26.4 |
+| [Item Despawn Timer](item-despawn-timer/) | Countdown above dropped items showing how long until they despawn, using the client-tracked age. | 26.3, 26.4 |
+| [Mannequin Maker](mannequin-maker/) | Search a player name or UUID, then summon a mannequin of that skin or give yourself their head. | 26.3, 26.4 |
+| [Mob Spawn Timer](mob-spawn-timer/) | Shows the mob type and countdown to the next spawn on spawners in loaded chunks, plus an optional activation-range sphere. | 26.3, 26.4 |
+| [Mod Hub](mod-hub/) | Press F8 for a list of only your own mods: an ON/OFF switch and a Settings button for each one. | 26.3, 26.4 |
+| [No Weather](no-weather/) | Removes all weather. | 26.3, 26.4 |
+| [Player and Item ESP](player-and-item-esp/) | Simple client-side Player ESP for Minecraft 26.3. | 26.3, 26.4 |
+| [Portal Coordinates](portal-coordinates/) | Shows the matching Nether or Overworld coordinates for a portal, remembers portals you have seen, and points to the linked location. | 26.3, 26.4 |
+| [Projectile Landing Marker](projectile-landing-marker/) | Predicts where aimed and in-flight projectiles will land, and marks the spot with a naturally occluded gizmo. | 26.3, 26.4 |
+| [Redstone Signal Viewer](redstone-signal-viewer/) | Look at redstone dust, comparators, repeaters and other components to see signal strength, mode, delay and the power a block is receiving. | 26.3, 26.4 |
+| [Sapling Growth Preview](sapling-growth-preview/) | A client preview of whether a sapling or similar plant can grow at the targeted placement spot, with a typical tree-envelope wireframe. | 26.3, 26.4 |
+| [Skin Changer](skin-changer/) | Change your Minecraft skin in game: a skin library (import PNGs, fetch any player's skin by name), a simple 3D editor where you paint right on the model, and Apply to change your real skin through Mojang. | 26.3, 26.4 |
+| [Structure 3D Printer](structure-3d-printer/) | A giant 3D printer for schematics. | 26.3, 26.4 |
+| [Target Block Info](target-block-info/) | A client HUD that shows the exact distance, name, and coordinates of the block under your crosshair, far beyond vanilla reach. | 26.3, 26.4 |
+| [Villager Trade Lookup](villager-trade-lookup/) | Look at a villager to see its profession, level and trades without opening the trade menu. | 26.3, 26.4 |
+| [Voice Changer](voice-changer/) | Change your own voice in Simple Voice Chat with sliders: pitch, formant, distortion, robot, echo, reverb, EQ, bitcrush, plus presets (Deep Voice, Chipmunk, Robot, Radio, Demon, Girl-ish, Cave Echo) and your own. | 26.3, 26.4 |
+| [Wall Builder](wall-builder/) | Build walls, bridges, floors, pillars, rooms and stairs with two right-clicks. | 26.3, 26.4 |
+| [XP Rate Tracker](xp-rate-tracker/) | Tracks XP per minute and per hour, session total, level progress, and time until your next or target level. | 26.3, 26.4 |
+
+## License
+
+MIT, see [LICENSE](LICENSE).
