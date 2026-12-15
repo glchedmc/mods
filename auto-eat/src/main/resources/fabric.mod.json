@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "auto_eat",
+	"version": "${version}",
+	"name": "Auto Eat",
+	"description": "Eats for you when your hunger gets low. Prefers hotbar food, swaps food in from your inventory with normal clicks if needed, then swaps your item back. Server-safe: only vanilla use-item and click packets.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"environment": "client",
+	"entrypoints": {
+		"modmenu": ["dev.glchd.autoeat.ModMenuCompat"],
+		"client": ["dev.glchd.autoeat.AutoEatMod"]
+	},
+	"suggests": {
+		"modmenu": "*"
+	},
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Auto Eat",
+			"class": "dev.glchd.autoeat.HubControl"
+		}
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

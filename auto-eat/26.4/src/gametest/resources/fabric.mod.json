@@ -1,0 +1,13 @@
+{
+	"schemaVersion": 1,
+	"id": "auto-eat-test",
+	"version": "1.0.0",
+	"name": "Auto Eat client game test",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-client-gametest": ["dev.glchd.autoeat.test.AutoEatClientGameTest"]
+	},
+	"depends": {
+		"auto_eat": "*"
+	}
+}
