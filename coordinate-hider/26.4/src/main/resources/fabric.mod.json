@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "coord_hider",
+	"version": "${version}",
+	"name": "Coordinate Hider",
+	"description": "Hides or disguises XYZ, chunk and targeted-block coordinates on the F3 screen (and other HUDs where possible) so you can stream without leaking your base.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Coordinate Hider",
+			"class": "dev.glchd.coordhider.HubControl"
+		}
+	},
+	"entrypoints": {
+		"client": ["dev.glchd.coordhider.CoordHiderMod"],
+		"modmenu": ["dev.glchd.coordhider.ModMenuCompat"]
+	},
+	"mixins": ["coordinate-hider.mixins.json"],
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
