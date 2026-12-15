@@ -8,7 +8,9 @@ import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.minecraft.client.KeyMapping;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.minecraft.client.Minecraft;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.Identifier;
 
 public class PhoneClient implements ClientModInitializer {
@@ -19,11 +21,19 @@ public class PhoneClient implements ClientModInitializer {
 		return OPEN == null ? "G" : OPEN.getTranslatedKeyMessage().getString();
 	}
 
+	public static KeyMapping CURSOR, INTERACT, NAV_UP, NAV_DOWN, NAV_LEFT, NAV_RIGHT;
+
 	@Override
 	public void onInitializeClient() {
 		PhoneData.load();
 		// G: no other mod in the pack and no vanilla control uses it. Rebind in Options > Controls.
 		OPEN = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.phone.open", InputConstants.KEY_G, CATEGORY));
+		CURSOR = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.phone.cursor", InputConstants.KEY_LALT, CATEGORY));
+		INTERACT = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.phone.interact", InputConstants.KEY_RETURN, CATEGORY));
+		NAV_UP = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.phone.up", InputConstants.KEY_UP, CATEGORY));
+		NAV_DOWN = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.phone.down", InputConstants.KEY_DOWN, CATEGORY));
+		NAV_LEFT = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.phone.left", InputConstants.KEY_LEFT, CATEGORY));
+		NAV_RIGHT = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.phone.right", InputConstants.KEY_RIGHT, CATEGORY));
 		ClientReceiveMessageEvents.ALLOW_GAME.register((message, overlay) -> overlay || PhoneNet.allow(message, false));
 		ClientReceiveMessageEvents.ALLOW_CHAT.register((message, signed, sender, params, time) -> PhoneNet.allow(message, true));
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
@@ -31,19 +41,31 @@ public class PhoneClient implements ClientModInitializer {
 			Call.end(false);
 		});
 		ClientTickEvents.END_CLIENT_TICK.register(PhoneClient::onTick);
+		HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("phone", "banner"), (g, dt) -> {
+			Minecraft m = Minecraft.getInstance();
+			Held.drawHud(g);
+			if (!(m.gui.screen() instanceof PhoneScreen) && !Held.visible()) {
+				Banner.draw(g, m.font, g.guiWidth());
+			}
+		});
 		PhoneMod.LOGGER.info("Phone client ready. Open key: G (also Mod Hub F8 and Mod Menu).");
 	}
 
 	private static void onTick(Minecraft mc) {
 		PhoneData.tickSave();
 		PhoneNet.tick(mc);
+		Held.tick(mc);
 		Call.tick(mc);
 		PhoneScreen.tickShot(mc);
 		boolean enabled = PhoneData.get().enabled;
 		if (mc.gui.screen() == null) {
 			while (OPEN.consumeClick()) {
 				if (enabled && mc.level != null) {
-					mc.gui.setScreen(new PhoneScreen());
+					if (PhoneData.get().fullscreen) {
+						mc.gui.setScreen(new PhoneScreen());
+					} else {
+						Held.toggle();
+					}
 				}
 			}
 		} else {

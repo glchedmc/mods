@@ -15,6 +15,7 @@
 			"class": "dev.glchd.phone.client.HubControl"
 		}
 	},
+	"mixins": ["phone.mixins.json"],
 	"entrypoints": {
 		"client": ["dev.glchd.phone.client.PhoneClient"],
 		"modmenu": ["dev.glchd.phone.client.ModMenuCompat"]

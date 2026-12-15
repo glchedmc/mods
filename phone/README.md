@@ -51,3 +51,10 @@ GLCHD and Grok
 ## License
 
 MIT, see [LICENSE](LICENSE).
+
+## Held mode (1.2.x)
+
+- G raises the phone in the bottom-left of the screen, always in the same spot, and you keep walking, looking and using your main hand.
+- Hold Left Alt (configurable) to free the cursor and tap the phone. Enter gives full typing focus, arrow keys navigate, Esc returns to walking, G lowers the phone.
+- Calls and the live camera keep running when the phone is lowered, shown as a small call bubble.
+- Selfie and FaceTime use a real second world camera. Settings: full-screen phone instead of held, and an optional walking bob (off by default).

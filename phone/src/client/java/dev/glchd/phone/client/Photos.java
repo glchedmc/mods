@@ -125,8 +125,19 @@ final class Photos {
 	 * frame (back camera). Applies the quality scale, filter and flash light, saves into phone_photos and copies to screenshots.
 	 */
 	static void capture(Minecraft mc, int @Nullable [] rect, PhoneData.Cam cam) {
+		save(mc, mc.gameRenderer.mainRenderTarget(), rect, cam, true);
+	}
+
+	/** Saves the offscreen selfie world render as it is (not mirrored), at the camera's own resolution. */
+	static void captureTarget(Minecraft mc, com.mojang.blaze3d.pipeline.RenderTarget t, PhoneData.Cam cam) {
+		save(mc, t, null, cam, false);
+	}
+
+	static volatile Path lastSaved;
+
+	private static void save(Minecraft mc, com.mojang.blaze3d.pipeline.RenderTarget target, int @Nullable [] rect, PhoneData.Cam cam, boolean scaled) {
 		final int guiW = Math.max(1, mc.getWindow().getGuiScaledWidth());
-		Screenshot.takeScreenshot(mc.gameRenderer.mainRenderTarget(), img -> {
+		Screenshot.takeScreenshot(target, img -> {
 			try {
 				int iw = img.getWidth(), ih = img.getHeight();
 				int cx = 0, cy = 0, cw = iw, ch = ih;
@@ -137,7 +148,7 @@ final class Photos {
 					cw = Math.max(2, Math.min(iw - cx, (int) Math.round(rect[2] * k)));
 					ch = Math.max(2, Math.min(ih - cy, (int) Math.round(rect[3] * k)));
 				}
-				float scale = cam.quality == 0 ? 0.4f : cam.quality == 1 ? 0.7f : 1f;
+				float scale = !scaled ? 1f : cam.quality == 0 ? 0.4f : cam.quality == 1 ? 0.7f : 1f;
 				int ow = Math.max(16, (int) (cw * scale)), oh = Math.max(16, (int) (ch * scale));
 				NativeImage out = copy(img, cx, cy, cw, ch, ow, oh);
 				img.close();
@@ -159,6 +170,7 @@ final class Photos {
 					Files.copy(file, shots().resolve(name), StandardCopyOption.REPLACE_EXISTING);
 				} catch (Exception ignored) {
 				}
+				lastSaved = file;
 				dirty = true;
 				mc.execute(() -> PhoneNet.notify(Component.literal("Camera"), Component.literal("Photo saved to phone_photos"), -1f));
 			} catch (Exception e) {

@@ -1,6 +1,10 @@
 package dev.glchd.phone.client;
 
+import com.mojang.blaze3d.pipeline.MainTarget;
+import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.platform.NativeImage;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.renderpearl.api.textures.FilterMode;
 import java.util.HashMap;
 import java.util.Map;
 import net.minecraft.client.Minecraft;
@@ -57,7 +61,24 @@ final class Ver {
 		}
 	}
 
+	/** Offscreen render target for the selfie camera (same colour and depth formats as the main target). */
+	static RenderTarget newTarget(int w, int h) {
+		return new MainTarget(w, h);
+	}
+
+	static void drawTarget(GuiGraphicsExtractor g, RenderTarget t, int x0, int y0, int x1, int y1, boolean mirror) {
+		var view = t.getColorTextureView();
+		if (view == null) {
+			return;
+		}
+		var sampler = RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR);
+		g.blit(view, sampler, x0, y0, x1, y1, mirror ? 1f : 0f, mirror ? 0f : 1f, 1f, 0f);
+	}
+
 	static void ui(Holder<SoundEvent> sound, float pitch) {
 		Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(sound, pitch, 1.0f));
+	}
+	public static net.minecraft.client.input.KeyEvent escKey() {
+		return new net.minecraft.client.input.KeyEvent(com.mojang.blaze3d.platform.InputConstants.KEY_ESCAPE, 0, 0, false);
 	}
 }

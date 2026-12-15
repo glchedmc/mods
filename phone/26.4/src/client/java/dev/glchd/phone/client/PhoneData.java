@@ -29,6 +29,11 @@ public final class PhoneData {
 	public boolean sounds = true;
 	public boolean use24h = false;
 	public boolean skipLock = false;
+	/** false = held in the offhand corner (default), true = the old full-screen phone. */
+	public boolean fullscreen = false;
+	public boolean heldBob = false;
+	/** 0 Black, 1 Silver, 2 Glacier, 3 Burgundy (the iPhone 18 Pro colours). */
+	public int phoneColor = 2;
 	public int wallpaper = 0;
 	public int whisperCmd = 0;
 	/** Drop phone messages unless the chat line is a private message that names only the sender. */

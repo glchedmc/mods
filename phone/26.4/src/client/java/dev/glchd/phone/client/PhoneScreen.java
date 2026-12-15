@@ -55,7 +55,38 @@ public class PhoneScreen extends Screen {
 	// iOS dark palette
 	static final int BG = 0xFF000000, CARD = 0xFF1C1C1E, SEP = 0xFF38383A, BLUE = 0xFF0A84FF, GREEN = 0xFF30D158, RED = 0xFFFF453A;
 	static final int GRAY = 0xFF8E8E93, WHITE = 0xFFFFFFFF, ORANGE = 0xFFFF9F0A, BUBBLE_IN = 0xFF2C2C2E;
-	static final int[][] WALLPAPERS = {{0xFF1B4DB8, 0xFF7A3FC9}, {0xFFFF8A3D, 0xFFB5307A}, {0xFF1E7A4A, 0xFF0B2E3A}, {0xFF0B0B1A, 0xFF2A1F5C}};
+	static final int[][] WALLPAPERS = {{0xFF1B4DB8, 0xFF7A3FC9}, {0xFFFF8A3D, 0xFFB5307A}, {0xFF1E7A4A, 0xFF0B2E3A}, {0xFF0B0B1A, 0xFF2A1F5C}, {0xFFE0607E, 0xFFFFB38A}, {0xFF2A2A30, 0xFF0A0A0C}};
+
+	/** Where the main controls were last drawn (GUI units), so tests can click them with the real mouse. */
+	static final Map<String, int[]> RECTS = new HashMap<>();
+	private static final long ANIM_MS = 220, CLOSE_MS = 170;
+	/** Tests slow the animations down to take mid-transition screenshots. */
+	static volatile int animScale = 1;
+	private long openedAt = System.currentTimeMillis();
+	private long closingAt;
+
+	private static void reg(String id, int rx, int ry, int rw, int rh) {
+		RECTS.put(id, new int[]{rx, ry, rw, rh});
+	}
+
+	static String pageName() {
+		PhoneScreen s = current;
+		return s == null ? "" : s.page.name();
+	}
+
+	static void testType(String text) {
+		PhoneScreen s = current;
+		if (s != null) {
+			for (char c : text.toCharArray()) {
+				s.charTyped(new net.minecraft.client.input.CharacterEvent(c));
+			}
+		}
+	}
+
+	static String testInput() {
+		PhoneScreen s = current;
+		return s == null || s.input == null ? "" : s.input.getValue();
+	}
 
 	private static @Nullable PhoneScreen current;
 	private static int shotIn = -1;
@@ -80,8 +111,15 @@ public class PhoneScreen extends Screen {
 	private Page back = Page.HOME;
 	private String peer = "";
 	private int scroll, threadScroll, clipT, clipB, mouseX, mouseY;
-	private int x, y, bw, bh, sx, sy, sw, sh, top, bot;
-	private EditBox input;
+	int x, y, bw, bh, sx, sy, sw, sh, top, bot;
+	/** True for the instance that is drawn by the HUD in the offhand corner (Held mode). */
+	boolean held;
+	private int homeSel = -1;
+	static final App[] ORDER = {App.CAMERA, App.PHOTOS, App.CLOCK, App.CALC, App.MESSAGES, App.FACETIME, App.CONTACTS, App.SETTINGS};
+	/** iPhone 18 Pro colours: Black, Silver, Glacier, Burgundy (frame and back glass match). */
+	static final int[] PHONE_COLORS = {0xFF3B3B40, 0xFFD3D4D8, 0xFF9DB7CB, 0xFF7A2C3E};
+	static final String[] PHONE_COLOR_NAMES = {"Black", "Silver", "Glacier", "Burgundy"};
+	EditBox input;
 	private String notice = "";
 	private long noticeUntil;
 	private boolean confirmWipe;
@@ -125,6 +163,9 @@ public class PhoneScreen extends Screen {
 	}
 
 	static void onCall() {
+		if (!PhoneData.get().fullscreen) {
+			Held.raise();
+		}
 		PhoneScreen s = current;
 		if (s != null && s.page != Page.CALL) {
 			s.go(Page.CALL);
@@ -143,7 +184,10 @@ public class PhoneScreen extends Screen {
 						mc.gui.hud.toggle();
 					}
 				}
-				reopenIn = 5;
+				if (PhoneData.get().fullscreen) {
+					reopenIn = 5;
+				}
+				Held.suppress = false;
 			}
 		}
 		if (reopenIn >= 0 && mc.gui.screen() == null) {
@@ -163,11 +207,11 @@ public class PhoneScreen extends Screen {
 		bw = bh * 9 / 19;
 		x = (width - bw) / 2;
 		y = (height - bh) / 2;
-		sx = x + 5;
-		sy = y + 5;
-		sw = bw - 10;
-		sh = bh - 10;
-		top = sy + 20;
+		sx = x + 3;
+		sy = y + 3;
+		sw = bw - 6;
+		sh = bh - 6;
+		top = sy + 28;
 		bot = sy + sh - 12;
 		input = new EditBox(font, 0, 0, 100, 10, Component.literal("input"));
 		input.setBordered(false);
@@ -199,7 +243,60 @@ public class PhoneScreen extends Screen {
 		PhoneData.save();
 	}
 
+	private enum Kind { OPEN, CLOSE, PUSH, POP, UNLOCK }
+
+	private record Trans(Page from, Page to, Kind kind, long at, int ms, int[] icon, int fromScroll, int fromThread) {
+	}
+
+	private @Nullable Trans trans;
+
+	private static int depth(Page p) {
+		return switch (p) {
+			case LOCK -> 0;
+			case HOME -> 1;
+			case THREAD, CONTACT, CAMSET, PHOTO, CALL -> 3;
+			default -> 2;
+		};
+	}
+
+	private void startTrans(Page from, Page to) {
+		if (from == to || closingAt > 0 || System.currentTimeMillis() - openedAt < 60) {
+			return;
+		}
+		int[] icon = null;
+		Kind k;
+		if (from == Page.LOCK && to == Page.HOME) {
+			k = Kind.UNLOCK;
+		} else if (from == Page.HOME && iconFor(to) != null) {
+			k = Kind.OPEN;
+			icon = iconFor(to);
+		} else if (to == Page.HOME && iconFor(from) != null) {
+			k = Kind.CLOSE;
+			icon = iconFor(from);
+		} else {
+			k = depth(to) >= depth(from) ? Kind.PUSH : Kind.POP;
+		}
+		trans = new Trans(from, to, k, System.currentTimeMillis(), animScale * (k == Kind.OPEN || k == Kind.CLOSE ? 300 : k == Kind.UNLOCK ? 340 : 250), icon, scroll, threadScroll);
+	}
+
+	private static int @Nullable [] iconFor(Page p) {
+		for (App a : App.values()) {
+			if (a.page == p) {
+				return RECTS.get("app:" + a.label);
+			}
+		}
+		return null;
+	}
+
+	static boolean transitioning() {
+		PhoneScreen s = current;
+		return s != null && s.trans != null;
+	}
+
 	void go(Page p) {
+		notice = "";
+		homeSel = -1;
+		startTrans(this.page, p);
 		this.page = p;
 		scroll = 0;
 		threadScroll = 0;
@@ -223,6 +320,10 @@ public class PhoneScreen extends Screen {
 		this.peer = name;
 		this.back = from;
 		go(Page.THREAD);
+		if (input != null) {
+			setFocused(input);
+			input.setFocused(true);
+		}
 		PhoneData.get().conv(name).unread = 0;
 	}
 
@@ -337,17 +438,265 @@ public class PhoneScreen extends Screen {
 	}
 
 	// ============================================================================================ frame
+	private float animK() {
+		long now = System.currentTimeMillis();
+		if (closingAt > 0) {
+			float t = Math.min(1f, (now - closingAt) / (float) CLOSE_MS);
+			return 1f - t * t;
+		}
+		float t = Math.min(1f, (now - openedAt) / (float) ANIM_MS);
+		return 1f - (1f - t) * (1f - t) * (1f - t);
+	}
+
+	boolean isTyping() {
+		return input != null && input.isFocused() && input.isVisible();
+	}
+
+	void focusInput() {
+		if (input != null && (page == Page.THREAD || page == Page.CONTACTS)) {
+			setFocused(input);
+			input.setFocused(true);
+		}
+	}
+
+	void blurInput() {
+		if (input != null) {
+			input.setFocused(false);
+			setFocused(null);
+		}
+	}
+
+	String pageId() {
+		return page.name();
+	}
+
+	boolean hasSel() {
+		return page == Page.HOME && homeSel >= 0;
+	}
+
+	void activateSel() {
+		if (homeSel >= 0) {
+			App a = ORDER[homeSel];
+			homeSel = -1;
+			openApp(a);
+		}
+	}
+
+	/** Arrow keys without the cursor: move the highlight on Home, scroll in apps, left = back. */
+	void navigate(int dx, int dy) {
+		if (page == Page.LOCK) {
+			if (dy < 0) {
+				go(Page.HOME);
+			}
+			return;
+		}
+		if (page == Page.HOME) {
+			if (homeSel < 0) {
+				homeSel = 0;
+				return;
+			}
+			int row = homeSel / 4, col = homeSel % 4;
+			col = Math.max(0, Math.min(3, col + dx));
+			row = Math.max(0, Math.min(1, row + dy));
+			homeSel = row * 4 + col;
+			return;
+		}
+		if (dx < 0) {
+			keyPressed(Ver.escKey());
+		} else if (dy != 0) {
+			if (page == Page.THREAD) {
+				threadScroll = Math.max(0, threadScroll - dy * 14);
+			} else {
+				scroll = Math.max(0, scroll + dy * 14);
+			}
+		}
+	}
+
+	void drawHeld(GuiGraphicsExtractor g, int mx, int my, float a) {
+		drawPhone(g, mx, my, a);
+		if (input != null && input.isVisible()) {
+			input.extractWidgetRenderState(g);
+		}
+	}
+
+	int frameColor() {
+		return PHONE_COLORS[Math.floorMod(PhoneData.get().phoneColor, PHONE_COLORS.length)];
+	}
+
+	/** The back of the phone (shown while it is being raised): one-piece finish, wide camera plateau with three lenses. */
+	void drawBack(GuiGraphicsExtractor g) {
+		int c = frameColor();
+		int dark = Ui.mix(c, 0xFF000000, 0.3f), lite = Ui.mix(c, 0xFFFFFFFF, 0.14f);
+		Ui.rrb(g, x - 1, y - 1, bw + 2, bh + 2, 16, c, dark);
+		g.fillGradient(x + 4, y + bh / 3, x + bw - 4, y + bh - 14, Ui.mix(c, 0xFFFFFFFF, 0.05f), Ui.mix(c, 0xFF000000, 0.08f));
+		int px = x + 7, py = y + 7, pw = bw - 14, ph = bh * 17 / 100;
+		Ui.rrb(g, px, py, pw, ph, 10, lite, dark);
+		lens(g, px + 19, py + ph * 28 / 100, 10);
+		lens(g, px + 19, py + ph * 72 / 100, 10);
+		lens(g, px + 46, py + ph / 2, 10);
+		Ui.rr(g, px + pw - 26, py + ph * 24 / 100 - 4, 8, 8, 4, 0xFFFFF3C4);
+		Ui.rr(g, px + pw - 26, py + ph * 70 / 100 - 4, 8, 8, 4, 0xFF15151A);
+		Ui.rr(g, px + pw - 44, py + ph / 2 - 2, 4, 4, 2, 0xFF2A2A30);
+	}
+
+	private void lens(GuiGraphicsExtractor g, int cx, int cy, int r) {
+		Ui.rr(g, cx - r - 2, cy - r - 2, 2 * r + 4, 2 * r + 4, r + 2, 0xFF55555C);
+		Ui.rr(g, cx - r, cy - r, 2 * r, 2 * r, r, 0xFF0A0A0F);
+		Ui.rr(g, cx - r / 2, cy - r / 2, r, r, r / 2, 0xFF1C2338);
+		Ui.rr(g, cx - r / 2 + 1, cy - r / 2 + 1, 3, 3, 1, 0xCCFFFFFF);
+	}
+
+	@Override
+	public void onClose() {
+		if (held) {
+			Held.leaveFocus();
+			return;
+		}
+		if (closingAt == 0) {
+			closingAt = System.currentTimeMillis();
+		}
+	}
+
+	@Override
+	public void tick() {
+		super.tick();
+		if (closingAt > 0 && System.currentTimeMillis() - closingAt >= CLOSE_MS) {
+			Minecraft.getInstance().gui.setScreen(null);
+		}
+	}
+
 	@Override
 	public void extractBackground(GuiGraphicsExtractor g) { int mx = g.mouseX(); int my = g.mouseY(); float a = g.partialTicks();
+		float k = animK();
+		boolean anim = k < 0.999f;
+		if (page != Page.CAMERA && !(trans != null && (trans.from() == Page.CAMERA || trans.to() == Page.CAMERA))) {
+			g.fill(0, 0, width, height, ((int) (0x88 * Math.max(0f, k)) << 24));
+		}
+		if (anim) {
+			float sc = 0.86f + 0.14f * k;
+			g.pose().pushMatrix();
+			g.pose().translate(width / 2f, height / 2f + (1f - k) * 36f);
+			g.pose().scale(sc, sc);
+			g.pose().translate(-width / 2f, -height / 2f);
+		}
+		drawPhone(g, mx, my, a);
+		if (anim) {
+			g.pose().popMatrix();
+		}
+		Banner.draw(g, font, width);
+	}
+
+	private void drawPhone(GuiGraphicsExtractor g, int mx, int my, float a) {
 		mouseX = mx;
 		mouseY = my;
 		hits.clear();
 		clipT = 0;
 		clipB = height;
-		boolean cam = page == Page.CAMERA;
-		if (!cam) {
-			g.fill(0, 0, width, height, 0x88000000);
+		Page target = page;
+		Trans tr = trans;
+		float prog = 1f;
+		if (tr != null) {
+			prog = Math.min(1f, (System.currentTimeMillis() - tr.at()) / (float) tr.ms());
+			if (prog >= 1f) {
+				trans = null;
+				tr = null;
+			}
 		}
+		if (tr != null && (tr.from() == Page.CAMERA || tr.to() == Page.CAMERA) || target != Page.CAMERA) {
+			Ui.rrb(g, x - 1, y - 1, bw + 2, bh + 2, 16, 0xFF000000, frameColor());
+		}
+		input.setVisible(false);
+		if (tr == null) {
+			drawScreen(g, target);
+		} else {
+			drawTrans(g, tr, 1f - (1f - prog) * (1f - prog) * (1f - prog));
+			input.setVisible(false);
+		}
+		page = target;
+		clipT = 0;
+		clipB = height;
+		drawStatus(g);
+		if (page != Page.LOCK) {
+			// home indicator: tap or drag up to go home
+			int bx = sx + sw / 2 - 24;
+			Ui.rr(g, bx, sy + sh - 6, 48, 3, 1, barDrag ? WHITE : 0xCCFFFFFF);
+			reg("home", bx - 8, sy + sh - 11, 64, 11);
+		}
+		if (!notice.isEmpty() && System.currentTimeMillis() < noticeUntil) {
+			int w = Math.min(sw - 10, font.width(notice) + 14);
+			Ui.rr(g, sx + (sw - w) / 2, sy + sh - 40, w, 16, 6, 0xEE3A3A3C);
+			ctxt(g, fit(notice, w - 8), sx + sw / 2, sy + sh - 36, WHITE);
+		}
+	}
+
+	private void drawTrans(GuiGraphicsExtractor g, Trans t, float e) {
+		int pcx = sx + sw / 2, pcy = sy + sh / 2;
+		switch (t.kind()) {
+			case OPEN, CLOSE -> {
+				float k = t.kind() == Kind.OPEN ? e : 1f - e;
+				Page app = t.kind() == Kind.OPEN ? t.to() : t.from();
+				drawScreen(g, Page.HOME);
+				Ui.rr(g, sx, sy, sw, sh, 7, (int) (0x77 * k) << 24);
+				float ax = t.icon()[0] + t.icon()[2] / 2f + (pcx - t.icon()[0] - t.icon()[2] / 2f) * k;
+				float ay = t.icon()[1] + t.icon()[3] / 2f + (pcy - t.icon()[1] - t.icon()[3] / 2f) * k;
+				float sc = 0.13f + 0.87f * k;
+				g.pose().pushMatrix();
+				g.pose().translate(ax, ay);
+				g.pose().scale(sc, sc);
+				g.pose().translate(-pcx, -pcy);
+				int s0 = scroll;
+				if (t.kind() == Kind.CLOSE) {
+					scroll = t.fromScroll();
+				}
+				drawScreen(g, app);
+				scroll = s0;
+				g.pose().popMatrix();
+			}
+			case PUSH, POP -> {
+				float k = t.kind() == Kind.PUSH ? e : 1f - e;
+				g.enableScissor(sx, sy, sx + sw, sy + sh);
+				int s0 = scroll, t0 = threadScroll;
+				Page under = t.kind() == Kind.PUSH ? t.from() : t.to();
+				Page over = t.kind() == Kind.PUSH ? t.to() : t.from();
+				g.pose().pushMatrix();
+				g.pose().translate(-sw * 0.28f * k, 0);
+				if (under == t.from()) {
+					scroll = t.fromScroll();
+					threadScroll = t.fromThread();
+				}
+				drawScreen(g, under);
+				scroll = s0;
+				threadScroll = t0;
+				g.pose().popMatrix();
+				g.fill(sx, sy, sx + sw, sy + sh, (int) (0x55 * (1f - k)) << 24);
+				g.pose().pushMatrix();
+				g.pose().translate(sw * (1f - k), 0);
+				g.fill(sx - 3, sy, sx, sy + sh, 0x55000000);
+				if (over == t.from()) {
+					scroll = t.fromScroll();
+					threadScroll = t.fromThread();
+				}
+				drawScreen(g, over);
+				scroll = s0;
+				threadScroll = t0;
+				g.pose().popMatrix();
+				g.disableScissor();
+			}
+			case UNLOCK -> {
+				drawScreen(g, Page.HOME);
+				g.enableScissor(sx, sy, sx + sw, sy + sh);
+				g.pose().pushMatrix();
+				g.pose().translate(0, -sh * e);
+				drawScreen(g, Page.LOCK);
+				g.pose().popMatrix();
+				g.disableScissor();
+			}
+		}
+	}
+
+	private void drawScreen(GuiGraphicsExtractor g, Page p) {
+		page = p;
+		boolean cam = p == Page.CAMERA;
 		// body
 		if (cam) {
 			int camTop = sy + 34, camBot = sy + sh - 56;
@@ -359,10 +708,8 @@ public class PhoneScreen extends Screen {
 			g.fill(x, camBot, x + bw, y + bh - 12, c0);
 			Ui.rr(g, x, y + bh - 24, bw, 24, 8, c0);
 		} else {
-			Ui.rrb(g, x - 1, y - 1, bw + 2, bh + 2, 10, 0xFF0A0A0C, 0xFF5A5A66);
 			drawScreenBg(g);
 		}
-		input.setVisible(false);
 		switch (page) {
 			case LOCK -> drawLock(g);
 			case HOME -> drawHome(g);
@@ -382,18 +729,6 @@ public class PhoneScreen extends Screen {
 		}
 		clipT = 0;
 		clipB = height;
-		drawStatus(g);
-		if (page != Page.LOCK) {
-			// home indicator: tap to go home
-			int bx = sx + sw / 2 - 24;
-			Ui.rr(g, bx, sy + sh - 6, 48, 3, 1, 0xCCFFFFFF);
-			hit(bx - 8, sy + sh - 11, 64, 11, this::homeButton);
-		}
-		if (!notice.isEmpty() && System.currentTimeMillis() < noticeUntil) {
-			int w = Math.min(sw - 10, font.width(notice) + 14);
-			Ui.rr(g, sx + (sw - w) / 2, sy + sh - 40, w, 16, 6, 0xEE3A3A3C);
-			ctxt(g, fit(notice, w - 8), sx + sw / 2, sy + sh - 36, WHITE);
-		}
 	}
 
 	@Override
@@ -404,18 +739,17 @@ public class PhoneScreen extends Screen {
 	private void drawScreenBg(GuiGraphicsExtractor g) {
 		if (page == Page.LOCK || page == Page.HOME) {
 			int[] w = WALLPAPERS[Math.floorMod(PhoneData.get().wallpaper, WALLPAPERS.length)];
-			Ui.rr(g, sx, sy, sw, sh, 7, w[0]);
-			g.fillGradient(sx + 1, sy + 8, sx + sw - 1, sy + sh - 8, w[0], w[1]);
-			Ui.rr(g, sx, sy + sh - 14, sw, 14, 7, w[1]);
-			g.fillGradient(sx + 1, sy + sh - 20, sx + sw - 1, sy + sh - 8, Ui.mix(w[0], w[1], 0.9f), w[1]);
+			Ui.rr(g, sx, sy, sw, sh, 13, w[1]);
+			Ui.rr(g, sx, sy, sw, 26, 13, w[0]);
+			g.fillGradient(sx, sy + 13, sx + sw, sy + sh - 13, w[0], w[1]);
 		} else {
-			Ui.rr(g, sx, sy, sw, sh, 7, BG);
+			Ui.rr(g, sx, sy, sw, sh, 13, BG);
 		}
 	}
 
 	private void drawStatus(GuiGraphicsExtractor g) {
 		// dynamic island
-		Ui.rr(g, sx + sw / 2 - 16, sy + 3, 32, 9, 4, 0xFF000000);
+		Ui.rr(g, sx + sw / 2 - 13, sy + 4, 26, 8, 4, 0xFF000000);
 		txt(g, clock(LocalTime.now()), sx + 9, sy + 4, WHITE);
 		int bx = sx + sw - 9;
 		// battery
@@ -430,7 +764,7 @@ public class PhoneScreen extends Screen {
 	private void header(GuiGraphicsExtractor g, String title, @Nullable Page backTo, @Nullable String backLabel) {
 		clipT = 0;
 		clipB = height;
-		ctxt(g, fit(title, sw - 90), sx + sw / 2, sy + 15, WHITE);
+		ctxt(g, fit(title, sw - 64), sx + sw / 2, sy + 15, WHITE);
 		if (backTo != null) {
 			boolean hov = over(sx + 4, sy + 12, 46, 14);
 			txt(g, "< " + (backLabel == null ? "Back" : fit(backLabel, 34)), sx + 7, sy + 15, hov ? 0xFF7DB9FF : BLUE);
@@ -672,6 +1006,11 @@ public class PhoneScreen extends Screen {
 			}
 		}
 		ctxt(g, "Click to unlock", sx + sw / 2, sy + sh - 24, 0xAAFFFFFF);
+		Ui.rr(g, sx + sw - 34, sy + sh - 44, 24, 24, 12, 0x55FFFFFF);
+		Ui.rr(g, sx + sw - 29, sy + sh - 36, 14, 9, 2, 0xFFFFFFFF);
+		Ui.rr(g, sx + sw - 25, sy + sh - 33, 6, 6, 3, 0xFF3A3A3C);
+		reg("lockcam", sx + sw - 34, sy + sh - 44, 24, 24);
+		hit(sx + sw - 34, sy + sh - 44, 24, 24, () -> go(Page.CAMERA));
 		Ui.rr(g, sx + sw / 2 - 24, sy + sh - 8, 48, 3, 1, 0xCCFFFFFF);
 	}
 
@@ -705,7 +1044,9 @@ public class PhoneScreen extends Screen {
 		}
 		// dock
 		int dy = sy + sh - 48;
-		Ui.rr(g, sx + 4, dy, sw - 8, 34, 9, 0x66FFFFFF);
+		Ui.rr(g, sx + 4, dy, sw - 8, 34, 13, 0x4DFFFFFF);
+		Ui.rr(g, sx + 5, dy + 1, sw - 10, 32, 12, 0x33FFFFFF);
+		g.fill(sx + 16, dy, sx + sw - 16, dy + 1, 0x99FFFFFF);
 		App[] dock = {App.MESSAGES, App.FACETIME, App.CONTACTS, App.SETTINGS};
 		for (int i = 0; i < dock.length; i++) {
 			drawApp(g, dock[i], sx + gap + i * (is + gap), dy + 3, is, false);
@@ -714,12 +1055,21 @@ public class PhoneScreen extends Screen {
 
 	private void drawApp(GuiGraphicsExtractor g, App app, int ix, int iy, int is, boolean label) {
 		boolean hov = over(ix, iy, is, is);
+		reg("app:" + app.label, ix, iy, is, is);
 		icon(g, app, ix, iy, is);
+		// glass sheen
+		g.fillGradient(ix + 3, iy + 1, ix + is - 3, iy + is * 45 / 100, 0x50FFFFFF, 0x00FFFFFF);
+		g.fill(ix + 4, iy, ix + is - 4, iy + 1, 0x66FFFFFF);
+		g.fillGradient(ix + 3, iy + is - is / 5, ix + is - 3, iy + is - 1, 0x00000000, 0x26000000);
+		if (homeSel >= 0 && ORDER[homeSel] == app) {
+			Ui.rr(g, ix - 2, iy - 2, is + 4, is + 4, is / 4 + 2, 0x88FFFFFF);
+			icon(g, app, ix, iy, is);
+		}
 		if (hov) {
 			Ui.rr(g, ix, iy, is, is, 7, 0x33FFFFFF);
 		}
 		if (label) {
-			ctxt(g, app.label, ix + is / 2, iy + is + 3, WHITE);
+			scaled(g, app.label, ix + is / 2, iy + is + 3, 0.75f, WHITE);
 		}
 		if (app == App.MESSAGES) {
 			badge(g, PhoneData.get().totalUnread(), ix + is - 2, iy - 3);
@@ -767,6 +1117,7 @@ public class PhoneScreen extends Screen {
 				if (unread > 0) {
 					badge(gg, unread, rx + rw - 12, ry + 15);
 				}
+				reg("thread:" + name, rx, ry + 1, rw, 26);
 				hit(rx, ry + 1, rw, 26, () -> openThread(name, Page.MESSAGES));
 			}));
 		}
@@ -823,7 +1174,7 @@ public class PhoneScreen extends Screen {
 					txt(g, w.get(j), bx + 5, yt + 4 + j * 10, WHITE);
 				}
 				if (!m.ok) {
-					rtxt(g, "Not delivered: friend is offline", sx + sw - 6, yt + h + 1, RED);
+					rtxt(g, "Not delivered", sx + sw - 6, yt + h + 1, RED);
 				}
 			}
 			yb = yt - 4;
@@ -843,9 +1194,14 @@ public class PhoneScreen extends Screen {
 		if (input.getValue().isEmpty() && !input.isFocused()) {
 			txt(g, on ? "iMessage" : "Friend is offline", sx + 12, inTop + 6, 0xFF636366);
 		}
+		int typed = input.getValue().length();
+		if (typed > PhoneNet.MAX_TEXT / 2) {
+			rtxt(g, typed + "/" + PhoneNet.MAX_TEXT, sx + sw - 30, inTop - 9, typed > PhoneNet.MAX_TEXT ? RED : GRAY);
+		}
 		boolean canSend = !input.getValue().isBlank();
 		Ui.rr(g, sx + sw - 26, inTop + 1, 20, 18, 9, canSend ? BLUE : 0xFF2C2C2E);
 		ctxt(g, "^", sx + sw - 16, inTop + 6, WHITE);
+		reg("send", sx + sw - 26, inTop + 1, 20, 18);
 		hit(sx + sw - 26, inTop + 1, 20, 18, this::sendMessage);
 		hit(sx + 4, inTop + 1, sw - 34, 18, () -> {
 			setFocused(input);
@@ -924,7 +1280,13 @@ public class PhoneScreen extends Screen {
 		boolean ring = st == Call.State.RINGING;
 		if (live != null && !ring) {
 			g.fillGradient(tx0, ty0, tx1, ty1, 0xFF30343C, 0xFF14151A);
-			Selfie.draw(g, live, tx0, ty0, tx1, ty1, false, cam.dist, 0f, cam.fov, fps);
+			int th = new int[]{360, 540, 810}[Math.max(0, Math.min(2, cam.quality))];
+			SelfieCam.want(SelfieCam.MAIN, live.getId(), Math.round(th * (tx1 - tx0) / (float) (ty1 - ty0)), th, cam.dist, 0f, cam.fov, fps);
+			if (SelfieCam.ready(SelfieCam.MAIN)) {
+				SelfieCam.draw(g, SelfieCam.MAIN, tx0, ty0, tx1, ty1, false);
+			} else {
+				Selfie.draw(g, live, tx0, ty0, tx1, ty1, false, cam.dist, 0f, cam.fov, fps);
+			}
 			Ui.rr(g, tx0 + 4, ty0 + 4, 26, 11, 5, RED);
 			txt(g, "LIVE", tx0 + 8, ty0 + 6, WHITE);
 		} else {
@@ -940,8 +1302,13 @@ public class PhoneScreen extends Screen {
 			int pw2 = 40, ph2 = 60;
 			int px2 = tx1 - pw2 - 4, py2 = ty0 + 4;
 			Ui.rr(g, px2 - 1, py2 - 1, pw2 + 2, ph2 + 2, 4, WHITE);
-			Backdrop.draw(g, mc, px2, py2, px2 + pw2, py2 + ph2);
-			Selfie.draw(g, mc.player, px2, py2, px2 + pw2, py2 + ph2, cam.mirror, cam.dist, cam.height, cam.fov, fps);
+			SelfieCam.want(SelfieCam.PIP, -1, 240, 360, cam.dist, cam.height, cam.fov, Math.min(fps, 15));
+			if (SelfieCam.ready(SelfieCam.PIP)) {
+				SelfieCam.draw(g, SelfieCam.PIP, px2, py2, px2 + pw2, py2 + ph2, cam.mirror);
+			} else {
+				Backdrop.draw(g, mc, px2, py2, px2 + pw2, py2 + ph2);
+				Selfie.draw(g, mc.player, px2, py2, px2 + pw2, py2 + ph2, cam.mirror, cam.dist, cam.height, cam.fov, fps);
+			}
 		}
 		ctxt(g, who, sx + sw / 2, ty1 + 5, WHITE);
 		String status = switch (st) {
@@ -1147,6 +1514,9 @@ public class PhoneScreen extends Screen {
 				hudRestore = true;
 			}
 			shotIn = 3;
+			if (held) {
+				Held.suppress = true;
+			}
 			mc.gui.setScreen(null);
 		}
 	}
@@ -1172,7 +1542,12 @@ public class PhoneScreen extends Screen {
 		boolean clean = capture > 0;
 		if (capture == 1) {
 			capture = 0;
-			Photos.capture(mc, new int[]{vx0, vy0, vx1 - vx0, vy1 - vy0}, c);
+			var live0 = c.front ? SelfieCam.target(SelfieCam.MAIN) : null;
+			if (live0 != null) {
+				Photos.captureTarget(mc, live0, c);
+			} else {
+				Photos.capture(mc, new int[]{vx0, vy0, vx1 - vx0, vy1 - vy0}, c);
+			}
 			flashAt = now;
 		} else if (capture == 2) {
 			capture = 1;
@@ -1182,8 +1557,16 @@ public class PhoneScreen extends Screen {
 			fire();
 		}
 		if (c.front && mc.player != null) {
-			Backdrop.draw(g, mc, vx0, vy0, vx1, vy1);
-			Selfie.draw(g, mc.player, vx0, vy0, vx1, vy1, c.mirror, c.dist, c.height, c.fov, PhoneData.FPS[Math.floorMod(c.fps, PhoneData.FPS.length)]);
+			int fps0 = PhoneData.FPS[Math.floorMod(c.fps, PhoneData.FPS.length)];
+			int th = new int[]{360, 540, 810}[Math.max(0, Math.min(2, c.quality))];
+			int tw = Math.round(th * (vx1 - vx0) / (float) (vy1 - vy0));
+			SelfieCam.want(SelfieCam.MAIN, -1, tw, th, c.dist, c.height, c.fov, fps0);
+			if (SelfieCam.ready(SelfieCam.MAIN)) {
+				SelfieCam.draw(g, SelfieCam.MAIN, vx0, vy0, vx1, vy1, c.mirror);
+			} else {
+				Backdrop.draw(g, mc, vx0, vy0, vx1, vy1);
+				Selfie.draw(g, mc.player, vx0, vy0, vx1, vy1, c.mirror, c.dist, c.height, c.fov, fps0);
+			}
 		}
 		if (!clean) {
 			if (c.filter == 1) {
@@ -1231,6 +1614,7 @@ public class PhoneScreen extends Screen {
 		Ui.rr(g, sc - 13, sy2 - 13, 26, 26, 13, WHITE);
 		Ui.rr(g, sc - 10, sy2 - 10, 20, 20, 10, 0xFF050507);
 		Ui.rr(g, sc - 9, sy2 - 9, 18, 18, 9, timerEnd > 0 ? RED : hov ? 0xFFDDDDDD : WHITE);
+		reg("shutter", sc - 13, sy2 - 13, 26, 26);
 		hit(sc - 13, sy2 - 13, 26, 26, this::shutter);
 		button(g, sx + 6, sy2 - 8, 34, 16, "Roll", 0xFF2C2C2E, () -> {
 			photoSrc = false;
@@ -1327,12 +1711,12 @@ public class PhoneScreen extends Screen {
 			loadPhotoList();
 		}
 		int segW = (sw - 16) / 2;
-		button(g, sx + 6, top, segW, 14, "Phone photos", !photoSrc ? BLUE : 0xFF2C2C2E, () -> {
+		button(g, sx + 6, top, segW, 14, "Phone", !photoSrc ? BLUE : 0xFF2C2C2E, () -> {
 			photoSrc = false;
 			scroll = 0;
 			loadPhotoList();
 		});
-		button(g, sx + 10 + segW, top, segW, 14, "Screenshots", photoSrc ? BLUE : 0xFF2C2C2E, () -> {
+		button(g, sx + 10 + segW, top, segW, 14, "Screens", photoSrc ? BLUE : 0xFF2C2C2E, () -> {
 			photoSrc = true;
 			scroll = 0;
 			loadPhotoList();
@@ -1643,6 +2027,27 @@ public class PhoneScreen extends Screen {
 				});
 			}
 		}));
+		rows.add(switchRow("Full-screen phone", pd.fullscreen, () -> {
+			pd.fullscreen = !pd.fullscreen;
+			pd.touch();
+			if (pd.fullscreen) {
+				Held.lower();
+			}
+		}));
+		rows.add(new Row(34, (gg, rx, ry, rw) -> {
+			Ui.rr(gg, rx, ry + 1, rw, 32, 5, CARD);
+			txt(gg, "Colour: " + PHONE_COLOR_NAMES[Math.floorMod(pd.phoneColor, 4)], rx + 6, ry + 5, WHITE);
+			for (int i = 0; i < 4; i++) {
+				int wx = rx + 6 + i * 20, wy = ry + 16;
+				Ui.rr(gg, wx - 1, wy - 1, 16, 16, 8, pd.phoneColor == i ? WHITE : CARD);
+				Ui.rr(gg, wx, wy, 14, 14, 7, PHONE_COLORS[i]);
+				int idx = i;
+				hit(wx, wy, 14, 14, () -> {
+					pd.phoneColor = idx;
+					pd.touch();
+				});
+			}
+		}));
 		rows.add(section("MESSAGES"));
 		rows.add(actionRow("Message command: /" + PhoneData.WHISPER_CMDS[Math.floorMod(pd.whisperCmd, PhoneData.WHISPER_CMDS.length)], 0xFF48484A, () -> {
 			pd.whisperCmd = (pd.whisperCmd + 1) % PhoneData.WHISPER_CMDS.length;
@@ -1682,6 +2087,17 @@ public class PhoneScreen extends Screen {
 	@Override
 	public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
 		double mx = event.x(), my = event.y();
+		if (closingAt > 0 || trans != null) {
+			return true;
+		}
+		if (event.button() == InputConstants.MOUSE_BUTTON_LEFT && page != Page.LOCK) {
+			int bx = sx + sw / 2 - 24 - 8;
+			if (mx >= bx && mx < bx + 64 && my >= sy + sh - 11 && my < sy + sh) {
+				barDrag = true;
+				barY = my;
+				return true;
+			}
+		}
 		if (event.button() != InputConstants.MOUSE_BUTTON_LEFT) {
 			return super.mouseClicked(event, doubleClick);
 		}
@@ -1703,6 +2119,29 @@ public class PhoneScreen extends Screen {
 			setFocused(null);
 		}
 		return true;
+	}
+
+	private boolean barDrag;
+	private double barY;
+
+	@Override
+	public boolean mouseDragged(MouseButtonEvent event, double dx, double dy) {
+		if (barDrag && barY - event.y() > 14) {
+			barDrag = false;
+			homeButton();
+			return true;
+		}
+		return super.mouseDragged(event, dx, dy);
+	}
+
+	@Override
+	public boolean mouseReleased(MouseButtonEvent event) {
+		if (barDrag) {
+			barDrag = false;
+			homeButton();
+			return true;
+		}
+		return super.mouseReleased(event);
 	}
 
 	@Override
@@ -1788,8 +2227,4 @@ public class PhoneScreen extends Screen {
 		return super.charTyped(event);
 	}
 
-	@Override
-	public void onClose() {
-		Minecraft.getInstance().gui.setScreen(null);
-	}
 }

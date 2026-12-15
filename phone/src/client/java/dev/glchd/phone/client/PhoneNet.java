@@ -118,6 +118,11 @@ public final class PhoneNet {
 		mc.getConnection().sendCommand(OUT.poll());
 	}
 
+	/** The next command that would be sent as a private message (for tests), or null. */
+	public static String pendingOut() {
+		return OUT.peek();
+	}
+
 	public static void reset() {
 		OUT.clear();
 		SEEN.clear();
@@ -259,7 +264,7 @@ public final class PhoneNet {
 						send(from, "cn", "busy");
 					} else {
 						Call.incoming(from);
-						notify(Component.literal("FaceTime"), Component.literal(from + " is calling. Press " + PhoneClient.keyName() + " to answer"), 0.8f);
+						notify(Component.literal("FaceTime"), Component.literal(from + " is calling (" + PhoneClient.keyName() + ")"), 0.8f);
 						PhoneScreen.onCall();
 					}
 				}
@@ -283,7 +288,11 @@ public final class PhoneNet {
 		PhoneData d = PhoneData.get();
 		Minecraft mc = Minecraft.getInstance();
 		if (d.toasts) {
-			SystemToast.addOrUpdate(mc.gui.toastManager(), SystemToast.SystemToastId.PERIODIC_NOTIFICATION, title, body);
+			if (pitch > 0) {
+				Banner.push(title.getString(), body.getString(), title.getString().equals("FaceTime"));
+			} else {
+				SystemToast.addOrUpdate(mc.gui.toastManager(), SystemToast.SystemToastId.PERIODIC_NOTIFICATION, title, body);
+			}
 		}
 		if (d.sounds && pitch > 0) {
 			Ver.ui(SoundEvents.NOTE_BLOCK_CHIME, pitch);

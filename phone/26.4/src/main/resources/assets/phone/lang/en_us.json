@@ -1,4 +1,10 @@
 {
 	"key.category.phone.main": "Phone",
-	"key.phone.open": "Open Phone"
+	"key.phone.open": "Raise / lower phone",
+	"key.phone.cursor": "Phone: hold to use the cursor",
+	"key.phone.interact": "Phone: typing focus / select",
+	"key.phone.up": "Phone: up",
+	"key.phone.down": "Phone: down",
+	"key.phone.left": "Phone: left / back",
+	"key.phone.right": "Phone: right"
 }
