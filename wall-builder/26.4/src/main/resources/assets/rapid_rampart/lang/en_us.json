@@ -1,0 +1,8 @@
+{
+	"key.rapid_rampart.toggle": "Toggle build mode",
+	"key.rapid_rampart.open_menu": "Open Wall Builder settings",
+	"key.rapid_rampart.cycle": "Next preset",
+	"key.rapid_rampart.cancel": "Cancel build",
+	"key.category.rapid_rampart.main": "Wall Builder",
+	"key.rapid_rampart.wheel": "Preset wheel (hold)"
+}

@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "rapid_rampart",
+	"version": "${version}",
+	"name": "Wall Builder",
+	"description": "Build walls, bridges, floors, pillars, rooms and stairs with two right-clicks. Click point A, look at point B, click again and it places the held block along the shape with real, in-reach placement packets, so it works on servers.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Wall Builder",
+			"class": "dev.glchd.rapidrampart.HubControl"
+		}
+	},
+	"entrypoints": {
+		"modmenu": ["dev.glchd.rapidrampart.ModMenuCompat"],
+		"client": ["dev.glchd.rapidrampart.RapidRampartMod"]
+	},
+	"mixins": ["rapid-rampart.mixins.json"],
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
