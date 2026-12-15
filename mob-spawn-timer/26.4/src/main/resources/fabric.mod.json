@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "mob_spawn",
+	"version": "${version}",
+	"name": "Mob Spawn Timer",
+	"description": "Shows the mob type and countdown to the next spawn on spawners in loaded chunks, plus an optional activation-range sphere.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Mob Spawn Timer",
+			"class": "dev.glchd.spawntimer.HubControl"
+		}
+	},
+	"entrypoints": {
+		"client": ["dev.glchd.spawntimer.SpawnTimerMod"],
+		"modmenu": ["dev.glchd.spawntimer.ModMenuCompat"]
+	},
+	"mixins": ["mob-spawn-timer.mixins.json"],
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
