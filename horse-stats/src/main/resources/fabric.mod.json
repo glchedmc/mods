@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "steed_scope",
+	"version": "${version}",
+	"name": "Horse Stats",
+	"description": "Shows the speed, jump, health and taming of a horse, donkey, mule, llama or camel you look at or ride. Optional floating labels above nearby mounts.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Horse Stats",
+			"class": "dev.glchd.steedscope.HubControl"
+		}
+	},
+	"entrypoints": {
+		"modmenu": ["dev.glchd.steedscope.ModMenuCompat"],
+		"client": ["dev.glchd.steedscope.SteedScopeMod"]
+	},
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
