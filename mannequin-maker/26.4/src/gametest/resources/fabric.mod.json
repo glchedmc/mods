@@ -1,0 +1,13 @@
+{
+	"schemaVersion": 1,
+	"id": "mannequin-maker-test",
+	"version": "1.0.0",
+	"name": "Mannequin Maker client game test",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-client-gametest": ["dev.glchd.mannequin.test.MannequinMakerClientGameTest"]
+	},
+	"depends": {
+		"mannequin_maker": "*"
+	}
+}
