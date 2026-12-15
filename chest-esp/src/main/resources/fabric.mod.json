@@ -1,0 +1,37 @@
+{
+	"schemaVersion": 1,
+	"id": "crate-glow",
+	"version": "${version}",
+	"name": "Chest ESP",
+	"description": "Draws colored box outlines around chests, trapped chests, ender chests, barrels, and shulker boxes through walls, using only storage the client already has loaded. Toggle with a keybind (default F9). Search radius is configurable (default 48 blocks).",
+	"authors": ["GLCHD", "Grok"],
+	"contact": {
+		"sources": "https://github.com/glchedmc/modder-mods/tree/main/mods/crate-glow"
+	},
+	"license": "MIT",
+	"icon": "assets/crate-glow/icon.png",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Chest ESP",
+			"class": "mc.glched.crateglow.HubControl"
+		}
+	},
+	"entrypoints": {
+		"modmenu": ["mc.glched.crateglow.ModMenuCompat"],
+		"client": ["mc.glched.crateglow.CrateGlowClient"]
+	},
+	"mixins": [
+		"crate-glow.mixins.json"
+	],
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
