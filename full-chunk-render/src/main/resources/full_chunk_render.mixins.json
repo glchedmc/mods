@@ -1,0 +1,22 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "dev.glchd.fullchunkrender.mixin",
+	"plugin": "dev.glchd.fullchunkrender.mixin.FcrMixinPlugin",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": [
+		"server.PlayerChunkSenderMixin"
+	],
+	"client": [
+		"vanilla.LevelExtractorMixin",
+		"vanilla.ViewAreaAccessor",
+		"vanilla.LevelExtractorAccessor",
+		"sodium.RenderSectionManagerMixin",
+		"sodium.SodiumWorldRendererAccessor",
+		"sodium.OcclusionCullerMixin",
+		"sodium.TraversableTreeMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

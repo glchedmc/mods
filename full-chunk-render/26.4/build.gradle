@@ -1,0 +1,94 @@
+plugins {
+	id "net.fabricmc.fabric-loom" version "${loom_version}"
+}
+
+version = "${mod_version}+mc${minecraft_version}"
+group = maven_group
+
+base {
+	archivesName = "full-chunk-render"
+}
+
+repositories {
+	mavenCentral()
+}
+
+loom {
+	mods {
+		"full_chunk_render" {
+			sourceSet sourceSets.main
+		}
+	}
+}
+
+dependencies {
+	// soft dependencies, compile only (never bundled)
+	compileOnly files("libs/modmenu-api-stub.jar")
+	compileOnly files(project.sodium_jar)
+	minecraft "com.mojang:minecraft:${minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+}
+
+processResources {
+	def ver = project.version
+	inputs.property "version", ver
+	filesMatching("fabric.mod.json") {
+		expand "version": ver
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+	it.options.encoding = "UTF-8"
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+jar {
+	from("LICENSE") {
+		rename { "${it}_${project.name}" }
+	}
+}
+
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "full_chunk_render_test"
+		enableGameTests = false
+		enableClientGameTests = true
+		eula = true
+	}
+}
+
+dependencies {
+	gametestCompileOnly files(project.sodium_jar)
+}
+
+// test variants:  (none) = vanilla renderer only,  -Psodium = + Sodium,  -Pallmods = every shared mod + FPS pack (Sodium) + FPS Boost
+def testTag = project.hasProperty("allmods") ? "allmods" : (project.hasProperty("sodium") ? "sodium" : "vanilla")
+if (project.hasProperty("sodium")) {
+	dependencies {
+		runtimeOnly files(project.sodium_jar)
+	}
+}
+if (project.hasProperty("allmods")) {
+	dependencies {
+		runtimeOnly fileTree(dir: project.allmods_dir, include: "*.jar")
+		runtimeOnly files(project.fps_boost_jar)
+	}
+}
+
+loom {
+	runs {
+		configureEach {
+			vmArg "-Dfcr.test.tag=${testTag}"
+			vmArg "-Dfcr.test.out=${project.test_out}"
+			vmArg "-Xmx3G"
+			vmArg "-Drenderpearl.vulkan.allowcpudevice=true"
+		}
+	}
+}

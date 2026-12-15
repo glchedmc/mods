@@ -1,0 +1,35 @@
+{
+	"schemaVersion": 1,
+	"id": "full_chunk_render",
+	"version": "${version}",
+	"name": "Full Chunk Render",
+	"description": "Builds every chunk section in your render distance, all the way down to the bottom of the deepslate, so caves and dug-out spaces never pop in or show holes. Normal visibility rules stay on (not x-ray). Optional singleplayer pre-loading. Works with and without Sodium.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"icon": "assets/full_chunk_render/icon.png",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Full Chunk Render",
+			"class": "dev.glchd.fullchunkrender.HubControl"
+		}
+	},
+	"entrypoints": {
+		"main": ["dev.glchd.fullchunkrender.FullChunkRenderMain"],
+		"client": ["dev.glchd.fullchunkrender.FullChunkRender"],
+		"modmenu": ["dev.glchd.fullchunkrender.ModMenuCompat"]
+	},
+	"mixins": ["full_chunk_render.mixins.json"],
+	"suggests": {
+		"modmenu": "*",
+		"sodium": "*",
+		"fps_boost": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
