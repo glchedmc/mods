@@ -1,49 +1,59 @@
 plugins {
-    id 'net.fabricmc.fabric-loom' version "${loom_version}"
-    id 'maven-publish'
+	id "net.fabricmc.fabric-loom" version "${loom_version}"
 }
 
-version = project.mod_version
-group = project.maven_group
+version = "${mod_version}+mc${minecraft_version}"
+group = maven_group
+
+base {
+	archivesName = "chaos-tools"
+}
 
 repositories {
+	mavenCentral()
+}
+
+loom {
+	// main = enchantments + config, works on a dedicated server (no client classes); client = config menu only
+	splitEnvironmentSourceSets()
+	mods {
+		"chaostools" {
+			sourceSet sourceSets.main
+			sourceSet sourceSets.client
+		}
+	}
 }
 
 dependencies {
-    // To change the versions see the gradle.properties file
-    minecraft "com.mojang:minecraft:${project.minecraft_version}"
-    // Deliberately no mappings(...) line - Minecraft 26.1+ ships fully
-    // unobfuscated, so there's no obfuscation map to fetch at all.
-    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
-
-    // Fabric API. This is technically optional, but you probably want it anyway.
-    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+	// Mod Menu API, compile-only stub (soft dependency, not bundled)
+	clientCompileOnly files("libs/modmenu-api-stub.jar")
+	minecraft "com.mojang:minecraft:${minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
 }
 
 processResources {
-    def version = project.version
-    inputs.property "version", version
-
-    filesMatching("fabric.mod.json") {
-        expand "version": version
-    }
+	def ver = project.version
+	def mc = project.minecraft_dep
+	inputs.property "version", ver
+	inputs.property "mc", mc
+	filesMatching("fabric.mod.json") {
+		expand "version": ver, "mc": mc
+	}
 }
 
 tasks.withType(JavaCompile).configureEach {
-    it.options.release = 25
+	it.options.release = 25
+	it.options.encoding = "UTF-8"
 }
 
 java {
-    withSourcesJar()
-    sourceCompatibility = JavaVersion.VERSION_25
-    targetCompatibility = JavaVersion.VERSION_25
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
 }
 
 jar {
-    def projectName = project.name
-    inputs.property "projectName", projectName
-
-    from("LICENSE") {
-        rename { "${it}_$projectName" }
-    }
+	from("LICENSE") {
+		rename { "${it}_${project.name}" }
+	}
 }

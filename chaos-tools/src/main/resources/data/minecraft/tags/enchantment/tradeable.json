@@ -1,0 +1,16 @@
+{
+  "replace": false,
+  "values": [
+    "chaostools:debt",
+    "chaostools:permit",
+    "chaostools:diet",
+    "chaostools:consequence",
+    "chaostools:gravity",
+    "chaostools:echo",
+    "chaostools:tariff",
+    "chaostools:interest",
+    "chaostools:rebound",
+    "chaostools:collateral",
+    "chaostools:gamble"
+  ]
+}

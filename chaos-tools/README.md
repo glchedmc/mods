@@ -1,134 +1,59 @@
-# Chaos Tools (Fabric, MC 26.2, official mappings)
+# Chaos Tools
 
-Custom enchantments with deep, chaotic mechanics - your own spin on the
-genre, not reskins of anyone else's specific ideas. Server-authoritative:
-all the actual gameplay logic runs via server-only events, so it can't be
-spoofed client-side. All effects are enchantments applied to normal
-vanilla items (wood to netherite), so there's no custom art needed at all
-- another advantage of the enchantment approach over unique items.
+A Fabric mod for Minecraft Java **26.3** and **26.4** that adds **11 custom enchantments** with deep, chaotic mechanics. Everything is an enchantment on normal vanilla items, so there is no custom art.
 
-## Current status: 4 of 11 enchantments built
+**This is NOT a client-only mod.** The enchantments run on the server: in singleplayer and on a LAN world you host it just works, and on a multiplayer server the mod has to be installed on the server (players need it too only if they want the config menu). The mod uses Minecraft's data-driven enchantment system: each enchantment is a JSON file in a datapack inside the mod (`data/chaostools/enchantment/`), with server-side code hooks for the behavior.
 
-**Built:** Debt (confirmed working in-game), Diet, Permit, Consequence.
-**Planned next:** Gravity Pickaxe, then the echo shard items and blocks.
+- Mod id: `chaostools`, version 1.0.0, authors GLCHD and Grok
+- Needs Fabric Loader 0.20.1+, Fabric API, Java 25
+- Mod Menu and Mod Hub (F8) are optional and give you the config menu
+- Config file: `config/chaos-tools.json` (a master switch plus one on/off per enchantment). Dedicated servers edit this file by hand.
 
-## Debt
+## The 11 enchantments
 
-Mining tool enchantment, levels 1-50. **A genuine curse, not a buff**: at
-enchantment level N, you need N banked "credits" - from mining worthless
-blocks (dirt/sand/gravel/etc.) - before you're allowed to mine even ONE
-valuable block. The "1 good block" side of the ratio never changes; only
-the cost scales with level. Level 1 = 1:1 (mildly annoying). Level 50 =
-mine 50 worthless blocks just to unlock a single valuable one. Credits
-are spent in full each time you mine a valuable block.
+| Enchantment | Goes on | Levels | What it does |
+|---|---|---|---|
+| **Debt** | pickaxe, axe, shovel, hoe, shears | 1-50 | A curse. At level N you need N banked credits from mining worthless blocks (dirt, sand, gravel, mud, podzol, grass) before you may mine one valuable block. While you hold the tool "in the hole" your hunger slowly drains. |
+| **Permit** | mining tools | 1-10 | Every block break is a dice roll, approved or denied. Chance is 55% + 4% per level, capped at 95%. |
+| **Diet** | melee weapons | 1-10 | Every hit shrinks the target (0.03 x level scale per hit, floor 0.15). A kill drops only a single item. |
+| **Consequence** | compass | 1-5 | Right-click points the compass at the nearest hostile mob within 32 blocks, but wakes every hostile within 8 + 4 x level blocks and sends them after you. |
+| **Gravity** | pickaxes | 1-3 | *New.* Mined blocks' drops fly straight to you, and the blocks above the hole (2 x level + 1 blocks) fall down. |
+| **Echo** | melee weapons | 1-3 | *New.* Every hit repeats 0.8 seconds later as an echo hit for 50% / 70% / 90% of the damage. |
+| **Tariff** | chestplates | 1-3 | *New.* Melee attackers take 20% x level of the damage back, and their weapon loses 2 x level extra durability. |
+| **Interest** | mining tools | 1-5 | *New.* Every block mined is a deposit. Every 20 blocks the tool pays out 5 + 5 x level experience. |
+| **Rebound** | boots | 1-3 | *New.* No fall damage: you bounce back up instead (higher with level and fall height). Sneak to land normally. |
+| **Collateral** | bows, crossbows | 1-3 | *New.* An arrow that kills a hostile mob also hurts every hostile mob around it (3 x level damage, radius 2 + 1.5 x level). |
+| **Gamble** | mining tools | 1-5 | *New.* Every block is a coin flip: heads doubles the drops, tails deletes them. Heads chance is 50% + 5% per level, max 80%. |
 
-**Assumption made, not something you specified**: while you're "in the
-hole" and holding the tool, it slowly drains your hunger every couple
-seconds - a passive cost for being stuck, not just a one-time gate.
+### Design notes and assumptions
 
-## Permit (replaces the original Diplomat's Hoe idea)
+The original notes only described Debt, Permit, Diet and Consequence, plus a planned Gravity Pickaxe. The seven others were designed to fit the same style, and the exact numbers are my picks:
 
-Mining tool enchantment (pickaxe/shovel), levels 1-10. Every block-break
-attempt is a dice roll - approved or denied, no persistent state at all,
-the simplest of the enchantments so far. Approval chance = 55 + 4 x level,
-capped at 95%. Level 1 sits around 59%, level 10 is a near-certain 95%.
+- Debt's hunger drain while "in the hole" was an assumption from the original notes and is kept.
+- Gravity, Echo, Tariff, Interest, Rebound, Collateral and Gamble are new designs. The planned "echo shard items and blocks" were turned into the Echo enchantment, so the mod stays enchantment-only.
+- Echo, Tariff and Collateral use a guard so their extra damage never triggers another echo, tariff or collateral.
+- Consequence's needle is vanilla's Lodestone Tracker component, a snapshot of where the nearest hostile was when you clicked. It has a short cooldown.
+- Debt, Permit and Gamble all hook block breaking and work together on one tool: Debt and Permit can deny the break first, then Gamble and Interest apply.
 
-## Diet
+## How to get them in survival
 
-Sword enchantment, levels 1-10. Every hit shrinks the target using
-Minecraft's real `scale` attribute (the same one behind slime size) - a
-genuine data-driven mechanic, not custom rendering, so it sidesteps the
-rendering-pipeline pain from earlier mods this session. Shrink per hit
-scales with level (0.03 x level, floor of 0.15) but is flat regardless of
-how much damage that particular hit dealt. On death from a Diet weapon,
-the loot table result gets capped down to a single item.
+- **Enchanting table**: every enchantment is in the enchanting table pool (it appears on tools, armor and books when it fits the item). The costs are tuned so the table gives low levels: Debt up to about 5, Permit and Diet up to about 8, the rest up to their max. Higher levels (Debt up to 50, Permit and Diet up to 10) come from anvils and commands.
+- **Enchanted books**: Consequence is compass-only and compasses cannot be enchanted at a table, so get its book from the table, a librarian trade or loot, then combine it on an anvil.
+- **Villager trades**: all 11 can appear as librarian books.
+- **Loot**: all 11 can appear on random loot (chests and similar).
 
-**Design choice:** capped Diet's max level at 10 instead of 50 - a flat
-per-hit shrink scaling to 50 would trivialize the effect in one hit.
+## Config menu
 
-## Consequence
-
-Compass enchantment, levels 1-5. Right-click scans a 32-block radius for
-the nearest hostile mob and points the compass at it - using vanilla's
-own **Lodestone Tracker** component, the same mechanic a real
-lodestone-linked compass uses. That's a nice shortcut: we get needle-
-pointing rendering entirely for free instead of writing any custom
-rendering code. It's a snapshot, not a live track - the needle points at
-where the danger *was* when you checked, so it drifts if you or the mob
-move afterward. The twist: checking wakes up every hostile mob within a
-radius (scaling with enchant level - base 8 blocks + 4 per level) and
-sends them all after you, so getting the information makes things worse
-on purpose.
-
-## Java/architecture concepts covered so far
-
-- **Reading a stack trace**: chained exceptions show as multiple `Caused
-  by:` blocks - the *last* one is the real root cause. Read it bottom-up
-  as a call chain: each frame is "who called who."
-- **`<clinit>` / `<init>`**: Java's internal names for a class's *static
-  initializer* (runs once, sets up `static` fields) and *constructor*
-  respectively.
-- **Builder pattern**: `Item.Properties` is a builder - some builder
-  methods (like `.setId()`) need to run *before* the object that consumes
-  the builder is actually constructed, not just before it's registered.
-- **Static vs. dynamic registries**: `Item`s live in a static registry -
-  your Java code registers them by hand at startup. `Enchantment`s live
-  in a *dynamic* (data-driven) registry - the real definition is a JSON
-  file, loaded when a world starts. Java code just holds a `ResourceKey`
-  (a typed "pointer" by name) and looks the real thing up via
-  `level.registryAccess()` whenever it needs it.
-- **Attributes**: entities have real, built-in numeric stats beyond just
-  health - `Attributes.SCALE` controls visual size. Modding with an
-  existing attribute (change a number Minecraft already understands) is
-  much lower-risk than writing custom rendering code from scratch.
-- **Reusing existing mechanics**: Consequence's compass-pointing reuses
-  the same Lodestone Tracker data component vanilla already has, instead
-  of building custom needle rendering. Worth internalizing as a general
-  principle: before writing something custom, check whether the game
-  already has a mechanic that does 90% of what you want.
-- **Git merge conflicts**: happen when two histories change the same
-  file in different ways with no shared ancestor to reconcile them from
-  (this repo hit it from GitHub auto-creating a README/LICENSE that
-  collided with the local ones). Conflict markers (`<<<<<<<`, `=======`,
-  `>>>>>>>`) show both versions inline in the file - resolving means
-  editing the file down to what it should actually say, then `git add`
-  the resolved file and commit.
+Open Mod Hub (F8) and click Settings on Chaos Tools, or use Mod Menu. It has a master switch and an on/off toggle per enchantment. The menu edits `config/chaos-tools.json` for your own game or LAN world. On a dedicated server, edit the file on the server.
 
 ## Building
 
-1. Open `chaostools/` in IntelliJ as a Gradle project, let it import.
-2. `./gradlew build` -> jar in `build/libs/`.
-3. This is a normal (not client-only) mod - it needs to go in the
-   **server's** `mods` folder for multiplayer, or your normal client
-   `mods` folder for singleplayer (the integrated server counts).
-4. `./gradlew runClient` to test in a dev environment.
+```
+./gradlew build
+```
 
-## Risk areas (not fully cross-checked)
+The jar lands in `build/libs/`. The build expects `libs/modmenu-api-stub.jar` (a compile-only stub of the Mod Menu API) and the Gradle wrapper jar, which are binary and not kept in this text-only folder; the ready-made jars are published with the repo releases. 26.3 is at the root of this folder and 26.4 is in `26.4/`. This mod has not been tested in game yet.
 
-Confirmed against real docs or real testing: enchantment JSON shape,
-dynamic registry lookup pattern, `LootContextParams.DIRECT_ATTACKING_ENTITY`
-(confirmed real name after two wrong guesses), `InteractionResult` (replaced
-`InteractionResultHolder`, confirmed from real 1.21.2 migration docs).
+## License
 
-Still-unverified pieces:
-
-- `ServerLivingEntityEvents.ALLOW_DAMAGE` for hooking "a hit is about to
-  land" - it's designed as an allow/deny filter, not specifically an
-  "after damage" hook, but there's no confirmed dedicated after-damage
-  event name to fall back on.
-- `Attributes.SCALE` / `entity.getAttribute(...)` - moderate confidence,
-  existed since roughly 1.20.5, not confirmed for 26.2 specifically.
-- `LootTableEvents.MODIFY_DROPS` lambda signature `(key, context, drops)`
-  - inferred, not cross-checked.
-- `LootContextParams.THIS_ENTITY` - not yet hit a compile error on this
-  one, so probably correct, but not independently confirmed the way
-  `DIRECT_ATTACKING_ENTITY` was.
-- `UseItemCallback.EVENT`, `DataComponents.LODESTONE_TRACKER` + the
-  `LodestoneTracker` record shape `(Optional<GlobalPos>, boolean)`,
-  `GlobalPos.of(...)`, and `Mob#setTarget(...)` - all from Consequence,
-  none independently confirmed.
-
-If any of these are wrong, the compiler error (for the Java ones) or an
-in-game "unknown tag" warning (for the JSON one) will point at exactly
-which piece needs a different name - same troubleshooting approach we've
-used for everything else this session.
+MIT

@@ -1,5 +1,13 @@
 {
   "enchantment.chaostools.debt": "Debt",
+  "enchantment.chaostools.permit": "Permit",
   "enchantment.chaostools.diet": "Diet",
-  "enchantment.chaostools.permit": "Permit"
+  "enchantment.chaostools.consequence": "Consequence",
+  "enchantment.chaostools.gravity": "Gravity",
+  "enchantment.chaostools.echo": "Echo",
+  "enchantment.chaostools.tariff": "Tariff",
+  "enchantment.chaostools.interest": "Interest",
+  "enchantment.chaostools.rebound": "Rebound",
+  "enchantment.chaostools.collateral": "Collateral",
+  "enchantment.chaostools.gamble": "Gamble"
 }

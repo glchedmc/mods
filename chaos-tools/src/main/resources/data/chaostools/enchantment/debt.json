@@ -1,21 +1,21 @@
 {
+  "anvil_cost": 4,
   "description": {
     "translate": "enchantment.chaostools.debt"
   },
-  "supported_items": "#minecraft:enchantable/mining",
+  "effects": {},
+  "max_cost": {
+    "base": 20,
+    "per_level_above_first": 8
+  },
+  "max_level": 50,
+  "min_cost": {
+    "base": 5,
+    "per_level_above_first": 6
+  },
   "slots": [
     "mainhand"
   ],
-  "weight": 5,
-  "max_level": 50,
-  "min_cost": {
-    "base": 1,
-    "per_level_above_first": 1
-  },
-  "max_cost": {
-    "base": 10,
-    "per_level_above_first": 2
-  },
-  "anvil_cost": 4,
-  "effects": {}
+  "supported_items": "#minecraft:enchantable/mining",
+  "weight": 2
 }
