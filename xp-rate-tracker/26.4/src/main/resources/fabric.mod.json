@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "xp_pulse",
+	"version": "${version}",
+	"name": "XP Rate Tracker",
+	"description": "Tracks XP per minute and per hour, session total, level progress, and time until your next or target level.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "XP Rate Tracker",
+			"class": "dev.glchd.xppulse.HubControl"
+		}
+	},
+	"entrypoints": {
+		"modmenu": ["dev.glchd.xppulse.ModMenuCompat"],
+		"client": ["dev.glchd.xppulse.XpPulseMod"]
+	},
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
