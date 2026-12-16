@@ -57,3 +57,23 @@ jar {
 		rename { "${it}_${project.name}" }
 	}
 }
+
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "phone_test"
+		enableGameTests = false
+		enableClientGameTests = true
+		eula = true
+	}
+}
+
+loom {
+	runs {
+		configureEach {
+			vmArg "-Xmx3G"
+			vmArg "-Dphone.test.tag=${minecraft_version}"
+			vmArg "-Dphone.test.out=/workspace/phone-mod/shots"
+		}
+	}
+}

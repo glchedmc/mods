@@ -93,6 +93,48 @@ public final class PhoneNet {
 		if (OUT.size() >= 12) {
 			return false;
 		}
+		return enqueue(to, type, body);
+	}
+
+	/** Photo pieces: queued ahead of the normal limit, sent with the same throttle, and they may be longer than a text. */
+	public static boolean sendPhoto(String to, String body) {
+		if (!PhoneData.get().enabled || !NAME.matcher(to).matches() || OUT.size() >= 40 || body.length() > 200) {
+			return false;
+		}
+		return enqueue(to, "p", body);
+	}
+
+	/** Social / Find My packets: bodies up to 200 chars (photo pieces are 170+), not cut to the text limit. */
+	public static boolean sendRaw(String to, String type, String body) {
+		if (!PhoneData.get().enabled || !NAME.matcher(to).matches() || OUT.size() >= 60 || body.length() > 200) {
+			return false;
+		}
+		return enqueue(to, type, body);
+	}
+
+	/** Group photo pieces (type gp). */
+	public static boolean sendGroupPhoto(String to, String body) {
+		if (!PhoneData.get().enabled || !NAME.matcher(to).matches() || OUT.size() >= 40 || body.length() > 200) {
+			return false;
+		}
+		return enqueue(to, "gp", body);
+	}
+
+	/** Control signals (typing, delivered, read) never wait behind a photo. */
+	public static boolean sendSignal(String to, String type, String text) {
+		if (!PhoneData.get().enabled || !NAME.matcher(to).matches() || OUT.size() >= 40) {
+			return false;
+		}
+		String cmd = PhoneData.WHISPER_CMDS[Math.floorMod(PhoneData.get().whisperCmd, PhoneData.WHISPER_CMDS.length)];
+		OUT.addFirst(cmd + " " + to + " " + MARK + type + ":" + me() + ":" + clean(text));
+		return true;
+	}
+
+	public static int queued() {
+		return OUT.size();
+	}
+
+	private static boolean enqueue(String to, String type, String body) {
 		String cmd = PhoneData.WHISPER_CMDS[Math.floorMod(PhoneData.get().whisperCmd, PhoneData.WHISPER_CMDS.length)];
 		OUT.add(cmd + " " + to + " " + MARK + type + ":" + me() + ":" + body);
 		return true;
@@ -151,6 +193,28 @@ public final class PhoneNet {
 		return false;
 	}
 
+	private static final Map<String, String> PENDING_META = new HashMap<>();
+	private static final java.util.regex.Pattern DRAFT = java.util.regex.Pattern.compile("#([a-z0-9]{1,12})\\|([a-z0-9]{0,12})\\|(.*)", java.util.regex.Pattern.DOTALL);
+
+	private static boolean flooded(String from, boolean photo) {
+		if (photo) {
+			// photo pieces arrive one every 1.5 s, so they get their own, larger budget
+			long now = System.currentTimeMillis();
+			ArrayDeque<Long> q = SEEN_PHOTO.computeIfAbsent(PhoneData.key(from), k -> new ArrayDeque<>());
+			while (!q.isEmpty() && now - q.peekFirst() > 60_000) {
+				q.pollFirst();
+			}
+			if (q.size() >= 50) {
+				return true;
+			}
+			q.addLast(now);
+			return false;
+		}
+		return flooded(from);
+	}
+
+	private static final Map<String, ArrayDeque<Long>> SEEN_PHOTO = new HashMap<>();
+
 	private static boolean flooded(String from) {
 		long now = System.currentTimeMillis();
 		while (!SEEN_ALL.isEmpty() && now - SEEN_ALL.peekFirst() > 10_000) {
@@ -207,20 +271,109 @@ public final class PhoneNet {
 		}
 		PhoneData d = PhoneData.get();
 		String k = PhoneData.key(from);
-		if (d.blocked.containsKey(k) || !senderChecksOut(pre, from) || flooded(from)) {
+		if (d.blocked.containsKey(k) || !senderChecksOut(pre, from) || flooded(from, type.equals("p") || type.equals("gp") || type.equals("sp"))) {
+			return;
+		}
+		if (text.length() > 200) {
+			text = text.substring(0, 200);
+		}
+		if (type.equals("sp") || type.equals("sl") || type.equals("sc")) {
+			if (d.isFriend(from) && text.length() <= 200) {
+				Feed.receive(from, type, text);
+			}
+			return;
+		}
+		if (type.equals("fq") || type.equals("fa") || type.equals("fl") || type.equals("fs")) {
+			FindMy.receive(from, type, text);
 			return;
 		}
 		text = clean(text);
+		boolean friend = d.isFriend(from);
+		if (type.equals("p")) {
+			if (friend && text.length() <= 200) {
+				PhotoShare.receive(from, text, "");
+			}
+			return;
+		}
+		if (type.equals("gp")) {
+			// group photo piece: <gid>.<id>.<index>.<total>.<data>
+			int dot = text.indexOf('.');
+			if (friend && dot > 0 && text.length() <= 200 && Social.inGroup(text.substring(0, dot), from)) {
+				PhotoShare.receive(from, text.substring(dot + 1), text.substring(0, dot));
+			}
+			return;
+		}
 		if (text.length() > MAX_TEXT) {
 			text = text.substring(0, MAX_TEXT);
 		}
-		boolean friend = d.isFriend(from);
 		switch (type) {
+			case "mi" -> {
+				// 1.3.0 metadata for the next text from this friend: <id>|<replyToId>. Older phones ignore it.
+				if (friend) {
+					PENDING_META.put(k, text + "|" + System.currentTimeMillis());
+				}
+			}
 			case "m" -> {
 				if (friend && !text.isEmpty()) {
-					d.addMessage(from, text, false, true);
-					PhoneScreen.onMessage(from);
-					notify(Component.literal("Messages"), Component.literal(from + ": " + text), 1.4f);
+					String id = "", replyTo = "", body = text;
+					String meta = PENDING_META.remove(k);
+					if (meta != null) {
+						String[] mq = meta.split("\\|", 3);
+						if (mq.length == 3 && System.currentTimeMillis() - Long.parseLong(mq[2]) < 120_000) {
+							id = mq[0];
+							replyTo = mq[1];
+						}
+					}
+					// early 1.3.0 draft format: #<id>|<replyToId>|<text>
+					java.util.regex.Matcher dm = DRAFT.matcher(text);
+					if (id.isEmpty() && dm.matches()) {
+						id = dm.group(1);
+						replyTo = dm.group(2);
+						body = dm.group(3);
+					}
+					if (!body.isEmpty()) {
+						d.addMessage(from, body, false, true);
+						PhoneData.Conv cv = d.conv(from);
+						PhoneData.Msg mm = cv.msgs.get(cv.msgs.size() - 1);
+						if (!id.isEmpty()) {
+							mm.id = id;
+						}
+						PhoneData.Msg rp = d.byId(from, replyTo);
+						if (rp != null) {
+							mm.reply = rp.img != null && !rp.img.isEmpty() ? "Photo" : rp.t;
+						}
+						PhoneScreen.onMessage(from);
+						PhoneScreen.onTyping(from, false);
+						sendSignal(from, "dl", "");
+						notify(Component.literal("Messages"), Component.literal(from + ": " + body), 1.4f);
+					}
+				}
+			}
+			case "rx" -> {
+				// reaction: <convKey>|<msgId>|<reaction or empty to remove>
+				if (friend) {
+					String[] q = text.split("\\|", 3);
+					if (q.length >= 2) {
+						String ck = q[0].startsWith("#") ? q[0] : from;
+						if (q[0].startsWith("#") && !Social.inGroup(q[0].substring(1), from)) {
+							return;
+						}
+						PhoneData.Msg mm = d.byId(ck, q[1]);
+						if (mm != null) {
+							mm.react = q.length > 2 ? q[2] : "";
+							d.touch();
+						}
+					}
+				}
+			}
+			case "gi", "gm", "gl", "gx" -> {
+				if (friend) {
+					Social.receive(type, from, text);
+				}
+			}
+			case "gv" -> {
+				if (friend) {
+					Games.receive(from, text);
 				}
 			}
 			case "fr" -> {
@@ -272,6 +425,21 @@ public final class PhoneNet {
 			case "cy" -> {
 				if (friend && Call.state == Call.State.CALLING && from.equalsIgnoreCase(Call.peer)) {
 					Call.connect();
+				}
+			}
+			case "ty" -> {
+				if (friend) {
+					PhoneScreen.onTyping(from, !text.equals("0"));
+				}
+			}
+			case "dl" -> {
+				if (friend) {
+					d.receipt(from, 1);
+				}
+			}
+			case "rd" -> {
+				if (friend) {
+					d.receipt(from, 2);
 				}
 			}
 			case "cn" -> {

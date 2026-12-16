@@ -12,6 +12,8 @@ public final class Call {
 	public enum State { IDLE, CALLING, RINGING, ACTIVE }
 
 	public static State state = State.IDLE;
+	/** Tests: keep a staged call active even if the other name is not online. */
+	public static boolean testKeep;
 	public static @Nullable String peer;
 	public static long since;
 	public static long startedActive;
@@ -76,7 +78,7 @@ public final class Call {
 			end(state == State.CALLING);
 			return;
 		}
-		if (state == State.ACTIVE && peer != null && !PhoneNet.online(peer)) {
+		if (state == State.ACTIVE && peer != null && !PhoneNet.online(peer) && !testKeep) {
 			end(false);
 			return;
 		}

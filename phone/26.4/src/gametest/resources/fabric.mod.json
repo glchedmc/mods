@@ -1,0 +1,13 @@
+{
+	"schemaVersion": 1,
+	"id": "phone_test",
+	"version": "1.0.0",
+	"name": "Phone game test",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-client-gametest": ["dev.glchd.phone.client.PhoneGameTest"]
+	},
+	"depends": {
+		"phone": "*"
+	}
+}

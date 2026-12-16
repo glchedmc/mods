@@ -45,6 +45,14 @@ public final class PhoneData {
 	public Map<String, String> outgoing = new LinkedHashMap<>();
 	public Map<String, String> blocked = new LinkedHashMap<>();
 	public Map<String, Conv> convs = new LinkedHashMap<>();
+	/** Group chats: id -> group. Conversations of groups are stored in convs under "#" + id. */
+	public Map<String, Group> groups = new LinkedHashMap<>();
+	/** Messages app in light mode (like the Short). */
+	public boolean msgLight = true;
+	/** Selfie / FaceTime views: arms stretched toward the camera and close framing. */
+	public boolean selfiePose = true;
+	/** Find My: show the tracker arrow on screen while the phone is down (off by default). */
+	public boolean findArrowHud = false;
 
 	/** Camera app settings (Camera > Set). */
 	public static final class Cam {
@@ -56,7 +64,7 @@ public final class PhoneData {
 		public float height = 0f;
 		public int fov = 70;
 		public boolean mirror = true;
-		public boolean grid = true;
+		public boolean grid = false;
 		public boolean sound = true;
 		/** 0 off, 1 = 3 s, 2 = 10 s. */
 		public int timer = 0;
@@ -77,11 +85,30 @@ public final class PhoneData {
 		public long ts;
 		/** false = could not be sent (friend offline). */
 		public boolean ok = true;
+		/** Photo message: file name inside phone_photos (or phone_photos/received), empty for text. */
+		public String img = "";
+		/** Sent messages: 0 sent, 1 delivered, 2 read. */
+		public int state;
+			public long stateTs;
+		/** Tapback reaction on this message ("heart", "like", "dislike", "laugh", "!!", "?"), empty = none. */
+		public String react = "";
+		/** Text of the message this one replies to, empty = not a reply. */
+		public String reply = "";
+		/** Group chats: who wrote it. */
+		public String from = "";
+		/** Stable id used for reactions and replies across both phones. */
+		public String id = "";
 	}
 
 	public static final class Conv {
 		public List<Msg> msgs = new ArrayList<>();
 		public int unread;
+	}
+
+	public static final class Group {
+		public String name = "";
+		public String owner = "";
+		public List<String> members = new ArrayList<>();
 	}
 
 	public static PhoneData get() {
@@ -105,6 +132,32 @@ public final class PhoneData {
 		return convs.computeIfAbsent(key(name), k -> new Conv());
 	}
 
+	public void receipt(String name, int state) {
+		Conv c = convs.get(key(name));
+		if (c == null) {
+			return;
+		}
+		boolean ch = false;
+		for (Msg m : c.msgs) {
+			if (m.mine && m.ok && m.state < state) {
+				m.state = state;
+				m.stateTs = System.currentTimeMillis();
+				ch = true;
+			}
+		}
+		if (ch) {
+			touch();
+		}
+	}
+
+	public Msg addPhoto(String name, String file, boolean mine, boolean ok) {
+		addMessage(name, "", mine, ok);
+		Conv c = conv(name);
+		Msg m = c.msgs.get(c.msgs.size() - 1);
+		m.img = file;
+		return m;
+	}
+
 	public void addMessage(String name, String text, boolean mine, boolean ok) {
 		Conv c = conv(name);
 		Msg m = new Msg();
@@ -112,6 +165,7 @@ public final class PhoneData {
 		m.mine = mine;
 		m.ok = ok;
 		m.ts = System.currentTimeMillis();
+		m.id = newId();
 		c.msgs.add(m);
 		while (c.msgs.size() > MAX_MSGS) {
 			c.msgs.remove(0);
@@ -128,6 +182,24 @@ public final class PhoneData {
 			n += c.unread;
 		}
 		return n;
+	}
+
+	public static String newId() {
+		return Long.toString(System.currentTimeMillis() % 1_000_000_000L, 36) + Integer.toString((int) (Math.random() * 1296), 36);
+	}
+
+	/** Finds a message by id in a conversation. */
+	public @org.jspecify.annotations.Nullable Msg byId(String convKey, String id) {
+		Conv c = convs.get(key(convKey));
+		if (c == null || id == null || id.isEmpty()) {
+			return null;
+		}
+		for (Msg m : c.msgs) {
+			if (id.equals(m.id)) {
+				return m;
+			}
+		}
+		return null;
 	}
 
 	public void touch() {

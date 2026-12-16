@@ -190,7 +190,7 @@ public final class Held {
 		float kFocus = Math.min(1.2f, (gh - 8f) / s.bh);
 		float k = kHeld + (kFocus - kHeld) * fe;
 		float cx = s.x + s.bw / 2f, cy = s.y + s.bh / 2f;
-		float hx = 16f + s.bw * kHeld / 2f, hy = gh - s.bh * kHeld / 2f + 6f * kHeld;
+		float hx = 21f + s.bw * kHeld / 2f, hy = gh - s.bh * kHeld / 2f - 8f * kHeld;
 		float fx = gw * 0.5f, fy = gh * 0.5f;
 		float px = hx + (fx - hx) * fe, py = hy + (fy - hy) * fe;
 		float w = d.heldBob ? 1f : 0f;
@@ -213,21 +213,145 @@ public final class Held {
 		tcy = cy;
 		tFlat = raise >= 0.99f;
 		if (back) {
-			s.drawBack(g);
+			drawAngled(g, s, -1000, -1000, true);
 		} else {
 			int lmx = -1000, lmy = -1000;
 			if (tFlat) {
 				double mxs = mc.mouseHandler.getScaledXPos(mc.getWindow()), mys = mc.mouseHandler.getScaledYPos(mc.getWindow());
-				lmx = (int) ((mxs - tx) / tk + tcx);
-				lmy = (int) ((mys - ty) / tk + tcy);
+				double[] lm = toLocal(mxs, mys);
+				if (lm != null) {
+					lmx = (int) lm[0];
+					lmy = (int) lm[1];
+				}
 			}
-			s.drawHeld(g, lmx, lmy, 0f);
-			g.pose().pushMatrix();
-			g.pose().translate(s.x, s.y);
-			Banner.draw(g, mc.font, s.bw);
-			g.pose().popMatrix();
+			drawAngled(g, s, lmx, lmy, false);
+			// left (offhand) arm and hand gripping the lower-left edge of the phone, drawn over the bezel but clipped off the screen
 		}
 		g.pose().popMatrix();
+		// left (offhand) arm and hand gripping the lower-left edge of the phone (screen space, over the bezel, clipped off the screen area)
+		if (!back) {
+			drawArm(g, mc, px, py, k, cx, cy, s, e);
+		}
+	}
+
+	/**
+	 * The player's left arm, drawn from the skin like a first-person held item: it comes up from the bottom-left corner and the
+	 * hand grips the lower-left edge of the phone. The phone itself is not moved.
+	 */
+	/**
+	 * Left fist and forearm holding the phone: the forearm comes up from the bottom-left of the screen and the fist grips the
+	 * lower-left edge of the phone, with fingers wrapped over the left bezel. Drawn from the player's skin, unrotated-safe:
+	 * the forearm is drawn as an upright textured quad rotated about its fist end.
+	 */
+	private static void drawArm(GuiGraphicsExtractor g, Minecraft mc, float px, float py, float k, float cx, float cy, PhoneScreen s, float e) {
+		int gh = g.guiHeight();
+		if (mc.player == null || !(mc.player instanceof net.minecraft.client.player.AbstractClientPlayer ap)) {
+			return;
+		}
+		net.minecraft.world.entity.player.PlayerSkin skin = ap.getSkin();
+		net.minecraft.resources.Identifier tex = skin.body().texturePath();
+		boolean slim = skin.model() == net.minecraft.world.entity.player.PlayerModelType.SLIM;
+		int aw = slim ? 3 : 4;
+		float left = px - cx * k;
+		float phoneBottom = py + (s.y + s.bh - cy) * k;
+		float pw = s.bw * k;
+		float wpx = Math.max(20f, pw * 0.36f);
+		float u = wpx / aw;
+		// fist centre: just left of the phone's left edge, lower part of the phone
+		float fx = left - wpx * 0.30f + 13f;
+		float fy = phoneBottom - s.bh * k * 0.14f + (1f - e) * 90f;
+		float ang = (float) Math.toRadians(22); // forearm leans down-left from the fist
+		float len = (gh - fy) / (float) Math.cos(ang) + 6f * u;
+		var rp = net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED;
+		int innerLeft = Math.round(left + 3f * k + 0.5f);
+		int innerBot = Math.round(phoneBottom - 3f * k);
+		g.enableScissor(0, 0, Math.max(1, innerLeft), gh + 10);
+		drawArmPart(g, rp, tex, fx, fy, ang, wpx, u, len, aw);
+		g.disableScissor();
+		if (innerBot < gh) {
+			g.enableScissor(0, Math.max(0, innerBot), g.guiWidth(), gh + 10);
+			drawArmPart(g, rp, tex, fx, fy, ang, wpx, u, len, aw);
+			g.disableScissor();
+		}
+	}
+
+	private static void drawArmPart(GuiGraphicsExtractor g, com.mojang.renderpearl.api.pipeline.RenderPipeline rp, net.minecraft.resources.Identifier tex,
+			float fx, float fy, float ang, float wpx, float u, float len, int aw) {
+		int wi = Math.round(wpx);
+		int li = Math.round(len);
+		// forearm: local origin at the fist end, drawn downward (local +y) then rotated by ang so it leans left
+		g.pose().pushMatrix();
+		g.pose().translate(fx, fy - u * 2.5f);
+		g.pose().rotate(ang);
+		int x0 = -wi / 2;
+		// skin of the left arm front (36,52) then sleeve (52,52); hand end (v 60..64) at the top
+		g.blit(rp, tex, x0, 0, 36f, 52f, wi, li, aw, 12, 64, 64);
+		g.blit(rp, tex, x0, 0, 52f, 52f, wi, li, aw, 12, 64, 64);
+		g.pose().popMatrix();
+		// fist: skin block at the grip, slightly wider than the forearm
+		int fw = Math.round(wpx * 1.05f), fh = Math.round(u * 4.2f);
+		int fxx = Math.round(fx - fw / 2f), fyy = Math.round(fy - fh / 2f);
+		g.blit(rp, tex, fxx, fyy, 44f, 52f, fw, fh, aw, 4, 64, 64);
+		// fingers wrapped over the left edge of the phone: three short skin bars to the right of the fist
+		int bw2 = Math.round(u * 2.4f), bh2 = Math.max(2, Math.round(u * 1.0f));
+		for (int i = 0; i < 3; i++) {
+			int yy = fyy + Math.round(fh * 0.12f) + i * Math.round(u * 1.3f);
+			g.blit(rp, tex, fxx + fw - Math.round(u * 0.5f), yy, 44f, 53f + i, bw2, bh2, aw, 1, 64, 64);
+		}
+	}
+
+	// ---- angled perspective look (reference: bottom wider and closer, top narrower and tilted away, slight lean)
+	static final float P_TOP = 0.88f, P_BOT = 1.0f, P_LEAN = 5f;
+	static final int STRIPS = 36;
+
+	static float pScale(PhoneScreen s, double ly) {
+		double v = (ly - s.y) / s.bh;
+		v = Math.max(-0.05, Math.min(1.05, v));
+		return (float) (P_TOP + (P_BOT - P_TOP) * v);
+	}
+
+	static float pLean(PhoneScreen s, double ly) {
+		double v = (ly - s.y) / s.bh;
+		v = Math.max(-0.05, Math.min(1.05, v));
+		return (float) (P_LEAN * (v - 0.5));
+	}
+
+	/** Draw the held phone in horizontal strips, each scaled for the perspective. Pose must be the phone layout pose. */
+	private static void drawAngled(GuiGraphicsExtractor g, PhoneScreen s, int lmx, int lmy, boolean back) {
+		float top = s.y - 3, bot = s.y + s.bh + 3;
+		for (int i = 0; i < STRIPS; i++) {
+			float y0 = top + (bot - top) * i / STRIPS, y1 = top + (bot - top) * (i + 1) / STRIPS;
+			float mid = (y0 + y1) / 2f;
+			float sc = pScale(s, mid), sh = pLean(s, mid);
+			g.enableScissor(s.x - 30, (int) Math.floor(y0) - 1, s.x + s.bw + 30, (int) Math.ceil(y1) + 1);
+			g.pose().pushMatrix();
+			g.pose().translate(cx0(s) + sh, cy0(s));
+			g.pose().scale(sc, 1f); // x only: scaling y per strip left gaps (seams)
+			g.pose().translate(-cx0(s), -cy0(s));
+			if (back) {
+				s.drawBack(g);
+			} else {
+				s.drawHeld(g, lmx, lmy, 0f);
+				g.pose().pushMatrix();
+				g.pose().translate(s.x, s.y);
+				Banner.draw(g, mc0().font, s.bw);
+				g.pose().popMatrix();
+			}
+			g.pose().popMatrix();
+			g.disableScissor();
+		}
+	}
+
+	private static float cx0(PhoneScreen s) {
+		return s.x + s.bw / 2f;
+	}
+
+	private static float cy0(PhoneScreen s) {
+		return s.y + s.bh / 2f;
+	}
+
+	private static Minecraft mc0() {
+		return Minecraft.getInstance();
 	}
 
 	/** Mouse position on screen -> phone layout coordinates, or null while the phone is moving. */
@@ -235,7 +359,13 @@ public final class Held {
 		if (!tFlat) {
 			return null;
 		}
-		return new double[]{(mx - tx) / tk + tcx, (my - ty) / tk + tcy};
+		double u = (mx - tx) / tk, w = (my - ty) / tk;
+		PhoneScreen s = screen();
+		double cx = s.x + s.bw / 2.0;
+		double ly = s.y + s.bh / 2.0 + w;
+		double sc = pScale(s, ly), sh = pLean(s, ly);
+		double lx = cx + (u - sh) / sc;
+		return new double[]{lx, ly};
 	}
 
 	/** Where a registered control is on screen right now (GUI units), for tests. */
@@ -244,7 +374,13 @@ public final class Held {
 		if (r == null) {
 			return null;
 		}
-		return new int[]{Math.round((r[0] - tcx) * tk + tx), Math.round((r[1] - tcy) * tk + ty), Math.round(r[2] * tk), Math.round(r[3] * tk)};
+		PhoneScreen s = screen();
+		double cx = s.x + s.bw / 2.0, cy = s.y + s.bh / 2.0;
+		double lx = r[0] + r[2] / 2.0, ly = r[1] + r[3] / 2.0;
+		double sc = pScale(s, ly), sh = pLean(s, ly);
+		double sxp = tx + (cx + (lx - cx) * sc + sh - tcx) * tk;
+		double syp = ty + (ly - tcy) * tk;
+		return new int[]{(int) Math.round(sxp - r[2] * tk * sc / 2), (int) Math.round(syp - r[3] * tk * sc / 2), (int) Math.round(r[2] * tk * sc), (int) Math.round(r[3] * tk * sc)};
 	}
 
 	/** Small call bubble while the phone is lowered: the call and its live camera keep running. */

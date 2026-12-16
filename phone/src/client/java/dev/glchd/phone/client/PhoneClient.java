@@ -44,6 +44,7 @@ public class PhoneClient implements ClientModInitializer {
 		HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("phone", "banner"), (g, dt) -> {
 			Minecraft m = Minecraft.getInstance();
 			Held.drawHud(g);
+			FindMy.drawHud(g);
 			if (!(m.gui.screen() instanceof PhoneScreen) && !Held.visible()) {
 				Banner.draw(g, m.font, g.guiWidth());
 			}
@@ -54,6 +55,9 @@ public class PhoneClient implements ClientModInitializer {
 	private static void onTick(Minecraft mc) {
 		PhoneData.tickSave();
 		PhoneNet.tick(mc);
+		PhotoShare.tick();
+		Feed.tick();
+		FindMy.tick();
 		Held.tick(mc);
 		Call.tick(mc);
 		PhoneScreen.tickShot(mc);

@@ -58,9 +58,37 @@ jar {
 	}
 }
 
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "phone_test"
+		enableGameTests = false
+		enableClientGameTests = true
+		eula = true
+	}
+}
+
+loom {
+	runs {
+		configureEach {
+			vmArg "-Xmx3G"
+			vmArg "-Dphone.test.tag=${minecraft_version}"
+			vmArg "-Dphone.test.out=/workspace/phone-mod/shots"
+		}
+	}
+}
+
 // 26.4 port: ./gradlew runClientGameTest -Pallmods26=/dir/of/other/26.4/jars
 if (project.hasProperty("allmods26")) {
 	dependencies {
 		runtimeOnly fileTree(dir: project.property("allmods26"), include: "*.jar")
+	}
+}
+
+loom {
+	runs {
+		configureEach {
+			vmArg "-Drenderpearl.vulkan.allowcpudevice=true"
+		}
 	}
 }

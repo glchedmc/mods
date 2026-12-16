@@ -37,11 +37,12 @@ import org.jspecify.annotations.Nullable;
 
 /** The phone itself: lock screen, home screen and the apps. Everything is drawn by hand and hit-tested against regions recorded while drawing. */
 public class PhoneScreen extends Screen {
-	enum Page { LOCK, HOME, MESSAGES, THREAD, FACETIME, CALL, CONTACTS, CONTACT, CAMERA, CAMSET, PHOTOS, PHOTO, CLOCK, CALC, SETTINGS }
+	enum Page { LOCK, HOME, MESSAGES, THREAD, PICK, CHATPHOTO, GROUPNEW, GAMES, C4, FACETIME, CALL, CONTACTS, CONTACT, CAMERA, CAMSET, PHOTOS, PHOTO, CLOCK, CALC, SETTINGS, FEED, FEEDNEW, FEEDCAP, FINDMY }
 
 	enum App {
 		MESSAGES("Messages", Page.MESSAGES), FACETIME("FaceTime", Page.FACETIME), CONTACTS("Contacts", Page.CONTACTS), SETTINGS("Settings", Page.SETTINGS),
-		CAMERA("Camera", Page.CAMERA), PHOTOS("Photos", Page.PHOTOS), CLOCK("Clock", Page.CLOCK), CALC("Calc", Page.CALC);
+		CAMERA("Camera", Page.CAMERA), PHOTOS("Photos", Page.PHOTOS), CLOCK("Clock", Page.CLOCK), CALC("Calc", Page.CALC),
+		GAMES("Games", Page.GAMES), SOCIAL("Social", Page.FEED), FINDMY("Find My", Page.FINDMY);
 
 		final String label;
 		final Page page;
@@ -115,7 +116,7 @@ public class PhoneScreen extends Screen {
 	/** True for the instance that is drawn by the HUD in the offhand corner (Held mode). */
 	boolean held;
 	private int homeSel = -1;
-	static final App[] ORDER = {App.CAMERA, App.PHOTOS, App.CLOCK, App.CALC, App.MESSAGES, App.FACETIME, App.CONTACTS, App.SETTINGS};
+	static final App[] ORDER = {App.CAMERA, App.PHOTOS, App.CLOCK, App.CALC, App.GAMES, App.SOCIAL, App.FINDMY, App.MESSAGES, App.FACETIME, App.CONTACTS, App.SETTINGS};
 	/** iPhone 18 Pro colours: Black, Silver, Glacier, Burgundy (frame and back glass match). */
 	static final int[] PHONE_COLORS = {0xFF3B3B40, 0xFFD3D4D8, 0xFF9DB7CB, 0xFF7A2C3E};
 	static final String[] PHONE_COLOR_NAMES = {"Black", "Silver", "Glacier", "Burgundy"};
@@ -619,7 +620,7 @@ public class PhoneScreen extends Screen {
 		if (page != Page.LOCK) {
 			// home indicator: tap or drag up to go home
 			int bx = sx + sw / 2 - 24;
-			Ui.rr(g, bx, sy + sh - 6, 48, 3, 1, barDrag ? WHITE : 0xCCFFFFFF);
+			Ui.rr(g, bx, sy + sh - 6, 48, 3, 1, lightPage() ? 0xCC000000 : barDrag ? WHITE : 0xCCFFFFFF);
 			reg("home", bx - 8, sy + sh - 11, 64, 11);
 		}
 		if (!notice.isEmpty() && System.currentTimeMillis() < noticeUntil) {
@@ -715,6 +716,11 @@ public class PhoneScreen extends Screen {
 			case HOME -> drawHome(g);
 			case MESSAGES -> drawMessages(g);
 			case THREAD -> drawThread(g);
+			case PICK -> drawPicker(g);
+			case CHATPHOTO -> drawChatPhoto(g);
+			case GROUPNEW -> drawGroupNew(g);
+			case GAMES -> drawGames(g);
+			case C4 -> drawC4(g);
 			case FACETIME -> drawFaceTime(g);
 			case CALL -> drawCall(g);
 			case CONTACTS -> drawContacts(g);
@@ -726,6 +732,10 @@ public class PhoneScreen extends Screen {
 			case CLOCK -> drawClock(g);
 			case CALC -> drawCalc(g);
 			case SETTINGS -> drawSettings(g);
+			case FEED -> drawFeed(g);
+			case FEEDNEW -> drawFeedNew(g);
+			case FEEDCAP -> drawFeedCap(g);
+			case FINDMY -> drawFindMy(g);
 		}
 		clipT = 0;
 		clipB = height;
@@ -742,22 +752,30 @@ public class PhoneScreen extends Screen {
 			Ui.rr(g, sx, sy, sw, sh, 13, w[1]);
 			Ui.rr(g, sx, sy, sw, 26, 13, w[0]);
 			g.fillGradient(sx, sy + 13, sx + sw, sy + sh - 13, w[0], w[1]);
+		} else if (lightPage()) {
+			Ui.rr(g, sx, sy, sw, sh, 13, 0xFFFFFFFF);
 		} else {
 			Ui.rr(g, sx, sy, sw, sh, 13, BG);
 		}
 	}
 
+	private boolean lightPage() {
+		return PhoneData.get().msgLight && (page == Page.MESSAGES || page == Page.THREAD || page == Page.PICK || page == Page.GROUPNEW);
+	}
+
 	private void drawStatus(GuiGraphicsExtractor g) {
+		boolean dark = lightPage();
+		int fg = dark ? 0xFF000000 : WHITE;
 		// dynamic island
 		Ui.rr(g, sx + sw / 2 - 13, sy + 4, 26, 8, 4, 0xFF000000);
-		txt(g, clock(LocalTime.now()), sx + 9, sy + 4, WHITE);
+		txt(g, clock(LocalTime.now()), sx + 9, sy + 4, fg);
 		int bx = sx + sw - 9;
 		// battery
-		Ui.rrb(g, bx - 15, sy + 4, 15, 8, 2, 0xFF000000, 0xAAFFFFFF);
-		Ui.rr(g, bx - 13, sy + 6, 11, 4, 1, WHITE);
+		Ui.rrb(g, bx - 15, sy + 4, 15, 8, 2, dark ? 0xFFFFFFFF : 0xFF000000, dark ? 0xAA000000 : 0xAAFFFFFF);
+		Ui.rr(g, bx - 13, sy + 6, 11, 4, 1, fg);
 		// signal bars
 		for (int i = 0; i < 4; i++) {
-			g.fill(bx - 34 + i * 3, sy + 11 - (i + 1) * 2, bx - 32 + i * 3, sy + 12, PhoneNet.connected() ? WHITE : 0x66FFFFFF);
+			g.fill(bx - 34 + i * 3, sy + 11 - (i + 1) * 2, bx - 32 + i * 3, sy + 12, PhoneNet.connected() ? fg : dark ? 0x66000000 : 0x66FFFFFF);
 		}
 	}
 
@@ -926,6 +944,13 @@ public class PhoneScreen extends Screen {
 				g.fill(ix + s * 12 / 100, iy + s * 44 / 100, ix + s * 88 / 100, iy + s * 56 / 100, 0xFFD1D1D6);
 				Ui.rr(g, ix + s * 38 / 100, iy + s * 38 / 100, s * 24 / 100, s * 24 / 100, s * 12 / 100, GRAY);
 			}
+			case GAMES -> {
+				Ui.rr(g, ix, iy, s, s, r, 0xFF1C4FD8);
+				for (int k = 0; k < 3; k++) {
+					Ui.rr(g, ix + s * (18 + k * 24) / 100, iy + s * 30 / 100, s * 16 / 100, s * 16 / 100, s * 8 / 100, k == 1 ? 0xFFFFD60A : 0xFFFF3B30);
+					Ui.rr(g, ix + s * (18 + k * 24) / 100, iy + s * 54 / 100, s * 16 / 100, s * 16 / 100, s * 8 / 100, k == 0 ? 0xFFFFD60A : 0xFFFF3B30);
+				}
+			}
 			case CAMERA -> {
 				Ui.rr(g, ix, iy, s, s, r, 0xFF6E6E73);
 				Ui.rr(g, ix + s * 32 / 100, iy + s * 22 / 100, s * 36 / 100, s * 12 / 100, 2, 0xFF1C1C1E);
@@ -946,6 +971,18 @@ public class PhoneScreen extends Screen {
 				Ui.rr(g, ix + s * 12 / 100, iy + s * 12 / 100, s * 76 / 100, s * 76 / 100, s * 38 / 100, WHITE);
 				g.fill(ix + s * 48 / 100, iy + s * 26 / 100, ix + s * 53 / 100, iy + s * 52 / 100, 0xFF000000);
 				g.fill(ix + s * 48 / 100, iy + s * 48 / 100, ix + s * 68 / 100, iy + s * 53 / 100, 0xFFFF453A);
+			}
+			case SOCIAL -> {
+				Ui.rr(g, ix, iy, s, s, r, 0xFFFF2D55);
+				Ui.rr(g, ix + s * 22 / 100, iy + s * 22 / 100, s * 56 / 100, s * 56 / 100, s * 14 / 100, WHITE);
+				Ui.rr(g, ix + s * 36 / 100, iy + s * 36 / 100, s * 28 / 100, s * 28 / 100, s * 14 / 100, 0xFFFF2D55);
+				Ui.rr(g, ix + s * 64 / 100, iy + s * 28 / 100, s * 8 / 100, s * 8 / 100, s * 4 / 100, 0xFFFF2D55);
+			}
+			case FINDMY -> {
+				Ui.rr(g, ix, iy, s, s, r, 0xFF30D158);
+				Ui.rr(g, ix + s * 24 / 100, iy + s * 16 / 100, s * 52 / 100, s * 52 / 100, s * 26 / 100, WHITE);
+				Ui.rr(g, ix + s * 40 / 100, iy + s * 32 / 100, s * 20 / 100, s * 20 / 100, s * 10 / 100, 0xFF30D158);
+				g.fill(ix + s * 46 / 100, iy + s * 62 / 100, ix + s * 54 / 100, iy + s * 84 / 100, WHITE);
 			}
 			case CALC -> {
 				Ui.rr(g, ix, iy, s, s, r, 0xFF1C1C1E);
@@ -1042,6 +1079,10 @@ public class PhoneScreen extends Screen {
 			int iy = wy + 56;
 			drawApp(g, grid[i], ix, iy, is, true);
 		}
+		App[] row2 = {App.GAMES, App.SOCIAL, App.FINDMY};
+		for (int i = 0; i < row2.length; i++) {
+			drawApp(g, row2[i], sx + gap + i * (is + gap), wy + 56 + is + 20, is, true);
+		}
 		// dock
 		int dy = sy + sh - 48;
 		Ui.rr(g, sx + 4, dy, sw - 8, 34, 13, 0x4DFFFFFF);
@@ -1089,39 +1130,148 @@ public class PhoneScreen extends Screen {
 	}
 
 	// ============================================================================================ Messages
+	// ---- 1.3.0 Messages state
+	private static final Map<String, Long> TYPING = new HashMap<>();
+	private static final String[] REACTS = {"heart", "like", "dislike", "haha", "!!", "?"};
+	private static final String[] REACT_GLYPH = {"\u2665", "\uD83D\uDC4D", "\uD83D\uDC4E", "ha", "!!", "?"};
+	private PhoneData.@Nullable Msg selectedMsg;
+	private String replyToId = "";
+	private String replyToText = "";
+	private boolean emojiOpen;
+	private long lastTypingSent;
+	private String lastTypingText = "";
+	private PhoneData.@Nullable Msg viewChatMsg;
+	private @Nullable Path viewChatPath;
+	private Ver.@Nullable Img viewChatImg;
+	private boolean confirmReport;
+	private final java.util.LinkedHashMap<Path, Ver.Img> chatImgs = new java.util.LinkedHashMap<>(16, 0.75f, true);
+	private final List<String> groupPick = new ArrayList<>();
+
+	static void onTyping(String from, boolean on) {
+		if (on) {
+			TYPING.put(PhoneData.key(from), System.currentTimeMillis() + 5000);
+		} else {
+			TYPING.remove(PhoneData.key(from));
+		}
+	}
+
+	static boolean isTyping(String from) {
+		Long t = TYPING.get(PhoneData.key(from));
+		return t != null && t > System.currentTimeMillis();
+	}
+
+	static void onPhotoReceived(String from) {
+		PhotoShare.recvToastAt = System.currentTimeMillis();
+	}
+
+	static void onGameInvite(String from) {
+		PhoneScreen s = current;
+		if (s != null && Held.isUp() || s != null && PhoneData.get().fullscreen) {
+			s.peer = from;
+			s.go(Page.C4);
+		}
+	}
+
+	private boolean lightMsg() {
+		return PhoneData.get().msgLight;
+	}
+
+	private boolean isGroup() {
+		return peer.startsWith("#");
+	}
+
+	private String peerTitle() {
+		if (isGroup()) {
+			PhoneData.Group g = PhoneData.get().groups.get(peer.substring(1));
+			return g == null ? "Group" : g.name;
+		}
+		return peer;
+	}
+
+	private PhoneData.Conv peerConv() {
+		return PhoneData.get().conv(peer);
+	}
+
+	private Ver.@Nullable Img chatImg(Path p) {
+		Ver.Img t = chatImgs.get(p);
+		if (t != null) {
+			return t;
+		}
+		if (chatImgs.size() > 24) {
+			var it = chatImgs.entrySet().iterator();
+			var e = it.next();
+			Ver.release(e.getValue());
+			it.remove();
+		}
+		t = Photos.load(p, 240);
+		chatImgs.put(p, t);
+		return t;
+	}
+
 	private void drawMessages(GuiGraphicsExtractor g) {
-		header(g, "Messages", Page.HOME, "Home");
 		PhoneData pd = PhoneData.get();
+		boolean light = lightMsg();
+		if (light) {
+			Ui.rr(g, sx, sy, sw, sh, 13, 0xFFFFFFFF);
+		}
+		int fg = light ? 0xFF000000 : WHITE;
+		ctxt(g, "Messages", sx + sw / 2, sy + 15, fg);
+		txt(g, "< Home", sx + 7, sy + 15, BLUE);
+		hit(sx + 4, sy + 12, 46, 14, () -> go(Page.HOME));
+		rtxt(g, "+", sx + sw - 10, sy + 14, BLUE);
+		reg("newgroup", sx + sw - 20, sy + 11, 18, 16);
+		hit(sx + sw - 22, sy + 11, 20, 16, () -> {
+			groupPick.clear();
+			go(Page.GROUPNEW);
+		});
 		List<Row> rows = new ArrayList<>();
 		if (!PhoneNet.connected()) {
 			rows.add(note("You are not on a multiplayer server, so messages can't be delivered. Join one with a friend who has Phone."));
 		}
-		if (pd.friends.isEmpty()) {
+		if (pd.friends.isEmpty() && pd.groups.isEmpty()) {
 			rows.add(note("No friends yet. Open Contacts and add a friend by their Minecraft name. They need the Phone mod too."));
 		}
 		List<String> names = new ArrayList<>(pd.friends.keySet());
+		for (String gid : pd.groups.keySet()) {
+			names.add(Social.convKey(gid));
+		}
 		names.sort((a, b) -> Long.compare(lastTs(pd, b), lastTs(pd, a)));
 		for (String k : names) {
-			String name = pd.friendName(k);
+			boolean grp = k.startsWith("#");
+			String name = grp ? (pd.groups.get(k.substring(1)) == null ? "Group" : pd.groups.get(k.substring(1)).name) : pd.friendName(k);
 			PhoneData.Conv c = pd.convs.get(k);
-			String last = c == null || c.msgs.isEmpty() ? "No messages yet" : c.msgs.get(c.msgs.size() - 1).t;
+			String last = "No messages yet";
+			if (c != null && !c.msgs.isEmpty()) {
+				PhoneData.Msg lm = c.msgs.get(c.msgs.size() - 1);
+				last = lm.img != null && !lm.img.isEmpty() ? "Photo" : lm.t;
+				if (grp && !lm.from.isEmpty()) {
+					last = (lm.mine ? "You" : lm.from) + ": " + last;
+				}
+			}
 			int unread = c == null ? 0 : c.unread;
-			rows.add(new Row(28, (gg, rx, ry, rw) -> {
-				Ui.rr(gg, rx, ry + 1, rw, 26, 5, over(rx, ry + 1, rw, 26) ? 0xFF2C2C2E : CARD);
-				face(gg, name, rx + 4, ry + 5, 18);
-				txt(gg, fit(name, rw - 52), rx + 28, ry + 6, WHITE);
-				txt(gg, fit(last, rw - 44), rx + 28, ry + 16, unread > 0 ? 0xFFDDDDDD : GRAY);
-				if (PhoneNet.online(name)) {
+			String shown = last;
+			String target = grp ? k : name;
+			rows.add(new Row(30, (gg, rx, ry, rw) -> {
+				if (grp) {
+					Ui.rr(gg, rx + 4, ry + 5, 20, 20, 10, 0xFF8E8E93);
+					ctxt(gg, "#", rx + 14, ry + 11, WHITE);
+				} else {
+					face(gg, name, rx + 4, ry + 5, 20);
+				}
+				txt(gg, fit(name, rw - 52), rx + 30, ry + 6, fg);
+				txt(gg, fit(!grp && isTyping(name) ? "typing..." : shown, rw - 44), rx + 30, ry + 17, light ? 0xFF8E8E93 : unread > 0 ? 0xFFDDDDDD : GRAY);
+				if (!grp && PhoneNet.online(name)) {
 					Ui.rr(gg, rx + rw - 9, ry + 4, 5, 5, 2, GREEN);
 				}
 				if (unread > 0) {
 					badge(gg, unread, rx + rw - 12, ry + 15);
 				}
-				reg("thread:" + name, rx, ry + 1, rw, 26);
-				hit(rx, ry + 1, rw, 26, () -> openThread(name, Page.MESSAGES));
+				gg.fill(rx + 28, ry + 29, rx + rw, ry + 30, light ? 0xFFD1D1D6 : SEP);
+				reg("thread:" + name, rx, ry + 1, rw, 28);
+				hit(rx, ry + 1, rw, 28, () -> openThread(target, Page.MESSAGES));
 			}));
 		}
-		list(g, top, bot, rows);
+		list(g, top + 2, bot, rows);
 	}
 
 	private static long lastTs(PhoneData pd, String k) {
@@ -1129,105 +1279,547 @@ public class PhoneScreen extends Screen {
 		return c == null || c.msgs.isEmpty() ? 0 : c.msgs.get(c.msgs.size() - 1).ts;
 	}
 
+	private String receiptTime(long ts) {
+		return clock(java.time.Instant.ofEpochMilli(ts).atZone(java.time.ZoneId.systemDefault()).toLocalTime());
+	}
+
+	private static String reactGlyph(String r) {
+		for (int i = 0; i < REACTS.length; i++) {
+			if (REACTS[i].equals(r)) {
+				return i == 0 ? "\u2665" : i == 1 ? "+1" : i == 2 ? "-1" : i == 3 ? "ha" : REACTS[i];
+			}
+		}
+		return r;
+	}
+
 	private void drawThread(GuiGraphicsExtractor g) {
 		PhoneData pd = PhoneData.get();
-		boolean on = PhoneNet.online(peer);
-		header(g, peer, back, back == Page.CONTACT ? "Contact" : "Messages");
-		if (on) {
-			Ui.rr(g, sx + sw / 2 + font.width(fit(peer, sw - 90)) / 2 + 4, sy + 16, 5, 5, 2, GREEN);
+		boolean light = lightMsg();
+		boolean grp = isGroup();
+		boolean on = grp || PhoneNet.online(peer);
+		if (light) {
+			Ui.rr(g, sx, sy, sw, sh, 13, 0xFFFFFFFF);
+			g.fill(sx, sy + 13, sx + sw, sy + 50, 0xF2F9F9F9);
+		} else {
+			g.fill(sx, sy + 13, sx + sw, sy + 50, 0xF21C1C1E);
 		}
-		if (on && Call.state == Call.State.IDLE) {
-			button(g, sx + sw - 34, sy + 12, 30, 13, "Call", GREEN, () -> startCall(peer));
+		int fg = light ? 0xFF000000 : WHITE;
+		// header: back chevron, avatar + name, camera + call icons
+		txt(g, "<", sx + 7, sy + 20, BLUE);
+		hit(sx + 2, sy + 12, 18, 30, () -> go(back));
+		reg("threadback", sx + 2, sy + 12, 18, 30);
+		int cx = sx + sw / 2;
+		if (grp) {
+			Ui.rr(g, cx - 10, sy + 13, 20, 20, 10, 0xFF8E8E93);
+			ctxt(g, "#", cx, sy + 19, WHITE);
+		} else {
+			face(g, peer, cx - 10, sy + 13, 20);
 		}
-		int inTop = bot - 22;
-		PhoneData.Conv c = pd.conv(peer);
+		String title = fit(peerTitle(), sw - 80);
+		ctxt(g, title, cx - 2, sy + 36, fg);
+		txt(g, ">", cx + font.width(title) / 2 + 1, sy + 36, GRAY);
+		hit(cx - 24, sy + 13, 48, 32, () -> {
+			if (grp) {
+				Social.leave(peer.substring(1));
+				go(Page.MESSAGES);
+			} else {
+				openContact(peer);
+			}
+		});
+		if (!grp) {
+			// camera icon -> send a photo
+			int camx = sx + sw - 36;
+			Ui.rrb(g, camx, sy + 21, 12, 9, 2, 0, BLUE);
+			Ui.rr(g, camx + 4, sy + 23, 4, 4, 2, BLUE);
+			hit(camx - 3, sy + 16, 17, 20, this::openPicker);
+			reg("threadcam", camx - 3, sy + 16, 17, 20);
+			// phone icon -> FaceTime
+			int phx = sx + sw - 17;
+			g.fill(phx, sy + 21, phx + 4, sy + 24, BLUE);
+			g.fill(phx + 5, sy + 27, phx + 9, sy + 30, BLUE);
+			g.fill(phx + 2, sy + 23, phx + 7, sy + 28, BLUE);
+			hit(phx - 3, sy + 16, 16, 20, () -> {
+				if (Call.state == Call.State.IDLE) {
+					startCall(peer);
+				}
+			});
+			reg("threadcall", phx - 3, sy + 16, 16, 20);
+		}
+		g.fill(sx, sy + 50, sx + sw, sy + 51, light ? 0xFFD1D1D6 : SEP);
+
+		int inTop = bot - 22 - (emojiOpen ? 18 : 0) - (selectedMsg != null ? 18 : 0) - (replyToId.isEmpty() ? 0 : 14);
+		PhoneData.Conv c = peerConv();
 		c.unread = 0;
-		int maxW = sw * 70 / 100 - 10;
-		List<List<String>> wrapped = new ArrayList<>();
-		int total = 4;
-		for (PhoneData.Msg m : c.msgs) {
-			List<String> w = wrap(m.t, maxW);
-			wrapped.add(w);
-			total += w.size() * 10 + 8 + 4 + (m.ok ? 0 : 10);
+		if (!grp && c.msgs.stream().anyMatch(m -> !m.mine)) {
+			// tell the friend we read the thread (once per new message)
+			PhoneData.Msg lastIn = null;
+			for (PhoneData.Msg m : c.msgs) {
+				if (!m.mine) {
+					lastIn = m;
+				}
+			}
+			if (lastIn != null && lastIn.state < 2) {
+				lastIn.state = 2;
+				PhoneNet.sendSignal(peer, "rd", "");
+			}
 		}
-		int areaT = top + 2, areaB = inTop - 2;
+		int maxW = sw * 70 / 100 - 10;
+		int pw = sw * 40 / 100, ph = pw * 5 / 4;
+		List<List<String>> wrapped = new ArrayList<>();
+		int total = 6;
+		boolean typing = !grp && isTyping(peer);
+		for (PhoneData.Msg m : c.msgs) {
+			boolean photo = m.img != null && !m.img.isEmpty();
+			List<String> w = photo ? List.of() : wrap(m.t, maxW);
+			wrapped.add(w);
+			total += (photo ? ph : w.size() * 10 + 8) + 4 + (m.ok ? 0 : 10) + (m.reply != null && !m.reply.isEmpty() ? 11 : 0)
+				+ (grp && !m.mine ? 9 : 0) + (m.react != null && !m.react.isEmpty() ? 4 : 0);
+		}
+		// receipts under the last sent message
+		int lastMine = -1;
+		for (int i = 0; i < c.msgs.size(); i++) {
+			if (c.msgs.get(i).mine) {
+				lastMine = i;
+			}
+		}
+		if (lastMine >= 0) {
+			total += 10;
+		}
+		if (typing) {
+			total += 22;
+		}
+		int areaT = sy + 52, areaB = inTop - 2;
 		int max = Math.max(0, total - (areaB - areaT));
 		threadScroll = Math.max(0, Math.min(threadScroll, max));
 		g.enableScissor(sx, areaT, sx + sw, areaB);
 		clipT = areaT;
 		clipB = areaB;
 		int yb = areaB - 2 + threadScroll;
+		if (typing) {
+			int bx = sx + 6;
+			Ui.rr(g, bx, yb - 18, 34, 18, 9, light ? 0xFFE9E9EB : BUBBLE_IN);
+			for (int i = 0; i < 3; i++) {
+				int dy = (int) (Math.sin(System.currentTimeMillis() / 180.0 + i) * 1.5);
+				Ui.rr(g, bx + 7 + i * 8, yb - 11 + dy, 5, 5, 2, 0xFF8E8E93);
+			}
+			yb -= 22;
+		}
 		for (int i = c.msgs.size() - 1; i >= 0; i--) {
 			PhoneData.Msg m = c.msgs.get(i);
+			boolean photo = m.img != null && !m.img.isEmpty();
 			List<String> w = wrapped.get(i);
-			int h = w.size() * 10 + 8;
-			int bwid = 0;
+			int h = photo ? ph : w.size() * 10 + 8;
+			int bwid = photo ? pw : 10;
 			for (String l : w) {
 				bwid = Math.max(bwid, font.width(l));
 			}
-			bwid += 10;
-			int yt = yb - h - (m.ok ? 0 : 10);
-			if (yt + h > areaT && yt < areaB) {
-				int bx = m.mine ? sx + sw - 6 - bwid : sx + 6;
-				Ui.rr(g, bx, yt, bwid, h, 6, m.mine ? (m.ok ? BLUE : 0xFF8A2F2A) : BUBBLE_IN);
-				for (int j = 0; j < w.size(); j++) {
-					txt(g, w.get(j), bx + 5, yt + 4 + j * 10, WHITE);
+			if (!photo) {
+				bwid += 0;
+			}
+			int extra = (m.ok ? 0 : 10) + (i == lastMine ? 10 : 0);
+			int yt = yb - h - extra;
+			int bx = m.mine ? sx + sw - 6 - bwid : sx + 6;
+			if (yt + h + extra > areaT && yt < areaB + 12) {
+				if (grp && !m.mine && !m.from.isEmpty()) {
+					txt(g, m.from, bx + 4, yt - 9, GRAY);
+				}
+				if (m.reply != null && !m.reply.isEmpty()) {
+					String q = fit(m.reply, maxW);
+					int qx = m.mine ? sx + sw - 8 - font.width(q) : bx + 2;
+					txt(g, q, qx, yt - 10, GRAY);
+					yt += 0;
+				}
+				if (photo) {
+					Path p = PhotoShare.fileOf(m, peer);
+					Ui.rr(g, bx, yt, bwid, h, 8, light ? 0xFFE9E9EB : BUBBLE_IN);
+					if (p != null) {
+						Ver.Img t = chatImg(p);
+						if (t != null && t.id() != null) {
+							// cover-fit inside rounded bubble
+							float k = Math.max(bwid / (float) t.w(), h / (float) t.h());
+							int dw = Math.round(t.w() * k), dh = Math.round(t.h() * k);
+							g.enableScissor(bx, yt, bx + bwid, yt + h);
+							Ver.draw(g, t, bx + (bwid - dw) / 2, yt + (h - dh) / 2, dw, dh);
+							// pop the photo scissor again (enableScissor pushes onto a stack, it does not replace)
+							g.disableScissor();
+						}
+					} else {
+						ctxt(g, "Photo unavailable", bx + bwid / 2, yt + h / 2 - 4, GRAY);
+					}
+					PhoneData.Msg mm = m;
+					hit(bx, yt, bwid, h, () -> openChatPhoto(mm));
+				} else {
+					Ui.rr(g, bx, yt, bwid, h, 9, m.mine ? (m.ok ? 0xFF0A84FF : 0xFF8A2F2A) : light ? 0xFFE9E9EB : BUBBLE_IN);
+					for (int j = 0; j < w.size(); j++) {
+						txt(g, w.get(j), bx + 5, yt + 4 + j * 10, m.mine || !light ? WHITE : 0xFF000000);
+					}
+				}
+				if (selectedMsg == m) {
+					Ui.rrb(g, bx - 1, yt - 1, bwid + 2, h + 2, 9, 0, 0xFF0A84FF);
+				}
+				// inline reply / actions marker: the small "+" beside the bubble
+				int px = m.mine ? bx - 11 : bx + bwid + 3;
+				boolean hov = over(px - 2, yt + h / 2 - 6, 12, 12);
+				if (hov || selectedMsg == m) {
+					ctxt(g, "+", px + 4, yt + h / 2 - 4, GRAY);
+				} else {
+					ctxt(g, "+", px + 4, yt + h / 2 - 4, light ? 0xFFC7C7CC : 0xFF48484A);
+				}
+				PhoneData.Msg mm = m;
+				hit(px - 2, yt + h / 2 - 6, 12, 12, () -> selectedMsg = selectedMsg == mm ? null : mm);
+				if (!photo && !m.mine) {
+					hit(bx, yt, bwid, h, () -> selectedMsg = selectedMsg == mm ? null : mm);
+				}
+				if (m.react != null && !m.react.isEmpty()) {
+					int rxp = m.mine ? bx - 4 : bx + bwid - 8;
+					Ui.rrb(g, rxp - 2, yt - 6, 16, 11, 5, light ? 0xFFFFFFFF : CARD, 0xFFD1D1D6);
+					ctxt(g, reactGlyph(m.react), rxp + 6, yt - 4, m.react.equals("heart") ? RED : light ? 0xFF000000 : WHITE);
 				}
 				if (!m.ok) {
 					rtxt(g, "Not delivered", sx + sw - 6, yt + h + 1, RED);
+				} else if (i == lastMine) {
+							String rc = m.state >= 2 ? "Read " + receiptTime(m.stateTs > 0 ? m.stateTs : m.ts) : m.state == 1 ? "Delivered" : "Sent";
+					if (photo && PhotoShare.busy() && i == c.msgs.size() - 1 && !PhotoShare.status.isEmpty()) {
+						rc = PhotoShare.status;
+					}
+					rtxt(g, rc, sx + sw - 8, yt + h + 1, GRAY);
 				}
 			}
-			yb = yt - 4;
+			int above = (m.reply != null && !m.reply.isEmpty() ? 11 : 0) + (grp && !m.mine ? 9 : 0);
+			yb = yt - 4 - above;
 		}
 		g.disableScissor();
 		clipT = 0;
 		clipB = height;
-		if (c.msgs.isEmpty()) {
+		if (c.msgs.isEmpty() && !typing) {
 			ctxt(g, "No messages yet", sx + sw / 2, (areaT + areaB) / 2 - 4, GRAY);
 		}
-		// input bar
-		Ui.rr(g, sx + 4, inTop + 1, sw - 34, 18, 9, 0xFF1C1C1E);
+		// "Photo sent" toast
+		long sinceSent = System.currentTimeMillis() - PhotoShare.sentToastAt;
+		if (PhotoShare.sentToastAt > 0 && sinceSent < 2200) {
+			int tw = font.width("Photo sent") + 14;
+			Ui.rr(g, sx + (sw - tw) / 2, areaB - 22, tw, 15, 7, 0xCC636366);
+			ctxt(g, "Photo sent", sx + sw / 2, areaB - 18, WHITE);
+		}
+		// action bar for the selected message: reactions + reply
+		int ay = inTop;
+		if (selectedMsg != null) {
+			if (!c.msgs.contains(selectedMsg)) {
+				selectedMsg = null;
+			} else {
+				int bw2 = (sw - 12) / (REACTS.length + 1);
+				for (int i = 0; i < REACTS.length; i++) {
+					String r = REACTS[i];
+					int bxx = sx + 6 + i * bw2;
+					Ui.rr(g, bxx, ay, bw2 - 2, 16, 8, selectedMsg.react.equals(r) ? 0xFF0A84FF : light ? 0xFFE9E9EB : CARD);
+					ctxt(g, reactGlyph(r), bxx + (bw2 - 2) / 2, ay + 4, r.equals("heart") ? RED : light ? 0xFF000000 : WHITE);
+					PhoneData.Msg sm = selectedMsg;
+					hit(bxx, ay, bw2 - 2, 16, () -> {
+						Social.react(peer, sm, r);
+						selectedMsg = null;
+					});
+				}
+				int bxx = sx + 6 + REACTS.length * bw2;
+				Ui.rr(g, bxx, ay, bw2 - 2, 16, 8, light ? 0xFFE9E9EB : CARD);
+				ctxt(g, "Reply", bxx + (bw2 - 2) / 2, ay + 4, BLUE);
+				PhoneData.Msg sm = selectedMsg;
+				hit(bxx, ay, bw2 - 2, 16, () -> {
+					replyToId = sm.id;
+					replyToText = sm.img != null && !sm.img.isEmpty() ? "Photo" : sm.t;
+					selectedMsg = null;
+				});
+				ay += 18;
+			}
+		}
+		if (!replyToId.isEmpty()) {
+			txt(g, fit("Replying to: " + replyToText, sw - 30), sx + 8, ay + 3, GRAY);
+			rtxt(g, "x", sx + sw - 10, ay + 3, BLUE);
+			hit(sx + sw - 20, ay, 18, 12, () -> {
+				replyToId = "";
+				replyToText = "";
+			});
+			ay += 14;
+		}
+		if (emojiOpen) {
+			String[] em = {":)", ":D", "<3", ":P", ":("};
+			int ew = (sw - 12) / em.length;
+			for (int i = 0; i < em.length; i++) {
+				String e = em[i];
+				Ui.rr(g, sx + 6 + i * ew, ay, ew - 2, 16, 6, light ? 0xFFE9E9EB : CARD);
+				ctxt(g, e, sx + 6 + i * ew + (ew - 2) / 2, ay + 4, light ? 0xFF000000 : WHITE);
+				hit(sx + 6 + i * ew, ay, ew - 2, 16, () -> input.setValue(input.getValue() + e));
+			}
+			ay += 18;
+		}
+		// input bar: smiley, rounded "Text Message" field, image icon, mic / blue send arrow
+		int iy = inTop + (ay - inTop) + 1;
+		boolean canSend = !input.getValue().isBlank();
+		Ui.rrb(g, sx + 17, iy, sw - 40, 18, 9, 0, light ? 0xFFC7C7CC : 0xFF3A3A3C);
+		// smiley
+		Ui.rrb(g, sx + 3, iy + 3, 12, 12, 6, 0, light ? 0xFF8E8E93 : GRAY);
+		g.fill(sx + 6, iy + 7, sx + 7, iy + 9, light ? 0xFF8E8E93 : GRAY);
+		g.fill(sx + 11, iy + 7, sx + 12, iy + 9, light ? 0xFF8E8E93 : GRAY);
+		hit(sx + 1, iy, 15, 18, () -> emojiOpen = !emojiOpen);
+		reg("emoji", sx + 1, iy, 15, 18);
 		input.setVisible(true);
-		input.setX(sx + 12);
-		input.setY(inTop + 6);
-		input.setWidth(sw - 50);
+		input.setTextColor(light ? 0xFF000000 : WHITE);
+		try {
+			input.setTextColorUneditable(light ? 0xFF000000 : WHITE);
+		} catch (RuntimeException ignored) {
+		}
+		input.setX(sx + 22);
+		input.setY(iy + 5);
+		input.setWidth(sw - 66);
 		if (input.getValue().isEmpty() && !input.isFocused()) {
-			txt(g, on ? "iMessage" : "Friend is offline", sx + 12, inTop + 6, 0xFF636366);
+			txt(g, on ? "Text Message" : "Friend is offline", sx + 22, iy + 5, 0xFF8E8E93);
+		}
+		if (!canSend) {
+			// image icon
+			int imx = sx + sw - 38;
+			Ui.rrb(g, imx, iy + 5, 10, 8, 1, 0, GRAY);
+			g.fill(imx + 2, iy + 9, imx + 5, iy + 12, GRAY);
+			hit(imx - 2, iy, 13, 18, this::openPicker);
+			reg("photo", imx - 2, iy, 13, 18);
+			// mic
+			int micx = sx + sw - 20;
+			Ui.rr(g, micx + 2, iy + 4, 4, 7, 2, GRAY);
+			g.fill(micx + 3, iy + 12, micx + 5, iy + 15, GRAY);
+			hit(micx, iy, 14, 18, () -> say("Voice messages are not supported"));
+		} else {
+			Ui.rr(g, sx + sw - 21, iy + 1, 16, 16, 8, 0xFF0A84FF);
+			ctxt(g, "\u2191", sx + sw - 13, iy + 5, WHITE);
 		}
 		int typed = input.getValue().length();
 		if (typed > PhoneNet.MAX_TEXT / 2) {
-			rtxt(g, typed + "/" + PhoneNet.MAX_TEXT, sx + sw - 30, inTop - 9, typed > PhoneNet.MAX_TEXT ? RED : GRAY);
+			rtxt(g, typed + "/" + PhoneNet.MAX_TEXT, sx + sw - 24, iy - 9, typed > PhoneNet.MAX_TEXT ? RED : GRAY);
 		}
-		boolean canSend = !input.getValue().isBlank();
-		Ui.rr(g, sx + sw - 26, inTop + 1, 20, 18, 9, canSend ? BLUE : 0xFF2C2C2E);
-		ctxt(g, "^", sx + sw - 16, inTop + 6, WHITE);
-		reg("send", sx + sw - 26, inTop + 1, 20, 18);
-		hit(sx + sw - 26, inTop + 1, 20, 18, this::sendMessage);
-		hit(sx + 4, inTop + 1, sw - 34, 18, () -> {
+		reg("send", sx + sw - 21, iy + 1, 16, 16);
+		if (canSend) {
+			hit(sx + sw - 21, iy + 1, 16, 16, this::sendMessage);
+		}
+		hit(sx + 17, iy, sw - 40, 18, () -> {
 			setFocused(input);
 			input.setFocused(true);
 		});
+		// typing signal (throttled)
+		String v = input.getValue();
+		long now = System.currentTimeMillis();
+		if (!grp && !v.equals(lastTypingText)) {
+			lastTypingText = v;
+			if (!v.isBlank() && now - lastTypingSent > 3000) {
+				lastTypingSent = now;
+				PhoneNet.sendSignal(peer, "ty", "1");
+			} else if (v.isBlank() && lastTypingSent > 0) {
+				lastTypingSent = 0;
+				PhoneNet.sendSignal(peer, "ty", "0");
+			}
+		}
+	}
+
+	private void openPicker() {
+		photoSrc = false;
+		go(Page.PICK);
+	}
+
+	private void openChatPhoto(PhoneData.Msg m) {
+		Path p = PhotoShare.fileOf(m, peer);
+		if (p == null) {
+			say("That photo is no longer on this phone");
+			return;
+		}
+		viewChatMsg = m;
+		viewChatPath = p;
+		if (viewChatImg != null) {
+			Ver.release(viewChatImg);
+		}
+		viewChatImg = Photos.load(p, 480);
+		confirmReport = false;
+		go(Page.CHATPHOTO);
+	}
+
+	/** Full-screen viewer for a photo in a chat: name on top, Close / Save / Report at the bottom. */
+	private void drawChatPhoto(GuiGraphicsExtractor g) {
+		g.fill(sx, sy, sx + sw, sy + sh, 0xFF000000);
+		PhoneData.Msg m = viewChatMsg;
+		String who = m == null ? peer : m.mine ? "You" : isGroup() && !m.from.isEmpty() ? m.from : peerTitle();
+		ctxt(g, who, sx + sw / 2, sy + 18, WHITE);
+		int top0 = sy + 36, bot0 = sy + sh - 44;
+		if (viewChatImg != null && viewChatImg.id() != null) {
+			Ver.Img t = viewChatImg;
+			float k = Math.min(sw / (float) t.w(), (bot0 - top0) / (float) t.h());
+			int dw = Math.round(t.w() * k), dh = Math.round(t.h() * k);
+			Ver.draw(g, t, sx + (sw - dw) / 2, top0 + (bot0 - top0 - dh) / 2, dw, dh);
+		}
+		int by = sy + sh - 36, bwid = (sw - 24) / 3;
+		Ui.rr(g, sx + 6, by, bwid - 4, 18, 9, 0xFF3A3A3C);
+		ctxt(g, "Close", sx + 6 + (bwid - 4) / 2, by + 5, WHITE);
+		hit(sx + 6, by, bwid - 4, 18, () -> go(Page.THREAD));
+		reg("cpclose", sx + 6, by, bwid - 4, 18);
+		Ui.rr(g, sx + 6 + bwid, by, bwid - 4, 18, 9, BLUE);
+		ctxt(g, "Save", sx + 6 + bwid + (bwid - 4) / 2, by + 5, WHITE);
+		hit(sx + 6 + bwid, by, bwid - 4, 18, () -> {
+			try {
+				if (viewChatPath != null) {
+					java.nio.file.Files.createDirectories(Photos.dir());
+					String n = "saved_" + viewChatPath.getFileName();
+					java.nio.file.Files.copy(viewChatPath, Photos.dir().resolve(n), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+					Photos.dirty = true;
+					say("Saved to Photos");
+				}
+			} catch (Exception e) {
+				say("Could not save");
+			}
+		});
+		reg("cpsave", sx + 6 + bwid, by, bwid - 4, 18);
+		Ui.rr(g, sx + 6 + 2 * bwid, by, bwid - 4, 18, 9, 0xFF5A1A1A);
+		ctxt(g, confirmReport ? "Sure?" : "Report", sx + 6 + 2 * bwid + (bwid - 4) / 2, by + 5, 0xFFFF6961);
+		hit(sx + 6 + 2 * bwid, by, bwid - 4, 18, () -> {
+			if (confirmReport) {
+				say("Reported on this phone only");
+				confirmReport = false;
+				go(Page.THREAD);
+			} else {
+				confirmReport = true;
+			}
+		});
+		reg("cpreport", sx + 6 + 2 * bwid, by, bwid - 4, 18);
+	}
+
+	/** Pick a photo from the phone's Photos to send in the thread. */
+	private void drawPicker(GuiGraphicsExtractor g) {
+		boolean light = lightMsg();
+		if (light) {
+			Ui.rr(g, sx, sy, sw, sh, 13, 0xFFFFFFFF);
+		}
+		ctxt(g, "Send a photo", sx + sw / 2, sy + 15, light ? 0xFF000000 : WHITE);
+		txt(g, "< Back", sx + 7, sy + 15, BLUE);
+		hit(sx + 4, sy + 12, 46, 14, () -> go(Page.THREAD));
+		if (Photos.dirty) {
+			loadPhotoList();
+		}
+		int gt = top + 2;
+		if (photos.isEmpty()) {
+			ctxt(g, "No photos yet", sx + sw / 2, gt + 30, GRAY);
+			ctxt(g, "Take one with Camera", sx + sw / 2, gt + 42, GRAY);
+			return;
+		}
+		int cols = 3, gap = 2;
+		int cw = (sw - 8 - gap * (cols - 1)) / cols;
+		int rowsN = (photos.size() + cols - 1) / cols;
+		int max = Math.max(0, rowsN * (cw + gap) - (bot - gt));
+		scroll = Math.max(0, Math.min(scroll, max));
+		g.enableScissor(sx, gt, sx + sw, bot);
+		clipT = gt;
+		clipB = bot;
+		boolean loaded = false;
+		for (int i = 0; i < photos.size(); i++) {
+			int ix = sx + 4 + (i % cols) * (cw + gap);
+			int iy = gt + (i / cols) * (cw + gap) - scroll;
+			if (iy + cw < gt || iy > bot) {
+				continue;
+			}
+			Path p = photos.get(i);
+			Ver.Img t = thumb(p, !loaded && !thumbs.containsKey(p));
+			Ui.rr(g, ix, iy, cw, cw, 2, 0xFF111114);
+			if (t != null) {
+				drawFit(g, t, p, ix, iy, cw, cw);
+			} else {
+				loaded = true;
+			}
+			reg("pick:" + i, ix, iy, cw, cw);
+			hit(ix, iy, cw, cw, () -> {
+				String err = isGroup() ? PhotoShare.sendGroup(peer.substring(1), p) : PhotoShare.send(peer, p);
+				go(Page.THREAD);
+				if (err != null) {
+					say(err);
+				}
+			});
+		}
+		g.disableScissor();
+		clipT = 0;
+		clipB = height;
+	}
+
+	private void drawGroupNew(GuiGraphicsExtractor g) {
+		header(g, "New Group", Page.MESSAGES, "Back");
+		PhoneData pd = PhoneData.get();
+		List<Row> rows = new ArrayList<>();
+		rows.add(note("Pick friends for the group, then tap Create. Groups are named after their members."));
+		for (String name : pd.friends.values()) {
+			boolean sel = groupPick.contains(name);
+			rows.add(new Row(22, (gg, rx, ry, rw) -> {
+				Ui.rr(gg, rx, ry + 1, rw, 20, 5, CARD);
+				face(gg, name, rx + 4, ry + 3, 16);
+				txt(gg, fit(name, rw - 44), rx + 26, ry + 7, WHITE);
+				Ui.rrb(gg, rx + rw - 16, ry + 6, 10, 10, 5, sel ? BLUE : 0, sel ? BLUE : GRAY);
+				hit(rx, ry + 1, rw, 20, () -> {
+					if (!groupPick.remove(name)) {
+						groupPick.add(name);
+					}
+				});
+			}));
+		}
+		rows.add(new Row(24, (gg, rx, ry, rw) -> {
+			boolean ok = groupPick.size() >= 1;
+			Ui.rr(gg, rx, ry + 2, rw, 20, 6, ok ? BLUE : 0xFF2C2C2E);
+			ctxt(gg, "Create group (" + groupPick.size() + ")", rx + rw / 2, ry + 8, WHITE);
+			reg("creategroup", rx, ry + 2, rw, 20);
+			hit(rx, ry + 2, rw, 20, () -> {
+				if (groupPick.isEmpty()) {
+					return;
+				}
+				String nm = String.join(", ", groupPick);
+				if (nm.length() > 24) {
+					nm = nm.substring(0, 24);
+				}
+				String gid = Social.create(nm, new ArrayList<>(groupPick));
+				openThread(Social.convKey(gid), Page.MESSAGES);
+			});
+		}));
+		list(g, top, bot, rows);
 	}
 
 	private void sendMessage() {
 		PhoneData pd = PhoneData.get();
-		String text = PhoneNet.clean(input.getValue());
+		String text = PhoneNet.clean(input.getValue()).replace("|", "/");
 		if (text.isEmpty() || peer.isEmpty()) {
 			return;
 		}
-		if (text.length() > PhoneNet.MAX_TEXT * 3) {
-			text = text.substring(0, PhoneNet.MAX_TEXT * 3);
+		if (text.length() > PhoneNet.MAX_TEXT) {
+			text = text.substring(0, PhoneNet.MAX_TEXT);
 		}
-		boolean on = PhoneNet.online(peer);
-		for (int i = 0; i < text.length(); i += PhoneNet.MAX_TEXT) {
-			String part = text.substring(i, Math.min(text.length(), i + PhoneNet.MAX_TEXT));
-			boolean ok = on && PhoneNet.send(peer, "m", part);
-			pd.addMessage(peer, part, true, ok);
+		String reply = replyToId;
+		if (isGroup()) {
+			Social.sendGroup(peer.substring(1), text, reply);
+		} else {
+			boolean on = PhoneNet.online(peer);
+			String id = PhoneData.newId();
+			String wire = "#" + id + "|" + reply + "|" + text;
+			// plain text for older phones; the id and reply target go in a separate "mi" packet sent just before it
+			if (on) {
+				PhoneNet.send(peer, "mi", id + "|" + reply);
+			}
+			boolean ok = on && PhoneNet.send(peer, "m", text);
+			pd.addMessage(peer, text, true, ok);
+			PhoneData.Conv c = pd.conv(peer);
+			PhoneData.Msg m = c.msgs.get(c.msgs.size() - 1);
+			m.id = id;
+			PhoneData.Msg rp = pd.byId(peer, reply);
+			if (rp != null) {
+				m.reply = rp.img != null && !rp.img.isEmpty() ? "Photo" : rp.t;
+			}
 			if (!ok) {
 				say(on ? "Too fast, slow down" : peer + " is not online here");
 			}
+			if (lastTypingSent > 0) {
+				lastTypingSent = 0;
+				PhoneNet.sendSignal(peer, "ty", "0");
+			}
 		}
+		replyToId = "";
+		replyToText = "";
 		input.setValue("");
+		lastTypingText = "";
 		threadScroll = 0;
 	}
 
@@ -1261,48 +1853,59 @@ public class PhoneScreen extends Screen {
 		return FabricLoader.getInstance().isModLoaded("voicechat");
 	}
 
+	private boolean callMuted, callSpeaker = true, callCam = true;
+
 	private void drawCall(GuiGraphicsExtractor g) {
 		Minecraft mc = Minecraft.getInstance();
 		PhoneData.Cam cam = PhoneData.get().cam;
 		Call.State st = Call.state;
 		String who = Call.peer;
 		if (st == Call.State.IDLE || who == null) {
+			g.fill(sx, sy, sx + sw, sy + sh, 0xFF000000);
 			ctxt(g, "Call ended", sx + sw / 2, sy + sh / 2 - 10, WHITE);
 			button(g, sx + sw / 2 - 30, sy + sh / 2 + 4, 60, 18, "Done", BLUE, () -> go(Page.FACETIME));
 			return;
 		}
-		g.fillGradient(sx + 1, sy + 8, sx + sw - 1, sy + sh - 8, 0xFF2B2B33, 0xFF0B0B0F);
-		int by = sy + sh - 62;
-		int tx0 = sx + 6, tx1 = sx + sw - 6, ty0 = sy + 24, ty1 = by - 48;
-		Ui.rr(g, tx0 - 1, ty0 - 1, tx1 - tx0 + 2, ty1 - ty0 + 2, 6, 0xFF3A3A44);
+		// FaceTime look: full-screen live view, name + duration top centre, time top left, self PiP top right
+		g.fill(sx, sy, sx + sw, sy + sh, 0xFF101014);
+		int tx0 = sx, tx1 = sx + sw, ty0 = sy, ty1 = sy + sh;
 		int fps = PhoneData.FPS[Math.floorMod(cam.fps, PhoneData.FPS.length)];
-		var live = Selfie.find(who, cam.liveDist);
+		var live = testLive >= 0 && mc.level != null && mc.level.getEntity(testLive) instanceof net.minecraft.world.entity.LivingEntity tl ? tl : Selfie.find(who, cam.liveDist);
 		boolean ring = st == Call.State.RINGING;
-		if (live != null && !ring) {
-			g.fillGradient(tx0, ty0, tx1, ty1, 0xFF30343C, 0xFF14151A);
+		boolean active = st == Call.State.ACTIVE;
+		if (live != null && active) {
 			int th = new int[]{360, 540, 810}[Math.max(0, Math.min(2, cam.quality))];
-			SelfieCam.want(SelfieCam.MAIN, live.getId(), Math.round(th * (tx1 - tx0) / (float) (ty1 - ty0)), th, cam.dist, 0f, cam.fov, fps);
+			SelfieCam.want(SelfieCam.MAIN, live.getId(), Math.round(th * (tx1 - tx0) / (float) (ty1 - ty0)), th, cam.dist, 0f, 70f, fps);
 			if (SelfieCam.ready(SelfieCam.MAIN)) {
 				SelfieCam.draw(g, SelfieCam.MAIN, tx0, ty0, tx1, ty1, false);
 			} else {
+				Backdrop.draw(g, mc, tx0, ty0, tx1, ty1);
 				Selfie.draw(g, live, tx0, ty0, tx1, ty1, false, cam.dist, 0f, cam.fov, fps);
 			}
-			Ui.rr(g, tx0 + 4, ty0 + 4, 26, 11, 5, RED);
-			txt(g, "LIVE", tx0 + 8, ty0 + 6, WHITE);
 		} else {
 			g.fillGradient(tx0, ty0, tx1, ty1, 0xFF30343C, 0xFF14151A);
 			int fs = 56;
 			face(g, who, (tx0 + tx1) / 2 - fs / 2, (ty0 + ty1) / 2 - fs / 2 - 6, fs);
-			if (live == null && !ring) {
-				ctxt(g, "Not within " + cam.liveDist + " chunks", (tx0 + tx1) / 2, ty1 - 14, 0xFF777788);
+			if (live == null && active) {
+				ctxt(g, "Not within " + cam.liveDist + " chunks", (tx0 + tx1) / 2, ty1 / 2 + sy / 2 + 40, 0xFFBBBBBB);
 			}
 		}
-		// own selfie picture-in-picture
-		if (!ring && mc.player != null) {
-			int pw2 = 40, ph2 = 60;
-			int px2 = tx1 - pw2 - 4, py2 = ty0 + 4;
-			Ui.rr(g, px2 - 1, py2 - 1, pw2 + 2, ph2 + 2, 4, WHITE);
-			SelfieCam.want(SelfieCam.PIP, -1, 240, 360, cam.dist, cam.height, cam.fov, Math.min(fps, 15));
+		// top shading for readability
+		g.fillGradient(sx, sy, sx + sw, sy + 44, 0x99000000, 0x00000000);
+		g.fillGradient(sx, sy + sh - 110, sx + sw, sy + sh, 0x00000000, 0xAA000000);
+		ctxt(g, who, sx + sw / 2, sy + 18, WHITE);
+		String status = switch (st) {
+			case CALLING -> "Calling...";
+			case RINGING -> "FaceTime video";
+			case ACTIVE -> Call.timer();
+			default -> "";
+		};
+		ctxt(g, status, sx + sw / 2, sy + 29, 0xFFDDDDDD);
+		if (!ring && callCam && mc.player != null) {
+			int pw2 = 36, ph2 = 54;
+			int px2 = sx + sw - pw2 - 6, py2 = sy + 18;
+			Ui.rr(g, px2 - 1, py2 - 1, pw2 + 2, ph2 + 2, 5, 0x66FFFFFF);
+			SelfieCam.want(SelfieCam.PIP, -1, 240, 360, cam.dist, cam.height, 70f, Math.min(fps, 15));
 			if (SelfieCam.ready(SelfieCam.PIP)) {
 				SelfieCam.draw(g, SelfieCam.PIP, px2, py2, px2 + pw2, py2 + ph2, cam.mirror);
 			} else {
@@ -1310,32 +1913,137 @@ public class PhoneScreen extends Screen {
 				Selfie.draw(g, mc.player, px2, py2, px2 + pw2, py2 + ph2, cam.mirror, cam.dist, cam.height, cam.fov, fps);
 			}
 		}
-		ctxt(g, who, sx + sw / 2, ty1 + 5, WHITE);
-		String status = switch (st) {
-			case CALLING -> "Calling...";
-			case RINGING -> "FaceTime video";
-			case ACTIVE -> Call.timer();
-			default -> "";
-		};
-		ctxt(g, status, sx + sw / 2, ty1 + 16, 0xFFBBBBBB);
+		int by = sy + sh - 62;
 		if (st == Call.State.RINGING) {
-			button(g, sx + 12, by, (sw - 30) / 2, 22, "Decline", RED, () -> {
+			button(g, sx + 12, by + 14, (sw - 30) / 2, 22, "Decline", RED, () -> {
 				Call.end(true);
 				go(Page.FACETIME);
 			});
-			button(g, sx + sw / 2 + 3, by, (sw - 30) / 2, 22, "Accept", GREEN, Call::accept);
-		} else {
-			button(g, sx + 20, by, sw - 40, 22, st == Call.State.CALLING ? "Cancel" : "End", RED, () -> {
-				Call.end(true);
-				go(Page.FACETIME);
-			});
+			button(g, sx + sw / 2 + 3, by + 14, (sw - 30) / 2, 22, "Accept", GREEN, Call::accept);
+			return;
 		}
-		if (st == Call.State.ACTIVE && svc()) {
-			button(g, sx + 20, by - 20, sw - 40, 16, "Voice: invite to SVC group", 0xFF3A3A44, () -> {
+		if (active && svc()) {
+			button(g, sx + sw - 62, sy + sh - 112, 56, 14, "message", 0xCC3A3A44, () -> {
 				if (mc.getConnection() != null) {
 					mc.getConnection().sendCommand("voicechat invite " + who);
 					say("Sent a Simple Voice Chat invite");
 				}
+			});
+		}
+		// bottom controls: mute, camera, speaker, end
+		int cy = sy + sh - 44;
+		String[] labels = {callMuted ? "unmute" : "mute", callCam ? "camera" : "cam off", callSpeaker ? "speaker" : "earpiece"};
+		int step = sw / 4;
+		for (int i = 0; i < 3; i++) {
+			int ccx = sx + step / 2 + i * step;
+			boolean off = i == 0 ? callMuted : i == 1 ? !callCam : !callSpeaker;
+			Ui.rr(g, ccx - 12, cy - 12, 24, 24, 12, off ? 0xEEFFFFFF : 0x993A3A44);
+			int ic = off ? 0xFF000000 : WHITE;
+			if (i == 0) {
+				Ui.rr(g, ccx - 2, cy - 7, 4, 8, 2, ic);
+				if (callMuted) {
+					g.fill(ccx - 7, cy - 8, ccx + 7, cy - 7, RED);
+				}
+			} else if (i == 1) {
+				Ui.rr(g, ccx - 6, cy - 4, 9, 7, 1, ic);
+				g.fill(ccx + 3, cy - 2, ccx + 7, cy + 2, ic);
+			} else {
+				g.fill(ccx - 6, cy - 2, ccx - 3, cy + 2, ic);
+				g.fill(ccx - 3, cy - 5, ccx, cy + 5, ic);
+				g.fill(ccx + 2, cy - 3, ccx + 3, cy + 3, ic);
+				g.fill(ccx + 5, cy - 5, ccx + 6, cy + 5, ic);
+			}
+			ctxt(g, labels[i], ccx, cy + 15, WHITE);
+			int idx = i;
+			hit(ccx - 14, cy - 14, 28, 38, () -> {
+				if (idx == 0) {
+					callMuted = !callMuted;
+				} else if (idx == 1) {
+					callCam = !callCam;
+				} else {
+					callSpeaker = !callSpeaker;
+				}
+			});
+		}
+		int ecx = sx + step / 2 + 3 * step;
+		Ui.rr(g, ecx - 12, cy - 12, 24, 24, 12, RED);
+		g.fill(ecx - 7, cy - 1, ecx + 7, cy + 1, WHITE);
+		ctxt(g, st == Call.State.CALLING ? "cancel" : "end", ecx, cy + 15, WHITE);
+		reg("endcall", ecx - 12, cy - 12, 24, 24);
+		hit(ecx - 14, cy - 14, 28, 38, () -> {
+			Call.end(true);
+			go(Page.FACETIME);
+		});
+	}
+
+	// ============================================================================================ Games (Connect Four)
+	private String gamePeer = "";
+
+	private void drawGames(GuiGraphicsExtractor g) {
+		header(g, "Games", Page.HOME, "Home");
+		PhoneData pd = PhoneData.get();
+		List<Row> rows = new ArrayList<>();
+		rows.add(note("Connect Four against a friend who has Phone and is on the same server."));
+		if (!Games.invite.isEmpty()) {
+			rows.add(note(Games.invite + " challenged you to Connect Four."));
+		}
+		for (String name : pd.friends.values()) {
+			boolean on = PhoneNet.online(name);
+			rows.add(person(name, on ? "online" : "not on this server", on ? GREEN : GRAY, () -> {
+			}, on ? "Play" : null, BLUE, () -> {
+				gamePeer = name;
+				Games.start(name);
+				go(Page.C4);
+			}, null, 0, null));
+		}
+		list(g, top, bot, rows);
+	}
+
+	private void drawC4(GuiGraphicsExtractor g) {
+		header(g, "Connect Four", Page.GAMES, "Games");
+		String who = gamePeer.isEmpty() ? peer : gamePeer;
+		Games.C4 gm = Games.get(who);
+		if (gm == null) {
+			if (who.isEmpty()) {
+				ctxt(g, "Pick a friend in Games", sx + sw / 2, top + 30, GRAY);
+				return;
+			}
+			gm = Games.get(who);
+			if (gm == null) {
+				ctxt(g, "No game running", sx + sw / 2, top + 30, GRAY);
+				button(g, sx + 20, top + 46, sw - 40, 18, "New game with " + fit(who, 50), BLUE, () -> Games.start(who));
+				return;
+			}
+		}
+		Games.C4 gg = gm;
+		String st = !gg.note.isEmpty() ? gg.note : gg.over ? (gg.winner == 1 ? "You win!" : gg.winner == 2 ? who + " wins" : "Draw")
+			: gg.myTurn ? "Your turn" : who + "'s turn";
+		ctxt(g, fit(st, sw - 8), sx + sw / 2, top + 2, gg.over ? ORANGE : WHITE);
+		int cell = (sw - 12) / 7;
+		int bx = sx + (sw - cell * 7) / 2, by = top + 16;
+		Ui.rr(g, bx - 2, by - 2, cell * 7 + 4, cell * 6 + 4, 4, 0xFF1C4FD8);
+		int meCol = gg.meRed ? 0xFFFF3B30 : 0xFFFFD60A, themCol = gg.meRed ? 0xFFFFD60A : 0xFFFF3B30;
+		for (int c = 0; c < 7; c++) {
+			for (int r = 0; r < 6; r++) {
+				int v = gg.board[c][5 - r];
+				int px = bx + c * cell, py = by + r * cell;
+				Ui.rr(g, px + 1, py + 1, cell - 2, cell - 2, (cell - 2) / 2, v == 0 ? 0xFF0B0B0F : v == 1 ? meCol : themCol);
+			}
+			int col = c;
+			hit(bx + c * cell, by - 10, cell, cell * 6 + 10, () -> Games.myMove(gg, col));
+		}
+		reg("c4", bx, by, cell * 7, cell * 6);
+		int qy = by + cell * 6 + 10;
+		if (gg.over) {
+			button(g, sx + 6, qy, (sw - 16) / 2, 18, "Rematch", BLUE, () -> Games.start(who));
+			button(g, sx + 10 + (sw - 16) / 2, qy, (sw - 16) / 2, 18, "Leave", 0xFF3A3A44, () -> {
+				Games.quit(gg);
+				go(Page.GAMES);
+			});
+		} else {
+			button(g, sx + 20, qy, sw - 40, 18, "Leave game", 0xFF3A3A44, () -> {
+				Games.quit(gg);
+				go(Page.GAMES);
 			});
 		}
 	}
@@ -1592,39 +2300,133 @@ public class PhoneScreen extends Screen {
 		if (c.flash && dt >= 0 && dt < 350) {
 			g.fill(vx0, vy0, vx1, vy1, ((int) (0xDD * (1f - dt / 350f)) << 24) | 0xFFFFFF);
 		}
-		// top strip: settings + quick toggles
-		int cy0 = sy + 17;
-		int cx = sx + 5;
-		chip(g, cx, cy0, "Set", false, () -> go(Page.CAMSET));
-		cx += chipW("Set") + 3;
-		String flash = "Flash";
-		String tm = c.timer == 0 ? "Timer" : c.timer == 1 ? "3s" : "10s";
-		String fx = c.filter == 0 ? "Filter" : c.filter == 1 ? "B&W" : c.filter == 2 ? "Warm" : "Cool";
-		int total = chipW(flash) + chipW(tm) + chipW(fx) + 6;
-		cx = sx + sw - 5 - total;
-		chip(g, cx, cy0, flash, c.flash, () -> c.flash = !c.flash);
-		cx += chipW(flash) + 3;
-		chip(g, cx, cy0, tm, c.timer != 0, () -> c.timer = (c.timer + 1) % 3);
-		cx += chipW(tm) + 3;
-		chip(g, cx, cy0, fx, c.filter != 0, () -> c.filter = (c.filter + 1) % 4);
-		// bottom strip
-		ctxt(g, c.front ? "SELFIE" : "PHOTO", sx + sw / 2, vy1 + 4, ORANGE);
+		// iOS Camera look: flash / timer / flip icons on top
+		int cy0 = sy + 19;
+		// flash bolt
+		int fx0 = sx + 10;
+		int fc = c.flash ? 0xFFFFD60A : WHITE;
+		g.fill(fx0 + 2, cy0, fx0 + 5, cy0 + 4, fc);
+		g.fill(fx0, cy0 + 4, fx0 + 4, cy0 + 5, fc);
+		g.fill(fx0 + 1, cy0 + 5, fx0 + 3, cy0 + 9, fc);
+		if (!c.flash) {
+			g.fill(fx0 - 1, cy0 + 8, fx0 + 7, cy0 + 9, RED);
+		}
+		hit(fx0 - 4, cy0 - 3, 14, 15, () -> c.flash = !c.flash);
+		reg("flash", fx0 - 4, cy0 - 3, 14, 15);
+		// timer
+		int tx0 = sx + sw / 2 - 4;
+		Ui.rrb(g, tx0, cy0, 9, 9, 4, 0, c.timer != 0 ? 0xFFFFD60A : WHITE);
+		g.fill(tx0 + 4, cy0 + 2, tx0 + 5, cy0 + 5, c.timer != 0 ? 0xFFFFD60A : WHITE);
+		if (c.timer != 0) {
+			txt(g, c.timer == 1 ? "3" : "10", tx0 + 11, cy0 + 1, 0xFFFFD60A);
+		}
+		hit(tx0 - 3, cy0 - 3, 18, 15, () -> {
+			c.timer = (c.timer + 1) % 3;
+			pd.touch();
+		});
+		reg("timer", tx0 - 3, cy0 - 3, 18, 15);
+		// settings
+		chip(g, sx + sw - 26, cy0 - 2, "Set", false, () -> go(Page.CAMSET));
+		// zoom buttons 0.5x / 1x / 2 / 3
+		String[] zl = {"0.5x", "1x", "2", "3"};
+		float[] zf = {35f, 70f, 140f, 210f};
+		int zw = 16, zgap = 4;
+		int zx = sx + sw / 2 - (zw * 4 + zgap * 3) / 2;
+		int zy = vy1 - 20;
+		Ui.rr(g, zx - 3, zy - 3, zw * 4 + zgap * 3 + 6, 18, 9, 0x77000000);
+		for (int i = 0; i < 4; i++) {
+			boolean sel = Math.abs(c.fov - zf[i]) < 1f;
+			int bx = zx + i * (zw + zgap);
+			if (sel) {
+				Ui.rr(g, bx - 1, zy - 1, zw + 2, 14, 7, 0xAA000000);
+			}
+			ctxt(g, zl[i], bx + zw / 2, zy + 2, sel ? 0xFFFFD60A : WHITE);
+			int idx = i;
+			hit(bx - 1, zy - 2, zw + 2, 16, () -> {
+				c.fov = (int) zf[idx];
+				pd.touch();
+			});
+			reg("zoom" + i, bx - 1, zy - 2, zw + 2, 16);
+		}
+		// bottom: mode strip, shutter, last photo thumbnail, flip camera
+		String[] modes = {"MOMENTS", "PHOTO", "SELFIE", "PORTRAIT", "PHOTO STRIP"};
+		int mode = camMode >= 0 ? camMode : c.front ? 2 : 1;
+		int my0 = vy1 + 3;
+		int[] mw = new int[modes.length];
+		int mtot = 0;
+		for (int i = 0; i < modes.length; i++) {
+			mw[i] = (int) Math.ceil(font.width(modes[i]) * 0.5f) + 4;
+			mtot += mw[i];
+		}
+		float mk = Math.min(1f, (sw - 4) / (float) mtot);
+		modeScale = 0.5f * mk;
+		int mx0 = sx + sw / 2 - Math.round(mtot * mk) / 2;
+		for (int i = 0; i < modes.length; i++) {
+			int wpx = Math.round(mw[i] * mk);
+			boolean sel = i == mode;
+			small(g, modes[i], mx0 + wpx / 2, my0 + 1, sel ? 0xFFFFD60A : 0xFFBBBBBB, modeScale);
+			int idx = i;
+			hit(mx0, my0 - 2, wpx, 12, () -> setCamMode(idx));
+			reg("mode" + i, mx0, my0 - 2, wpx, 12);
+			mx0 += wpx;
+		}
 		int sc = sx + sw / 2, sy2 = sy + sh - 28;
-		boolean hov = over(sc - 13, sy2 - 13, 26, 26);
-		Ui.rr(g, sc - 13, sy2 - 13, 26, 26, 13, WHITE);
-		Ui.rr(g, sc - 10, sy2 - 10, 20, 20, 10, 0xFF050507);
-		Ui.rr(g, sc - 9, sy2 - 9, 18, 18, 9, timerEnd > 0 ? RED : hov ? 0xFFDDDDDD : WHITE);
-		reg("shutter", sc - 13, sy2 - 13, 26, 26);
-		hit(sc - 13, sy2 - 13, 26, 26, this::shutter);
-		button(g, sx + 6, sy2 - 8, 34, 16, "Roll", 0xFF2C2C2E, () -> {
+		boolean hov = over(sc - 15, sy2 - 15, 30, 30);
+		Ui.rr(g, sc - 15, sy2 - 15, 30, 30, 15, WHITE);
+		Ui.rr(g, sc - 12, sy2 - 12, 24, 24, 12, 0xFF050507);
+		Ui.rr(g, sc - 11, sy2 - 11, 22, 22, 11, timerEnd > 0 ? RED : hov ? 0xFFDDDDDD : WHITE);
+		reg("shutter", sc - 15, sy2 - 15, 30, 30);
+		hit(sc - 15, sy2 - 15, 30, 30, this::shutter);
+		// last photo thumbnail
+		if (Photos.dirty || camThumbList == null) {
+			camThumbList = Photos.list(false);
+		}
+		int thx = sx + 8, thy = sy2 - 12;
+		Ui.rr(g, thx, thy, 24, 24, 4, 0xFF2C2C2E);
+		if (camThumbList != null && !camThumbList.isEmpty()) {
+			Ver.Img t = thumb(camThumbList.get(0), true);
+			if (t != null) {
+				drawFit(g, t, camThumbList.get(0), thx + 1, thy + 1, 22, 22);
+			}
+		}
+		hit(thx, thy, 24, 24, () -> {
 			photoSrc = false;
 			go(Page.PHOTOS);
 		});
-		button(g, sx + sw - 46, sy2 - 8, 40, 16, c.front ? "Back" : "Selfie", 0xFF2C2C2E, () -> {
-			c.front = !c.front;
-			pd.touch();
-		});
+		reg("camthumb", thx, thy, 24, 24);
+		// flip camera
+		int flx = sx + sw - 32, fly = sy2 - 12;
+		Ui.rr(g, flx, fly, 24, 24, 12, 0xFF2C2C2E);
+		Ui.rrb(g, flx + 6, fly + 7, 12, 10, 5, 0, WHITE);
+		ctxt(g, "\u21bb", flx + 12, fly + 8, WHITE);
+		hit(flx, fly, 24, 24, () -> setCamMode(c.front ? 1 : 2));
+		reg("flip", flx, fly, 24, 24);
 	}
+
+	private int camMode = -1;
+	private @Nullable List<Path> camThumbList;
+	private int stripLeft;
+	private long stripNext;
+
+	private void setCamMode(int m) {
+		PhoneData.Cam c = PhoneData.get().cam;
+		camMode = m;
+		c.front = m == 2 || m == 3;
+		if (m == 3) {
+			c.fov = 140;
+		}
+		PhoneData.get().touch();
+	}
+
+	private float modeScale = 0.5f;
+
+	private void small(GuiGraphicsExtractor g, String s, int cx, int ty, int color, float k) {
+		g.pose().pushMatrix();
+		g.pose().scale(k, k);
+		g.text(font, s, (int) ((cx - font.width(s) * k / 2f) / k), (int) (ty / k), color, false);
+		g.pose().popMatrix();
+	}
+
 
 	private void drawCamSet(GuiGraphicsExtractor g) {
 		header(g, "Camera settings", Page.CAMERA, "Camera");
@@ -1987,6 +2789,329 @@ public class PhoneScreen extends Screen {
 		return s.length() > 12 ? s.substring(0, 12) : s;
 	}
 
+
+	// ============================================================================================ Social (feed)
+	private @Nullable Path feedPhoto;
+	private Feed.Post feedComment;
+	private final Map<Path, Ver.Img> feedImgs = new HashMap<>();
+
+	private Ver.Img feedImg(Path p) {
+		Ver.Img t = feedImgs.get(p);
+		if (t == null) {
+			t = Photos.load(p, 256);
+			feedImgs.put(p, t);
+		}
+		return t;
+	}
+
+	private void drawFeed(GuiGraphicsExtractor g) {
+		header(g, "Social", Page.HOME, "Home");
+		button(g, sx + sw - 40, sy + 12, 34, 14, "+ Post", BLUE, () -> {
+			photoSrc = false;
+			loadPhotoList();
+			go(Page.FEEDNEW);
+		});
+		int gt = top + 2;
+		int areaB = feedComment != null ? bot - 24 : bot;
+		List<Feed.Post> posts = Feed.feed();
+		if (posts.isEmpty()) {
+			ctxt(g, "No posts yet", sx + sw / 2, gt + 40, GRAY);
+			ctxt(g, "Tap + Post to share a photo", sx + sw / 2, gt + 52, GRAY);
+		}
+		int iw = sw - 12;
+		// heights
+		int total = 0;
+		for (Feed.Post p : posts) {
+			total += postHeight(p, iw);
+		}
+		int max = Math.max(0, total - (areaB - gt));
+		scroll = Math.max(0, Math.min(scroll, max));
+		g.enableScissor(sx, gt, sx + sw, areaB);
+		clipT = gt;
+		clipB = areaB;
+		int y = gt - scroll;
+		for (Feed.Post p : posts) {
+			int h = postHeight(p, iw);
+			if (y + h >= gt && y <= areaB) {
+				drawPost(g, p, sx + 6, y, iw);
+			}
+			y += h;
+		}
+		g.disableScissor();
+		clipT = 0;
+		clipB = height;
+		if (feedComment != null) {
+			int iy = bot - 22;
+			Ui.rr(g, sx + 6, iy, sw - 40, 18, 9, 0xFF2C2C2E);
+			input.setVisible(true);
+			input.setTextColor(WHITE);
+			input.setX(sx + 12);
+			input.setY(iy + 5);
+			input.setWidth(sw - 52);
+			button(g, sx + sw - 32, iy, 26, 18, "Send", BLUE, this::sendFeedComment);
+		}
+	}
+
+	private int postHeight(Feed.Post p, int iw) {
+		int h = 16 + iw + 6;
+		if (p.caption != null && !p.caption.isEmpty()) {
+			h += 11 * wrapLines(p.caption, iw - 4);
+		}
+		h += 16;
+		h += 10 * Math.min(3, p.comments.size());
+		return h + 8;
+	}
+
+	private int wrapLines(String s, int w) {
+		Font f = Minecraft.getInstance().font;
+		return Math.max(1, Math.min(3, f.split(Component.literal(s), w).size()));
+	}
+
+	private void drawPost(GuiGraphicsExtractor g, Feed.Post p, int x, int y, int iw) {
+		Font f = Minecraft.getInstance().font;
+		face(g, p.author, x, y, 12);
+		txt(g, p.mine ? "You" : p.author, x + 16, y + 2, WHITE);
+		rtxt(g, FindMy.ago(p.time), x + iw, y + 2, GRAY);
+		int iy = y + 16;
+		Ui.rr(g, x, iy, iw, iw, 4, 0xFF111114);
+		Path img = Feed.imageOf(p);
+		if (img != null) {
+			Ver.Img t = feedImg(img);
+			if (t.id() != null) {
+				float k = Math.max(iw / (float) t.w(), iw / (float) t.h());
+				int dw = Math.max(1, (int) (t.w() * k)), dh = Math.max(1, (int) (t.h() * k));
+				g.enableScissor(x, iy, x + iw, iy + iw);
+				Ver.draw(g, t, x + (iw - dw) / 2, iy + (iw - dh) / 2, dw, dh);
+				g.disableScissor();
+			}
+		} else {
+			ctxt(g, "Loading photo...", x + iw / 2, iy + iw / 2 - 4, GRAY);
+		}
+		int ty = iy + iw + 6;
+		boolean liked = p.liked();
+		txt(g, (liked ? "Liked " : "Like ") + p.likes.size(), x, ty, liked ? 0xFFFF375F : WHITE);
+		hit(x, ty - 2, 46, 13, () -> Feed.toggleLike(p));
+		txt(g, "Comment" + (p.comments.isEmpty() ? "" : " (" + p.comments.size() + ")"), x + 54, ty, BLUE);
+		hit(x + 54, ty - 2, 70, 13, () -> {
+			feedComment = p;
+			if (input != null) {
+				input.setValue("");
+				setFocused(input);
+				input.setFocused(true);
+			}
+		});
+		ty += 16;
+		if (p.caption != null && !p.caption.isEmpty()) {
+			int n = 0;
+			for (var line : f.split(Component.literal((p.mine ? "You" : p.author) + " " + p.caption), iw - 4)) {
+				if (n++ >= 3) {
+					break;
+				}
+				g.text(f, line, x, ty, WHITE, false);
+				ty += 11;
+			}
+		}
+		int shown = 0;
+		for (Feed.Comment c : p.comments) {
+			if (shown >= 3) {
+				break;
+			}
+			if (shown == 0 && p.comments.size() > 3) {
+				continue;
+			}
+			txt(g, fit(c.author + ": " + c.text, iw - 2), x, ty, 0xFFD1D1D6);
+			ty += 10;
+			shown++;
+		}
+	}
+
+	private void sendFeedComment() {
+		if (feedComment != null && input != null) {
+			Feed.comment(feedComment, input.getValue());
+			input.setValue("");
+		}
+		feedComment = null;
+		if (input != null) {
+			input.setFocused(false);
+		}
+	}
+
+	private void drawFeedNew(GuiGraphicsExtractor g) {
+		header(g, "New post", Page.FEED, "Social");
+		if (Photos.dirty) {
+			loadPhotoList();
+		}
+		int segW = (sw - 16) / 2;
+		button(g, sx + 6, top, segW, 14, "Phone", !photoSrc ? BLUE : 0xFF2C2C2E, () -> {
+			photoSrc = false;
+			scroll = 0;
+			loadPhotoList();
+		});
+		button(g, sx + 10 + segW, top, segW, 14, "Screens", photoSrc ? BLUE : 0xFF2C2C2E, () -> {
+			photoSrc = true;
+			scroll = 0;
+			loadPhotoList();
+		});
+		int gt = top + 20;
+		if (photos.isEmpty()) {
+			ctxt(g, "No photos yet", sx + sw / 2, gt + 30, GRAY);
+			ctxt(g, "Take one with Camera", sx + sw / 2, gt + 42, GRAY);
+			return;
+		}
+		int cols = 3, gap = 2;
+		int cw = (sw - 8 - gap * (cols - 1)) / cols;
+		int rowsN = (photos.size() + cols - 1) / cols;
+		int max = Math.max(0, rowsN * (cw + gap) - (bot - gt));
+		scroll = Math.max(0, Math.min(scroll, max));
+		g.enableScissor(sx, gt, sx + sw, bot);
+		clipT = gt;
+		clipB = bot;
+		boolean loaded = false;
+		for (int i = 0; i < photos.size(); i++) {
+			int ix = sx + 4 + (i % cols) * (cw + gap);
+			int iy = gt + (i / cols) * (cw + gap) - scroll;
+			if (iy + cw < gt || iy > bot) {
+				continue;
+			}
+			Path p = photos.get(i);
+			Ver.Img t = thumb(p, !loaded && !thumbs.containsKey(p));
+			Ui.rr(g, ix, iy, cw, cw, 2, 0xFF111114);
+			if (t != null) {
+				drawFit(g, t, p, ix, iy, cw, cw);
+			} else {
+				loaded = true;
+			}
+			hit(ix, iy, cw, cw, () -> {
+				feedPhoto = p;
+				go(Page.FEEDCAP);
+				if (input != null) {
+					setFocused(input);
+					input.setFocused(true);
+				}
+			});
+		}
+		g.disableScissor();
+		clipT = 0;
+		clipB = height;
+	}
+
+	private void drawFeedCap(GuiGraphicsExtractor g) {
+		header(g, "New post", Page.FEEDNEW, "Photos");
+		int iw = sw - 40;
+		int iy = top + 4;
+		if (feedPhoto != null) {
+			Ver.Img t = feedImg(feedPhoto);
+			Ui.rr(g, sx + 20, iy, iw, iw, 6, 0xFF111114);
+			drawFit(g, t, feedPhoto, sx + 20, iy, iw, iw);
+		}
+		int cy = iy + iw + 8;
+		Ui.rr(g, sx + 8, cy, sw - 16, 18, 6, 0xFF2C2C2E);
+		if (input != null && input.getValue().isEmpty() && !input.isFocused()) {
+			txt(g, "Write a caption...", sx + 14, cy + 5, GRAY);
+		}
+		input.setVisible(true);
+		input.setTextColor(WHITE);
+		input.setX(sx + 14);
+			input.setY(cy + 5);
+		input.setWidth(sw - 28);
+		hit(sx + 8, cy, sw - 16, 18, () -> {
+			setFocused(input);
+			input.setFocused(true);
+		});
+		button(g, sx + 20, cy + 26, sw - 40, 18, "Share", BLUE, () -> {
+			if (feedPhoto != null) {
+				String err = Feed.post(feedPhoto, input == null ? "" : input.getValue());
+				if (err != null) {
+					say(err);
+					return;
+				}
+			}
+			go(Page.FEED);
+		});
+	}
+
+	// ============================================================================================ Find My
+	private void drawFindMy(GuiGraphicsExtractor g) {
+		header(g, "Find My", Page.HOME, "Home");
+		PhoneData pd = PhoneData.get();
+		int y = top;
+		// incoming requests
+		for (FindMy.Req r : new ArrayList<>(FindMy.INCOMING)) {
+			Ui.rr(g, sx + 6, y, sw - 12, 30, 6, 0xFF2C2C2E);
+			txt(g, fit(r.from + " wants your location", sw - 20), sx + 10, y + 3, WHITE);
+			button(g, sx + 10, y + 14, 44, 13, "Accept", 0xFF30D158, () -> FindMy.answer(r, true));
+			button(g, sx + 58, y + 14, 44, 13, "Decline", 0xFF48484A, () -> FindMy.answer(r, false));
+			y += 34;
+		}
+		// tracker for the selected friend
+		FindMy.Loc sel = FindMy.selectedLoc();
+		if (sel != null) {
+			int h = 62;
+			Ui.rr(g, sx + 6, y, sw - 12, h, 8, 0xFF1C1C1E);
+			FindMy.arrow(g, sx + 34, y + h / 2, FindMy.relativeAngle(sel), 30f, 0xFF30D158);
+			txt(g, sel.name, sx + 60, y + 6, WHITE);
+			txt(g, (int) Math.round(FindMy.distance(sel)) + " m " + FindMy.compass(sel), sx + 60, y + 18, 0xFF30D158);
+			txt(g, FindMy.dimName(sel.dim), sx + 60, y + 30, GRAY);
+			txt(g, "Updated " + FindMy.ago(sel.received), sx + 60, y + 42, GRAY);
+			y += h + 4;
+		}
+		// toggle: arrow on screen while the phone is down
+		Ui.rr(g, sx + 6, y, sw - 12, 16, 6, 0xFF2C2C2E);
+		txt(g, "Arrow when phone is down", sx + 10, y + 4, WHITE);
+		boolean on = pd.findArrowHud;
+		Ui.rr(g, sx + sw - 32, y + 3, 22, 10, 5, on ? 0xFF30D158 : 0xFF48484A);
+		Ui.rr(g, on ? sx + sw - 20 : sx + sw - 31, y + 4, 8, 8, 4, WHITE);
+		hit(sx + 6, y, sw - 12, 16, () -> {
+			pd.findArrowHud = !pd.findArrowHud;
+			pd.touch();
+		});
+		y += 20;
+		if (!FindMy.SHARING_WITH.isEmpty()) {
+			button(g, sx + 6, y, sw - 12, 14, "Stop sharing my location", 0xFFFF453A, FindMy::stopSharing);
+			y += 18;
+		}
+		txt(g, "FRIENDS", sx + 10, y + 2, GRAY);
+		y += 13;
+		int gt = y;
+		List<String> friends = new ArrayList<>(pd.friends.values());
+		if (friends.isEmpty()) {
+			ctxt(g, "No friends yet", sx + sw / 2, gt + 16, GRAY);
+			return;
+		}
+		int rh = 30;
+		int max = Math.max(0, friends.size() * rh - (bot - gt));
+		scroll = Math.max(0, Math.min(scroll, max));
+		g.enableScissor(sx, gt, sx + sw, bot);
+		clipT = gt;
+		clipB = bot;
+		for (int i = 0; i < friends.size(); i++) {
+			String n = friends.get(i);
+			String k = PhoneData.key(n);
+			int ry = gt + i * rh - scroll;
+			if (ry + rh < gt || ry > bot) {
+				continue;
+			}
+			boolean isSel = k.equals(FindMy.selected);
+			Ui.rr(g, sx + 6, ry, sw - 12, rh - 3, 6, isSel ? 0xFF1E3A2A : 0xFF2C2C2E);
+			face(g, n, sx + 9, ry + 5, 16);
+			txt(g, n, sx + 29, ry + 3, WHITE);
+			FindMy.Loc l = FindMy.LOCS.get(k);
+			if (l != null) {
+				String line = (int) l.x + ", " + (int) l.y + ", " + (int) l.z + "  " + FindMy.dimName(l.dim);
+				txt(g, fit(line, sw - 80), sx + 29, ry + 14, 0xFFD1D1D6);
+				rtxt(g, FindMy.ago(l.received), sx + sw - 10, ry + 3, GRAY);
+				hit(sx + 6, ry, sw - 12, rh - 3, () -> FindMy.selected = isSel ? null : k);
+			} else {
+				String st = FindMy.PENDING.containsKey(k) ? "Waiting..." : FindMy.DECLINED.containsKey(k) ? "Declined" : "";
+				txt(g, st.isEmpty() ? (PhoneNet.online(n) ? "Online" : "Offline") : st, sx + 29, ry + 14, GRAY);
+				button(g, sx + sw - 58, ry + 7, 48, 13, "Request", BLUE, () -> FindMy.request(n));
+			}
+		}
+		g.disableScissor();
+		clipT = 0;
+		clipB = height;
+	}
+
 	// ============================================================================================ Settings
 	private void drawSettings(GuiGraphicsExtractor g) {
 		header(g, "Settings", Page.HOME, "Home");
@@ -2004,6 +3129,10 @@ public class PhoneScreen extends Screen {
 		rows.add(section("DISPLAY"));
 		rows.add(switchRow("24-hour time", pd.use24h, () -> {
 			pd.use24h = !pd.use24h;
+			pd.touch();
+		}));
+		rows.add(switchRow("Light Messages", pd.msgLight, () -> {
+			pd.msgLight = !pd.msgLight;
 			pd.touch();
 		}));
 		rows.add(switchRow("Skip lock screen", pd.skipLock, () -> {
@@ -2047,6 +3176,14 @@ public class PhoneScreen extends Screen {
 					pd.touch();
 				});
 			}
+		}));
+		rows.add(actionRow("Reset appearance", 0xFF48484A, () -> {
+			pd.wallpaper = 0;
+			pd.phoneColor = 2;
+			pd.msgLight = true;
+			pd.use24h = false;
+			pd.touch();
+			say("Appearance reset");
 		}));
 		rows.add(section("MESSAGES"));
 		rows.add(actionRow("Message command: /" + PhoneData.WHISPER_CMDS[Math.floorMod(pd.whisperCmd, PhoneData.WHISPER_CMDS.length)], 0xFF48484A, () -> {
@@ -2171,6 +3308,8 @@ public class PhoneScreen extends Screen {
 					sendMessage();
 				} else if (page == Page.CONTACTS) {
 					addFriend();
+				} else if (page == Page.FEED) {
+					sendFeedComment();
 				}
 				return true;
 			}
@@ -2180,8 +3319,13 @@ public class PhoneScreen extends Screen {
 			switch (page) {
 				case LOCK, HOME -> onClose();
 				case THREAD -> go(back);
+				case PICK, CHATPHOTO -> go(Page.THREAD);
+				case GROUPNEW -> go(Page.MESSAGES);
+				case C4 -> go(Page.GAMES);
 				case CONTACT -> go(Page.CONTACTS);
 				case PHOTO -> go(Page.PHOTOS);
+				case FEEDNEW, FINDMY -> go(Page.HOME);
+				case FEEDCAP -> go(Page.FEEDNEW);
 				case CAMSET -> go(Page.CAMERA);
 				default -> go(Page.HOME);
 			}
@@ -2227,4 +3371,41 @@ public class PhoneScreen extends Screen {
 		return super.charTyped(event);
 	}
 
+
+	// ---- look-check hooks (client gametest only)
+	static int testLive = -1;
+	static void testOpen(String pg, String who) {
+		PhoneScreen s = current;
+		if (s == null) {
+			return;
+		}
+		if (who != null) {
+			s.peer = who;
+			s.back = Page.MESSAGES;
+			s.gamePeer = who;
+		}
+		s.go(Page.valueOf(pg));
+	}
+
+	static void testOpenChatPhoto(int idx) {
+		PhoneScreen s = current;
+		if (s == null) {
+			return;
+		}
+		PhoneData.Conv c = s.peerConv();
+		int n = 0;
+		for (PhoneData.Msg m : c.msgs) {
+			if (m.img != null && !m.img.isEmpty() && n++ == idx) {
+				s.openChatPhoto(m);
+				return;
+			}
+		}
+	}
+
+	static void testCamMode(int m) {
+		PhoneScreen s = current;
+		if (s != null) {
+			s.setCamMode(m);
+		}
+	}
 }
