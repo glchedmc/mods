@@ -1,0 +1,34 @@
+{
+	"schemaVersion": 1,
+	"id": "laptop",
+	"version": "${version}",
+	"name": "Laptop",
+	"description": "A MacBook-style laptop you set down on any counter (no item, no block, nothing on the server). Press B while looking at a counter top. Sit on a cushion (carpet, stairs or a bottom slab) for the seated view. macOS-style desktop with Clips, Messages and FaceTime (talks to the Phone mod), Notes, Files, Calculator, 2048 and Settings.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"icon": "assets/laptop/icon.png",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Laptop",
+			"class": "dev.glchd.laptop.client.HubControl"
+		}
+	},
+	"mixins": ["laptop.mixins.json"],
+	"entrypoints": {
+		"client": ["dev.glchd.laptop.client.LaptopClient"],
+		"modmenu": ["dev.glchd.laptop.client.ModMenuCompat"]
+	},
+	"suggests": {
+		"modmenu": "*",
+		"phone": "*",
+		"obs_control": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "${mc}",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
