@@ -57,7 +57,19 @@ public final class SelfieCam {
 	public static float CAM_FWD = 1.05f;   // in front of the face
 	public static float CAM_LEFT = 0.32f;  // toward the subject's left (right side of the picture)
 	public static float CAM_UP = 0.08f;     // above the eyes
-	public static float CAM_LOOK_DROP = 0.15f; // look at a point this far below the eyes
+	public static float CAM_LOOK_DROP = 0.15f;
+
+	/** Copies the saved pose/camera slider values (defaults are the approved ones). */
+	public static void applySettings() {
+		PhoneData d = PhoneData.get();
+		LEFT_X = d.poseX;
+		LEFT_Y = d.poseY;
+		LEFT_Z = d.poseZ;
+		CAM_FWD = d.camFwd;
+		CAM_LEFT = d.camLeft;
+		CAM_UP = d.camUp;
+		CAM_LOOK_DROP = d.camDrop;
+	} // look at a point this far below the eyes
 
 	/** Access to the camera's entity and eye height (CameraMixin). */
 	public interface CamAccess {

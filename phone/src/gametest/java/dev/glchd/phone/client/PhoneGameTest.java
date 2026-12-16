@@ -552,6 +552,50 @@ public class PhoneGameTest implements FabricClientGameTest {
 		ctx.waitTicks(30);
 		shot(ctx, "findmy-hud-arrow");
 		ctx.runOnClient(mc -> PhoneData.get().findArrowHud = false);
+
+		// 1.3.1 settings on the held phone
+		ctx.runOnClient(mc -> {
+			Held.toggle();
+		});
+		for (int i = 0; i < 100 && ctx.computeOnClient(mc -> Held.raise) < 0.99f; i++) {
+			ctx.waitTicks(2);
+		}
+		ctx.runOnClient(mc -> {
+			PhoneData.get().fullscreen = false;
+			Held.screen().go(PhoneScreen.Page.SETTINGS);
+		});
+		heldSettle(ctx);
+		shot(ctx, "held-settings-131");
+		ctx.runOnClient(mc -> Held.screen().scrollByTest(150));
+		ctx.waitTicks(3);
+		shot(ctx, "held-settings-appearance-131");
+		ctx.runOnClient(mc -> Held.screen().scrollByTest(260));
+		ctx.waitTicks(3);
+		shot(ctx, "held-settings-sliders-131");
+		ctx.runOnClient(mc -> {
+			PhoneData d = PhoneData.get();
+			d.lightMode = true;
+			java.util.List<Path> ph = Photos.list(false);
+			if (!ph.isEmpty()) {
+				d.wallPhoto = ph.get(0).getFileName().toString();
+			}
+			Held.screen().go(PhoneScreen.Page.HOME);
+		});
+		heldSettle(ctx);
+		shot(ctx, "held-light-wallpaper-home-131");
+		ctx.runOnClient(mc -> Held.screen().go(PhoneScreen.Page.SETTINGS));
+		heldSettle(ctx);
+		shot(ctx, "held-light-settings-131");
+		ctx.runOnClient(mc -> {
+			PhoneData d = PhoneData.get();
+			d.lightMode = false;
+			d.wallPhoto = "";
+			Held.screen().go(PhoneScreen.Page.HOME);
+		});
+		heldSettle(ctx);
+		shot(ctx, "held-arm-131");
+		ctx.runOnClient(mc -> Held.lower());
+		ctx.waitTicks(20);
 	}
 
 	/** Chat encode/decode path: what we send is what the other phone parses; strangers and forged lines are dropped. */

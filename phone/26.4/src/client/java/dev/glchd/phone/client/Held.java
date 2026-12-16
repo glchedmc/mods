@@ -186,11 +186,11 @@ public final class Held {
 		float e = ease(raise);
 		float fe = Math.max(0f, Math.min(1f, focus));
 		fe = 0f; // the phone stays in the same spot in every held state
-		float kHeld = Math.max(0.3f, Math.min(0.85f, gh * 0.68f / s.bh));
+		float kHeld = Math.max(0.3f, Math.min(0.95f, gh * PhoneData.get().heldSize / s.bh));
 		float kFocus = Math.min(1.2f, (gh - 8f) / s.bh);
 		float k = kHeld + (kFocus - kHeld) * fe;
 		float cx = s.x + s.bw / 2f, cy = s.y + s.bh / 2f;
-		float hx = 21f + s.bw * kHeld / 2f, hy = gh - s.bh * kHeld / 2f - 8f * kHeld;
+		float hx = PhoneData.get().heldX + s.bw * kHeld / 2f, hy = gh - s.bh * kHeld / 2f - PhoneData.get().heldUp * kHeld;
 		float fx = gw * 0.5f, fy = gh * 0.5f;
 		float px = hx + (fx - hx) * fe, py = hy + (fy - hy) * fe;
 		float w = d.heldBob ? 1f : 0f;
@@ -252,7 +252,8 @@ public final class Held {
 		net.minecraft.resources.Identifier tex = skin.body().texturePath();
 		boolean slim = skin.model() == net.minecraft.world.entity.player.PlayerModelType.SLIM;
 		int aw = slim ? 3 : 4;
-		float left = px - cx * k;
+		// cx is the phone centre in the 200-wide held layout (cx = s.x + s.bw / 2), so the left edge is px - (cx - s.x) * k
+		float left = px - (cx - s.x) * k;
 		float phoneBottom = py + (s.y + s.bh - cy) * k;
 		float pw = s.bw * k;
 		float wpx = Math.max(20f, pw * 0.36f);
@@ -284,9 +285,10 @@ public final class Held {
 		g.pose().translate(fx, fy - u * 2.5f);
 		g.pose().rotate(ang);
 		int x0 = -wi / 2;
-		// skin of the left arm front (36,52) then sleeve (52,52); hand end (v 60..64) at the top
-		g.blit(rp, tex, x0, 0, 36f, 52f, wi, li, aw, 12, 64, 64);
-		g.blit(rp, tex, x0, 0, 52f, 52f, wi, li, aw, 12, 64, 64);
+		// skin of the left arm front (36,52) then sleeve (52,52); v 52..64 = shoulder..hand.
+		// negative source height flips it so the hand end (v 64) is at the fist on top and the shoulder runs down off screen
+		g.blit(rp, tex, x0, 0, 36f, 64f, wi, li, aw, -12, 64, 64);
+		g.blit(rp, tex, x0, 0, 52f, 64f, wi, li, aw, -12, 64, 64);
 		g.pose().popMatrix();
 		// fist: skin block at the grip, slightly wider than the forearm
 		int fw = Math.round(wpx * 1.05f), fh = Math.round(u * 4.2f);

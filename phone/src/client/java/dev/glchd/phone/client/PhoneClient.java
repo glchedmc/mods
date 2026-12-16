@@ -26,6 +26,7 @@ public class PhoneClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		PhoneData.load();
+		SelfieCam.applySettings();
 		// G: no other mod in the pack and no vanilla control uses it. Rebind in Options > Controls.
 		OPEN = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.phone.open", InputConstants.KEY_G, CATEGORY));
 		CURSOR = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.phone.cursor", InputConstants.KEY_LALT, CATEGORY));

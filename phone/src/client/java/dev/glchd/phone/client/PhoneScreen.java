@@ -54,8 +54,55 @@ public class PhoneScreen extends Screen {
 	}
 
 	// iOS dark palette
-	static final int BG = 0xFF000000, CARD = 0xFF1C1C1E, SEP = 0xFF38383A, BLUE = 0xFF0A84FF, GREEN = 0xFF30D158, RED = 0xFFFF453A;
-	static final int GRAY = 0xFF8E8E93, WHITE = 0xFFFFFFFF, ORANGE = 0xFFFF9F0A, BUBBLE_IN = 0xFF2C2C2E;
+	static int BG = 0xFF000000, CARD = 0xFF1C1C1E, SEP = 0xFF38383A, BLUE = 0xFF0A84FF;
+	static final int GREEN = 0xFF30D158, RED = 0xFFFF453A;
+	static int GRAY = 0xFF8E8E93, WHITE = 0xFFFFFFFF, BUBBLE_IN = 0xFF2C2C2E;
+	static final int ORANGE = 0xFFFF9F0A;
+	static final int[] ACCENTS = {0xFF0A84FF, 0xFF30D158, 0xFFBF5AF2, 0xFFFF375F, 0xFFFF9F0A, 0xFF64D2FF};
+	static final String[] ACCENT_NAMES = {"Blue", "Green", "Purple", "Pink", "Orange", "Teal"};
+
+	/** Applies light/dark mode and the accent colour to the palette (called every frame before drawing). */
+	static void applyTheme() {
+		PhoneData d = PhoneData.get();
+		BLUE = ACCENTS[Math.floorMod(d.accent, ACCENTS.length)];
+		if (d.lightMode) {
+			BG = 0xFFF2F2F7;
+			CARD = 0xFFFFFFFF;
+			SEP = 0xFFC6C6C8;
+			WHITE = 0xFF000000;
+			GRAY = 0xFF6C6C70;
+			BUBBLE_IN = 0xFFE5E5EA;
+		} else {
+			BG = 0xFF000000;
+			CARD = 0xFF1C1C1E;
+			SEP = 0xFF38383A;
+			WHITE = 0xFFFFFFFF;
+			GRAY = 0xFF8E8E93;
+			BUBBLE_IN = 0xFF2C2C2E;
+		}
+	}
+
+	static float textK() {
+		return switch (PhoneData.get().textSize) {
+			case 0 -> 0.85f;
+			case 2 -> 1.15f;
+			default -> 1f;
+		};
+	}
+
+	/** Text with the text-size setting, anchored at its left edge. */
+	private void textK(GuiGraphicsExtractor g, String s, float tx, float ty, int c) {
+		float k = textK();
+		if (k == 1f) {
+			g.text(font, s, Math.round(tx), Math.round(ty), c, false);
+			return;
+		}
+		g.pose().pushMatrix();
+		g.pose().translate(tx, ty + (1f - k) * 4f);
+		g.pose().scale(k, k);
+		g.text(font, s, 0, 0, c, false);
+		g.pose().popMatrix();
+	}
 	static final int[][] WALLPAPERS = {{0xFF1B4DB8, 0xFF7A3FC9}, {0xFFFF8A3D, 0xFFB5307A}, {0xFF1E7A4A, 0xFF0B2E3A}, {0xFF0B0B1A, 0xFF2A1F5C}, {0xFFE0607E, 0xFFFFB38A}, {0xFF2A2A30, 0xFF0A0A0C}};
 
 	/** Where the main controls were last drawn (GUI units), so tests can click them with the real mouse. */
@@ -351,18 +398,19 @@ public class PhoneScreen extends Screen {
 	}
 
 	private void txt(GuiGraphicsExtractor g, String s, int tx, int ty, int c) {
-		g.text(font, s, tx, ty, c, false);
+		textK(g, s, tx, ty, c);
 	}
 
 	private void ctxt(GuiGraphicsExtractor g, String s, int cx, int ty, int c) {
-		g.text(font, s, cx - font.width(s) / 2, ty, c, false);
+		textK(g, s, cx - font.width(s) * textK() / 2f, ty, c);
 	}
 
 	private void rtxt(GuiGraphicsExtractor g, String s, int rx, int ty, int c) {
-		g.text(font, s, rx - font.width(s), ty, c, false);
+		textK(g, s, rx - font.width(s) * textK(), ty, c);
 	}
 
 	private String fit(String s, int w) {
+		w = (int) (w / textK());
 		if (font.width(s) <= w) {
 			return s;
 		}
@@ -588,6 +636,7 @@ public class PhoneScreen extends Screen {
 	}
 
 	private void drawPhone(GuiGraphicsExtractor g, int mx, int my, float a) {
+		applyTheme();
 		mouseX = mx;
 		mouseY = my;
 		hits.clear();
@@ -748,6 +797,16 @@ public class PhoneScreen extends Screen {
 
 	private void drawScreenBg(GuiGraphicsExtractor g) {
 		if (page == Page.LOCK || page == Page.HOME) {
+			Ver.Img wp = wallPhotoImg();
+			if (wp != null && wp.id() != null) {
+				Ui.rr(g, sx, sy, sw, sh, 13, 0xFF000000);
+				float kk = Math.max(sw / (float) wp.w(), sh / (float) wp.h());
+				int dw = Math.max(1, Math.round(wp.w() * kk)), dh = Math.max(1, Math.round(wp.h() * kk));
+				g.enableScissor(sx + 1, sy + 1, sx + sw - 1, sy + sh - 1);
+				Ver.draw(g, wp, sx + (sw - dw) / 2, sy + (sh - dh) / 2, dw, dh);
+				g.disableScissor();
+				return;
+			}
 			int[] w = WALLPAPERS[Math.floorMod(PhoneData.get().wallpaper, WALLPAPERS.length)];
 			Ui.rr(g, sx, sy, sw, sh, 13, w[1]);
 			Ui.rr(g, sx, sy, sw, 26, 13, w[0]);
@@ -759,12 +818,59 @@ public class PhoneScreen extends Screen {
 		}
 	}
 
+
+
+	private boolean wallShotSrc;
+
+	private void cycleWallPhoto(boolean screens, int dir) {
+		wallShotSrc = screens;
+		java.util.List<java.nio.file.Path> l = Photos.list(screens);
+		PhoneData pd = PhoneData.get();
+		if (l.isEmpty()) {
+			say(screens ? "No screenshots yet" : "No phone photos yet");
+			return;
+		}
+		int idx = -1;
+		for (int i = 0; i < l.size(); i++) {
+			if (l.get(i).getFileName().toString().equals(pd.wallPhoto)) {
+				idx = i;
+			}
+		}
+		idx = idx < 0 ? (dir > 0 ? 0 : l.size() - 1) : Math.floorMod(idx + dir, l.size());
+		pd.wallPhoto = l.get(idx).getFileName().toString();
+		pd.touch();
+	}
+
+	private String wallImgKey = "";
+	private Ver.Img wallImg;
+
+	/** The chosen wallpaper photo, loaded once. */
+	private Ver.Img wallPhotoImg() {
+		String name = PhoneData.get().wallPhoto;
+		if (name == null || name.isEmpty()) {
+			return null;
+		}
+		if (!name.equals(wallImgKey)) {
+			if (wallImg != null) {
+				Ver.release(wallImg);
+			}
+			wallImgKey = name;
+			java.nio.file.Path f = Photos.dir().resolve(name);
+			wallImg = java.nio.file.Files.exists(f) ? Photos.load(f, 512) : null;
+			if (wallImg == null) {
+				f = Photos.shots().resolve(name);
+				wallImg = java.nio.file.Files.exists(f) ? Photos.load(f, 512) : null;
+			}
+		}
+		return wallImg;
+	}
+
 	private boolean lightPage() {
-		return PhoneData.get().msgLight && (page == Page.MESSAGES || page == Page.THREAD || page == Page.PICK || page == Page.GROUPNEW);
+		return (PhoneData.get().lightMode || PhoneData.get().msgLight) && (page == Page.MESSAGES || page == Page.THREAD || page == Page.PICK || page == Page.GROUPNEW);
 	}
 
 	private void drawStatus(GuiGraphicsExtractor g) {
-		boolean dark = lightPage();
+		boolean dark = lightPage() || (PhoneData.get().lightMode && page != Page.LOCK && page != Page.HOME);
 		int fg = dark ? 0xFF000000 : WHITE;
 		// dynamic island
 		Ui.rr(g, sx + sw / 2 - 13, sy + 4, 26, 8, 4, 0xFF000000);
@@ -902,6 +1008,52 @@ public class PhoneScreen extends Screen {
 		});
 	}
 
+
+	private interface SliderSet {
+		void set(float v);
+	}
+
+	private SliderSet sliderDrag;
+	private int sliderX, sliderW;
+	private float sliderMin, sliderMax;
+
+	private void sliderTo(double mx) {
+		if (sliderDrag == null) {
+			return;
+		}
+		double t = Math.max(0, Math.min(1, (mx - sliderX) / sliderW));
+		sliderDrag.set((float) (sliderMin + t * (sliderMax - sliderMin)));
+		PhoneData.get().touch();
+		SelfieCam.applySettings();
+	}
+
+	/** A slider row: label and value on top, a draggable track below. */
+	private Row sliderRow(String label, float value, float min, float max, String shown, SliderSet set) {
+		return new Row(34, (g, rx, ry, rw) -> {
+			Ui.rr(g, rx, ry + 1, rw, 32, 5, CARD);
+			txt(g, fit(label, rw - 50), rx + 6, ry + 5, WHITE);
+			rtxt(g, shown, rx + rw - 6, ry + 5, GRAY);
+			int tx = rx + 8, tw = rw - 16, ty = ry + 23;
+			Ui.rr(g, tx, ty - 2, tw, 4, 2, SEP);
+			float t = Math.max(0f, Math.min(1f, (value - min) / (max - min)));
+			int kx = tx + Math.round(t * tw);
+			Ui.rr(g, tx, ty - 2, Math.max(2, kx - tx), 4, 2, BLUE);
+			Ui.rr(g, kx - 5, ty - 5, 10, 10, 5, 0xFFFFFFFF);
+			hit(tx - 4, ty - 8, tw + 8, 16, () -> {
+				sliderDrag = set;
+				sliderX = tx;
+				sliderW = tw;
+				sliderMin = min;
+				sliderMax = max;
+				sliderTo(mouseX);
+			});
+		});
+	}
+
+	private static String f2(float v) {
+		return String.format(Locale.ROOT, "%.2f", v);
+	}
+
 	private Row stepRow(String label, String value, Runnable minus, Runnable plus) {
 		return new Row(34, (g, rx, ry, rw) -> {
 			Ui.rr(g, rx, ry + 1, rw, 32, 5, CARD);
@@ -1011,7 +1163,7 @@ public class PhoneScreen extends Screen {
 		LocalDateTime now = LocalDateTime.now();
 		LocalDate d = now.toLocalDate();
 		ctxt(g, d.getDayOfWeek().getDisplayName(TextStyle.FULL, Locale.ENGLISH) + ", " + d.getMonth().getDisplayName(TextStyle.FULL, Locale.ENGLISH) + " " + d.getDayOfMonth(), sx + sw / 2, sy + 38, 0xFFEEEEEE);
-		scaled(g, clock(now.toLocalTime()), sx + sw / 2, sy + 50, 3.5f, WHITE);
+		scaled(g, clock(now.toLocalTime()), sx + sw / 2, sy + 50, 3.5f, 0xFFFFFFFF);
 		int cy = sy + 100;
 		PhoneData pd = PhoneData.get();
 		int shown = 0;
@@ -1020,7 +1172,7 @@ public class PhoneScreen extends Screen {
 			Ui.rr(g, sx + 6, cy, sw - 12, 26, 6, 0xCC1C1C1E);
 			face(g, who, sx + 10, cy + 4, 18);
 			txt(g, "FaceTime", sx + 32, cy + 4, GRAY);
-			txt(g, fit(who + " is calling", sw - 50), sx + 32, cy + 14, WHITE);
+			txt(g, fit(who + " is calling", sw - 50), sx + 32, cy + 14, 0xFFFFFFFF);
 			hit(sx + 6, cy, sw - 12, 26, () -> go(Page.CALL));
 			cy += 30;
 			shown++;
@@ -1032,7 +1184,7 @@ public class PhoneScreen extends Screen {
 				String last = c.msgs.get(c.msgs.size() - 1).t;
 				Ui.rr(g, sx + 6, cy, sw - 12, 26, 6, 0xCC1C1C1E);
 				face(g, who, sx + 10, cy + 4, 18);
-				txt(g, fit(who, sw - 50), sx + 32, cy + 4, WHITE);
+				txt(g, fit(who, sw - 50), sx + 32, cy + 4, 0xFFFFFFFF);
 				txt(g, fit(last, sw - 50), sx + 32, cy + 14, GRAY);
 				hit(sx + 6, cy, sw - 12, 26, () -> {
 					go(Page.HOME);
@@ -1058,7 +1210,7 @@ public class PhoneScreen extends Screen {
 		Ui.rr(g, sx + 6, wy, sw - 12, 44, 8, 0x55000000);
 		LocalDateTime now = LocalDateTime.now();
 		txt(g, now.toLocalDate().getDayOfWeek().getDisplayName(TextStyle.FULL, Locale.ENGLISH).toUpperCase(Locale.ROOT), sx + 12, wy + 6, 0xFFFF6B6B);
-		scaled(g, clock(now.toLocalTime()), sx + 40, wy + 16, 2.2f, WHITE);
+		scaled(g, clock(now.toLocalTime()), sx + 40, wy + 16, 2.2f, 0xFFFFFFFF);
 		int friendsOnline = 0;
 		for (String n : pd.friends.values()) {
 			if (PhoneNet.online(n)) {
@@ -1110,7 +1262,7 @@ public class PhoneScreen extends Screen {
 			Ui.rr(g, ix, iy, is, is, 7, 0x33FFFFFF);
 		}
 		if (label) {
-			scaled(g, app.label, ix + is / 2, iy + is + 3, 0.75f, WHITE);
+			scaled(g, app.label, ix + is / 2, iy + is + 3, 0.75f, 0xFFFFFFFF);
 		}
 		if (app == App.MESSAGES) {
 			badge(g, PhoneData.get().totalUnread(), ix + is - 2, iy - 3);
@@ -3177,11 +3329,75 @@ public class PhoneScreen extends Screen {
 				});
 			}
 		}));
+		rows.add(section("APPEARANCE"));
+		rows.add(switchRow("Light mode (whole phone)", pd.lightMode, () -> {
+			pd.lightMode = !pd.lightMode;
+			pd.touch();
+		}));
+		rows.add(new Row(34, (gg, rx, ry, rw) -> {
+			Ui.rr(gg, rx, ry + 1, rw, 32, 5, CARD);
+			txt(gg, "Accent: " + ACCENT_NAMES[Math.floorMod(pd.accent, ACCENTS.length)], rx + 6, ry + 5, WHITE);
+			for (int i = 0; i < ACCENTS.length; i++) {
+				int wx = rx + 6 + i * 20, wy = ry + 16;
+				Ui.rr(gg, wx - 1, wy - 1, 16, 16, 8, pd.accent == i ? WHITE : CARD);
+				Ui.rr(gg, wx, wy, 14, 14, 7, ACCENTS[i]);
+				int idx = i;
+				hit(wx, wy, 14, 14, () -> {
+					pd.accent = idx;
+					pd.touch();
+				});
+			}
+		}));
+		rows.add(choiceRow("Text size", new String[] {"Small", "Normal", "Large"}, Math.floorMod(pd.textSize, 3), v -> pd.textSize = v));
+		rows.add(new Row(40, (gg, rx, ry, rw) -> {
+			Ui.rr(gg, rx, ry + 1, rw, 38, 5, CARD);
+			String wp = pd.wallPhoto == null ? "" : pd.wallPhoto;
+			txt(gg, fit(wp.isEmpty() ? "Wallpaper photo: none" : "Wallpaper photo: " + wp, rw - 12), rx + 6, ry + 5, WHITE);
+			int bw3 = (rw - 12 - 9) / 4;
+			button(gg, rx + 6, ry + 20, bw3, 14, "Photos", BLUE, () -> cycleWallPhoto(false, 1));
+			button(gg, rx + 6 + (bw3 + 3), ry + 20, bw3, 14, "Shots", BLUE, () -> cycleWallPhoto(true, 1));
+			button(gg, rx + 6 + 2 * (bw3 + 3), ry + 20, bw3, 14, "Prev", 0xFF48484A, () -> cycleWallPhoto(wallShotSrc, -1));
+			button(gg, rx + 6 + 3 * (bw3 + 3), ry + 20, bw3, 14, "None", 0xFF48484A, () -> {
+				pd.wallPhoto = "";
+				pd.touch();
+			});
+		}));
+		rows.add(section("SELFIE POSE"));
+		rows.add(sliderRow("Left arm swing", pd.poseX, -3.0f, 0.5f, f2(pd.poseX), v -> pd.poseX = v));
+		rows.add(sliderRow("Left arm turn", pd.poseY, -1.5f, 1.5f, f2(pd.poseY), v -> pd.poseY = v));
+		rows.add(sliderRow("Left arm tilt", pd.poseZ, -1.5f, 1.5f, f2(pd.poseZ), v -> pd.poseZ = v));
+		rows.add(section("SELFIE CAMERA"));
+		rows.add(sliderRow("Distance in front", pd.camFwd, 0.5f, 2.5f, f2(pd.camFwd), v -> pd.camFwd = v));
+		rows.add(sliderRow("Side offset", pd.camLeft, -1.0f, 1.0f, f2(pd.camLeft), v -> pd.camLeft = v));
+		rows.add(sliderRow("Height", pd.camUp, -0.6f, 0.8f, f2(pd.camUp), v -> pd.camUp = v));
+		rows.add(sliderRow("Look drop", pd.camDrop, -0.3f, 0.8f, f2(pd.camDrop), v -> pd.camDrop = v));
+		rows.add(section("HELD PHONE"));
+		rows.add(sliderRow("Left / right", pd.heldX, 0f, 120f, f2(pd.heldX), v -> pd.heldX = v));
+		rows.add(sliderRow("Up / down", pd.heldUp, -10f, 60f, f2(pd.heldUp), v -> pd.heldUp = v));
+		rows.add(sliderRow("Size", pd.heldSize, 0.4f, 0.95f, f2(pd.heldSize), v -> pd.heldSize = v));
+		rows.add(actionRow("Reset pose, camera and held phone", 0xFF48484A, () -> {
+			pd.poseX = -1.35f;
+			pd.poseY = 0f;
+			pd.poseZ = -0.25f;
+			pd.camFwd = 1.05f;
+			pd.camLeft = 0.32f;
+			pd.camUp = 0.08f;
+			pd.camDrop = 0.15f;
+			pd.heldX = 21f;
+			pd.heldUp = 8f;
+			pd.heldSize = 0.68f;
+			pd.touch();
+			SelfieCam.applySettings();
+		}));
 		rows.add(actionRow("Reset appearance", 0xFF48484A, () -> {
 			pd.wallpaper = 0;
 			pd.phoneColor = 2;
 			pd.msgLight = true;
 			pd.use24h = false;
+			pd.lightMode = false;
+			pd.accent = 0;
+			pd.textSize = 1;
+			pd.wallPhoto = "";
 			pd.touch();
 			say("Appearance reset");
 		}));
@@ -3263,6 +3479,10 @@ public class PhoneScreen extends Screen {
 
 	@Override
 	public boolean mouseDragged(MouseButtonEvent event, double dx, double dy) {
+		if (sliderDrag != null) {
+			sliderTo(event.x());
+			return true;
+		}
 		if (barDrag && barY - event.y() > 14) {
 			barDrag = false;
 			homeButton();
@@ -3273,6 +3493,11 @@ public class PhoneScreen extends Screen {
 
 	@Override
 	public boolean mouseReleased(MouseButtonEvent event) {
+		if (sliderDrag != null) {
+			sliderDrag = null;
+			PhoneData.save();
+			return true;
+		}
 		if (barDrag) {
 			barDrag = false;
 			homeButton();
@@ -3373,6 +3598,9 @@ public class PhoneScreen extends Screen {
 
 
 	// ---- look-check hooks (client gametest only)
+	void scrollByTest(int dy) {
+		scroll += dy;
+	}
 	static int testLive = -1;
 	static void testOpen(String pg, String who) {
 		PhoneScreen s = current;

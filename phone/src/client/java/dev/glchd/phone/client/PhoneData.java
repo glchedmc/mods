@@ -53,6 +53,20 @@ public final class PhoneData {
 	public boolean selfiePose = true;
 	/** Find My: show the tracker arrow on screen while the phone is down (off by default). */
 	public boolean findArrowHud = false;
+	/** Whole-phone light mode (appearance). */
+	public boolean lightMode = false;
+	/** Accent colour index (buttons, links, outgoing bubbles). */
+	public int accent = 0;
+	/** Text size: 0 small, 1 normal, 2 large. */
+	public int textSize = 1;
+	/** Wallpaper photo file name in phone_photos ("" = use the built-in wallpaper). */
+	public String wallPhoto = "";
+	/** Selfie pose (radians), defaults are the approved pose. */
+	public float poseX = -1.35f, poseY = 0.0f, poseZ = -0.25f;
+	/** Selfie camera framing (blocks), defaults are the approved camera. */
+	public float camFwd = 1.05f, camLeft = 0.32f, camUp = 0.08f, camDrop = 0.15f;
+	/** Held phone position and size. */
+	public float heldX = 21f, heldUp = 8f, heldSize = 0.68f;
 
 	/** Camera app settings (Camera > Set). */
 	public static final class Cam {
