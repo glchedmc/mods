@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "pearl-key",
+	"version": "${version}",
+	"name": "Pearl Key",
+	"description": "Throw an ender pearl with its own key, separate from right click. Picks a pearl from your hotbar (or inventory), throws it like a normal right click and switches back. Client-only and server-safe.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"icon": "assets/pearl-key/icon.png",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Pearl Key",
+			"class": "dev.glchd.pearlkey.HubControl"
+		}
+	},
+	"entrypoints": {
+		"client": ["dev.glchd.pearlkey.PearlKeyMod"],
+		"modmenu": ["dev.glchd.pearlkey.ModMenuCompat"]
+	},
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
