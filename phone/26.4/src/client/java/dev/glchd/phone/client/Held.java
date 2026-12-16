@@ -259,12 +259,12 @@ public final class Held {
 		float wpx = Math.max(20f, pw * 0.36f);
 		float u = wpx / aw;
 		// fist centre: just left of the phone's left edge, lower part of the phone
-		float fx = left - wpx * 0.30f + 13f;
+		float fx = left - wpx * 0.30f + 19f;
 		float fy = phoneBottom - s.bh * k * 0.14f + (1f - e) * 90f;
 		float ang = (float) Math.toRadians(22); // forearm leans down-left from the fist
 		float len = (gh - fy) / (float) Math.cos(ang) + 6f * u;
 		var rp = net.minecraft.client.gui.GuiPipeline.TEXTURED;
-		int innerLeft = Math.round(left + 3f * k + 0.5f);
+		int innerLeft = Math.round(left + 5f * k + 0.5f);
 		int innerBot = Math.round(phoneBottom - 3f * k);
 		g.enableScissor(0, 0, Math.max(1, innerLeft), gh + 10);
 		drawArmPart(g, rp, tex, fx, fy, ang, wpx, u, len, aw);
