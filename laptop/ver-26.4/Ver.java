@@ -85,4 +85,17 @@ public final class Ver {
 	public static net.minecraft.client.input.KeyEvent escKey() {
 		return new net.minecraft.client.input.KeyEvent(com.mojang.blaze3d.platform.InputConstants.KEY_ESCAPE, 0, 0, false);
 	}
+
+	static net.minecraft.world.level.levelgen.RandomState randomState(net.minecraft.core.HolderGetter<net.minecraft.world.level.levelgen.synth.NormalNoise> noises, long seed,
+		net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator gen, net.minecraft.world.level.levelgen.NoiseGeneratorSettings set, net.minecraft.world.level.LevelHeightAccessor h) {
+		return net.minecraft.world.level.levelgen.RandomState.createForGenerator(noises, seed, gen, h);
+	}
+
+	static Object resolver(net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator gen, net.minecraft.world.level.levelgen.RandomState rs) {
+		return gen.getBiomeSource().createUncachedResolver(rs);
+	}
+
+	static Holder<net.minecraft.world.level.biome.Biome> biome(Object res, int qx, int qy, int qz) {
+		return ((net.minecraft.world.level.biome.NoiseBiomeResolver) res).getNoiseBiome(qx, qy, qz);
+	}
 }

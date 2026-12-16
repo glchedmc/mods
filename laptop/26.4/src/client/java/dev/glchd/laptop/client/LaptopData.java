@@ -41,6 +41,8 @@ public final class LaptopData {
 	public boolean widgets = true;
 	/** Find My: answer location requests automatically. Off: you accept or decline each one. */
 	public boolean shareLocation = false;
+	/** Find My map: world seed typed per server (Seed Map's id style, e.g. mp_play.example.com). */
+	public Map<String, String> seeds = new LinkedHashMap<>();
 	public int whisperCmd = 0;
 	public boolean strictSender = true;
 	public int best2048;

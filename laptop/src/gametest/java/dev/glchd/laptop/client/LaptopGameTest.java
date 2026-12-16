@@ -248,7 +248,27 @@ public class LaptopGameTest implements FabricClientGameTest {
 		});
 		ctx.waitTicks(6);
 		shot(ctx, "findmy-tracker");
-		ctx.runOnClient(mc -> FindMy.tracking = null);
+		ctx.runOnClient(mc -> {
+			FindMy.tracking = null;
+			LaptopNet.allow(Component.literal("AlexPvP whispers to you: " + LaptopNet.MARK + "fl:AlexPvP:-610|72|540|minecraft:overworld|" + System.currentTimeMillis()), false);
+			LaptopScreen.current.findMySelect("AlexPvP");
+			LaptopScreen.current.setSeedText("glchd laptop");
+		});
+		for (int i = 0; i < 300 && ctx.computeOnClient(mc -> TerrainMap.seededCount()) < TerrainMap.N * TerrainMap.N * 98 / 100; i++) {
+			ctx.waitTicks(4);
+		}
+		ok(ctx.computeOnClient(mc -> TerrainMap.seededCount()) >= TerrainMap.N * TerrainMap.N * 9 / 10, "26.4: seed terrain map (" + ctx.computeOnClient(mc -> TerrainMap.seededCount()) + " px, " + ctx.computeOnClient(mc -> TerrainMap.seedStatus) + ")");
+		for (var e : Thread.getAllStackTraces().entrySet()) {
+			if (e.getKey().getName().startsWith("laptop-findmy")) {
+				StringBuilder b = new StringBuilder("[test] map thread " + e.getKey().getState());
+				for (StackTraceElement el : e.getValue()) {
+					b.append(" | at ").append(el);
+				}
+				LOG.info(b.toString());
+			}
+		}
+		ctx.waitTicks(6);
+		shot(ctx, "findmy-map");
 	}
 
 	private void apps(ClientGameTestContext ctx, TestServerContext server) throws Exception {
@@ -442,6 +462,16 @@ public class LaptopGameTest implements FabricClientGameTest {
 			LaptopNet.allow(Component.literal("Kai_Mines whispers to you: " + LaptopNet.MARK + "fa:Kai_Mines:r2|0"), false);
 		});
 		ok(ctx.computeOnClient(mc -> FindMy.DECLINED.containsKey("kai_mines")), "a declined request shows as declined");
+		// map: explored ground from the client world, the rest from a typed seed (the multiplayer path)
+		for (int i = 0; i < 20 && ctx.computeOnClient(mc -> TerrainMap.exploredCount()) < 50; i++) {
+			ctx.waitTicks(2);
+		}
+		ok(ctx.computeOnClient(mc -> TerrainMap.exploredCount()) > 50, "map shows the explored area (" + ctx.computeOnClient(mc -> TerrainMap.exploredCount()) + " px)");
+		ctx.runOnClient(mc -> LaptopScreen.current.setSeedText("glchd laptop"));
+		for (int i = 0; i < 300 && ctx.computeOnClient(mc -> TerrainMap.seededCount()) < TerrainMap.N * TerrainMap.N * 9 / 10; i++) {
+			ctx.waitTicks(4);
+		}
+		ok(ctx.computeOnClient(mc -> TerrainMap.seededCount()) >= TerrainMap.N * TerrainMap.N * 9 / 10, "seed terrain filled in on a background thread (" + ctx.computeOnClient(mc -> TerrainMap.seededCount()) + " px, " + ctx.computeOnClient(mc -> TerrainMap.seedStatus) + ")");
 		ctx.getInput().setCursorPos(40, 40);
 		ctx.waitTicks(8);
 		shot(ctx, "findmy");
@@ -455,6 +485,17 @@ public class LaptopGameTest implements FabricClientGameTest {
 		ctx.getInput().setCursorPos(40, 40);
 		ctx.waitTicks(6);
 		shot(ctx, "findmy-tracker");
+		// a friend far away: the map zooms out, explored ground in the middle, seed terrain around it
+		ctx.runOnClient(mc -> LaptopNet.allow(Component.literal("AlexPvP whispers to you: " + LaptopNet.MARK + "fl:AlexPvP:-610|72|540|minecraft:overworld|" + System.currentTimeMillis()), false));
+		ctx.runOnClient(mc -> LaptopScreen.current.findMySelect("AlexPvP"));
+		ctx.waitTicks(4);
+		for (int i = 0; i < 300 && ctx.computeOnClient(mc -> TerrainMap.seededCount()) < TerrainMap.N * TerrainMap.N * 98 / 100; i++) {
+			ctx.waitTicks(4);
+		}
+		ok(ctx.computeOnClient(mc -> TerrainMap.span()) > 1000, "map zooms out to fit a far friend (" + ctx.computeOnClient(mc -> TerrainMap.span()) + " m)");
+		ctx.getInput().setCursorPos(40, 40);
+		ctx.waitTicks(10);
+		shot(ctx, "findmy-map");
 		ok(click(ctx, "fm:decline:AlexPvP"), "clicked Not now");
 		ok(ctx.computeOnClient(mc -> !FindMy.SHARING.containsKey("alexpvp")), "declining shares nothing");
 		ok(ctx.computeOnClient(mc -> FindMy.ASKING.isEmpty()), "request dismissed");

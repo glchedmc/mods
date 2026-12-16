@@ -1600,7 +1600,7 @@ public final class LaptopScreen extends Screen {
 		// tracker card for the selected friend
 		FindMy.Loc sel = fmSel == null ? null : FindMy.LOCS.get(LaptopData.key(fmSel));
 		if (sel != null) {
-			int tx = x + sw + 7, tw = cw - sw - 14, th = 38, ty = y + ch - th - 6;
+			int tx = x + sw + 7, tw = cw - sw - 14, th = 38, ty = y + ch - th - 26;
 			Ui.rr(g, tx, ty, tw, th, 7, dark ? 0xEE1C1C1E : 0xEEFFFFFF);
 			double a = FindMy.relAngle(sel);
 			if (Double.isNaN(a)) {
@@ -1622,58 +1622,87 @@ public final class LaptopScreen extends Screen {
 	}
 
 	private void drawRadar(GuiGraphicsExtractor g, int x, int y, int w, int h) {
-		g.fillGradient(x, y, x + w, y + h, dark ? 0xFF14261A : 0xFFDDEFD9, dark ? 0xFF0E1A12 : 0xFFC8E3C2);
-		int cx = x + w / 2, cy = y + h / 2 + 4;
-		int R = Math.min(w, h) / 2 - 14;
-		int ring = dark ? 0x334CD964 : 0x55339944;
-		for (int i = 1; i <= 3; i++) {
-			int r = R * i / 3;
-			for (int a = 0; a < 360; a += 3) {
-				double t = Math.toRadians(a);
-				int px = cx + (int) Math.round(Math.cos(t) * r), py = cy + (int) Math.round(Math.sin(t) * r);
-				g.fill(px, py, px + 1, py + 1, ring);
-			}
+		g.fill(x, y, x + w, y + h, dark ? 0xFF15181C : 0xFFE9ECEF);
+		if (minecraft.player == null) {
+			return;
 		}
-		g.fill(cx - R, cy, cx + R, cy + 1, ring);
-		g.fill(cx, cy - R, cx + 1, cy + R, ring);
-		ctxt(g, "N", cx, cy - R - 10, cSub);
-		// scale: farthest friend in this dimension sits on the outer ring
-		double far = 50;
+		double px = minecraft.player.getX(), pz = minecraft.player.getZ();
 		List<FindMy.Loc> here = new ArrayList<>();
-		if (minecraft.player != null) {
-			for (FindMy.Loc l : FindMy.LOCS.values()) {
-				if (FindMy.sameDim(l)) {
-					here.add(l);
-					far = Math.max(far, Math.hypot(l.x + 0.5 - minecraft.player.getX(), l.z + 0.5 - minecraft.player.getZ()));
-				}
+		double far = 48;
+		for (FindMy.Loc l : FindMy.LOCS.values()) {
+			if (FindMy.sameDim(l)) {
+				here.add(l);
+				far = Math.max(far, Math.max(Math.abs(l.x + 0.5 - px), Math.abs(l.z + 0.5 - pz)));
 			}
 		}
-		far = Math.ceil(far / 50.0) * 50;
-		txt(g, Math.round(far / 3) + " m rings", x + 5, y + 4, cSub);
+		int radius = (int) Math.min(6000, Math.ceil(far * 1.25 / 16.0) * 16);
+		TerrainMap.view((int) Math.floor(px), (int) Math.floor(pz), radius);
+		int ms = Math.min(w - 10, h - 40);
+		int mx = x + (w - ms) / 2, my = y + 15;
+		int bg = dark ? 0xFF22262B : 0xFFCFD6CC;
+		Ver.Img tex = TerrainMap.texture(bg);
+		Ui.rr(g, mx - 1, my - 1, ms + 2, ms + 2, 3, dark ? 0xFF3A3A40 : 0xFFB8BCC4);
+		if (tex != null) {
+			Ver.draw(g, tex, mx, my, ms, ms);
+		}
+		// header: scale and where the picture comes from
+		Long seed = TerrainMap.seed();
+		String src = !TerrainMap.seedStatus.isEmpty() ? TerrainMap.seedStatus
+			: seed == null ? "Explored area" : TerrainMap.fromSeedMap() ? "Explored + seed (from Seed Map)" : "Explored + seed terrain";
+		txt(g, fit(src, w - 50), x + 5, y + 4, cSub);
+		rtxt(g, TerrainMap.span() + " m", x + w - 5, y + 4, cSub);
+		g.enableScissor(mx, my, mx + ms, my + ms);
+		ctxt(g, "N", mx + ms / 2, my + 2, 0xFFFFFFFF);
+		for (FindMy.Loc l : here) {
+			float[] s = TerrainMap.toScreen(l.x + 0.5, l.z + 0.5, mx, my, ms, ms);
+			int sx = Math.round(s[0]), sy = Math.round(s[1]);
+			boolean sel = l.name.equalsIgnoreCase(fmSel);
+			Ui.rr(g, sx - 7, sy - 7, 14, 14, 7, sel ? accent : 0xFFFFFFFF);
+			face(g, l.name, sx - 5, sy - 5, 10);
+			int lw = font.width(l.name) + 6;
+			Ui.rr(g, sx - lw / 2, sy + 9, lw, 11, 4, 0xCC1C1C1E);
+			ctxt(g, l.name, sx, sy + 11, 0xFFFFFFFF);
+			final String fn = l.name;
+			hit(sx - 7, sy - 7, 14, 14, () -> fmSel = fn);
+		}
+		// you: blue dot with a heading wedge (north is up)
+		float[] me = TerrainMap.toScreen(px, pz, mx, my, ms, ms);
+		Hud.arrow(g, me[0], me[1], 13, minecraft.player.getYRot() + 180, 0xFF0A84FF, 0xFFFFFFFF);
+		g.disableScissor();
 		int others = FindMy.LOCS.size() - here.size();
 		if (others > 0) {
-			rtxt(g, others + " elsewhere", x + w - 5, y + 4, cSub);
-		}
-		// you
-		circle(g, cx, cy, 4, 0xFFFFFFFF);
-		circle(g, cx, cy, 3, 0xFF0A84FF);
-		for (FindMy.Loc l : here) {
-			double dx = (l.x + 0.5 - minecraft.player.getX()) / far * R, dz = (l.z + 0.5 - minecraft.player.getZ()) / far * R;
-			int px = cx + (int) Math.round(dx), py = cy + (int) Math.round(dz);
-			boolean sel = l.name.equalsIgnoreCase(fmSel);
-			Ui.rr(g, px - 7, py - 7, 14, 14, 7, sel ? accent : 0xFFFFFFFF);
-			face(g, l.name, px - 5, py - 5, 10);
-			String label = l.name;
-			int lw = font.width(label) + 6;
-			Ui.rr(g, px - lw / 2, py + 9, lw, 11, 4, 0xCC1C1C1E);
-			ctxt(g, label, px, py + 11, 0xFFFFFFFF);
+			rtxt(g, others + " in another dimension", mx + ms - 2, my + ms - 10, 0xFFFFFFFF);
 		}
 		if (FindMy.LOCS.isEmpty()) {
-			int bw = Math.min(w - 16, 150);
-			Ui.rr(g, cx - bw / 2, cy + R / 2 - 4, bw, 24, 6, dark ? 0xCC1C1C1E : 0xCCFFFFFF);
-			ctxt(g, "Ask a friend to see", cx, cy + R / 2, cText);
-			ctxt(g, "them on the map", cx, cy + R / 2 + 9, cSub);
+			int bw = Math.min(ms - 16, 150);
+			Ui.rr(g, mx + ms / 2 - bw / 2, my + ms - 32, bw, 24, 6, dark ? 0xCC1C1C1E : 0xCCFFFFFF);
+			ctxt(g, "Ask a friend to see", mx + ms / 2, my + ms - 28, cText);
+			ctxt(g, "them on the map", mx + ms / 2, my + ms - 19, cSub);
 		}
+		// seed row (multiplayer servers do not send the seed)
+		int sy = y + h - 20;
+		boolean sp = minecraft.getSingleplayerServer() != null;
+		if (sp && !"seed".equals(focus) && (TerrainMap.savedSeedText() == null)) {
+			txt(g, fit("Seed from this world" + (seed == null ? "" : ": " + seed), w - 10), x + 5, sy + 4, cSub);
+		} else {
+			if (!"seed".equals(focus) && !fields.containsKey("seed")) {
+				String st = TerrainMap.savedSeedText();
+				fields.put("seed", new StringBuilder(st == null ? "" : st));
+			}
+			field(g, "seed", "World seed (optional)", x + 5, sy, w - 44, 14);
+			button(g, "fm:seed", "Set", x + w - 36, sy + 1, 31, 12, true, this::applySeed);
+		}
+	}
+
+	private void applySeed() {
+		StringBuilder b = fields.get("seed");
+		TerrainMap.setSeed(b == null ? "" : b.toString());
+		focus = null;
+	}
+
+	public void setSeedText(String s) {
+		fields.put("seed", new StringBuilder(s));
+		applySeed();
 	}
 
 	// ============================================================================================ Social
@@ -2863,6 +2892,7 @@ public final class LaptopScreen extends Screen {
 					case "msg" -> sendMsg();
 					case "fc" -> sendComment();
 					case "cap" -> shareSocial();
+					case "seed" -> applySeed();
 					case "add" -> {
 						String n = b.toString().strip();
 						if (LaptopNet.validName(n)) {
