@@ -1,4 +1,4 @@
-# Minecraft Wrapped 1.0.0
+# Minecraft Wrapped 1.0.2
 
 Your Minecraft year as a Spotify Wrapped / Apple Music Replay-style slideshow, inside the game. It searches the whole computer for Minecraft data from every launcher and puts it all together.
 
@@ -14,5 +14,9 @@ Client-side only. It only reads files; nothing is changed or sent anywhere. The 
 Notes: world stats files are lifetime totals, so in a single-year view a world's stats count for the year it was last played. Hours played is the larger of world-stats time and game-log time (logs also cover servers). On macOS the first scan may ask to allow access to Documents, Desktop or Downloads. In 26.4 the Memories slide shows no screenshot thumbnails (26.4 changed how GUI textures work); the count and chart still show.
 
 `./selftest.sh` runs a plain-Java test of the scanner and parsers on fake launcher folders (no Minecraft needed).
+
+## Music (1.0.2)
+
+The slideshow plays a looping music disc track while it is open, Pigstep by default, and stops it when it closes. Vanilla background music is stopped so it does not play over the track. The music button in the bottom bar shows the track: click it to mute or unmute, right-click it to switch to the next track. Settings & Scan has a Music section with Previous/Next track buttons and a volume slider (70% by default). Tracks: Pigstep, Otherside, Creator, Creator (Music Box), Relic, Precipice, Tears, Lava Chicken, 5, Mellohi, Chirp, Stal, Cat, Blocks, Wait, and Off.
 
 Authors: GLCHD, Grok.

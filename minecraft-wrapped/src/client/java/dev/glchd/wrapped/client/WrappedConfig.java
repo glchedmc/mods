@@ -20,6 +20,10 @@ public final class WrappedConfig {
 	/** -1 = this year, 0 = All Time, otherwise a year. */
 	public int year = -1;
 	public List<String> extraFolders = new ArrayList<>();
+	/** Music disc track played during the slideshow ("pigstep" by default, "off" = none). */
+	public String musicTrack = "pigstep";
+	/** 0..1 */
+	public float musicVolume = 0.7f;
 
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 	private static WrappedConfig instance;
@@ -46,6 +50,8 @@ public final class WrappedConfig {
 					}
 					c.deepDepth = Math.max(2, Math.min(10, c.deepDepth));
 					c.slideSeconds = Math.max(3, Math.min(20, c.slideSeconds));
+					c.musicTrack = WrappedMusic.normalize(c.musicTrack);
+					c.musicVolume = Math.max(0f, Math.min(1f, c.musicVolume));
 					instance = c;
 					return;
 				}

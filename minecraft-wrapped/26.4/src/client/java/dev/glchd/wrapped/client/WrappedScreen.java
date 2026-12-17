@@ -70,6 +70,7 @@ public class WrappedScreen extends Screen {
 	private int year;
 	private float alpha = 1f;
 	private int mouseX, mouseY;
+	private int @Nullable [] musicRect;
 	private String status = "";
 	private long statusUntil;
 	// Save Card: hide the controls for a couple of frames, then grab the screen
@@ -92,6 +93,7 @@ public class WrappedScreen extends Screen {
 
 	@Override
 	protected void init() {
+		WrappedMusic.start(); // also when coming back from Settings & Scan
 		WrappedManager.ensureScanned();
 		rebuild(false);
 	}
@@ -109,6 +111,7 @@ public class WrappedScreen extends Screen {
 	@Override
 	public void removed() {
 		releaseShots();
+		WrappedMusic.stop();
 	}
 
 	// ============================================================================================ data -> slides
@@ -188,6 +191,7 @@ public class WrappedScreen extends Screen {
 
 	@Override
 	public void tick() {
+		WrappedMusic.tick();
 		if (builtVersion != WrappedManager.version()) {
 			rebuild(false);
 		}
@@ -323,7 +327,7 @@ public class WrappedScreen extends Screen {
 		int y = height - 24;
 		int bw = 96;
 		boolean last = index == slides.size() - 1;
-		int count = last ? 3 : 2;
+		int count = last ? 4 : 3;
 		int total = count * bw + (count - 1) * 6;
 		int x = (width - total) / 2;
 		button(g, x, y, bw, 16, "Settings & Scan", false, () -> minecraft.gui.setScreen(new WrappedSettingsScreen(this)));
@@ -332,10 +336,29 @@ public class WrappedScreen extends Screen {
 		x += bw + 6;
 		if (last) {
 			button(g, x, y, bw, 16, "Save Card", true, this::startCapture);
+			x += bw + 6;
 		}
-		g.text(font, "\u25C0 \u25B6  click / arrows", 12, height - 20, 0x90FFFFFF, false);
+		musicButton(g, x, y, bw, 16);
+		// corner hints only when the bottom bar leaves room for them
+		int barLeft = (width - total) / 2;
+		String nav = "\u25C0 \u25B6  click / arrows";
+		if (barLeft > font.width(nav) + 20) {
+			g.text(font, nav, 12, height - 20, 0x90FFFFFF, false);
+		}
 		String sp = paused ? "Space: resume" : "Space: pause";
-		g.text(font, sp, width - 12 - font.width(sp), height - 20, 0x90FFFFFF, false);
+		if (width - (barLeft + total) > font.width(sp) + 20) {
+			g.text(font, sp, width - 12 - font.width(sp), height - 20, 0x90FFFFFF, false);
+		}
+	}
+
+	/** Music button: left click mutes/unmutes, right click switches to the next track. */
+	private void musicButton(GuiGraphicsExtractor g, int x, int y, int w, int h) {
+		boolean hov = mouseX >= x && mouseX < x + w && mouseY >= y && mouseY < y + h;
+		Ui.rrb(g, x, y, w, h, 6, hov ? 0x60FFFFFF : 0x38000000, hov ? 0xA0FFFFFF : 0x50FFFFFF);
+		String l = clipW(WrappedMusic.buttonLabel(), w - 8);
+		g.text(font, l, x + (w - font.width(l)) / 2, y + (h - 8) / 2, 0xFFFFFFFF, false);
+		hits.add(new Hit(x, y, w, h, WrappedMusic::toggleMute));
+		musicRect = new int[] {x, y, w, h};
 	}
 
 	private void button(GuiGraphicsExtractor g, int x, int y, int w, int h, String label, boolean primary, Runnable run) {
@@ -1011,7 +1034,12 @@ public class WrappedScreen extends Screen {
 				go(index + 1);
 			}
 		} else if (event.button() == InputConstants.MOUSE_BUTTON_RIGHT) {
-			go(index - 1);
+			int[] m = musicRect;
+			if (m != null && mx >= m[0] && mx < m[0] + m[2] && my >= m[1] && my < m[1] + m[3]) {
+				WrappedMusic.cycleTrack();
+			} else {
+				go(index - 1);
+			}
 		}
 		return true;
 	}

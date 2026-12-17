@@ -85,6 +85,19 @@ public final class WrappedSettingsScreen extends ThemedScreen {
 		toggle(opt, "Wrapped button on Title & Pause", () -> cfg.menuButtons, v -> cfg.menuButtons = v,
 			"The small Wrapped button in the top-left corner of the title screen and pause menu.");
 
+		Section mus = section("Music");
+		java.util.List<String> ids = new java.util.ArrayList<>(WrappedMusic.TRACKS.keySet());
+		buttons(mus, new String[] {"< Previous track", "Next track >"}, new Runnable[] {
+			() -> shiftTrack(ids, -1),
+			() -> shiftTrack(ids, 1)
+		}, new String[] {"Pick the music disc played during the Wrapped slideshow.", "Pick the music disc played during the Wrapped slideshow."});
+		info(mus, "Track", () -> WrappedMusic.name(cfg.musicTrack) + "  (" + (ids.indexOf(WrappedMusic.normalize(cfg.musicTrack)) + 1) + "/" + ids.size() + ")");
+		slider(mus, "Music volume", 0, 100, 5, () -> Math.round(cfg.musicVolume * 100), v -> {
+			cfg.musicVolume = (float) (Math.round(v) / 100.0);
+			WrappedMusic.restart();
+		}, "%", "Volume of the Wrapped music (also follows Minecraft's Music volume slider).");
+		note(mus, "In the slideshow: click the music button to mute or unmute, right-click it to switch tracks.");
+
 		Section ex = section("Extra Folders");
 		note(ex, "Add any other folder with Minecraft data (a game folder, an instances folder or a whole drive folder).");
 		textField(ex, "Folder", () -> pendingFolder, s -> pendingFolder = s, "/Users/you/Games/MyMinecraft", 512, "Paste a folder path. ~ means your home folder.");
@@ -102,6 +115,14 @@ public final class WrappedSettingsScreen extends ThemedScreen {
 				}, "Stop scanning this folder (re-scan to apply).");
 			});
 		}
+	}
+
+	private void shiftTrack(java.util.List<String> ids, int d) {
+		WrappedConfig cfg = WrappedConfig.get();
+		int i = Math.max(0, ids.indexOf(WrappedMusic.normalize(cfg.musicTrack)));
+		cfg.musicTrack = ids.get(Math.floorMod(i + d, ids.size()));
+		save();
+		WrappedMusic.restart();
 	}
 
 	private void addFolder() {
