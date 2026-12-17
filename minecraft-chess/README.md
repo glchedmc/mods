@@ -9,7 +9,7 @@ Minecraft-themed chess you can play inside the game: against the built-in AI, wi
 ## Playing
 - **Play tab:** choose **vs AI** (Easy ~800, Medium ~1200, Hard ~1600), **Local 2P** or **Online**. Then pick a clock (None, Bullet 1+0, Blitz 3+2, Blitz 5+0 or Rapid 10+0) and a colour (White, Random or Black).
 - To move, click a piece and then its target square, or drag it. Dots show moves and corner rings show captures. The board highlights the last move and glows red around a king in check. When a pawn promotes, a picker opens over the board.
-- The side panel shows both players, their clocks, captured pieces with the material lead (+3), and a scrolling move list in algebraic notation. It also has buttons for Offer Draw, Resign (click twice), Flip, New and Rematch.
+- The side panel shows both players, their clocks, captured pieces with the material lead (+3), and a scrolling move list in algebraic notation. It also has buttons for Draw (offers a draw in AI and online games), Resign (click twice), Flip, New and Rematch.
 - Hotkeys: **F** flips the board and **M** switches to the next music track.
 - The mod knows the full rules. That includes pins, castling (it checks the king's path for attacks), en passant and promotion to any piece. It recognises checkmate, stalemate, the 50-move rule, threefold repetition and insufficient material.
 

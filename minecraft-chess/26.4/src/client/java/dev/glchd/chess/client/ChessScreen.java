@@ -438,7 +438,7 @@ public final class ChessScreen extends Screen {
 			}, "Clear the finished game");
 		} else {
 			boolean armed = System.currentTimeMillis() - resignArmedAt < 3000;
-			button(g, rx, by0, bw, 18, game.mode == ChessGame.Mode.LOCAL ? "Draw" : "Offer Draw", 0, true, game::offerDraw,
+			button(g, rx, by0, bw, 18, "Draw", 0, true, game::offerDraw,
 				game.mode == ChessGame.Mode.LOCAL ? "End the game as a draw" : "Offer a draw to your opponent");
 			button(g, rx + (bw + 3), by0, bw, 18, armed ? "Sure?" : "Resign", 2, true, () -> {
 				if (System.currentTimeMillis() - resignArmedAt < 3000) {

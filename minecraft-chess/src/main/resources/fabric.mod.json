@@ -6,6 +6,7 @@
 	"description": "Minecraft-themed chess inside the game. Full chess rules, an AI with Easy/Medium/Hard, Local 2-Player, and online matches against other players on any server (hidden /msg whispers, no plugin). Minecraft pieces (Villager, Iron Golem, Steve, Alex vs Zombie, Piglin, Witch, Ender Dragon, Wither) or classic pieces, block board themes, chess clocks, Elo rating, head-to-head record and match history, and Pigstep (or any music disc) while you play. Open with /chess, Mod Hub or Mod Menu. Client-side.",
 	"authors": ["GLCHD", "Grok"],
 	"license": "MIT",
+	"icon": "assets/minecraft_chess/icon.png",
 	"environment": "client",
 	"custom": {
 		"mod_hub:control": {

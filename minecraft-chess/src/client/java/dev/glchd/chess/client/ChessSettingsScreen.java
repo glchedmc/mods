@@ -62,7 +62,7 @@ public final class ChessSettingsScreen extends ThemedScreen {
 				ChessMusic.Track t = ChessMusic.TRACKS.get(i);
 				int cx = x + 8 + (i % perRow) * (cw + 4);
 				int cy = y + 2 + (i / perRow) * 16;
-				String label = (t.id().equals("pigstep") ? "\u2605 " : "") + t.name();
+				String label = (t.id().equals("pigstep") ? "\u2605 " : "") + t.name().replace(" (Music Box)", " (Box)");
 				chip(g, cx, cy, cw, 14, label, c.track.equals(t.id()), () -> {
 					ChessMusic.select(t.id());
 					save();
