@@ -1,0 +1,9 @@
+{
+	"key.category.replaystudio.main": "Replay and Clip Studio",
+	"key.replaystudio.save_clip": "Save clip (last N seconds)",
+	"key.replaystudio.video": "Start/stop video recording",
+	"key.replaystudio.replay": "Start/stop replay recording",
+	"key.replaystudio.studio": "Open Clips & Replays",
+	"key.replaystudio.marker": "Add replay marker",
+	"key.replaystudio.settings": "Open Replay and Clip Studio settings"
+}

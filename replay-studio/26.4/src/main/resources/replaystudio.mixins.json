@@ -1,0 +1,23 @@
+{
+	"required": false,
+	"minVersion": "0.8",
+	"package": "dev.glchd.replaystudio.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": [],
+	"client": [
+		"GameRendererMixin",
+		"CameraMixin",
+		"EntityRenderDispatcherMixin",
+		"EntityRendererMixin",
+		"HumanoidModelMixin",
+		"ClockInstanceMixin",
+		"WalkAnimationMixin",
+		"AbstractClientPlayerMixin",
+		"LevelRendererMixin",
+		"ChunkSectionsMixin",
+		"AdvancementToastMixin"
+	],
+	"injectors": {
+		"defaultRequire": 0
+	}
+}

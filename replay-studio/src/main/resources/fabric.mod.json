@@ -1,0 +1,32 @@
+{
+	"schemaVersion": 1,
+	"id": "replaystudio",
+	"version": "${version}",
+	"name": "Replay and Clip Studio",
+	"description": "Record replays, edit them on a keyframe timeline with a free camera and character animation, render to video, and save clips from a rolling buffer with one key. No OBS needed. Client-only.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"icon": "assets/replaystudio/icon.png",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Replay and Clip Studio",
+			"class": "dev.glchd.replaystudio.HubControl"
+		}
+	},
+	"entrypoints": {
+		"client": ["dev.glchd.replaystudio.ReplayStudio"],
+		"modmenu": ["dev.glchd.replaystudio.ModMenuCompat"]
+	},
+	"mixins": ["replaystudio.mixins.json"],
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
