@@ -133,8 +133,8 @@ public final class WrappedSettingsScreen extends ThemedScreen {
 		if (raw == null) {
 			return "Not scanned yet";
 		}
-		return "Done in " + String.format("%.1f", WrappedManager.scanMs() / 1000.0) + " s: " + raw.sessions.size() + " sessions, "
-			+ raw.worlds.size() + " worlds, " + raw.shots.size() + " screenshots";
+		return "Done in " + String.format("%.1f", WrappedManager.scanMs() / 1000.0) + "; " + raw.sessions.size() + " sessions, "
+			+ raw.worlds.size() + " worlds";
 	}
 
 	@Override

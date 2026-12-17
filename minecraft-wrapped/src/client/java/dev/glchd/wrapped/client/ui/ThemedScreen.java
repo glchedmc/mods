@@ -328,7 +328,10 @@ public abstract class ThemedScreen extends Screen {
 	protected void info(Section s, String label, Supplier<String> value) {
 		row(s, 14, (g, x, y, w) -> {
 			String v = value.get();
-			g.text(font, clip(label, w - 20 - font.width(v)), x + 8, y + 3, 0xFFB0B0C4, false);
+			int labelW = font.width(label);
+			g.text(font, label, x + 8, y + 3, 0xFFB0B0C4, false);
+			// long values are shortened, never the label
+			v = clip(v, w - 28 - labelW);
 			g.text(font, v, x + w - 8 - font.width(v), y + 3, Ui.C_SUB, false);
 		});
 	}

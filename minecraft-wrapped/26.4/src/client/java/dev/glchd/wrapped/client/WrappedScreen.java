@@ -466,7 +466,7 @@ public class WrappedScreen extends Screen {
 		String kd = d.deaths == 0 ? (d.mobKills > 0 ? "\u221E" : "-") : String.format(Locale.ROOT, "%.1f", d.mobKills / (double) d.deaths);
 		tile(g, tx, y, tw, 34, fmt(roll(d.deaths, t, 0.3f)), "deaths", 0xFF5A5A);
 		tile(g, tx + tw + 8, y, tw, 34, kd, "kills per death", 0xFF5A5A);
-		tile(g, tx + 2 * (tw + 8), y, tw, 34, fmt(Math.round(d.damageDealt / 20.0)), "hearts of damage", 0xFF5A5A);
+		tile(g, tx + 2 * (tw + 8), y, tw, 34, fmt(Math.round(d.damageDealt / 20.0)), "hearts dealt", 0xFF5A5A);
 		y += 42;
 		int w = Math.min(width - 60, 340);
 		bars(g, d.topKilled, cx - w / 2, y, w, 15, 0xFF5A5A, t, v -> fmt((long) v));
@@ -649,7 +649,7 @@ public class WrappedScreen extends Screen {
 		int tx = cx - (tw * 3 + 16) / 2;
 		tile(g, tx, y, tw, 34, fmt(roll(d.screenshots, t, 0.6f)), "screenshots", 0xF5E050);
 		tile(g, tx + tw + 8, y, tw, 34, mins(d.longestSessionMin), "longest session", 0xF5E050);
-		tile(g, tx + 2 * (tw + 8), y, tw, 34, d.versions.isEmpty() ? "-" : d.versions.get(0), "most-launched version", 0xF5E050);
+		tile(g, tx + 2 * (tw + 8), y, tw, 34, d.versions.isEmpty() ? "-" : d.versions.get(0), "top version", 0xF5E050);
 	}
 
 	private void slideSummary(GuiGraphicsExtractor g, float t) {
@@ -724,8 +724,12 @@ public class WrappedScreen extends Screen {
 		float sc = h >= 38 ? 1.6f : 1.3f;
 		v = clipW(v, (int) ((w - 10) / sc));
 		big(g, v, x + w / 2, y + 6, sc, col(0xFFFFFF), true);
-		String l = clipW(label, w - 8);
-		g.text(font, l, x + (w - font.width(l)) / 2, y + h - 12, col(0xC8C8D8), false);
+		float ls = Math.min(1f, (w - 8) / (float) Math.max(1, font.width(label)));
+		g.pose().pushMatrix();
+		g.pose().translate(x + w / 2f, y + h - 12 + (1 - ls) * 4);
+		g.pose().scale(ls, ls);
+		g.text(font, label, -font.width(label) / 2, 0, col(0xC8C8D8), false);
+		g.pose().popMatrix();
 	}
 
 	private void chips(GuiGraphicsExtractor g, List<String> items, int cx, int y, int maxW, int accent, float t, float delay) {
