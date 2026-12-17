@@ -30,6 +30,7 @@ Requirements: Java 25, Fabric Loader 0.20.1 or newer, Fabric API, and optionally
 | [Inventory & Chest Sorter](inventory-chest-sorter/) | Smart inventory organizer with a per-slot layout editor (items, armor type and material, enchantments, offhand) and PvP, Building, Normal and Custom presets, fast planned chest sorting with normal clicks so it works on servers, and a built-in search that highlights matching items in any inventory or chest, even inside shulker boxes. | 26.3, 26.4 |
 | [Item Despawn Timer](item-despawn-timer/) | Countdown above dropped items showing how long until they despawn, using the client-tracked age. | 26.3, 26.4 |
 | [Mannequin Maker](mannequin-maker/) | Search a player name or UUID, then summon a mannequin of that skin or give yourself their head. | 26.3, 26.4 |
+| [Minecraft Wrapped](minecraft-wrapped/) | Your Minecraft year as a Spotify Wrapped-style slideshow, built from every launcher on your computer (Official, CurseForge, Modrinth, Prism, Lunar, Saturn and more): hours, sessions, streaks, top blocks and mobs, distance, worlds, servers, mods and your play-style archetype. | 26.3, 26.4 |
 | [Mob Spawn Timer](mob-spawn-timer/) | Shows the mob type and countdown to the next spawn on spawners in loaded chunks, plus an optional activation-range sphere. | 26.3, 26.4 |
 | [Mod Hub](mod-hub/) | Press F8 for a list of only your own mods: an ON/OFF switch and a Settings button for each one. | 26.3, 26.4 |
 | [No Weather](no-weather/) | Removes all weather. | 26.3, 26.4 |

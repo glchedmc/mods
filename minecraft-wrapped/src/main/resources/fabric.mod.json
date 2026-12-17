@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "minecraft_wrapped",
+	"version": "${version}",
+	"name": "Minecraft Wrapped",
+	"description": "Your Minecraft year as a Spotify Wrapped-style slideshow. Searches the whole computer for Minecraft data from every launcher (Official, CurseForge, Modrinth, Prism, MultiMC, Lunar, Badlion, Saturn and any other folder) and shows hours played, sessions, streaks, top blocks and mobs, distance, worlds, servers, advancements, screenshots, mods and your play-style archetype. Open with /wrapped, the Wrapped button on the title and pause screens, Mod Hub or Mod Menu. Client-side; only reads files.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Minecraft Wrapped",
+			"class": "dev.glchd.wrapped.client.HubControl"
+		}
+	},
+	"entrypoints": {
+		"client": ["dev.glchd.wrapped.client.WrappedClient"],
+		"modmenu": ["dev.glchd.wrapped.client.ModMenuCompat"]
+	},
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "${mc}",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
