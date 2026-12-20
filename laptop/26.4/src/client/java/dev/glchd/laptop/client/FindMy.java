@@ -44,6 +44,50 @@ public final class FindMy {
 	public static @Nullable String tracking;
 	private static long lastPush;
 	private static int lastX = Integer.MIN_VALUE, lastY, lastZ;
+	private static long lastFmMtime = -1L;
+	private static long lastFmPoll;
+	private static final com.google.gson.Gson FM_GSON = new com.google.gson.GsonBuilder().setPrettyPrinting().create();
+
+	private static final class SharedLoc {
+		String name = "", dim = "";
+		double x, y, z;
+		long time, received;
+	}
+
+	private static final class SharedFm {
+		Map<String, SharedLoc> locs = new LinkedHashMap<>();
+	}
+
+	private static void pollShared() {
+		long now = System.currentTimeMillis();
+		if (now - lastFmPoll < 400) return;
+		lastFmPoll = now;
+		java.nio.file.Path f = DeviceSync.findMyFile();
+		long mt = DeviceSync.mtime(f);
+		if (mt <= 0 || mt == lastFmMtime) return;
+		try {
+			SharedFm s = FM_GSON.fromJson(java.nio.file.Files.readString(f, java.nio.charset.StandardCharsets.UTF_8), SharedFm.class);
+			if (s != null && s.locs != null) {
+				for (var e : s.locs.entrySet()) {
+					SharedLoc sl = e.getValue();
+					Loc cur = LOCS.get(e.getKey());
+					if (cur == null || sl.time >= cur.time) {
+						Loc l = new Loc();
+						l.name = sl.name;
+						l.dim = sl.dim;
+						l.x = (int) Math.round(sl.x);
+						l.y = (int) Math.round(sl.y);
+						l.z = (int) Math.round(sl.z);
+						l.time = sl.time;
+						l.got = sl.received > 0 ? sl.received : System.currentTimeMillis();
+						LOCS.put(e.getKey(), l);
+					}
+				}
+				lastFmMtime = mt;
+			}
+		} catch (Exception ignored) {
+		}
+	}
 
 	private FindMy() {
 	}
@@ -119,6 +163,7 @@ public final class FindMy {
 
 	/** Every tick: while you share, send a fresh location when you have moved 8+ blocks, at most every 20 s. */
 	public static void tick() {
+		pollShared();
 		Minecraft mc = Minecraft.getInstance();
 		if (SHARING.isEmpty() || mc.player == null) {
 			return;

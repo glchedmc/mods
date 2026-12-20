@@ -37,12 +37,12 @@ import org.jspecify.annotations.Nullable;
 
 /** The phone itself: lock screen, home screen and the apps. Everything is drawn by hand and hit-tested against regions recorded while drawing. */
 public class PhoneScreen extends Screen {
-	enum Page { LOCK, HOME, MESSAGES, THREAD, PICK, CHATPHOTO, GROUPNEW, GAMES, C4, FACETIME, CALL, CONTACTS, CONTACT, CAMERA, CAMSET, PHOTOS, PHOTO, CLOCK, CALC, SETTINGS, FEED, FEEDNEW, FEEDCAP, FINDMY }
+	enum Page { LOCK, HOME, MESSAGES, THREAD, PICK, CHATPHOTO, GROUPNEW, GAMES, C4, FACETIME, CALL, CONTACTS, CONTACT, CAMERA, CAMSET, PHOTOS, PHOTO, CLOCK, CALC, SETTINGS, FEED, FEEDNEW, FEEDCAP, FINDMY, MARKET }
 
 	enum App {
 		MESSAGES("Messages", Page.MESSAGES), FACETIME("FaceTime", Page.FACETIME), CONTACTS("Contacts", Page.CONTACTS), SETTINGS("Settings", Page.SETTINGS),
 		CAMERA("Camera", Page.CAMERA), PHOTOS("Photos", Page.PHOTOS), CLOCK("Clock", Page.CLOCK), CALC("Calc", Page.CALC),
-		GAMES("Games", Page.GAMES), SOCIAL("Social", Page.FEED), FINDMY("Find My", Page.FINDMY);
+		GAMES("Games", Page.GAMES), SOCIAL("Social", Page.FEED), FINDMY("Find My", Page.FINDMY), MARKET("Market", Page.MARKET);
 
 		final String label;
 		final Page page;
@@ -163,7 +163,7 @@ public class PhoneScreen extends Screen {
 	/** True for the instance that is drawn by the HUD in the offhand corner (Held mode). */
 	boolean held;
 	private int homeSel = -1;
-	static final App[] ORDER = {App.CAMERA, App.PHOTOS, App.CLOCK, App.CALC, App.GAMES, App.SOCIAL, App.FINDMY, App.MESSAGES, App.FACETIME, App.CONTACTS, App.SETTINGS};
+	static final App[] ORDER = {App.CAMERA, App.PHOTOS, App.CLOCK, App.CALC, App.GAMES, App.SOCIAL, App.FINDMY, App.MARKET, App.MESSAGES, App.FACETIME, App.CONTACTS, App.SETTINGS};
 	/** iPhone 18 Pro colours: Black, Silver, Glacier, Burgundy (frame and back glass match). */
 	static final int[] PHONE_COLORS = {0xFF3B3B40, 0xFFD3D4D8, 0xFF9DB7CB, 0xFF7A2C3E};
 	static final String[] PHONE_COLOR_NAMES = {"Black", "Silver", "Glacier", "Burgundy"};
@@ -785,6 +785,7 @@ public class PhoneScreen extends Screen {
 			case FEEDNEW -> drawFeedNew(g);
 			case FEEDCAP -> drawFeedCap(g);
 			case FINDMY -> drawFindMy(g);
+			case MARKET -> drawMarket(g);
 		}
 		clipT = 0;
 		clipB = height;
@@ -1130,6 +1131,12 @@ public class PhoneScreen extends Screen {
 				Ui.rr(g, ix + s * 36 / 100, iy + s * 36 / 100, s * 28 / 100, s * 28 / 100, s * 14 / 100, 0xFFFF2D55);
 				Ui.rr(g, ix + s * 64 / 100, iy + s * 28 / 100, s * 8 / 100, s * 8 / 100, s * 4 / 100, 0xFFFF2D55);
 			}
+			case MARKET -> {
+				Ui.rr(g, ix, iy, s, s, r, 0xFFFF9500);
+				Ui.rr(g, ix + s * 20 / 100, iy + s * 36 / 100, s * 60 / 100, s * 46 / 100, 3, 0xFFFFFFFF);
+				Ui.rr(g, ix + s * 32 / 100, iy + s * 20 / 100, s * 36 / 100, s * 20 / 100, 4, 0xFFFFFFFF);
+				Ui.rr(g, ix + s * 38 / 100, iy + s * 26 / 100, s * 24 / 100, s * 14 / 100, 2, 0xFFFF9500);
+			}
 			case FINDMY -> {
 				Ui.rr(g, ix, iy, s, s, r, 0xFF30D158);
 				Ui.rr(g, ix + s * 24 / 100, iy + s * 16 / 100, s * 52 / 100, s * 52 / 100, s * 26 / 100, WHITE);
@@ -1231,7 +1238,7 @@ public class PhoneScreen extends Screen {
 			int iy = wy + 56;
 			drawApp(g, grid[i], ix, iy, is, true);
 		}
-		App[] row2 = {App.GAMES, App.SOCIAL, App.FINDMY};
+		App[] row2 = {App.GAMES, App.SOCIAL, App.FINDMY, App.MARKET};
 		for (int i = 0; i < row2.length; i++) {
 			drawApp(g, row2[i], sx + gap + i * (is + gap), wy + 56 + is + 20, is, true);
 		}
@@ -1269,6 +1276,9 @@ public class PhoneScreen extends Screen {
 		}
 		if (app == App.FACETIME && Call.state == Call.State.RINGING) {
 			badge(g, 1, ix + is - 2, iy - 3);
+		}
+		if (app == App.MARKET) {
+			badge(g, Market.unseen(), ix + is - 2, iy - 3);
 		}
 		hit(ix, iy, is, label ? is + 12 : is, () -> openApp(app));
 	}
@@ -2956,8 +2966,319 @@ public class PhoneScreen extends Screen {
 		return t;
 	}
 
+
+	// ============================================================================================ Market
+	private int marketTab; // 0 Browse, 1 Sell, 2 Orders
+	private String marketQuery = "";
+	private String marketTitle = "", marketItemId = "", marketPrice = "", marketDesc = "";
+	private int marketQty = 1;
+	private @Nullable String marketOrderListingId;
+	private int marketOrderQty = 1;
+	private String marketOrderNote = "";
+	private @Nullable String marketEditField; // "search", "title", "price", "desc", "note"
+	private String marketNotice = "";
+	private long marketNoticeAt;
+
+	private void beginMarketEdit(String field, String currentVal) {
+		marketEditField = field;
+		if (input != null) {
+			input.setValue(currentVal);
+			input.setVisible(true);
+			input.setFocused(true);
+			setFocused(input);
+		}
+	}
+
+	private void commitMarketField() {
+		if (marketEditField == null || input == null) {
+			return;
+		}
+		String v = input.getValue();
+		switch (marketEditField) {
+			case "search" -> marketQuery = v.strip();
+			case "title" -> marketTitle = v.strip();
+			case "price" -> marketPrice = v.strip();
+			case "desc" -> marketDesc = v.strip();
+			case "note" -> marketOrderNote = v.strip();
+			default -> {}
+		}
+		marketEditField = null;
+		input.setFocused(false);
+		input.setVisible(false);
+		setFocused(null);
+	}
+
+	private void drawMarket(GuiGraphicsExtractor g) {
+		Market.markSeen();
+		header(g, "Market", Page.HOME, "Home");
+		button(g, sx + sw - 36, sy + 12, 30, 14, "Sync", 0xFF3A3A3C, () -> {
+			Market.requestSync(true);
+			marketNotice = "Syncing listings...";
+			marketNoticeAt = System.currentTimeMillis();
+		});
+		// Tabs: Browse | Sell | Orders
+		int ty = top + 2;
+		String[] tabs = {"Browse", "Sell", "Orders"};
+		int tw = (sw - 16) / 3;
+		for (int i = 0; i < 3; i++) {
+			int tx = sx + 6 + i * (tw + 2);
+			int idx = i;
+			Ui.rr(g, tx, ty, tw, 14, 4, marketTab == i ? BLUE : CARD);
+			ctxt(g, tabs[i], tx + tw / 2, ty + 3, marketTab == i ? 0xFFFFFFFF : WHITE);
+			hit(tx, ty, tw, 14, () -> {
+				commitMarketField();
+				marketTab = idx;
+				marketOrderListingId = null;
+				scroll = 0;
+			});
+		}
+		int areaT = ty + 18;
+		int areaB = marketEditField != null ? bot - 24 : bot;
+		if (System.currentTimeMillis() - marketNoticeAt < 3000 && !marketNotice.isEmpty()) {
+			Ui.rr(g, sx + 6, areaT, sw - 12, 13, 4, 0xFF2C2C2E);
+			ctxt(g, fit(marketNotice, sw - 20), sx + sw / 2, areaT + 3, GREEN);
+			areaT += 15;
+		}
+		g.enableScissor(sx, areaT, sx + sw, areaB);
+		clipT = areaT;
+		clipB = areaB;
+		if (marketTab == 0) {
+			drawMarketBrowse(g, areaT, areaB);
+		} else if (marketTab == 1) {
+			drawMarketSell(g, areaT, areaB);
+		} else {
+			drawMarketOrders(g, areaT, areaB);
+		}
+		g.disableScissor();
+		clipT = 0;
+		clipB = height;
+		if (marketEditField != null && input != null) {
+			int iy = bot - 22;
+			Ui.rr(g, sx + 6, iy, sw - 42, 18, 9, 0xFF2C2C2E);
+			input.setPosition(sx + 12, iy + 5);
+			input.setWidth(sw - 54);
+			input.setVisible(true);
+			button(g, sx + sw - 33, iy + 1, 27, 16, "OK", BLUE, this::commitMarketField);
+		}
+	}
+
+	private void drawMarketBrowse(GuiGraphicsExtractor g, int areaT, int areaB) {
+		int y = areaT - scroll;
+		int rw = sw - 12;
+		// Search bar
+		Ui.rr(g, sx + 6, y, rw, 16, 6, CARD);
+		txt(g, fit(marketQuery.isEmpty() ? "Search items or sellers..." : marketQuery, rw - 14), sx + 11, y + 4, marketQuery.isEmpty() ? GRAY : WHITE);
+		hit(sx + 6, y, rw, 16, () -> beginMarketEdit("search", marketQuery));
+		y += 20;
+
+		if (marketOrderListingId != null) {
+			Market.Listing l = Market.findListing(marketOrderListingId);
+			if (l == null || !l.active || l.qty <= 0) {
+				marketOrderListingId = null;
+			} else {
+				Ui.rr(g, sx + 6, y, rw, 94, 6, CARD);
+				txt(g, fit("Order: " + l.title, rw - 12), sx + 11, y + 5, WHITE);
+				txt(g, fit("Seller: " + l.seller + " | " + l.price, rw - 12), sx + 11, y + 16, GRAY);
+				txt(g, "Qty: " + marketOrderQty + "/" + l.qty, sx + 11, y + 30, WHITE);
+				button(g, sx + rw - 42, y + 27, 18, 13, "-", 0xFF3A3A3C, () -> marketOrderQty = Math.max(1, marketOrderQty - 1));
+				button(g, sx + rw - 20, y + 27, 18, 13, "+", 0xFF3A3A3C, () -> marketOrderQty = Math.min(l.qty, marketOrderQty + 1));
+				Ui.rr(g, sx + 11, y + 44, rw - 54, 15, 4, BUBBLE_IN);
+				txt(g, fit(marketOrderNote.isEmpty() ? "Delivery note..." : marketOrderNote, rw - 60), sx + 15, y + 48, marketOrderNote.isEmpty() ? GRAY : WHITE);
+				hit(sx + 11, y + 44, rw - 54, 15, () -> beginMarketEdit("note", marketOrderNote));
+				button(g, sx + rw - 39, y + 44, 37, 15, "Coords", 0xFF3A3A3C, () -> {
+					var p = Minecraft.getInstance().player;
+					if (p != null) {
+						marketOrderNote = "Meet at " + p.blockPosition().getX() + ", " + p.blockPosition().getY() + ", " + p.blockPosition().getZ();
+					}
+				});
+				button(g, sx + 11, y + 66, (rw - 16) / 2, 16, "Cancel", 0xFF3A3A3C, () -> marketOrderListingId = null);
+				button(g, sx + 11 + (rw - 16) / 2 + 4, y + 66, (rw - 16) / 2, 16, "Place Order", GREEN, () -> {
+					Market.Order o = Market.placeOrder(l.id, marketOrderQty, marketOrderNote);
+					marketOrderListingId = null;
+					marketOrderNote = "";
+					if (o != null) {
+						marketNotice = "Ordered " + o.qty + "x " + o.title;
+						marketNoticeAt = System.currentTimeMillis();
+						marketTab = 2;
+					}
+				});
+				return;
+			}
+		}
+
+		List<Market.Listing> list = Market.activeListings(marketQuery);
+		if (list.isEmpty()) {
+			ctxt(g, "No listings yet", sx + sw / 2, y + 26, GRAY);
+			ctxt(g, "Tap Sell to post an item!", sx + sw / 2, y + 38, GRAY);
+			return;
+		}
+		String me = PhoneNet.me();
+		int totalH = 20 + list.size() * 54;
+		scroll = Math.max(0, Math.min(scroll, Math.max(0, totalH - (areaB - areaT))));
+		for (Market.Listing l : list) {
+			if (y + 50 >= areaT && y <= areaB) {
+				Ui.rr(g, sx + 6, y, rw, 50, 6, CARD);
+				txt(g, fit(l.title, rw - 54), sx + 11, y + 5, WHITE);
+				rtxt(g, fit(l.price, 50), sx + 6 + rw - 6, y + 5, GREEN);
+				txt(g, fit("By " + l.seller + " | Qty: " + l.qty, rw - 12), sx + 11, y + 16, GRAY);
+				if (!l.desc.isEmpty()) {
+					txt(g, fit(l.desc, rw - 54), sx + 11, y + 28, GRAY);
+				}
+				if (l.seller.equalsIgnoreCase(me)) {
+					button(g, sx + 6 + rw - 44, y + 31, 38, 14, "Remove", RED, () -> {
+						Market.removeListing(l.id);
+						marketNotice = "Listing removed";
+						marketNoticeAt = System.currentTimeMillis();
+					});
+				} else {
+					button(g, sx + 6 + rw - 44, y + 31, 38, 14, "Order", BLUE, () -> {
+						marketOrderListingId = l.id;
+						marketOrderQty = 1;
+						marketOrderNote = "";
+					});
+				}
+			}
+			y += 54;
+		}
+	}
+
+	private void drawMarketSell(GuiGraphicsExtractor g, int areaT, int areaB) {
+		int rw = sw - 12;
+		int y = areaT - scroll;
+		// Pick from inventory
+		txt(g, "Pick from inventory:", sx + 8, y + 2, GRAY);
+		y += 12;
+		var player = Minecraft.getInstance().player;
+		int shown = 0;
+		if (player != null) {
+			var inv = player.getInventory();
+			for (int i = 0; i < inv.getContainerSize() && shown < 6; i++) {
+				var st = inv.getItem(i);
+				if (st.isEmpty()) {
+					continue;
+				}
+				String name = st.getHoverName().getString();
+				String itemId = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(st.getItem()).toString();
+				int count = st.getCount();
+				int bx = sx + 6 + (shown % 2) * ((rw - 4) / 2 + 4);
+				int by = y + (shown / 2) * 17;
+				int bw2 = (rw - 4) / 2;
+				Ui.rr(g, bx, by, bw2, 15, 4, CARD);
+				txt(g, fit(count + "x " + name, bw2 - 8), bx + 4, by + 4, WHITE);
+				hit(bx, by, bw2, 15, () -> {
+					marketTitle = name;
+					marketItemId = itemId;
+					marketQty = count;
+				});
+				shown++;
+			}
+		}
+		if (shown == 0) {
+			txt(g, "(Inventory empty - type below)", sx + 8, y + 2, GRAY);
+			y += 14;
+		} else {
+			y += ((shown + 1) / 2) * 17 + 4;
+		}
+		// Fields
+		Ui.rr(g, sx + 6, y, rw, 16, 5, CARD);
+		txt(g, fit(marketTitle.isEmpty() ? "Item / Title (tap)" : marketTitle, rw - 10), sx + 10, y + 4, marketTitle.isEmpty() ? GRAY : WHITE);
+		hit(sx + 6, y, rw, 16, () -> beginMarketEdit("title", marketTitle));
+		y += 20;
+
+		Ui.rr(g, sx + 6, y, rw - 54, 16, 5, CARD);
+		txt(g, fit(marketPrice.isEmpty() ? "Price (e.g. 16 Diamonds)" : marketPrice, rw - 62), sx + 10, y + 4, marketPrice.isEmpty() ? GRAY : GREEN);
+		hit(sx + 6, y, rw - 54, 16, () -> beginMarketEdit("price", marketPrice));
+		button(g, sx + 6 + rw - 50, y, 15, 16, "-", 0xFF3A3A3C, () -> marketQty = Math.max(1, marketQty - 1));
+		ctxt(g, String.valueOf(marketQty), sx + 6 + rw - 25, y + 4, WHITE);
+		button(g, sx + 6 + rw - 15, y, 15, 16, "+", 0xFF3A3A3C, () -> marketQty = Math.min(999, marketQty + 1));
+		y += 20;
+
+		Ui.rr(g, sx + 6, y, rw, 16, 5, CARD);
+		txt(g, fit(marketDesc.isEmpty() ? "Short description (optional)" : marketDesc, rw - 10), sx + 10, y + 4, marketDesc.isEmpty() ? GRAY : WHITE);
+		hit(sx + 6, y, rw, 16, () -> beginMarketEdit("desc", marketDesc));
+		y += 22;
+
+		button(g, sx + 6, y, rw, 18, "Publish Listing", GREEN, () -> {
+			commitMarketField();
+			Market.Listing l = Market.publish(marketTitle, marketItemId, marketQty, marketPrice, marketDesc);
+			if (l != null) {
+				marketTitle = "";
+				marketItemId = "";
+				marketPrice = "";
+				marketDesc = "";
+				marketQty = 1;
+				marketNotice = "Published " + l.title + "!";
+				marketNoticeAt = System.currentTimeMillis();
+				marketTab = 0;
+			} else {
+				marketNotice = "Enter item title & price";
+				marketNoticeAt = System.currentTimeMillis();
+			}
+		});
+		int totalH = (y + 26) - (areaT - scroll);
+		scroll = Math.max(0, Math.min(scroll, Math.max(0, totalH - (areaB - areaT))));
+	}
+
+	private void drawMarketOrders(GuiGraphicsExtractor g, int areaT, int areaB) {
+		List<Market.Order> list = Market.orders();
+		if (list.isEmpty()) {
+			ctxt(g, "No orders yet", sx + sw / 2, areaT + 30, GRAY);
+			return;
+		}
+		int rw = sw - 12;
+		int totalH = list.size() * 64;
+		scroll = Math.max(0, Math.min(scroll, Math.max(0, totalH - (areaB - areaT))));
+		int y = areaT - scroll;
+		String me = PhoneNet.me();
+		for (Market.Order o : list) {
+			if (y + 60 >= areaT && y <= areaB) {
+				boolean amSeller = o.seller.equalsIgnoreCase(me);
+				String other = amSeller ? o.buyer : o.seller;
+				int stCol = Market.ST_COMPLETED.equals(o.status) ? GREEN : Market.ST_DECLINED.equals(o.status) ? RED : Market.ST_READY.equals(o.status) ? ORANGE : BLUE;
+				Ui.rr(g, sx + 6, y, rw, 60, 6, CARD);
+				txt(g, fit(o.qty + "x " + o.title, rw - 54), sx + 11, y + 4, WHITE);
+				rtxt(g, o.status, sx + 6 + rw - 6, y + 4, stCol);
+				txt(g, fit((amSeller ? "Buyer: " : "Seller: ") + other + " | " + o.price, rw - 12), sx + 11, y + 15, GRAY);
+				if (!o.note.isEmpty()) {
+					txt(g, fit("Note: " + o.note, rw - 12), sx + 11, y + 26, GRAY);
+				}
+				int bx = sx + 10;
+				int by = y + 41;
+				if (amSeller) {
+					if (Market.ST_PENDING.equals(o.status)) {
+						button(g, bx, by, 34, 14, "Accept", GREEN, () -> Market.updateOrderStatus(o.id, Market.ST_ACCEPTED));
+						bx += 36;
+						button(g, bx, by, 34, 14, "Decline", RED, () -> Market.updateOrderStatus(o.id, Market.ST_DECLINED));
+						bx += 36;
+					} else if (Market.ST_ACCEPTED.equals(o.status)) {
+						button(g, bx, by, 32, 14, "Ready", ORANGE, () -> Market.updateOrderStatus(o.id, Market.ST_READY));
+						bx += 34;
+						button(g, bx, by, 32, 14, "Done", GREEN, () -> Market.updateOrderStatus(o.id, Market.ST_COMPLETED));
+						bx += 34;
+					} else if (Market.ST_READY.equals(o.status)) {
+						button(g, bx, by, 40, 14, "Complete", GREEN, () -> Market.updateOrderStatus(o.id, Market.ST_COMPLETED));
+						bx += 42;
+					}
+				}
+				if (!other.equalsIgnoreCase(me)) {
+					button(g, sx + 6 + rw - 58, by, 26, 14, "Msg", BLUE, () -> {
+						peer = other;
+						back = Page.MARKET;
+						go(Page.THREAD);
+					});
+					button(g, sx + 6 + rw - 30, by, 26, 14, "Map", 0xFF30D158, () -> {
+						FindMy.request(other);
+						go(Page.FINDMY);
+					});
+				}
+			}
+			y += 64;
+		}
+	}
+
 	private void drawFeed(GuiGraphicsExtractor g) {
 		header(g, "Social", Page.HOME, "Home");
+		button(g, sx + sw - 74, sy + 12, 30, 14, "Sync", 0xFF3A3A3C, () -> Feed.requestSync(true));
 		button(g, sx + sw - 40, sy + 12, 34, 14, "+ Post", BLUE, () -> {
 			photoSrc = false;
 			loadPhotoList();
@@ -3372,9 +3693,22 @@ public class PhoneScreen extends Screen {
 		rows.add(sliderRow("Height", pd.camUp, -0.6f, 0.8f, f2(pd.camUp), v -> pd.camUp = v));
 		rows.add(sliderRow("Look drop", pd.camDrop, -0.3f, 0.8f, f2(pd.camDrop), v -> pd.camDrop = v));
 		rows.add(section("HELD PHONE"));
-		rows.add(sliderRow("Left / right", pd.heldX, 0f, 120f, f2(pd.heldX), v -> pd.heldX = v));
-		rows.add(sliderRow("Up / down", pd.heldUp, -10f, 60f, f2(pd.heldUp), v -> pd.heldUp = v));
-		rows.add(sliderRow("Size", pd.heldSize, 0.4f, 0.95f, f2(pd.heldSize), v -> pd.heldSize = v));
+		rows.add(sliderRow("Left / right", pd.heldX, PhoneData.MIN_HELD_X, PhoneData.MAX_HELD_X, f2(pd.heldX), v -> {
+			pd.heldX = v;
+			pd.clampHeld();
+		}));
+		rows.add(sliderRow("Up / down", pd.heldUp, PhoneData.MIN_HELD_UP, PhoneData.MAX_HELD_UP, f2(pd.heldUp), v -> {
+			pd.heldUp = v;
+			pd.clampHeld();
+		}));
+		rows.add(sliderRow("Size", pd.heldSize, PhoneData.MIN_HELD_SIZE, PhoneData.MAX_HELD_SIZE, f2(pd.heldSize), v -> {
+			pd.heldSize = v;
+			pd.clampHeld();
+		}));
+		rows.add(actionRow("Reset Phone Position", BLUE, () -> {
+			pd.resetHeldPosition();
+			PhoneData.save();
+		}));
 		rows.add(actionRow("Reset pose, camera and held phone", 0xFF48484A, () -> {
 			pd.poseX = -1.35f;
 			pd.poseY = 0f;
@@ -3535,6 +3869,8 @@ public class PhoneScreen extends Screen {
 					addFriend();
 				} else if (page == Page.FEED) {
 					sendFeedComment();
+				} else if (page == Page.MARKET) {
+					commitMarketField();
 				}
 				return true;
 			}

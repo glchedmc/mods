@@ -33,6 +33,7 @@ public final class PhoneNet {
 
 	private static final Map<String, ArrayDeque<Long>> SEEN = new HashMap<>();
 	private static final ArrayDeque<Long> SEEN_ALL = new ArrayDeque<>();
+	private static final java.util.LinkedHashMap<String, Long> DEDUP = new java.util.LinkedHashMap<>();
 
 	private PhoneNet() {
 	}
@@ -169,11 +170,28 @@ public final class PhoneNet {
 		OUT.clear();
 		SEEN.clear();
 		SEEN_ALL.clear();
+		DEDUP.clear();
+	}
+
+	/** Rolling 30-second deduplication so Phone + Laptop or server echoes never double-process a whisper. */
+	public static synchronized boolean isDuplicate(String from, String type, String text) {
+		long now = System.currentTimeMillis();
+		DEDUP.entrySet().removeIf(e -> now - e.getValue() > 30_000L);
+		String key = from.toLowerCase(Locale.ROOT) + ":" + type + ":" + text;
+		if (DEDUP.containsKey(key)) {
+			return true;
+		}
+		DEDUP.put(key, now);
+		return false;
 	}
 
 	// ============================================================================================ incoming
-	/** Chat hook: returns false to hide the chat line. signed = a real player chat message (never trusted). */
+	/** Chat hook: returns false to hide the chat line. signed = a real player chat message (only trusted for incoming whispers). */
 	public static boolean allow(Component message, boolean signed) {
+		return allow(message, signed, false);
+	}
+
+	public static boolean allow(Component message, boolean signed, boolean whisperChatType) {
 		PhoneData d = PhoneData.get();
 		if (!d.enabled) {
 			return true;
@@ -183,7 +201,7 @@ public final class PhoneNet {
 		if (i < 0) {
 			return true;
 		}
-		if (signed) {
+		if (signed && !whisperChatType) {
 			return false;
 		}
 		try {
@@ -204,7 +222,7 @@ public final class PhoneNet {
 			while (!q.isEmpty() && now - q.peekFirst() > 60_000) {
 				q.pollFirst();
 			}
-			if (q.size() >= 50) {
+			if (q.size() >= 120) {
 				return true;
 			}
 			q.addLast(now);
@@ -277,10 +295,17 @@ public final class PhoneNet {
 		if (text.length() > 200) {
 			text = text.substring(0, 200);
 		}
-		if (type.equals("sp") || type.equals("sl") || type.equals("sc")) {
+		if (isDuplicate(from, type, text)) {
+			return;
+		}
+		if (type.equals("sp") || type.equals("sl") || type.equals("sc") || type.equals("sr")) {
 			if (d.isFriend(from) && text.length() <= 200) {
 				Feed.receive(from, type, text);
 			}
+			return;
+		}
+		if (type.equals("mk") || type.equals("md") || type.equals("mo") || type.equals("ms") || type.equals("mq")) {
+			Market.receive(from, type, text);
 			return;
 		}
 		if (type.equals("fq") || type.equals("fa") || type.equals("fl") || type.equals("fs")) {

@@ -46,7 +46,7 @@ import org.jspecify.annotations.Nullable;
  * the same throttled queue as messages (Phone's queue when Phone is installed).
  */
 public final class Feed {
-	public static final String POST = "sp", LIKE = "sl", COMMENT = "sc";
+	public static final String POST = "sp", LIKE = "sl", COMMENT = "sc", SYNC = "sr";
 	static final int CHUNK = 170, MAX_BYTES = 48 * 1024, MAX_PIECES = 90, MAX_POSTS = 80, MAX_CAPTION = 120, MAX_COMMENT = 120;
 	private static final Pattern ID = Pattern.compile("[a-z0-9]{1,12}");
 	private static final Pattern PIECE = Pattern.compile("([a-z0-9]{1,12})\\.(\\d{1,3})\\.(\\d{1,3})\\.([A-Za-z0-9_-]*)");
@@ -85,6 +85,9 @@ public final class Feed {
 	private static @Nullable Store store;
 	private static boolean dirty;
 	private static long lastSave;
+	private static long lastMtime = -1L;
+	private static long lastPollMs;
+	private static long lastSyncMs;
 	private static int seq;
 	private static final Map<String, Incoming> IN = new HashMap<>();
 	/** Packets waiting for the transport queue: {to, type, body}. Fed a few at a time so messages are never starved. */
@@ -96,29 +99,65 @@ public final class Feed {
 
 	// ============================================================================================ data
 	static Path dir() {
-		return FabricLoader.getInstance().getConfigDir().resolve("laptop").resolve("feed");
+		return DeviceSync.socialImgDir();
 	}
 
-	private static Store data() {
+	public static synchronized void reloadNow() {
+		DeviceSync.migrateLegacySocialIfNeeded();
+		Store s = null;
+		try {
+			Path f = DeviceSync.socialFile();
+			if (Files.isRegularFile(f)) {
+				s = GSON.fromJson(Files.readString(f, StandardCharsets.UTF_8), Store.class);
+				lastMtime = DeviceSync.mtime(f);
+			}
+		} catch (Exception e) {
+			LaptopMod.LOGGER.warn("Laptop: could not read the social feed", e);
+		}
+		if (s == null || s.posts == null) {
+			s = new Store();
+		}
+		for (Post p : s.posts) {
+			if (p.likes == null) p.likes = new LinkedHashMap<>();
+			if (p.comments == null) p.comments = new ArrayList<>();
+		}
+		s.posts.sort((a, b) -> Long.compare(b.time, a.time));
+		store = s;
+	}
+
+	private static synchronized Store data() {
 		if (store == null) {
-			Store s = null;
-			try {
-				Path f = dir().resolve("feed.json");
-				if (Files.isRegularFile(f)) {
-					s = GSON.fromJson(Files.readString(f, StandardCharsets.UTF_8), Store.class);
-				}
-			} catch (Exception e) {
-				LaptopMod.LOGGER.warn("Laptop: could not read the social feed", e);
-			}
-			if (s == null || s.posts == null) {
-				s = new Store();
-			}
-			store = s;
+			reloadNow();
 		}
 		return store;
 	}
 
+	public static void requestSync(boolean force) {
+		long now = System.currentTimeMillis();
+		if (!force && now - lastSyncMs < 20_000) return;
+		lastSyncMs = now;
+		List<String> on = onlineFriends();
+		for (String to : on) {
+			PENDING.add(new String[] {to, SYNC, ""});
+		}
+		if (force) {
+			status = on.isEmpty() ? "No friends online" : "Syncing with " + on.size() + "...";
+		}
+	}
+
+	private static void pollReload() {
+		long now = System.currentTimeMillis();
+		if (now - lastPollMs < 250 || dirty) return;
+		lastPollMs = now;
+		Path f = DeviceSync.socialFile();
+		long mt = DeviceSync.mtime(f);
+		if (mt > 0 && mt != lastMtime) {
+			reloadNow();
+		}
+	}
+
 	public static List<Post> posts() {
+		pollReload();
 		return data().posts;
 	}
 
@@ -175,14 +214,16 @@ public final class Feed {
 		dirty = true;
 	}
 
-	static void save() {
+	static synchronized void save() {
 		if (store == null) {
 			return;
 		}
 		try {
-			Files.createDirectories(dir());
-			Files.writeString(dir().resolve("feed.json"), GSON.toJson(store), StandardCharsets.UTF_8);
+			Path f = DeviceSync.socialFile();
+			DeviceSync.atomicWrite(f, GSON.toJson(store));
+			lastMtime = DeviceSync.mtime(f);
 			dirty = false;
+			lastSave = System.currentTimeMillis();
 		} catch (Exception e) {
 			LaptopMod.LOGGER.warn("Laptop: could not save the social feed", e);
 		}
@@ -454,6 +495,14 @@ public final class Feed {
 					post.likes.remove(LaptopData.key(from));
 				}
 				dirty = true;
+			}
+			case SYNC -> {
+				int sent = 0;
+				for (Post p : new ArrayList<>(data().posts)) {
+					if (!p.mine && !p.author.equalsIgnoreCase(LaptopNet.me())) continue;
+					PENDING.add(new String[] {from, POST, p.id + "|" + p.time + "|" + (p.caption == null ? "" : p.caption)});
+					if (++sent >= 5) break;
+				}
 			}
 			case COMMENT -> {
 				String[] p = text.split("\\|", 3);

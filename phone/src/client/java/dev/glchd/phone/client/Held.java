@@ -37,8 +37,40 @@ public final class Held {
 			scr = new PhoneScreen();
 			scr.held = true;
 			scr.init(VW, VH);
+		} else if (scr.width != VW || scr.height != VH || scr.bh <= 0 || scr.bw <= 0) {
+			scr.held = true;
+			scr.init(VW, VH);
 		}
 		return scr;
+	}
+
+	/**
+	 * Computes a safe bottom-left anchor {px, py, k} for the held phone at any GUI scale or window size.
+	 * Guarantees the phone never drifts into the middle of the screen even if config offsets are out of range.
+	 */
+	public static float[] computeSafeAnchor(float heldX, float heldUp, float heldSize, int gw, int gh, int bw, int bh) {
+		int safeGw = Math.max(160, gw);
+		int safeGh = Math.max(120, gh);
+		int safeBw = Math.max(40, bw);
+		int safeBh = Math.max(80, bh);
+		float sx = Float.isFinite(heldX) ? Math.max(PhoneData.MIN_HELD_X, Math.min(PhoneData.MAX_HELD_X, heldX)) : PhoneData.DEFAULT_HELD_X;
+		float su = Float.isFinite(heldUp) ? Math.max(PhoneData.MIN_HELD_UP, Math.min(PhoneData.MAX_HELD_UP, heldUp)) : PhoneData.DEFAULT_HELD_UP;
+		float ss = Float.isFinite(heldSize) ? Math.max(PhoneData.MIN_HELD_SIZE, Math.min(PhoneData.MAX_HELD_SIZE, heldSize)) : PhoneData.DEFAULT_HELD_SIZE;
+		float k = Math.max(0.30f, Math.min(0.85f, safeGh * ss / safeBh));
+		// Also cap width so the phone never exceeds 34% of screen width on narrow / high-GUI-scale windows
+		k = Math.min(k, (safeGw * 0.34f) / safeBw);
+		float halfW = safeBw * k / 2f;
+		float halfH = safeBh * k / 2f;
+		float maxLeftEdge = Math.max(4f, Math.min(sx, safeGw * 0.14f));
+		float px = maxLeftEdge + halfW;
+		// Never allow phone center past 35% of screen width (firmly in left offhand corner)
+		px = Math.max(halfW + 4f, Math.min(px, safeGw * 0.35f));
+		float py = safeGh - halfH - su * k;
+		// Keep anchored near the bottom half of the screen
+		float minPy = Math.max(halfH + 8f, safeGh * 0.52f);
+		float maxPy = safeGh - halfH + 8f;
+		py = Math.max(minPy, Math.min(maxPy, py));
+		return new float[] {px, py, k};
 	}
 
 	public static boolean isUp() {
@@ -183,16 +215,12 @@ public final class Held {
 		}
 		PhoneScreen s = screen();
 		int gw = g.guiWidth(), gh = g.guiHeight();
+		d.clampHeld();
 		float e = ease(raise);
-		float fe = Math.max(0f, Math.min(1f, focus));
-		fe = 0f; // the phone stays in the same spot in every held state
-		float kHeld = Math.max(0.3f, Math.min(0.95f, gh * PhoneData.get().heldSize / s.bh));
-		float kFocus = Math.min(1.2f, (gh - 8f) / s.bh);
-		float k = kHeld + (kFocus - kHeld) * fe;
+		float[] anchor = computeSafeAnchor(d.heldX, d.heldUp, d.heldSize, gw, gh, s.bw, s.bh);
+		float px = anchor[0], py = anchor[1], kHeld = anchor[2];
+		float k = kHeld;
 		float cx = s.x + s.bw / 2f, cy = s.y + s.bh / 2f;
-		float hx = PhoneData.get().heldX + s.bw * kHeld / 2f, hy = gh - s.bh * kHeld / 2f - PhoneData.get().heldUp * kHeld;
-		float fx = gw * 0.5f, fy = gh * 0.5f;
-		float px = hx + (fx - hx) * fe, py = hy + (fy - hy) * fe;
 		float w = d.heldBob ? 1f : 0f;
 		px += (float) Math.sin(phase) * amp * 4f * w;
 		py += Math.abs((float) Math.cos(phase)) * amp * 5f * w;

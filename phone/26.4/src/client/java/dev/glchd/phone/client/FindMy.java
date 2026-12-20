@@ -55,6 +55,59 @@ public final class FindMy {
 
 	private static int seq;
 	private static long lastShare;
+	private static long lastFmMtime = -1L;
+	private static long lastFmPoll;
+	private static final com.google.gson.Gson FM_GSON = new com.google.gson.GsonBuilder().setPrettyPrinting().create();
+
+	private static final class SharedFm {
+		Map<String, Loc> locs = new LinkedHashMap<>();
+		List<Req> incoming = new ArrayList<>();
+		Set<String> sharing = new LinkedHashSet<>();
+	}
+
+	private static void saveShared() {
+		try {
+			SharedFm s = new SharedFm();
+			s.locs.putAll(LOCS);
+			s.incoming.addAll(INCOMING);
+			s.sharing.addAll(SHARING_WITH);
+			java.nio.file.Path f = DeviceSync.findMyFile();
+			DeviceSync.atomicWrite(f, FM_GSON.toJson(s));
+			lastFmMtime = DeviceSync.mtime(f);
+		} catch (Exception ignored) {
+		}
+	}
+
+	private static void pollShared() {
+		long now = System.currentTimeMillis();
+		if (now - lastFmPoll < 400) {
+			return;
+		}
+		lastFmPoll = now;
+		java.nio.file.Path f = DeviceSync.findMyFile();
+		long mt = DeviceSync.mtime(f);
+		if (mt <= 0 || mt == lastFmMtime) {
+			return;
+		}
+		try {
+			SharedFm s = FM_GSON.fromJson(java.nio.file.Files.readString(f, java.nio.charset.StandardCharsets.UTF_8), SharedFm.class);
+			if (s != null) {
+				if (s.locs != null) {
+					for (var e : s.locs.entrySet()) {
+						Loc cur = LOCS.get(e.getKey());
+						if (cur == null || e.getValue().time >= cur.time) {
+							LOCS.put(e.getKey(), e.getValue());
+						}
+					}
+				}
+				if (s.sharing != null) {
+					SHARING_WITH.addAll(s.sharing);
+				}
+				lastFmMtime = mt;
+			}
+		} catch (Exception ignored) {
+		}
+	}
 
 	/** HUD: tracker arrow for the selected friend, and prompts for incoming location requests. */
 	public static void drawHud(GuiGraphicsExtractor g) {
@@ -128,6 +181,7 @@ public final class FindMy {
 	}
 
 	public static void tick() {
+		pollShared();
 		long now = System.currentTimeMillis();
 		INCOMING.removeIf(r -> now - r.at > 120_000);
 		if (!SHARING_WITH.isEmpty() && now - lastShare > 5000) {
@@ -204,6 +258,7 @@ public final class FindMy {
 					}
 					LOCS.put(k, l);
 					DECLINED.remove(k);
+					saveShared();
 				} catch (NumberFormatException e) {
 					// bad packet
 				}
@@ -213,6 +268,7 @@ public final class FindMy {
 				if (k.equals(selected)) {
 					selected = null;
 				}
+				saveShared();
 			}
 			default -> {
 			}

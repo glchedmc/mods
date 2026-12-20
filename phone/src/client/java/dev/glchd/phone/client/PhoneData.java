@@ -224,6 +224,34 @@ public final class PhoneData {
 		return FabricLoader.getInstance().getConfigDir().resolve("phone").resolve("phone.json");
 	}
 
+	public static final float DEFAULT_HELD_X = 21f, DEFAULT_HELD_UP = 8f, DEFAULT_HELD_SIZE = 0.68f;
+	public static final float MIN_HELD_X = 0f, MAX_HELD_X = 50f;
+	public static final float MIN_HELD_UP = -6f, MAX_HELD_UP = 40f;
+	public static final float MIN_HELD_SIZE = 0.40f, MAX_HELD_SIZE = 0.85f;
+
+	/** Clamps held phone position/size so corrupt or extreme values can never move the phone to screen center. */
+	public void clampHeld() {
+		if (!Float.isFinite(heldX)) {
+			heldX = DEFAULT_HELD_X;
+		}
+		if (!Float.isFinite(heldUp)) {
+			heldUp = DEFAULT_HELD_UP;
+		}
+		if (!Float.isFinite(heldSize)) {
+			heldSize = DEFAULT_HELD_SIZE;
+		}
+		heldX = Math.max(MIN_HELD_X, Math.min(MAX_HELD_X, heldX));
+		heldUp = Math.max(MIN_HELD_UP, Math.min(MAX_HELD_UP, heldUp));
+		heldSize = Math.max(MIN_HELD_SIZE, Math.min(MAX_HELD_SIZE, heldSize));
+	}
+
+	public void resetHeldPosition() {
+		heldX = DEFAULT_HELD_X;
+		heldUp = DEFAULT_HELD_UP;
+		heldSize = DEFAULT_HELD_SIZE;
+		touch();
+	}
+
 	public static void load() {
 		try {
 			Path f = file();
@@ -235,23 +263,29 @@ public final class PhoneData {
 			}
 		} catch (Exception ignored) {
 		}
+		instance.clampHeld();
+		DeviceSync.loadDevices(instance);
 	}
 
 	public static void save() {
 		try {
+			instance.clampHeld();
 			Path f = file();
 			Files.createDirectories(f.getParent());
 			Files.writeString(f, GSON.toJson(instance));
+			DeviceSync.saveDevices(instance);
 			dirty = false;
 			lastSave = System.currentTimeMillis();
 		} catch (Exception ignored) {
 		}
 	}
 
-	/** Called every client tick: writes the file at most every 5 seconds after a change. */
+	/** Called every client tick: writes changes quickly and live-reloads shared data updated by Laptop. */
 	public static void tickSave() {
-		if (dirty && System.currentTimeMillis() - lastSave > 5000) {
+		if (dirty && System.currentTimeMillis() - lastSave > 500) {
 			save();
+		} else {
+			DeviceSync.pollDevices(instance, dirty);
 		}
 	}
 }

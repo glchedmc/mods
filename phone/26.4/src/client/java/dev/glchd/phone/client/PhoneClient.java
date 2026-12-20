@@ -36,7 +36,14 @@ public class PhoneClient implements ClientModInitializer {
 		NAV_LEFT = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.phone.left", InputConstants.KEY_LEFT, CATEGORY));
 		NAV_RIGHT = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.phone.right", InputConstants.KEY_RIGHT, CATEGORY));
 		ClientReceiveMessageEvents.ALLOW_GAME.register((message, overlay) -> overlay || PhoneNet.allow(message, false));
-		ClientReceiveMessageEvents.ALLOW_CHAT.register((message, signed, sender, params, time) -> PhoneNet.allow(message, true));
+		ClientReceiveMessageEvents.ALLOW_CHAT.register((message, signed, sender, params, time) -> {
+			boolean whisper = params != null && params.chatType().unwrapKey().map(k -> k.identifier().getPath().contains("msg")).orElse(false);
+			return PhoneNet.allow(message, true, whisper);
+		});
+		ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> {
+			Feed.requestSync(false);
+			Market.requestSync(false);
+		});
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
 			PhoneNet.reset();
 			Call.end(false);
@@ -58,6 +65,7 @@ public class PhoneClient implements ClientModInitializer {
 		PhoneNet.tick(mc);
 		PhotoShare.tick();
 		Feed.tick();
+		Market.tick();
 		FindMy.tick();
 		Held.tick(mc);
 		Call.tick(mc);

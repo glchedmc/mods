@@ -143,6 +143,10 @@ public final class LaptopNet {
 
 	/** Chat hook (only registered without the Phone mod): false hides the line. */
 	public static boolean allow(Component message, boolean signed) {
+		return allow(message, signed, false);
+	}
+
+	public static boolean allow(Component message, boolean signed, boolean whisperChatType) {
 		if (!LaptopData.get().enabled) {
 			return true;
 		}
@@ -151,7 +155,7 @@ public final class LaptopNet {
 		if (i < 0) {
 			return true;
 		}
-		if (signed) {
+		if (signed && !whisperChatType) {
 			return false; // public chat lines are never trusted
 		}
 		try {
@@ -162,6 +166,16 @@ public final class LaptopNet {
 	}
 
 	private static final Map<String, ArrayDeque<Long>> SEEN_PIECES = new HashMap<>();
+	private static final java.util.LinkedHashMap<String, Long> DEDUP = new java.util.LinkedHashMap<>();
+
+	public static synchronized boolean isDuplicate(String from, String type, String text) {
+		long now = System.currentTimeMillis();
+		DEDUP.entrySet().removeIf(e -> now - e.getValue() > 30_000L);
+		String key = from.toLowerCase(Locale.ROOT) + ":" + type + ":" + text;
+		if (DEDUP.containsKey(key)) return true;
+		DEDUP.put(key, now);
+		return false;
+	}
 
 	/**
 	 * With the Phone mod installed, Phone owns the chat hook and hides every phone line. This runs just before it and only

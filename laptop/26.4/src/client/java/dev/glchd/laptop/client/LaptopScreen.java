@@ -35,7 +35,7 @@ import org.jspecify.annotations.Nullable;
  */
 public final class LaptopScreen extends Screen {
 	public enum App {
-		FINDER("Finder"), CLIPS("Clips"), MESSAGES("Messages"), FACETIME("FaceTime"), SOCIAL("Social"), FINDMY("Find My"), NOTES("Notes"), CALC("Calculator"), GAME("2048"), SETTINGS("Settings");
+		FINDER("Finder"), CLIPS("Clips"), MESSAGES("Messages"), FACETIME("FaceTime"), SOCIAL("Social"), MARKET("Market"), FINDMY("Find My"), NOTES("Notes"), CALC("Calculator"), GAME("2048"), SETTINGS("Settings");
 
 		public final String title;
 
@@ -215,6 +215,7 @@ public final class LaptopScreen extends Screen {
 			case GAME -> new int[] {170, 200};
 			case FACETIME -> new int[] {300, 200};
 			case SOCIAL -> new int[] {280, 236};
+			case MARKET -> new int[] {320, 230};
 			case FINDMY -> new int[] {330, 220};
 			case SETTINGS -> new int[] {300, 210};
 			default -> new int[] {320, 210};
@@ -303,9 +304,9 @@ public final class LaptopScreen extends Screen {
 
 	private void clampWin(Win w) {
 		w.w = Math.min(w.w, dw - 8);
-		w.h = Math.min(w.h, dh - 40);
+		w.h = Math.min(w.h, Math.max(100, dh - 48));
 		w.x = Math.max(dx + 2, Math.min(w.x, dx + dw - w.w - 2));
-		w.y = Math.max(dy + 13, Math.min(w.y, dy + dh - w.h - 4));
+		w.y = Math.max(dy + 13, Math.min(w.y, Math.max(dy + 13, dy + dh - w.h - 34)));
 	}
 
 	// ============================================================================================ animation
@@ -806,7 +807,7 @@ public final class LaptopScreen extends Screen {
 			int s = Math.round(sizes[i]);
 			int ix = Math.round(x), iy = dockY + base - s;
 			icon(g, app, ix, iy, s);
-			int badge = app == App.MESSAGES ? m.totalUnread() : app == App.SOCIAL ? Feed.unseen() : app == App.FINDMY ? FindMy.ASKING.size() : app == App.FACETIME && m.callState().equals("RINGING") ? 1 : 0;
+			int badge = app == App.MESSAGES ? m.totalUnread() : app == App.SOCIAL ? Feed.unseen() : app == App.MARKET ? Market.unseen() : app == App.FINDMY ? FindMy.ASKING.size() : app == App.FACETIME && m.callState().equals("RINGING") ? 1 : 0;
 			if (badge > 0) {
 				circle(g, ix + s - 2, iy + 2, 4, 0xFFFF3B30);
 				ctxt(g, badge > 9 ? "9+" : String.valueOf(badge), ix + s - 2, iy - 2, 0xFFFFFFFF);
@@ -844,6 +845,12 @@ public final class LaptopScreen extends Screen {
 	void icon(GuiGraphicsExtractor g, App app, int x, int y, int s) {
 		int r = Math.max(3, s / 4);
 		switch (app) {
+			case MARKET -> {
+				Ui.rr(g, x, y, s, s, r, 0xFFFF9500);
+				Ui.rr(g, x + s * 20 / 100, y + s * 36 / 100, s * 60 / 100, s * 46 / 100, Math.max(2, r / 2), 0xFFFFFFFF);
+				Ui.rr(g, x + s * 32 / 100, y + s * 20 / 100, s * 36 / 100, s * 20 / 100, Math.max(2, r / 2), 0xFFFFFFFF);
+				Ui.rr(g, x + s * 38 / 100, y + s * 26 / 100, s * 24 / 100, s * 14 / 100, 1, 0xFFFF9500);
+			}
 			case FINDER -> {
 				Ui.rr(g, x, y, s, s, r, 0xFF1E7BE6);
 				Ui.rr(g, x, y, s / 2, s, r, 0xFF7CCBFF);
@@ -998,6 +1005,7 @@ public final class LaptopScreen extends Screen {
 			case MESSAGES -> drawMessages(g, w, cx0, cy0, cw, ch);
 			case FACETIME -> drawFaceTime(g, w, cx0, cy0, cw, ch);
 			case SOCIAL -> drawSocial(g, w, cx0, cy0, cw, ch);
+			case MARKET -> drawMarket(g, w, cx0, cy0, cw, ch);
 			case FINDMY -> drawFindMy(g, w, cx0, cy0, cw, ch);
 			case NOTES -> drawNotes(g, w, cx0, cy0, cw, ch);
 			case CALC -> drawCalc(g, w, cx0, cy0, cw, ch);
@@ -1726,6 +1734,231 @@ public final class LaptopScreen extends Screen {
 		}
 	}
 
+
+	// ============================================================================================ Market
+	private int mktTab; // 0 Browse, 1 Sell, 2 Orders
+	private int mktQty = 1;
+	private String mktItemId = "";
+	private @Nullable String mktOrderId;
+	private int mktOrderQty = 1;
+	private String mktNotice = "";
+	private long mktNoticeAt;
+
+	private void drawMarket(GuiGraphicsExtractor g, Win w, int x, int y, int cw, int ch) {
+		Market.markSeen();
+		g.fill(x, y, x + cw, y + ch, cBg);
+		int bar = 18;
+		g.fill(x, y, x + cw, y + bar, cSide);
+		g.fill(x, y + bar, x + cw, y + bar + 1, cSep);
+		String[] tabs = {"Browse", "Sell", "Orders"};
+		for (int i = 0; i < 3; i++) {
+			int idx = i;
+			button(g, "mkt:tab" + i, tabs[i], x + 6 + i * 48, y + 3, 44, 12, mktTab == i, () -> {
+				mktTab = idx;
+				mktOrderId = null;
+				w.scroll = 0;
+			});
+		}
+		button(g, "mkt:sync", "Sync", x + cw - 42, y + 3, 36, 12, false, () -> {
+			Market.requestSync(true);
+			mktNotice = "Syncing listings...";
+			mktNoticeAt = System.currentTimeMillis();
+		});
+		int top = y + bar + 1, bottom = y + ch;
+		if (System.currentTimeMillis() - mktNoticeAt < 3000 && !mktNotice.isEmpty()) {
+			Ui.rr(g, x + 6, top + 2, cw - 12, 12, 4, 0xE0202024);
+			ctxt(g, fit(mktNotice, cw - 20), x + cw / 2, top + 4, 0xFF30D158);
+			top += 16;
+		}
+		g.enableScissor(x, top, x + cw, bottom);
+		if (mktTab == 0) {
+			drawMarketBrowse(g, w, x, top, cw, bottom - top);
+		} else if (mktTab == 1) {
+			drawMarketSell(g, w, x, top, cw, bottom - top);
+		} else {
+			drawMarketOrders(g, w, x, top, cw, bottom - top);
+		}
+		g.disableScissor();
+	}
+
+	private void drawMarketBrowse(GuiGraphicsExtractor g, Win w, int x, int top, int cw, int ch) {
+		field(g, "mktSearch", "Search items, sellers, prices...", x + 6, top + 4, cw - 12, 13);
+		int y = top + 22 - w.scroll * 14;
+		if (mktOrderId != null) {
+			Market.Listing l = Market.findListing(mktOrderId);
+			if (l == null || !l.active || l.qty <= 0) {
+				mktOrderId = null;
+			} else {
+				int px = x + 6, pw = cw - 12;
+				Ui.rr(g, px, top + 22, pw, 86, 5, cSide);
+				bold(g, fit("Order: " + l.title, pw - 12), px + 6, top + 27, cText);
+				txt(g, fit("Seller: " + l.seller + "  |  Price: " + l.price + "  |  Available: " + l.qty, pw - 12), px + 6, top + 39, cSub);
+				txt(g, "Qty: " + mktOrderQty, px + 6, top + 53, cText);
+				button(g, "mkt:oq-", "-", px + 54, top + 51, 14, 12, false, () -> mktOrderQty = Math.max(1, mktOrderQty - 1));
+				button(g, "mkt:oq+", "+", px + 70, top + 51, 14, 12, false, () -> mktOrderQty = Math.min(l.qty, mktOrderQty + 1));
+				field(g, "mktNote", "Delivery / meetup note...", px + 6, top + 67, pw - 62, 13);
+				button(g, "mkt:coords", "My Coords", px + pw - 52, top + 67, 46, 13, false, () -> {
+					var p = minecraft.player;
+					if (p != null) {
+						fields.put("mktNote", new StringBuilder("Meet at " + p.blockPosition().getX() + ", " + p.blockPosition().getY() + ", " + p.blockPosition().getZ()));
+					}
+				});
+				button(g, "mkt:cancel", "Cancel", px + 6, top + 86, 52, 14, false, () -> mktOrderId = null);
+				button(g, "mkt:buy", "Place Order", px + 64, top + 86, 72, 14, true, () -> {
+					String note = fields.getOrDefault("mktNote", new StringBuilder()).toString();
+					Market.Order o = Market.placeOrder(l.id, mktOrderQty, note);
+					mktOrderId = null;
+					fields.put("mktNote", new StringBuilder());
+					if (o != null) {
+						mktNotice = "Ordered " + o.qty + "x " + o.title;
+						mktNoticeAt = System.currentTimeMillis();
+						mktTab = 2;
+					}
+				});
+				return;
+			}
+		}
+		String q = fields.getOrDefault("mktSearch", new StringBuilder()).toString();
+		List<Market.Listing> list = Market.activeListings(q);
+		if (list.isEmpty()) {
+			ctxt(g, "No listings yet - open Sell to post an item!", x + cw / 2, top + 50, cSub);
+			return;
+		}
+		String me = LaptopNet.me();
+		for (Market.Listing l : list) {
+			if (y + 38 >= top + 20 && y <= top + ch) {
+				Ui.rr(g, x + 6, y, cw - 12, 36, 5, cSide);
+				bold(g, fit(l.title, cw - 110), x + 12, y + 4, cText);
+				rtxt(g, fit(l.price, 70), x + cw - 12, y + 4, 0xFF30D158);
+				txt(g, fit("Seller: " + l.seller + "  |  Qty: " + l.qty + (l.desc.isEmpty() ? "" : "  |  " + l.desc), cw - 72), x + 12, y + 16, cSub);
+				if (l.seller.equalsIgnoreCase(me)) {
+					button(g, "mkt:rm:" + l.id, "Remove", x + cw - 54, y + 18, 42, 13, false, () -> {
+						Market.removeListing(l.id);
+						mktNotice = "Removed listing";
+						mktNoticeAt = System.currentTimeMillis();
+					});
+				} else {
+					button(g, "mkt:ord:" + l.id, "Order", x + cw - 54, y + 18, 42, 13, true, () -> {
+						mktOrderId = l.id;
+						mktOrderQty = 1;
+						fields.put("mktNote", new StringBuilder());
+						focus = "mktNote";
+					});
+				}
+			}
+			y += 40;
+		}
+	}
+
+	private void drawMarketSell(GuiGraphicsExtractor g, Win w, int x, int top, int cw, int ch) {
+		int y = top + 6;
+		txt(g, "Quick-pick from your inventory:", x + 8, y, cSub);
+		y += 11;
+		int shown = 0;
+		if (minecraft.player != null) {
+			var inv = minecraft.player.getInventory();
+			int cols = 3, bw = (cw - 24) / cols;
+			for (int i = 0; i < inv.getContainerSize() && shown < 6; i++) {
+				var st = inv.getItem(i);
+				if (st.isEmpty()) continue;
+				String name = st.getHoverName().getString();
+				String itemId = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(st.getItem()).toString();
+				int cnt = st.getCount();
+				int bx = x + 8 + (shown % cols) * (bw + 4);
+				int by = y + (shown / cols) * 16;
+				button(g, "mkt:inv" + i, fit(cnt + "x " + name, bw - 6), bx, by, bw, 13, false, () -> {
+					fields.put("mktTitle", new StringBuilder(name));
+					mktItemId = itemId;
+					mktQty = cnt;
+					focus = "mktPrice";
+				});
+				shown++;
+			}
+		}
+		y += shown == 0 ? 12 : ((shown + 2) / 3) * 16 + 4;
+		field(g, "mktTitle", "Item / Listing title", x + 8, y, cw - 16, 14);
+		y += 18;
+		field(g, "mktPrice", "Price (e.g. 16 Diamonds or $500)", x + 8, y, cw - 86, 14);
+		txt(g, "Qty:", x + cw - 74, y + 3, cSub);
+		button(g, "mkt:q-", "-", x + cw - 52, y, 13, 14, false, () -> mktQty = Math.max(1, mktQty - 1));
+		ctxt(g, String.valueOf(mktQty), x + cw - 30, y + 3, cText);
+		button(g, "mkt:q+", "+", x + cw - 21, y, 13, 14, false, () -> mktQty = Math.min(999, mktQty + 1));
+		y += 18;
+		field(g, "mktDesc", "Short description (optional)", x + 8, y, cw - 16, 14);
+		y += 20;
+		button(g, "mkt:pub", "Publish Listing", x + 8, y, 96, 16, true, this::publishMarket);
+	}
+
+	private void publishMarket() {
+		String title = fields.getOrDefault("mktTitle", new StringBuilder()).toString();
+		String price = fields.getOrDefault("mktPrice", new StringBuilder()).toString();
+		String desc = fields.getOrDefault("mktDesc", new StringBuilder()).toString();
+		Market.Listing l = Market.publish(title, mktItemId, mktQty, price, desc);
+		if (l != null) {
+			fields.put("mktTitle", new StringBuilder());
+			fields.put("mktPrice", new StringBuilder());
+			fields.put("mktDesc", new StringBuilder());
+			mktItemId = "";
+			mktQty = 1;
+			mktNotice = "Published " + l.title + "!";
+			mktNoticeAt = System.currentTimeMillis();
+			mktTab = 0;
+		} else {
+			mktNotice = "Enter both item title and price";
+			mktNoticeAt = System.currentTimeMillis();
+		}
+	}
+
+	private void drawMarketOrders(GuiGraphicsExtractor g, Win w, int x, int top, int cw, int ch) {
+		List<Market.Order> list = Market.orders();
+		if (list.isEmpty()) {
+			ctxt(g, "No orders yet", x + cw / 2, top + 40, cSub);
+			return;
+		}
+		String me = LaptopNet.me();
+		int y = top + 6 - w.scroll * 14;
+		for (Market.Order o : list) {
+			if (y + 44 >= top && y <= top + ch) {
+				boolean amSeller = o.seller.equalsIgnoreCase(me);
+				String other = amSeller ? o.buyer : o.seller;
+				int stCol = Market.ST_COMPLETED.equals(o.status) ? 0xFF30D158 : Market.ST_DECLINED.equals(o.status) ? 0xFFFF453A : Market.ST_READY.equals(o.status) ? 0xFFFF9F0A : accent;
+				Ui.rr(g, x + 6, y, cw - 12, 42, 5, cSide);
+				bold(g, fit(o.qty + "x " + o.title, cw - 90), x + 12, y + 4, cText);
+				rtxt(g, o.status, x + cw - 12, y + 4, stCol);
+				txt(g, fit((amSeller ? "Buyer: " : "Seller: ") + other + " | " + o.price + (o.note.isEmpty() ? "" : " | " + o.note), cw - 24), x + 12, y + 15, cSub);
+				int bx = x + 12, by = y + 26;
+				if (amSeller) {
+					if (Market.ST_PENDING.equals(o.status)) {
+						button(g, "mkt:acc:" + o.id, "Accept", bx, by, 38, 12, true, () -> Market.updateOrderStatus(o.id, Market.ST_ACCEPTED));
+						bx += 42;
+						button(g, "mkt:dec:" + o.id, "Decline", bx, by, 40, 12, false, () -> Market.updateOrderStatus(o.id, Market.ST_DECLINED));
+						bx += 44;
+					} else if (Market.ST_ACCEPTED.equals(o.status)) {
+						button(g, "mkt:rdy:" + o.id, "Ready", bx, by, 36, 12, false, () -> Market.updateOrderStatus(o.id, Market.ST_READY));
+						bx += 40;
+						button(g, "mkt:cmp:" + o.id, "Complete", bx, by, 48, 12, true, () -> Market.updateOrderStatus(o.id, Market.ST_COMPLETED));
+						bx += 52;
+					} else if (Market.ST_READY.equals(o.status)) {
+						button(g, "mkt:cmp:" + o.id, "Complete", bx, by, 48, 12, true, () -> Market.updateOrderStatus(o.id, Market.ST_COMPLETED));
+						bx += 52;
+					}
+				}
+				if (!other.equalsIgnoreCase(me)) {
+					button(g, "mkt:msg:" + o.id, "Message", x + cw - 92, by, 40, 12, false, () -> {
+						msgPeer = other;
+						openApp(App.MESSAGES);
+						focus = "msg";
+					});
+					button(g, "mkt:trk:" + o.id, "Track", x + cw - 48, by, 36, 12, false, () -> {
+						FindMy.request(other);
+						openApp(App.FINDMY);
+					});
+				}
+			}
+			y += 46;
+		}
+	}
+
 	private void drawSocial(GuiGraphicsExtractor g, Win w, int x, int y, int cw, int ch) {
 		Feed.seen();
 		g.fill(x, y, x + cw, y + ch, cBg);
@@ -1744,8 +1977,9 @@ public final class LaptopScreen extends Screen {
 				socialCompose(true);
 				focus = "cap";
 			});
+			button(g, "feed:sync", "Sync", x + cw - 82, y + 3, 32, 12, false, () -> Feed.requestSync(true));
 			int on = Feed.onlineFriends().size();
-			rtxt(g, on + " online", x + cw - 52, y + 5, cSub);
+			rtxt(g, on + " online", x + cw - 88, y + 5, cSub);
 		}
 		int top = y + bar + 1, bottom = y + ch;
 		g.enableScissor(x, top, x + cw, bottom);
@@ -2852,8 +3086,19 @@ public final class LaptopScreen extends Screen {
 			case "fc" -> Feed.MAX_COMMENT;
 			case "cap" -> Feed.MAX_CAPTION;
 			case "add" -> 16;
+			case "mktTitle" -> 36;
+			case "mktPrice" -> 24;
+			case "mktDesc" -> 64;
+			case "mktNote" -> 80;
+			case "mktSearch" -> 40;
 			default -> 40;
 		};
+	}
+
+	/** Critical for Minecraft 26.3/26.4 SDL3 text input: tells Minecraft to activate text input when any Laptop field is focused. */
+	@Override
+	public boolean capturesInput() {
+		return ready() && (focus != null || (top() != null && top().app == App.CALC));
 	}
 
 	@Override
@@ -2893,6 +3138,7 @@ public final class LaptopScreen extends Screen {
 					case "fc" -> sendComment();
 					case "cap" -> shareSocial();
 					case "seed" -> applySeed();
+					case "mktTitle", "mktPrice", "mktDesc" -> publishMarket();
 					case "add" -> {
 						String n = b.toString().strip();
 						if (LaptopNet.validName(n)) {

@@ -160,6 +160,7 @@ public final class LaptopData {
 			importPhoneFriends(d);
 			touch();
 		}
+		DeviceSync.loadDevices(d);
 	}
 
 	/** First start: copy the Phone mod's friends list (read only, config/phone/phone.json), so both start with the same people. */
@@ -191,6 +192,7 @@ public final class LaptopData {
 			Path tmp = f.resolveSibling("laptop.json.tmp");
 			Files.writeString(tmp, GSON.toJson(instance));
 			Files.move(tmp, f, java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+			DeviceSync.saveDevices(instance);
 			dirty = false;
 			lastSave = System.currentTimeMillis();
 		} catch (Exception ignored) {
@@ -198,8 +200,10 @@ public final class LaptopData {
 	}
 
 	public static void tickSave() {
-		if (dirty && System.currentTimeMillis() - lastSave > 4000) {
+		if (dirty && System.currentTimeMillis() - lastSave > 500) {
 			save();
+		} else {
+			DeviceSync.pollDevices(instance, dirty);
 		}
 	}
 }

@@ -32,17 +32,17 @@ public class LaptopClient implements ClientModInitializer {
 		// B: free in vanilla (only F3+B / Ctrl+B combos use it) and in every mod in the pack (Phone = G, Entity ESP = K, ...).
 		OPEN = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.laptop.open", InputConstants.KEY_B, CATEGORY));
 		if (!FabricLoader.getInstance().isModLoaded("phone")) {
-			// Without the Phone mod the laptop reads phone messages itself. With Phone, Phone owns the chat hook.
-			ClientReceiveMessageEvents.ALLOW_GAME.register((message, overlay) -> overlay || LaptopNet.allow(message, false));
-			ClientReceiveMessageEvents.ALLOW_CHAT.register((message, signed, sender, params, time) -> LaptopNet.allow(message, true));
-		} else {
-			// Phone hides phone lines; Social packets are read in an earlier phase and always passed on to Phone.
-			Identifier early = Identifier.fromNamespaceAndPath("laptop", "social");
-			ClientReceiveMessageEvents.ALLOW_GAME.addPhaseOrdering(early, net.fabricmc.fabric.api.event.Event.DEFAULT_PHASE);
-			ClientReceiveMessageEvents.ALLOW_CHAT.addPhaseOrdering(early, net.fabricmc.fabric.api.event.Event.DEFAULT_PHASE);
-			ClientReceiveMessageEvents.ALLOW_GAME.register(early, (message, overlay) -> overlay || LaptopNet.observeSocial(message, false));
-			ClientReceiveMessageEvents.ALLOW_CHAT.register(early, (message, signed, sender, params, time) -> LaptopNet.observeSocial(message, true));
+			// Without the Phone mod the laptop owns the chat hook. With Phone installed, Phone owns the hook and writes to shared config/glchd_devices/.
+			ClientReceiveMessageEvents.ALLOW_GAME.register((message, overlay) -> overlay || LaptopNet.allow(message, false, false));
+			ClientReceiveMessageEvents.ALLOW_CHAT.register((message, signed, sender, params, time) -> {
+				boolean whisper = params != null && params.chatType().unwrapKey().map(k -> k.identifier().getPath().contains("msg")).orElse(false);
+				return LaptopNet.allow(message, true, whisper);
+			});
 		}
+		ClientPlayConnectionEvents.JOIN.register((handler, sender, client) -> {
+			Feed.requestSync(false);
+			Market.requestSync(false);
+		});
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
 			LaptopNet.reset();
 			LaptopCall.end(false);
@@ -51,6 +51,7 @@ public class LaptopClient implements ClientModInitializer {
 		ClientLifecycleEvents.CLIENT_STOPPING.register(mc -> {
 			LaptopData.save();
 			Feed.save();
+			Market.save();
 		});
 		ClientTickEvents.END_CLIENT_TICK.register(LaptopClient::onTick);
 		LevelRenderEvents.COLLECT_SUBMITS.register(ctx -> LaptopRenderer.submit(ctx.levelState(), ctx.poseStack(), ctx.submitNodeCollector()));
@@ -67,6 +68,7 @@ public class LaptopClient implements ClientModInitializer {
 			LaptopCall.tick(mc);
 		}
 		Feed.tick();
+		Market.tick();
 		FindMy.tick();
 		if (Messenger.phoneLinked()) {
 			LaptopNet.tick(mc); // normally empty with Phone; carries Social packets if Phone's queue cannot be reached

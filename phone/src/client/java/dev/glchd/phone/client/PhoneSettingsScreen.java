@@ -25,6 +25,10 @@ public class PhoneSettingsScreen extends ThemedScreen {
 		toggle(gen, "Skip the lock screen", () -> d.skipLock, v -> d.skipLock = v, "Open straight on the home screen");
 		toggle(gen, "Walking bob on held phone", () -> d.heldBob, v -> d.heldBob = v, "Off (default): the held phone stays perfectly still. On: it sways while you walk");
 		toggle(gen, "Full-screen phone (instead of held in your hand)", () -> d.fullscreen, v -> d.fullscreen = v, "Off: G raises the phone in your offhand corner and you keep moving. On: the old full-screen phone");
+		buttons(gen, new String[]{"Reset held phone position"}, new Runnable[]{() -> {
+			d.resetHeldPosition();
+			PhoneData.save();
+		}}, new String[]{"Anchors the held phone back to the default bottom-left corner"});
 		segmented(gen, "Phone colour", new String[]{"Black", "Silver", "Glacier", "Burgundy"}, () -> d.phoneColor, v -> d.phoneColor = v, null);
 		toggle(gen, "24-hour clock", () -> d.use24h, v -> d.use24h = v, null);
 		segmented(gen, "Wallpaper", new String[]{"Blue", "Sunset", "Forest", "Night", "Rose", "Black"}, () -> d.wallpaper, v -> d.wallpaper = v, null);

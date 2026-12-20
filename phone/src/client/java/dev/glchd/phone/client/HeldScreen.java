@@ -139,6 +139,11 @@ public class HeldScreen extends Screen {
 	}
 
 	@Override
+	public boolean capturesInput() {
+		return Held.screen().isTyping();
+	}
+
+	@Override
 	public boolean charTyped(CharacterEvent event) {
 		return Held.screen().charTyped(event);
 	}

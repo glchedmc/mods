@@ -41,7 +41,7 @@ import org.jspecify.annotations.Nullable;
  * IDs are 1-12 chars of a-z 0-9. Likes and comments go to the author and all online friends. Duplicate comments are ignored.
  */
 public final class Feed {
-	public static final String POST = "sp", LIKE = "sl", COMMENT = "sc";
+	public static final String POST = "sp", LIKE = "sl", COMMENT = "sc", SYNC = "sr";
 	static final int CHUNK = 170, MAX_BYTES = 48 * 1024, MAX_PIECES = 90, MAX_POSTS = 80, MAX_CAPTION = 120, MAX_COMMENT = 120;
 	private static final Pattern ID = Pattern.compile("[a-z0-9]{1,12}");
 	private static final Pattern PIECE = Pattern.compile("([a-z0-9]{1,12})\\.(\\d{1,3})\\.(\\d{1,3})\\.([A-Za-z0-9_-]*)");
@@ -77,6 +77,9 @@ public final class Feed {
 	private static Store store;
 	private static boolean dirty;
 	private static long lastSave;
+	private static long lastMtime = -1L;
+	private static long lastPollMs;
+	private static long lastSyncMs;
 	private static int seq;
 	private static final Map<String, Incoming> IN = new HashMap<>();
 	private static final ArrayDeque<String[]> PENDING = new ArrayDeque<>();
@@ -86,41 +89,49 @@ public final class Feed {
 	}
 
 	private static Path dir() {
-		return FabricLoader.getInstance().getConfigDir().resolve("phone");
+		return DeviceSync.dir();
 	}
 
 	private static Path imgDir() {
-		return dir().resolve("social");
+		return DeviceSync.socialImgDir();
+	}
+
+	public static synchronized void reloadNow() {
+		DeviceSync.migrateLegacySocialIfNeeded();
+		Store s = new Store();
+		try {
+			Path f = DeviceSync.socialFile();
+			if (Files.exists(f)) {
+				Store loaded = GSON.fromJson(Files.readString(f), Store.class);
+				if (loaded != null && loaded.posts != null) {
+					s = loaded;
+				}
+				lastMtime = DeviceSync.mtime(f);
+			}
+		} catch (Exception e) {
+			// start empty
+		}
+		for (Post p : s.posts) {
+			if (p.likes == null) {
+				p.likes = new LinkedHashMap<>();
+			}
+			if (p.comments == null) {
+				p.comments = new ArrayList<>();
+			}
+		}
+		store = s;
 	}
 
 	private static synchronized Store store() {
 		if (store == null) {
-			store = new Store();
-			try {
-				Path f = dir().resolve("social.json");
-				if (Files.exists(f)) {
-					Store s = GSON.fromJson(Files.readString(f), Store.class);
-					if (s != null && s.posts != null) {
-						store = s;
-					}
-				}
-			} catch (Exception e) {
-				// start empty
-			}
-			for (Post p : store.posts) {
-				if (p.likes == null) {
-					p.likes = new LinkedHashMap<>();
-				}
-				if (p.comments == null) {
-					p.comments = new ArrayList<>();
-				}
-			}
+			reloadNow();
 		}
 		return store;
 	}
 
 	/** Posts newest first: yours and your friends'. */
 	public static List<Post> feed() {
+		pollReload();
 		List<Post> l = new ArrayList<>(store().posts);
 		l.removeIf(p -> !p.mine && !PhoneData.get().isFriend(p.author));
 		l.sort((a, b) -> Long.compare(b.time, a.time));
@@ -216,6 +227,7 @@ public final class Feed {
 					queue(to, POST, id + "." + i + "." + n + "." + b64.substring(i * CHUNK, Math.min(b64.length(), (i + 1) * CHUNK)));
 				}
 			}
+			save();
 			status = "Posted";
 			return null;
 		} catch (Exception e) {
@@ -231,7 +243,7 @@ public final class Feed {
 		} else {
 			p.likes.remove(PhoneData.key(me));
 		}
-		dirty = true;
+		save();
 		for (String to : audience(p)) {
 			queue(to, LIKE, p.id + "|" + (on ? 1 : 0));
 		}
@@ -254,7 +266,7 @@ public final class Feed {
 		while (p.comments.size() > 60) {
 			p.comments.remove(0);
 		}
-		dirty = true;
+		save();
 		for (String to : audience(p)) {
 			queue(to, COMMENT, p.id + "|" + c.id + "|" + text);
 		}
@@ -359,8 +371,68 @@ public final class Feed {
 				}
 				dirty = true;
 			}
+			case SYNC -> {
+				int sent = 0;
+				List<Post> mine = new ArrayList<>(store().posts);
+				mine.sort((a, b) -> Long.compare(b.time, a.time));
+				for (Post p : mine) {
+					if (!p.mine && !p.author.equalsIgnoreCase(PhoneNet.me())) {
+						continue;
+					}
+					queue(from, POST, p.id + "|" + p.time + "|" + cut(p.caption == null ? "" : p.caption, MAX_CAPTION));
+					Path img = imageOf(p);
+					if (img != null) {
+						try {
+							BufferedImage bi = ImageIO.read(img.toFile());
+							byte[] jpg = bi != null ? encode(bi) : null;
+							if (jpg != null) {
+								String b64 = Base64.getUrlEncoder().withoutPadding().encodeToString(jpg);
+								int n = (b64.length() + CHUNK - 1) / CHUNK;
+								for (int i = 0; i < n; i++) {
+									queue(from, POST, p.id + "." + i + "." + n + "." + b64.substring(i * CHUNK, Math.min(b64.length(), (i + 1) * CHUNK)));
+								}
+							}
+						} catch (Exception ignored) {
+						}
+					}
+					if (++sent >= 5) {
+						break;
+					}
+				}
+			}
 			default -> {
 			}
+		}
+		if (dirty) {
+			save();
+		}
+	}
+
+	public static void requestSync(boolean force) {
+		long now = System.currentTimeMillis();
+		if (!force && now - lastSyncMs < 20_000) {
+			return;
+		}
+		lastSyncMs = now;
+		List<String> on = onlineFriends();
+		for (String to : on) {
+			queue(to, SYNC, "");
+		}
+		if (force) {
+			status = on.isEmpty() ? "No friends online" : "Syncing with " + on.size() + "...";
+		}
+	}
+
+	private static void pollReload() {
+		long now = System.currentTimeMillis();
+		if (now - lastPollMs < 250 || dirty) {
+			return;
+		}
+		lastPollMs = now;
+		Path f = DeviceSync.socialFile();
+		long mt = DeviceSync.mtime(f);
+		if (mt > 0 && mt != lastMtime) {
+			reloadNow();
 		}
 	}
 
@@ -477,18 +549,21 @@ public final class Feed {
 			PENDING.pollFirst();
 		}
 		long now = System.currentTimeMillis();
-		IN.values().removeIf(in -> now - in.at > 180_000);
-		if (dirty && now - lastSave > 3000) {
+		IN.values().removeIf(in -> now - in.at > 300_000);
+		if (dirty && now - lastSave > 500) {
 			save();
+		} else {
+			pollReload();
 		}
 	}
 
-	static void save() {
+	static synchronized void save() {
 		dirty = false;
 		lastSave = System.currentTimeMillis();
 		try {
-			Files.createDirectories(dir());
-			Files.writeString(dir().resolve("social.json"), GSON.toJson(store()));
+			Path f = DeviceSync.socialFile();
+			DeviceSync.atomicWrite(f, GSON.toJson(store()));
+			lastMtime = DeviceSync.mtime(f);
 		} catch (Exception e) {
 			// ignore
 		}
