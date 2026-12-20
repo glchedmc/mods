@@ -24,6 +24,8 @@ public final class WrappedConfig {
 	public String musicTrack = "pigstep";
 	/** 0..1 */
 	public float musicVolume = 0.7f;
+	/** macOS: hide the "allow access" banner in the slideshow. */
+	public boolean hideMacPermissionBanner;
 
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 	private static WrappedConfig instance;

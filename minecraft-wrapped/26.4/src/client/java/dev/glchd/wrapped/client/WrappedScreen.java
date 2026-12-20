@@ -246,6 +246,7 @@ public class WrappedScreen extends Screen {
 		alpha = 1f;
 		if (captureState == 0) {
 			drawProgress(g, now);
+			drawMacBanner(g);
 			drawControls(g);
 		} else {
 			captureFrames++;
@@ -321,6 +322,26 @@ public class WrappedScreen extends Screen {
 		g.text(font, "MINECRAFT WRAPPED  \u00b7  " + tf.toUpperCase(Locale.ROOT), 12, 15, 0xC0FFFFFF, false);
 		String right = (index + 1) + " / " + n + (paused ? "  \u00b7  paused" : "");
 		g.text(font, right, width - 12 - font.width(right), 15, 0xC0FFFFFF, false);
+	}
+
+	/** macOS: shown when protected folders (Documents, Desktop, Downloads...) could not be read. */
+	private void drawMacBanner(GuiGraphicsExtractor g) {
+		if (!MacPermissions.needsHelp() || WrappedConfig.get().hideMacPermissionBanner) {
+			return;
+		}
+		int w = Math.min(width - 24, 520);
+		int x = (width - w) / 2;
+		int y = 28;
+		Ui.rrb(g, x, y, w, 36, 6, 0xD0201020, 0xFFFFD24A);
+		String t = clipW("macOS blocked access to: " + MacPermissions.shortList() + ". Some Minecraft data may be missing.", w - 16);
+		g.text(font, t, x + 8, y + 5, 0xFFFFD24A, false);
+		int bw = (w - 16 - 12) / 3;
+		button(g, x + 8, y + 17, bw, 15, "Grant Mac Permission", true, () -> MacPermissions.requestAccess(WrappedManager::startScan));
+		button(g, x + 8 + bw + 6, y + 17, bw, 15, "Open Mac Settings", false, MacPermissions::openFullDiskAccess);
+		button(g, x + 8 + 2 * (bw + 6), y + 17, bw, 15, "Hide", false, () -> {
+			WrappedConfig.get().hideMacPermissionBanner = true;
+			WrappedConfig.save();
+		});
 	}
 
 	private void drawControls(GuiGraphicsExtractor g) {

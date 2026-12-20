@@ -56,6 +56,8 @@ public final class MinecraftScanner {
 		public volatile boolean done;
 		public volatile boolean cancelled;
 		public volatile String error;
+		/** Folders macOS (or the OS) refused to list, e.g. protected Documents/Desktop/Downloads. */
+		public final java.util.Set<String> denied = java.util.concurrent.ConcurrentHashMap.newKeySet();
 	}
 
 	private record Root(Path path, String launcher, int depth) {
@@ -274,6 +276,9 @@ public final class MinecraftScanner {
 					kids.add(c);
 				}
 			} catch (IOException | SecurityException e) {
+				if (e instanceof java.nio.file.AccessDeniedException || e instanceof SecurityException) {
+					prog.denied.add(n.path.toString());
+				}
 				continue; // permission denied, vanished, not a folder ...
 			}
 			boolean game = isGameDir(n.path, names);

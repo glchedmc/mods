@@ -52,6 +52,28 @@ public final class WrappedSettingsScreen extends ThemedScreen {
 			() -> Minecraft.getInstance().gui.setScreen(new WrappedScreen(this))
 		}, new String[] {"Search the whole computer again for Minecraft data (runs in the background).", "Play the Wrapped slideshow."});
 
+		if (MacPermissions.isMac()) {
+			Section mac = section("Mac Permissions");
+			info(mac, "Folder access", () -> {
+				if (!MacPermissions.probed()) {
+					return "Checking...";
+				}
+				List<String> b = MacPermissions.blockedFolders();
+				return b.isEmpty() ? "OK: protected folders can be read" : "Blocked: " + MacPermissions.shortList();
+			});
+			note(mac, "macOS asks before apps can read Documents, Desktop, Downloads and some Library folders. If launchers there are missing, allow access, then re-scan.");
+			buttons(mac, new String[] {"Grant Mac Permission", "Re-scan Now"}, new Runnable[] {
+				() -> MacPermissions.requestAccess(() -> Minecraft.getInstance().execute(WrappedManager::startScan)),
+				WrappedManager::startScan
+			}, new String[] {"Checks the protected folders, which makes macOS show its own allow question, then re-scans.", "Search again after allowing access."});
+			buttons(mac, new String[] {"Open Full Disk Access", "Open Files & Folders"}, new Runnable[] {
+				() -> MacPermissions.openFullDiskAccess(),
+				() -> MacPermissions.openFilesAndFolders()
+			}, new String[] {"Opens System Settings > Privacy & Security > Full Disk Access.", "Opens System Settings > Privacy & Security > Files & Folders."});
+			note(mac, "Turn on the app that runs Minecraft (your launcher, e.g. Saturn Client) or its Java, then press Re-scan Now.");
+			toggle(mac, "Show permission banner in Wrapped", () -> !cfg.hideMacPermissionBanner, v -> cfg.hideMacPermissionBanner = !v, null);
+		}
+
 		Section tf = section("Timeframe");
 		List<Integer> years = new ArrayList<>(WrappedManager.timeframes());
 		// keep the segmented control short: this year, up to 3 more years with data, All Time

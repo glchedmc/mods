@@ -103,6 +103,7 @@ public final class WrappedManager {
 				scanMs = System.currentTimeMillis() - t0;
 				p.done = true;
 				scanning = false;
+				MacPermissions.probeAsync(null);
 				version++;
 			}
 		}, "Minecraft Wrapped scan");
