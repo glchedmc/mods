@@ -1,0 +1,19 @@
+{
+	"schemaVersion": 1,
+	"id": "seed_map",
+	"version": "${version}",
+	"name": "Seed Map and Minimap",
+	"description": "Minimap + full-screen world map with waypoints and seed support: enter the world seed and the whole map renders from vanilla's own world generation.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"environment": "client",
+	"entrypoints": {
+		"client": ["dev.glchd.seedmap.SeedMapMod"]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

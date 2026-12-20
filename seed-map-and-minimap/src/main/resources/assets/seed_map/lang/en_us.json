@@ -1,0 +1,12 @@
+{
+  "key.category.seed_map.main": "Seed Map and Minimap",
+  "key.seed_map.open_map": "Open world map",
+  "key.seed_map.new_waypoint": "New waypoint",
+  "key.seed_map.waypoint_list": "Waypoint list",
+  "key.seed_map.open_settings": "Seed Map settings",
+  "key.seed_map.zoom_in": "Minimap zoom in",
+  "key.seed_map.zoom_out": "Minimap zoom out",
+  "key.seed_map.toggle_seed_layer": "Toggle seed-rendered terrain",
+  "key.seed_map.toggle_minimap": "Toggle minimap",
+  "seed_map.screen.world_map": "World Map"
+}
