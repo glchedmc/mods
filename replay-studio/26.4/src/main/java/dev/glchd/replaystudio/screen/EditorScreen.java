@@ -10,6 +10,7 @@ import dev.glchd.replaystudio.core.Moves;
 import dev.glchd.replaystudio.core.Pixels;
 import dev.glchd.replaystudio.core.Poses;
 import dev.glchd.replaystudio.core.Project;
+import dev.glchd.replaystudio.core.ShortsEdit;
 import dev.glchd.replaystudio.core.ReplayData;
 import dev.glchd.replaystudio.replay.Playback;
 import dev.glchd.replaystudio.replay.Playback.Cam;
@@ -26,6 +27,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
@@ -54,6 +56,14 @@ public class EditorScreen extends Panel {
 	private final Set<Integer> held = new HashSet<>();
 	private int glowing = Integer.MIN_VALUE;
 	private boolean closing;
+	private final double[] previewSmooth = {Double.NaN, Double.NaN, Double.NaN};
+	private String captionDraft = "Did you know...";
+	private int captionPos = ShortsEdit.POS_BOTTOM;
+	private int captionColorIdx = 0;
+	private boolean typingCaption = false;
+	private static final int[] CAP_COLORS = {0xFFFFFFFF, 0xFFFFE04A, 0xFF5CE1E6, 0xFFFF5E5E, 0xFF6BFF7B, 0xFFD580FF};
+	private static final String[] CAP_COLOR_NAMES = {"W", "Y", "C", "R", "G", "P"};
+	private static final String[] CAP_POS_NAMES = {"Top", "Mid", "Bot"};
 	// layout
 	private int tlY, ax0, ax1, insX, insY, insW, insH;
 
@@ -173,11 +183,52 @@ public class EditorScreen extends Panel {
 			viewStart = 0;
 			viewEnd = Math.max(20, s.data.ticks - 1);
 		}
-		if (p.verticalGuide || p.renderVertical) {
-			int[] v = Pixels.vertical(width, height);
-			g.fill(0, 0, v[0], height, 0x99000000);
-			g.fill(v[0] + v[2], 0, width, height, 0x99000000);
-			g.outline(v[0], v[1], v[2], v[3], 0xAAFFFFFF);
+		if (p.verticalGuide || p.renderVertical || (p.shorts != null && p.shorts.enabled)) {
+			ShortsEdit sh = p.shorts != null ? p.shorts : new ShortsEdit();
+			double[] cur = s.data.hasCursor ? s.data.cursorAt(s.t) : new double[] {mouseX / (double) Math.max(1, width), mouseY / (double) Math.max(1, height), 0.0};
+			if (sh.followCursor && !s.playing && !uiHidden && mouseY < tlY && mouseX < insX) {
+				cur = new double[] {mouseX / (double) Math.max(1, width), mouseY / (double) Math.max(1, height), 0.0};
+			}
+			double[] sc = sh.sampleCrop(s.t, cur, previewSmooth);
+			int[] v = ShortsEdit.cropRect(width, height, sc[0], sc[1], sc[2], sh.edgeClamp);
+			// Dim outside 9:16 crop window
+			g.fill(0, 0, width, v[1], 0x99000000);
+			g.fill(0, v[1] + v[3], width, height, 0x99000000);
+			g.fill(0, v[1], v[0], v[1] + v[3], 0x99000000);
+			g.fill(v[0] + v[2], v[1], width, v[1] + v[3], 0x99000000);
+			g.outline(v[0], v[1], v[2], v[3], sh.followCursor ? 0xEE5CE1E6 : 0xCCFFFFFF);
+			// YouTube Shorts safe-zone guides (top 12%, bottom 22%, right 16% buttons)
+			if (sh.safeZones) {
+				int topSafe = v[1] + (int) (v[3] * 0.12);
+				int botSafe = v[1] + (int) (v[3] * 0.78);
+				int rightSafe = v[0] + (int) (v[2] * 0.84);
+				g.fill(v[0] + 1, topSafe, v[0] + v[2] - 1, topSafe + 1, 0x55FFCC44);
+				g.fill(v[0] + 1, botSafe, v[0] + v[2] - 1, botSafe + 1, 0x55FFCC44);
+				g.fill(rightSafe, topSafe, rightSafe + 1, botSafe, 0x44FFCC44);
+			}
+			// Cursor reticle when Follow Cursor is active or recorded cursor exists
+			if (sh.followCursor || sh.enabled) {
+				int rx = (int) Math.round(sc[0] * width), ry = (int) Math.round(sc[1] * height);
+				int rcol = (cur != null && cur.length > 2 && cur[2] > 0.5) ? 0xFFFF5E5E : 0xCC5CE1E6;
+				g.fill(rx - 6, ry, rx + 7, ry + 1, rcol);
+				g.fill(rx, ry - 6, rx + 1, ry + 7, rcol);
+			}
+			// Live text captions inside 9:16 frame
+			int[] capOff = {0, 0, 0};
+			for (ShortsEdit.Caption cap : sh.activeCaptions(s.t)) {
+				int pos = Math.max(0, Math.min(2, cap.position));
+				String txt = clipText(cap.text, Math.max(24, v[2] - 16));
+				int tw = font.width(txt);
+				int tx = v[0] + (v[2] - tw) / 2;
+				int ty = switch (pos) {
+					case ShortsEdit.POS_TOP -> v[1] + (int) (v[3] * 0.16) + capOff[0];
+					case ShortsEdit.POS_CENTER -> v[1] + v[3] / 2 - 4 + capOff[1];
+					default -> v[1] + (int) (v[3] * 0.72) - capOff[2];
+				};
+				capOff[pos] += 13;
+				Ui.rr(g, tx - 4, ty - 2, tw + 8, 12, 3, 0xAA000000);
+				g.text(font, txt, tx, ty, cap.color, true);
+			}
 		}
 		if (RenderJob.active()) {
 			String st = RenderJob.status();
@@ -224,6 +275,9 @@ public class EditorScreen extends Panel {
 		int rx = width - 8;
 		rx -= 52;
 		button(g, rx, 4, 50, 14, "Render", true, true, () -> modal = 1, "Render the in-out range to MP4 (ffmpeg) or PNG frames.");
+		rx -= 54;
+		boolean shOn = s.proj.shorts != null && s.proj.shorts.enabled;
+		button(g, rx, 4, 52, 14, "Shorts", shOn, true, () -> toggleShorts(s), "Toggle 9:16 Shorts Editor & Mouse-Follow (V).");
 		rx -= 22;
 		button(g, rx, 4, 20, 14, "?", modal == 3, true, () -> modal = modal == 3 ? 0 : 3, "Controls");
 		rx -= 52;
@@ -388,6 +442,27 @@ public class EditorScreen extends Panel {
 				}
 			}
 		}
+		// Shorts cuts, captions & crop keyframes overlay on timeline
+		if (p.shorts != null) {
+			for (ShortsEdit.Cut c : p.shorts.cuts) {
+				int cx0 = Math.max(ax0, tToX(c.start)), cx1 = Math.min(ax1, tToX(c.end));
+				if (cx1 > cx0) {
+					g.fill(cx0, ry, cx1, rowsBottom, 0x55FF3B3B);
+				}
+			}
+			for (ShortsEdit.Caption c : p.shorts.captions) {
+				int cx0 = Math.max(ax0, tToX(c.start)), cx1 = Math.min(ax1, tToX(c.end));
+				if (cx1 > cx0) {
+					g.fill(cx0, ry + 1, cx1, ry + 4, 0xCCFFE04A);
+				}
+			}
+			for (Channel.Key k : p.shorts.crop.keys) {
+				int kx = tToX(k.t);
+				if (kx >= ax0 && kx <= ax1) {
+					diamond(g, kx, ry + 7, 0xFF5CE1E6);
+				}
+			}
+		}
 		// playhead
 		int px = tToX(s.t);
 		if (px >= ax0 && px <= ax1) {
@@ -457,7 +532,9 @@ public class EditorScreen extends Panel {
 		clip(insX + 1, insY + 1, insX + insW - 1, insY + insH - 1);
 		int y0 = insY + 6 - inspScroll;
 		int y;
-		if (sel != null) {
+		if (s.proj.shorts != null && s.proj.shorts.enabled && sel == null && s.selected == Integer.MIN_VALUE) {
+			y = shortsPanel(g, s, x, y0, w);
+		} else if (sel != null) {
 			y = keyPanel(g, s, x, y0, w);
 		} else if (s.selected != Integer.MIN_VALUE) {
 			y = entityPanel(g, s, x, y0, w);
@@ -536,6 +613,165 @@ public class EditorScreen extends Panel {
 		int h = (int) ((ticks / 1000.0 + 6) % 24);
 		int m = (int) ((ticks % 1000) * 60 / 1000);
 		return String.format(Locale.ROOT, "%02d:%02d", h, m);
+	}
+
+
+	private void toggleShorts(Session s) {
+		if (s.proj.shorts == null) s.proj.shorts = new ShortsEdit();
+		s.proj.shorts.enabled = !s.proj.shorts.enabled;
+		if (s.proj.shorts.enabled) {
+			s.proj.verticalGuide = true;
+			s.proj.renderVertical = true;
+			sel = null;
+			s.selected = Integer.MIN_VALUE;
+			inspScroll = 0;
+		}
+		typingCaption = false;
+	}
+
+	private void snapMouseNow(Session s, double mx, double my, boolean dropKey) {
+		if (s.proj.shorts == null) s.proj.shorts = new ShortsEdit();
+		double nx = Math.max(0.0, Math.min(1.0, mx / Math.max(1, width)));
+		double ny = Math.max(0.0, Math.min(1.0, my / Math.max(1, height)));
+		s.proj.shorts.snapToMouse(s.t, nx, ny, dropKey);
+		previewSmooth[0] = nx;
+		previewSmooth[1] = ny;
+		previewSmooth[2] = s.proj.shorts.focusZoom;
+		Hud.toast(dropKey ? "Snapped & keyframed to mouse" : "Snapped crop to mouse", Hud.INFO);
+	}
+
+	private int shortsPanel(GuiGraphicsExtractor g, Session s, int x, int y, int w) {
+		Project p = s.proj;
+		ShortsEdit sh = p.shorts;
+		label(g, "Shorts Editor (9:16)", x, y, Ui.C_ACCENT);
+		y += 14;
+
+		// Speed presets
+		label(g, "Clip Speed", x, y, Ui.C_SUB);
+		y += 11;
+		int bw = (w - 9) / 4;
+		for (int i = 0; i < ShortsEdit.SPEED_PRESETS.length; i++) {
+			double sp = ShortsEdit.SPEED_PRESETS[i];
+			String lbl = sp == 1.0 ? "1x" : sp == 2.0 ? "2x" : sp + "x";
+			button(g, x + i * (bw + 3), y, bw, 13, lbl, Math.abs(sh.speedPreset - sp) < 0.01, true, () -> sh.speedPreset = sp, null);
+		}
+		y += 17;
+
+		// Timeline trim & cuts
+		label(g, "Trim & Cuts", x, y, Ui.C_SUB);
+		y += 11;
+		int hw = (w - 3) / 2;
+		button(g, x, y, hw, 13, "Set In (I)", false, true, () -> setIn(s), null);
+		button(g, x + hw + 3, y, hw, 13, "Set Out (O)", false, true, () -> setOut(s), null);
+		y += 16;
+		button(g, x, y, hw, 13, "Cut +1s", false, true, () -> {
+			sh.addCut(s.t, Math.min(p.out, s.t + 20));
+			Hud.toast("Cut 1s segment", Hud.INFO);
+		}, "Cut 1 second starting at playhead");
+		button(g, x + hw + 3, y, hw, 13, "Cut +3s", false, true, () -> {
+			sh.addCut(s.t, Math.min(p.out, s.t + 60));
+			Hud.toast("Cut 3s segment", Hud.INFO);
+		}, "Cut 3 seconds starting at playhead");
+		y += 16;
+		for (int i = 0; i < sh.cuts.size(); i++) {
+			ShortsEdit.Cut c = sh.cuts.get(i);
+			final int idx = i;
+			label(g, "Cut " + time(c.start) + "-" + time(c.end), x, y + 2, 0xFFFF7A7A);
+			button(g, x + w - 16, y, 16, 12, "x", false, true, () -> sh.cuts.remove(idx), "Remove cut");
+			y += 14;
+		}
+		y += 4;
+
+		// Mouse-Follow & Cursor-Snap
+		label(g, "Mouse Follow & Snap", x, y, Ui.C_ACCENT);
+		y += 12;
+		toggle(g, x, y, w, "Follow Cursor (F)", sh.followCursor, () -> {
+			sh.followCursor = !sh.followCursor;
+			previewSmooth[0] = Double.NaN;
+		}, "Lock 9:16 crop onto recorded/live mouse cursor.");
+		y += 16;
+		button(g, x, y, w, 14, "Snap Mouse + Key (X)", false, true, () -> snapMouseNow(s, mouseX, mouseY, true),
+			"Snap crop focus to mouse position & drop keyframe (or click viewport).");
+		y += 18;
+		slider(g, x, y, w, "Smoothing", 0.0, 1.0, 0.05, sh.followSmoothing, String.format(java.util.Locale.ROOT, "%.2f", sh.followSmoothing),
+			v -> sh.followSmoothing = v, "0 = instant snap, 1 = very smooth pan.");
+		y += 22;
+		slider(g, x, y, w, "Follow Zoom", 1.0, 3.5, 0.1, sh.followZoom, String.format(java.util.Locale.ROOT, "%.1fx", sh.followZoom),
+			v -> sh.followZoom = v, "Zoom level while following cursor.");
+		y += 22;
+		toggle(g, x, y, w, "Edge Clamp", sh.edgeClamp, () -> sh.edgeClamp = !sh.edgeClamp, "Keep 9:16 crop inside video bounds.");
+		y += 18;
+
+		// Manual Zoom & Pan Keyframes
+		label(g, "Zoom & Pan Keyframes", x, y, Ui.C_SUB);
+		y += 11;
+		slider(g, x, y, w, "Zoom", 1.0, 4.0, 0.1, sh.focusZoom, String.format(java.util.Locale.ROOT, "%.1fx", sh.focusZoom),
+			v -> sh.focusZoom = v, null);
+		y += 22;
+		slider(g, x, y, w, "Pan X", 0.0, 1.0, 0.02, sh.focusX, (int) Math.round(sh.focusX * 100) + "%",
+			v -> sh.focusX = v, null);
+		y += 22;
+		slider(g, x, y, w, "Pan Y", 0.0, 1.0, 0.02, sh.focusY, (int) Math.round(sh.focusY * 100) + "%",
+			v -> sh.focusY = v, null);
+		y += 22;
+		button(g, x, y, hw, 13, "+ Crop Key", false, true, () -> {
+			sh.crop.put(s.t, new double[] {sh.focusX, sh.focusY, sh.focusZoom}, Ease.SMOOTH);
+			Hud.toast("Added zoom/pan keyframe", Hud.INFO);
+		}, null);
+		button(g, x + hw + 3, y, hw, 13, "Clear Keys", false, !sh.crop.isEmpty(), () -> sh.crop.keys.clear(), null);
+		y += 18;
+
+		// Text Captions
+		label(g, "Text Captions", x, y, Ui.C_SUB);
+		y += 11;
+		// Inline caption text box
+		Ui.rrb(g, x, y, w, 14, 3, typingCaption ? 0xFF242438 : 0xFF161622, typingCaption ? Ui.C_ACCENT : Ui.C_CARD_BORDER);
+		String shown = captionDraft + (typingCaption && (System.currentTimeMillis() / 500) % 2 == 0 ? "_" : "");
+		label(g, clipText(shown.isEmpty() ? "Click to type caption..." : shown, w - 8), x + 4, y + 3, shown.isEmpty() ? Ui.C_SUB : Ui.C_TEXT);
+		Hit tb = hit(x, y, w, 14);
+		if (tb != null) {
+			tb.left = () -> typingCaption = !typingCaption;
+			tb.tip = "Click to type caption text (Enter finishes).";
+		}
+		y += 17;
+		int pw3 = (w - 6) / 3;
+		for (int i = 0; i < 3; i++) {
+			final int pi = i;
+			button(g, x + i * (pw3 + 3), y, pw3, 12, CAP_POS_NAMES[i], captionPos == i, true, () -> captionPos = pi, null);
+		}
+		y += 15;
+		int cw6 = (w - 15) / 6;
+		for (int i = 0; i < CAP_COLORS.length; i++) {
+			final int ci = i;
+			button(g, x + i * (cw6 + 3), y, cw6, 12, CAP_COLOR_NAMES[i], captionColorIdx == i, true, () -> captionColorIdx = ci, null);
+		}
+		y += 16;
+		button(g, x, y, w, 13, "+ Add Caption (2s)", true, !captionDraft.isBlank(), () -> {
+			sh.addCaption(captionDraft, s.t, Math.min(p.out, s.t + 40), captionPos, CAP_COLORS[captionColorIdx]);
+			typingCaption = false;
+			Hud.toast("Added caption at " + time(s.t), Hud.GOOD);
+		}, null);
+		y += 16;
+		for (int i = 0; i < sh.captions.size(); i++) {
+			ShortsEdit.Caption cap = sh.captions.get(i);
+			final int idx = i;
+			Hit ch = hit(x, y, w - 18, 12);
+			if (ch != null) ch.left = () -> setT(s, cap.start);
+			label(g, clipText(time(cap.start) + " " + cap.text, w - 20), x, y + 2, cap.color);
+			button(g, x + w - 16, y, 16, 12, "x", false, true, () -> sh.captions.remove(idx), "Delete caption");
+			y += 14;
+		}
+		y += 6;
+
+		// Guides & Export
+		toggle(g, x, y, w, "Safe-Zone Guides", sh.safeZones, () -> sh.safeZones = !sh.safeZones, "YouTube Shorts UI safe margins.");
+		y += 18;
+		button(g, x, y, w, 15, "Export 9:16 Short", true, true, () -> {
+			p.renderVertical = true;
+			modal = 1;
+		}, "Open Render dialog configured for 9:16 Shorts export.");
+		y += 20;
+		return y;
 	}
 
 	private int scenePanel(GuiGraphicsExtractor g, Session s, int x, int y, int w) {
@@ -986,7 +1222,12 @@ public class EditorScreen extends Panel {
 		if (s == null || modal != 0 || RenderJob.active()) {
 			return true;
 		}
+		typingCaption = false;
 		if (button == InputConstants.MOUSE_BUTTON_LEFT && (uiHidden || my < tlY)) {
+			if (s.proj.shorts != null && s.proj.shorts.enabled) {
+				snapMouseNow(s, mx, my, held.contains(InputConstants.KEY_LSHIFT) || held.contains(InputConstants.KEY_RSHIFT));
+				return true;
+			}
 			int id = Playback.pick(mx, my, width, height);
 			s.selected = id;
 			sel = null;
@@ -1057,7 +1298,15 @@ public class EditorScreen extends Panel {
 			return super.keyPressed(event);
 		}
 		if (RenderJob.active()) {
-			if (k == InputConstants.KEY_ESCAPE) {
+			if (typingCaption) {
+			if (k == InputConstants.KEY_ESCAPE || k == InputConstants.KEY_RETURN || k == InputConstants.KEY_NUMPADENTER) {
+				typingCaption = false;
+			} else if (k == InputConstants.KEY_BACKSPACE && !captionDraft.isEmpty()) {
+				captionDraft = captionDraft.substring(0, captionDraft.length() - 1);
+			}
+			return true;
+		}
+		if (k == InputConstants.KEY_ESCAPE) {
 				RenderJob.cancel();
 			}
 			return true;
@@ -1110,6 +1359,15 @@ public class EditorScreen extends Panel {
 			modal = 2;
 		} else if (k == InputConstants.KEY_G) {
 			s.proj.verticalGuide = !s.proj.verticalGuide;
+		} else if (k == InputConstants.KEY_V) {
+			toggleShorts(s);
+		} else if (k == InputConstants.KEY_F) {
+			if (s.proj.shorts == null) s.proj.shorts = new ShortsEdit();
+			s.proj.shorts.followCursor = !s.proj.shorts.followCursor;
+			previewSmooth[0] = Double.NaN;
+			Hud.toast("Follow Cursor: " + (s.proj.shorts.followCursor ? "ON" : "OFF"), Hud.INFO);
+		} else if (k == InputConstants.KEY_X) {
+			snapMouseNow(s, mouseX, mouseY, true);
 		} else if (k == InputConstants.KEY_TAB) {
 			uiHidden = !uiHidden;
 		} else if (k == InputConstants.KEY_R && !ctrl) {
@@ -1119,6 +1377,18 @@ public class EditorScreen extends Panel {
 			Hud.toast("Project saved", Hud.GOOD);
 		}
 		return true;
+	}
+
+	@Override
+	public boolean charTyped(CharacterEvent event) {
+		if (typingCaption) {
+			int cp = event.codepoint();
+			if (cp >= 32 && cp != 127 && captionDraft.length() < 64) {
+				captionDraft += new String(Character.toChars(cp));
+			}
+			return true;
+		}
+		return super.charTyped(event);
 	}
 
 	@Override

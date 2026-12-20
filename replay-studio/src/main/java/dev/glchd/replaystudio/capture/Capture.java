@@ -33,6 +33,7 @@ import javax.imageio.ImageIO;
 import javax.imageio.ImageWriteParam;
 import javax.imageio.ImageWriter;
 import javax.imageio.stream.MemoryCacheImageOutputStream;
+import net.minecraft.client.Minecraft;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -134,11 +135,14 @@ public final class Capture {
 			lastCapture = now;
 			int maxH = Config.QUALITY_H[c.clipQuality];
 			float q = Config.QUALITY_JPEG[c.clipQuality];
+			float[] cur = Ver.cursor(Minecraft.getInstance());
+			float mx = cur[0], my = cur[1];
+			boolean mclk = cur[2] > 0.5f;
 			INFLIGHT.incrementAndGet();
 			if (!Ver.readback(target, (data, w, h) -> {
 				INFLIGHT.decrementAndGet();
 				byte[] copy = copy(data, w, h);
-				ENC.execute(() -> encode(copy, w, h, maxH, q, now));
+				ENC.execute(() -> encode(copy, w, h, maxH, q, now, mx, my, mclk));
 			})) {
 				INFLIGHT.decrementAndGet();
 			}
@@ -184,10 +188,10 @@ public final class Capture {
 		return bos.toByteArray();
 	}
 
-	private static void encode(byte[] rgba, int w, int h, int maxH, float q, long nanos) {
+	private static void encode(byte[] rgba, int w, int h, int maxH, float q, long nanos, float mx, float my, boolean mclk) {
 		try {
 			BufferedImage img = toImage(rgba, w, h, maxH, false);
-			ClipRing.Frame f = new ClipRing.Frame(nanos, jpeg(img, q), img.getWidth(), img.getHeight());
+			ClipRing.Frame f = new ClipRing.Frame(nanos, jpeg(img, q), img.getWidth(), img.getHeight(), mx, my, mclk);
 			if (Config.get().clipBuffer) {
 				RING.add(f);
 			}

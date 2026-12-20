@@ -112,6 +112,90 @@ public class CoreTests {
 		ReplayData cut = ReplayIO.read(new ByteArrayInputStream(Arrays.copyOf(bytes, bytes.length - 30)));
 		check(cut.truncated && cut.ticks > 0, "truncated file still loads (" + cut.ticks + " ticks)");
 		System.out.println("bytes for 40 ticks: " + bytes.length);
+		
+		// --- ShortsEdit: timeline cuts, trim, speed presets ---
+		{
+			ShortsEdit sh = new ShortsEdit();
+			sh.enabled = true;
+			sh.speedPreset = 2.0;
+			sh.addCut(20, 40);
+			sh.addCut(35, 50); // overlaps -> merges to 20..50
+			check(sh.cuts.size() == 1, "overlapping cuts merge");
+			check(near(sh.cuts.get(0).start, 20, 1e-4) && near(sh.cuts.get(0).end, 50, 1e-4), "merged cut bounds");
+			check(sh.isCut(25) && !sh.isCut(19.9) && !sh.isCut(50.0), "cut membership");
+			check(near(sh.skipCuts(25), 50, 1e-4), "skipCuts jumps to cut end");
+			double[] times = sh.frameTimes(0, 80, 20, null, 1000);
+			check(times.length > 0, "shorts frameTimes non-empty");
+			boolean anyInCut = false;
+			for (double t : times) {
+				if (t >= 20 && t < 50) anyInCut = true;
+			}
+			check(!anyInCut, "frameTimes skips cut segments");
+			check(times.length == 26, "2x speed + cut frame count (" + times.length + ")");
+		}
+
+		// --- ShortsEdit: captions timing ---
+		{
+			ShortsEdit sh = new ShortsEdit();
+			sh.addCaption("First fact", 10, 30, ShortsEdit.POS_TOP, 0xFFFFE04A);
+			sh.addCaption("Second fact", 25, 50, ShortsEdit.POS_BOTTOM, 0xFFFFFFFF);
+			check(sh.activeCaptions(5).isEmpty(), "no caption before start");
+			check(sh.activeCaptions(15).size() == 1, "one caption at 15");
+			check(sh.activeCaptions(27).size() == 2, "two overlapping captions at 27");
+			check(sh.activeCaptions(55).isEmpty(), "no caption after end");
+		}
+
+		// --- ShortsEdit: 9:16 crop clamping & zoom ---
+		{
+			int[] rCenter = ShortsEdit.cropRect(1920, 1080, 0.5, 0.5, 1.0, true);
+			check(rCenter[2] == 608 && rCenter[3] == 1080, "1x 9:16 size is 608x1080");
+			check(rCenter[0] >= 0 && rCenter[0] + rCenter[2] <= 1920, "center crop X in bounds");
+			int[] rLeft = ShortsEdit.cropRect(1920, 1080, 0.0, 0.0, 2.0, true);
+			check(rLeft[0] == 0 && rLeft[1] == 0, "top-left corner clamped to 0,0");
+			check((rLeft[2] & 1) == 0 && (rLeft[3] & 1) == 0, "zoomed crop has even dims");
+			int[] rRight = ShortsEdit.cropRect(1920, 1080, 1.0, 1.0, 2.0, true);
+			check(rRight[0] + rRight[2] == 1920 && rRight[1] + rRight[3] == 1080, "bottom-right corner clamped");
+		}
+
+		// --- ShortsEdit: mouse-follow smoothing & snap-to-mouse ---
+		{
+			ShortsEdit sh = new ShortsEdit();
+			sh.followCursor = true;
+			sh.followSmoothing = 0.5;
+			sh.followZoom = 2.0;
+			double[] state = {Double.NaN, Double.NaN, Double.NaN};
+			double[] sc0 = sh.sampleCrop(0, new double[] {0.2, 0.3}, state);
+			check(near(sc0[0], 0.2, 1e-4) && near(sc0[1], 0.3, 1e-4) && near(sc0[2], 2.0, 1e-4), "first follow sample locks immediately");
+			double[] sc1 = sh.sampleCrop(1, new double[] {0.8, 0.7}, state);
+			check(sc1[0] > 0.2 && sc1[0] < 0.8 && sc1[1] > 0.3 && sc1[1] < 0.7, "smoothing blends toward cursor");
+			sh.followCursor = false;
+			sh.snapToMouse(10, 1.5, -0.2, true);
+			check(near(sh.focusX, 1.0, 1e-4) && near(sh.focusY, 0.0, 1e-4), "snapToMouse clamps focus to 0..1");
+			check(sh.crop.keys.size() == 1, "snapToMouse dropped crop keyframe");
+			double[] sk = sh.sampleCrop(10, null, null);
+			check(near(sk[0], 1.0, 1e-4) && near(sk[1], 0.0, 1e-4), "sampleCrop reads snapped keyframe");
+		}
+
+		// --- ReplayIO cursor track round-trip & ClipRing cursor fields ---
+		{
+			ReplayIO.Writer cw = new ReplayIO.Writer(Map.of("world", "cursor_test"), 0, 64, 0);
+			cw.tick(0, 0, 0, 0, 0, 70, 1000, 0, 0);
+			cw.cursor(0.25f, 0.75f, true);
+			cw.tick(1, 0, 0, 0, 0, 70, 1001, 0, 0);
+			cw.cursor(0.75f, 0.25f, false);
+			cw.end();
+			ByteArrayOutputStream cbos = new ByteArrayOutputStream();
+			try (ReplayIO.Sink csink = new ReplayIO.Sink(cbos)) {
+				csink.write(cw.drain());
+			}
+			ReplayData rd = ReplayIO.read(new ByteArrayInputStream(cbos.toByteArray()));
+			check(rd.hasCursor, "ReplayIO read cursor flag");
+			double[] cMid = rd.cursorAt(0.5);
+			check(near(cMid[0], 0.5, 1e-4) && near(cMid[1], 0.5, 1e-4) && cMid[2] > 0.5, "ReplayData cursorAt interpolates");
+			ClipRing.Frame cf = new ClipRing.Frame(1000L, new byte[] {1, 2}, 16, 9, 0.3f, 0.6f, true);
+			check(near(cf.cursorX(), 0.3, 1e-4) && near(cf.cursorY(), 0.6, 1e-4) && cf.cursorClick(), "ClipRing.Frame stores cursor");
+		}
+
 		System.out.println(passes + " passed, " + fails + " failed");
 		if (fails > 0) System.exit(1);
 	}

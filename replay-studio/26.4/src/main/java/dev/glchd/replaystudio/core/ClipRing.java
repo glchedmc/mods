@@ -7,7 +7,10 @@ import java.util.List;
 
 /** Rolling buffer of compressed frames, bounded by age and by total bytes. Thread-safe. */
 public final class ClipRing {
-	public record Frame(long nanos, byte[] data, int w, int h) {
+	public record Frame(long nanos, byte[] data, int w, int h, float cursorX, float cursorY, boolean cursorClick) {
+		public Frame(long nanos, byte[] data, int w, int h) {
+			this(nanos, data, w, h, 0.5f, 0.5f, false);
+		}
 	}
 
 	private final ArrayDeque<Frame> frames = new ArrayDeque<>();

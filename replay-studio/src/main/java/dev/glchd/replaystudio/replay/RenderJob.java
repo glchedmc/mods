@@ -8,6 +8,8 @@ import dev.glchd.replaystudio.Ver;
 import dev.glchd.replaystudio.capture.Capture;
 import dev.glchd.replaystudio.core.Pixels;
 import dev.glchd.replaystudio.core.Project;
+import dev.glchd.replaystudio.core.ReplayData;
+import dev.glchd.replaystudio.core.ShortsEdit;
 import java.awt.image.BufferedImage;
 import java.awt.image.DataBufferByte;
 import java.io.IOException;
@@ -38,6 +40,9 @@ public final class RenderJob {
 		final int fps, format;
 		final boolean half, vertical;
 		final Path out;
+		final @Nullable ShortsEdit shorts;
+		final @Nullable ReplayData data;
+		final double[] smoothState = {Double.NaN, Double.NaN, Double.NaN};
 		int idx;
 		final AtomicInteger pending = new AtomicInteger();
 		final AtomicInteger written = new AtomicInteger();
@@ -55,13 +60,15 @@ public final class RenderJob {
 		});
 		final long started = System.currentTimeMillis();
 
-		Job(double[] times, int fps, int format, boolean half, boolean vertical, Path out) {
+		Job(double[] times, int fps, int format, boolean half, boolean vertical, Path out, @Nullable ShortsEdit shorts, @Nullable ReplayData data) {
 			this.times = times;
 			this.fps = fps;
 			this.format = format;
 			this.half = half;
 			this.vertical = vertical;
 			this.out = out;
+			this.shorts = shorts;
+			this.data = data;
 		}
 	}
 
@@ -105,7 +112,8 @@ public final class RenderJob {
 		boolean mp4 = p.renderFormat == 0 && Studio.hasFfmpeg();
 		String base = "Render_" + Studio.stamp() + (p.renderVertical ? "_9x16" : "");
 		Path out = mp4 ? Studio.unique(Studio.renders(), base, ".mp4") : Studio.unique(Studio.renders(), base + "_png", "");
-		J = new Job(times, p.renderFps, mp4 ? 0 : 1, p.renderHalf, p.renderVertical, out);
+		Playback.Session sess = Playback.session();
+		J = new Job(times, p.renderFps, mp4 ? 0 : 1, p.renderHalf, p.renderVertical || (p.shorts != null && p.shorts.enabled), out, p.shorts, sess == null ? null : sess.data);
 		Hud.toast(mp4 ? "Rendering to " + out.getFileName() : (p.renderFormat == 0 ? "ffmpeg not found: rendering PNG frames" : "Rendering PNG frames"), Hud.INFO);
 		return null;
 	}
@@ -202,18 +210,41 @@ public final class RenderJob {
 				if (j.next == 0) {
 					setup(j, w, h);
 				}
-				if (j.format == 0) {
+				double frameT = j.times[Math.min(j.next, j.times.length - 1)];
+				int srcH = Math.min(j.sh, f.length / 4 / Math.max(1, j.sw));
+				int fcx = j.cx, fcy = j.cy, fcw = j.cw, fch = j.ch;
+				if (j.vertical && j.shorts != null) {
+					double[] cur = j.data != null ? j.data.cursorAt(frameT) : null;
+					double[] sc = j.shorts.sampleCrop(frameT, cur, j.smoothState);
+					int[] r = ShortsEdit.cropRect(j.sw, srcH, sc[0], sc[1], sc[2], j.shorts.edgeClamp);
+					fcx = r[0]; fcy = r[1]; fcw = r[2]; fch = r[3];
+				}
+				List<ShortsEdit.Caption> caps = j.shorts != null ? j.shorts.activeCaptions(frameT) : List.of();
+				if (j.format == 0 && caps.isEmpty()) {
 					byte[] rgb = new byte[j.ow * j.oh * 3];
-					Pixels.convert(f, j.sw, Math.min(j.sh, f.length / 4 / Math.max(1, j.sw)), j.cx, j.cy, j.cw, j.ch, rgb, j.ow, j.oh, false);
+					Pixels.convert(f, j.sw, srcH, fcx, fcy, fcw, fch, rgb, j.ow, j.oh, false);
 					j.os.write(rgb);
 					if (j.next == j.times.length / 2) {
 						Capture.writeThumb(Capture.toImage(f, j.sw, j.sh, 360, j.vertical), j.out);
 					}
 				} else {
 					BufferedImage img = new BufferedImage(j.ow, j.oh, BufferedImage.TYPE_3BYTE_BGR);
-					Pixels.convert(f, j.sw, Math.min(j.sh, f.length / 4 / Math.max(1, j.sw)), j.cx, j.cy, j.cw, j.ch,
-						((DataBufferByte) img.getRaster().getDataBuffer()).getData(), j.ow, j.oh, true);
-					ImageIO.write(img, "png", j.out.resolve(String.format(Locale.ROOT, "frame_%05d.png", j.next + 1)).toFile());
+					byte[] bgr = ((DataBufferByte) img.getRaster().getDataBuffer()).getData();
+					Pixels.convert(f, j.sw, srcH, fcx, fcy, fcw, fch, bgr, j.ow, j.oh, true);
+					if (!caps.isEmpty()) {
+						drawCaptions(img, caps);
+					}
+					if (j.format == 0) {
+						byte[] rgb = new byte[bgr.length];
+						for (int k = 0; k < bgr.length; k += 3) {
+							rgb[k] = bgr[k + 2];
+							rgb[k + 1] = bgr[k + 1];
+							rgb[k + 2] = bgr[k];
+						}
+						j.os.write(rgb);
+					} else {
+						ImageIO.write(img, "png", j.out.resolve(String.format(Locale.ROOT, "frame_%05d.png", j.next + 1)).toFile());
+					}
 					if (j.next == j.times.length / 2) {
 						Capture.writeThumb(img, j.out);
 					}
@@ -226,6 +257,35 @@ public final class RenderJob {
 			ReplayStudio.LOG.warn("Replay Studio render write failed", t);
 			j.error = t.getMessage() == null ? t.toString() : t.getMessage();
 		}
+	}
+
+
+	private static void drawCaptions(BufferedImage img, List<ShortsEdit.Caption> caps) {
+		java.awt.Graphics2D g2 = img.createGraphics();
+		g2.setRenderingHint(java.awt.RenderingHints.KEY_TEXT_ANTIALIASING, java.awt.RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
+		int w = img.getWidth(), h = img.getHeight();
+		int fontSize = Math.max(18, h / 22);
+		g2.setFont(new java.awt.Font(java.awt.Font.SANS_SERIF, java.awt.Font.BOLD, fontSize));
+		java.awt.FontMetrics fm = g2.getFontMetrics();
+		int[] offsets = {0, 0, 0};
+		for (ShortsEdit.Caption c : caps) {
+			int pos = Math.max(0, Math.min(2, c.position));
+			int tw = fm.stringWidth(c.text);
+			int tx = Math.max(8, (w - tw) / 2);
+			int baseY = switch (pos) {
+				case ShortsEdit.POS_TOP -> (int) (h * 0.16) + offsets[0];
+				case ShortsEdit.POS_CENTER -> (h / 2) + offsets[1];
+				default -> (int) (h * 0.74) - offsets[2];
+			};
+			offsets[pos] += fm.getHeight() + 6;
+			g2.setColor(new java.awt.Color(0, 0, 0, 170));
+			g2.fillRoundRect(tx - 10, baseY - fm.getAscent() - 4, tw + 20, fm.getHeight() + 8, 12, 12);
+			g2.setColor(java.awt.Color.BLACK);
+			g2.drawString(c.text, tx + 2, baseY + 2);
+			g2.setColor(new java.awt.Color(c.color, true));
+			g2.drawString(c.text, tx, baseY);
+		}
+		g2.dispose();
 	}
 
 	private static void finish(Job j) {

@@ -13,6 +13,8 @@ public final class ReplayData {
 	public float[] cam = new float[0]; // 6 per tick: x y z (relative) yaw pitch fov
 	public long[] day = new long[0];
 	public float[] rain = new float[0], thunder = new float[0];
+	public float[] cursor = new float[0]; // 3 per tick: normX, normY, clicked (0 or 1)
+	public boolean hasCursor = false;
 	public final Map<Integer, Ent> ents = new LinkedHashMap<>();
 	public final List<Marker> markers = new ArrayList<>();
 	public boolean truncated;
@@ -84,6 +86,9 @@ public final class ReplayData {
 			day = java.util.Arrays.copyOf(day, cap);
 			rain = java.util.Arrays.copyOf(rain, cap);
 			thunder = java.util.Arrays.copyOf(thunder, cap);
+			int oldC = cursor.length;
+			cursor = java.util.Arrays.copyOf(cursor, cap * 3);
+			for (int i = oldC; i < cursor.length; i += 3) { cursor[i] = 0.5f; cursor[i + 1] = 0.5f; cursor[i + 2] = 0f; }
 		}
 	}
 
@@ -124,6 +129,19 @@ public final class ReplayData {
 
 	public float thunderAt(double t) {
 		return ticks == 0 ? 0 : thunder[clampTick(t)];
+	}
+
+	/** Recorded normalized cursor {x, y, clicked} at fractional tick t. */
+	public double[] cursorAt(double t) {
+		if (ticks == 0 || cursor.length < 3) {
+			return new double[] {0.5, 0.5, 0.0};
+		}
+		int a = clampTick(t), b = Math.min(ticks - 1, a + 1);
+		double f = Math.max(0, Math.min(1, t - a));
+		double x = cursor[a * 3] + (cursor[b * 3] - cursor[a * 3]) * f;
+		double y = cursor[a * 3 + 1] + (cursor[b * 3 + 1] - cursor[a * 3 + 1]) * f;
+		double clk = Math.max(cursor[a * 3 + 2], cursor[b * 3 + 2]);
+		return new double[] {x, y, clk};
 	}
 
 	public List<Ent> players() {

@@ -33,6 +33,8 @@ public final class Project {
 	public int chromaCustom = 0xFF00FF00;
 	public boolean chromaHideTerrain = false;
 
+	public ShortsEdit shorts = new ShortsEdit();
+
 	public static final class Marker {
 		public double t;
 		public String label = "";
@@ -92,6 +94,8 @@ public final class Project {
 		if (out < 0 || out > max) out = max;
 		in = Math.max(0, Math.min(in, out - 1));
 		renderFps = renderFps == 24 || renderFps == 60 ? renderFps : 30;
+		if (shorts == null) shorts = new ShortsEdit();
+		shorts.normalize();
 	}
 
 	public int chromaColor() {
@@ -113,6 +117,9 @@ public final class Project {
 
 	/** Replay times of every output frame between in and out (time remapping included). */
 	public double[] frameTimes(int fps, int limit) {
+		if (shorts != null && (shorts.enabled || !shorts.cuts.isEmpty() || Math.abs(shorts.speedPreset - 1.0) > 1e-6)) {
+			return shorts.frameTimes(in, out, fps, speed, limit);
+		}
 		List<Double> l = new ArrayList<>();
 		double t = in;
 		while (t <= out + 1e-9 && l.size() < limit) {

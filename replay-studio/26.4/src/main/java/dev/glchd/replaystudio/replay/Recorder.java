@@ -110,7 +110,7 @@ public final class Recorder {
 			meta.put("recorder", mc.player.getGameProfile().name());
 			meta.put("minecraft", SharedConstants.getCurrentVersion().name());
 			meta.put("started", Long.toString(System.currentTimeMillis()));
-			meta.put("mod", "Replay and Clip Studio 1.0.0");
+			meta.put("mod", "Replay and Clip Studio 1.1.0");
 			Path f = Studio.unique(Studio.replays(), "Replay_" + Studio.stamp() + "_" + Studio.safe(world), ".rsr");
 			sink = new ReplayIO.Sink(Files.newOutputStream(f));
 			writer = new ReplayIO.Writer(meta, ox, oy, oz);
@@ -187,6 +187,8 @@ public final class Recorder {
 		Vec3 cp = cam.position();
 		w.tick((float) (cp.x - ox), (float) (cp.y - oy), (float) (cp.z - oz), cam.yRot(), cam.xRot(), cam.getFov(), mc.level.getOverworldClockTime(),
 			mc.level.getRainLevel(1f), mc.level.getThunderLevel(1f));
+		float[] cur = dev.glchd.replaystudio.Ver.cursor(mc);
+		w.cursor(cur[0], cur[1], cur[2] > 0.5f);
 		double r = Config.get().recordRadius;
 		double r2 = r * r;
 		Set<Integer> seen = new HashSet<>();

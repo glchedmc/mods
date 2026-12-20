@@ -22,7 +22,7 @@ import java.util.zip.GZIPOutputStream;
  */
 public final class ReplayIO {
 	public static final int VERSION = 1;
-	static final int END = 0, TICK = 1, SPAWN = 2, STATE = 3, REMOVE = 4, STR = 5, MARKER = 6, META = 7;
+	static final int END = 0, TICK = 1, SPAWN = 2, STATE = 3, REMOVE = 4, STR = 5, MARKER = 6, META = 7, CURSOR = 8;
 
 	private ReplayIO() {
 	}
@@ -147,6 +147,16 @@ public final class ReplayIO {
 
 		public java.util.Set<Integer> ids() {
 			return last.keySet();
+		}
+
+		public void cursor(float nx, float ny, boolean clicked) {
+			try {
+				out.writeByte(CURSOR);
+				out.writeFloat(nx);
+				out.writeFloat(ny);
+				out.writeByte(clicked ? 1 : 0);
+			} catch (IOException ignored) {
+			}
 		}
 
 		public void marker(String label) {
@@ -292,6 +302,17 @@ public final class ReplayIO {
 						}
 					}
 					case MARKER -> d.markers.add(new ReplayData.Marker(Math.max(0, tick), in.readUTF()));
+					case CURSOR -> {
+						float nx = in.readFloat(), ny = in.readFloat();
+						int clk = in.readUnsignedByte();
+						if (tick >= 0) {
+							d.ensure(tick);
+							d.cursor[tick * 3] = nx;
+							d.cursor[tick * 3 + 1] = ny;
+							d.cursor[tick * 3 + 2] = clk != 0 ? 1f : 0f;
+							d.hasCursor = true;
+						}
+					}
 					default -> throw new IOException("Corrupt replay (record " + type + ")");
 				}
 			}

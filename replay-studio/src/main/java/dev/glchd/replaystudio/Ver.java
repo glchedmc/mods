@@ -74,6 +74,18 @@ public final class Ver {
 		}
 	}
 
+
+	/** Returns normalized {x, y, leftPressed(0/1)} cursor state. */
+	public static float[] cursor(Minecraft mc) {
+		var w = mc.getWindow();
+		int sw = Math.max(1, w.getGuiScaledWidth());
+		int sh = Math.max(1, w.getGuiScaledHeight());
+		float nx = (float) Math.max(0.0, Math.min(1.0, mc.mouseHandler.getScaledXPos(w) / sw));
+		float ny = (float) Math.max(0.0, Math.min(1.0, mc.mouseHandler.getScaledYPos(w) / sh));
+		float clk = mc.mouseHandler.isLeftPressed() ? 1f : 0f;
+		return new float[] {nx, ny, clk};
+	}
+
 	public static void openPath(Path p) {
 		Blaze3D.openPath(p);
 	}
