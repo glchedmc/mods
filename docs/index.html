@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GLCHD Mods · Download</title>
+<meta name="description" content="Download GLCHD's Fabric mods for Minecraft Java Edition 26.3 and 26.4.">
+<meta name="theme-color" content="#07070c">
+<link rel="icon" href="mods.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><span class="orb a"></span><span class="orb b"></span><span class="orb c"></span></div>
+
+<header class="nav glass">
+  <a class="brand" href="#top"><img src="mods.svg" alt="" width="28" height="28"><span>GLCHD Mods</span></a>
+  <nav>
+    <a href="#mods">Mods</a>
+    <a href="#install">Install</a>
+    <a href="https://glchedmc.github.io/saturn-releases/" target="_blank" rel="noopener">Saturn Launcher</a>
+    <a class="gh" href="https://github.com/glchedmc/mods" target="_blank" rel="noopener"><i data-lucide="github"></i><span>GitHub</span></a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <img class="logo" src="mods.svg" alt="GLCHD Mods logo" width="132" height="132">
+    <h1>GLCHD Mods</h1>
+    <p class="tag">Fabric mods for Minecraft Java Edition 26.3 and 26.4, by GLCHD and Grok.</p>
+    <p class="ver" id="verLine"><span class="dot"></span><span id="verText">Loading the latest release…</span></p>
+    <div class="stats" id="stats"></div>
+    <div class="primary">
+      <a class="btn big" href="#mods"><i data-lucide="package"></i><span>Browse mods</span></a>
+    </div>
+  </section>
+
+  <section id="mods" class="section">
+    <h2>Mods</h2>
+    <p class="lead">Every jar comes straight from the newest GitHub release. Pick your Minecraft version.</p>
+    <div class="toolbar glass">
+      <label class="search"><i data-lucide="search"></i><input id="q" type="search" placeholder="Search mods…" autocomplete="off" aria-label="Search mods"></label>
+      <div class="pills" role="group" aria-label="Minecraft version filter">
+        <button class="pill on" data-mc="all">All</button>
+        <button class="pill" data-mc="26.4">26.4</button>
+        <button class="pill" data-mc="26.3">26.3</button>
+      </div>
+    </div>
+    <p class="count" id="count"></p>
+    <div class="cards" id="grid"></div>
+    <p class="empty" id="empty" hidden>No mods match that search.</p>
+  </section>
+
+  <section id="install" class="section">
+    <h2>Install</h2>
+    <div class="steps-wrap">
+      <div class="steps glass">
+        <h3><i data-lucide="download"></i>Any launcher</h3>
+        <ol>
+          <li>Install <b>Fabric Loader</b> 0.20.1 or newer for Minecraft 26.3 or 26.4 (needs <b>Java 25</b>).</li>
+          <li>Download the jar for your Minecraft version and put it in your <code>mods</code> folder, along with <b>Fabric API</b>.</li>
+          <li>Optional: install <b>Mod Menu</b> to open each mod's settings from the Mods list.</li>
+        </ol>
+      </div>
+      <div class="steps glass">
+        <h3><i data-lucide="rocket"></i>Saturn Launcher</h3>
+        <ol>
+          <li>Download <a class="gold" href="https://glchedmc.github.io/saturn-releases/" target="_blank" rel="noopener">Saturn</a> and make a Fabric instance for 26.3 or 26.4.</li>
+          <li>Drop the downloaded jars into that instance's <code>mods</code> folder.</li>
+          <li>Launch and play.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <img src="mods.svg" alt="" width="20" height="20">
+  <span>GLCHD Mods by GLCHD and Grok · Not affiliated with Mojang or Microsoft. Minecraft is a trademark of Mojang Synergies AB.</span>
+  <a href="https://github.com/glchedmc/mods" target="_blank" rel="noopener">GitHub</a>
+</footer>
+
+<script src="lucide.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
