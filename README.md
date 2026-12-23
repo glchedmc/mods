@@ -24,6 +24,7 @@ Requirements: Java 25, Fabric Loader 0.20.1 or newer, Fabric API, and optionally
 | [FPS Boost](fps-boost/) | One-click FPS presets, a live FPS and frame-time overlay, auto render distance, and client-side culling of far particles, entities and block entities. | 26.3, 26.4 |
 | [Full Chunk Render](full-chunk-render/) | Builds every chunk section in your render distance, all the way down to the bottom of the deepslate, so caves and dug-out spaces never pop in or show holes. | 26.3, 26.4 |
 | [GLCHD Schematic Builder](glchd-schematic-builder/) | GLCHD's simple schematic mod (like Litematica, made easy). | 26.3, 26.4 |
+| [Holiday Snow and Lights](holiday-snow-and-lights/) | Festive client-side fun for any server: gentle snowfall anywhere, twinkling holiday lights on spruce trees, lanterns and fences, Santa hats on players and mobs, a Christmas / New Year countdown HUD and a Jingle Bells chime. Commands: /holiday or /festive. | 26.3, 26.4 |
 | [Horse Stats](horse-stats/) | Shows the speed, jump, health and taming of a horse, donkey, mule, llama or camel you look at or ride. | 26.3, 26.4 |
 | [Hotbar Refill](hotbar-refill/) | Refills a hotbar or offhand slot from your inventory when a stack runs out or a tool breaks, using normal clicks so it works on servers. | 26.3, 26.4 |
 | [Hotbar Tool Switcher](hotbar-tool-switcher/) | Switches to the fastest hotbar tool when you start mining, and can swap to the best sword or axe when you attack. | 26.3, 26.4 |

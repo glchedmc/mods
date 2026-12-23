@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "holiday_snow_and_lights",
+	"version": "${version}",
+	"name": "Holiday Snow and Lights",
+	"description": "Festive client-side fun for any server: gentle snowfall anywhere, twinkling holiday lights on spruce trees, lanterns and fences, Santa hats on players and mobs, a Christmas / New Year countdown HUD and a Jingle Bells chime. Settings via /holiday or /festive, Mod Hub or Mod Menu. 100% client-side.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"icon": "assets/holiday_snow_and_lights/icon.png",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Holiday Snow and Lights",
+			"class": "dev.glchd.holiday.client.HubControl"
+		}
+	},
+	"entrypoints": {
+		"client": ["dev.glchd.holiday.client.HolidayClient"],
+		"modmenu": ["dev.glchd.holiday.client.ModMenuCompat"]
+	},
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "${mc}",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

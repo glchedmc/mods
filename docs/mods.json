@@ -289,6 +289,24 @@
       ]
     },
     {
+      "slug": "holiday-snow-and-lights",
+      "name": "Holiday Snow and Lights",
+      "description": "Festive client-side fun for any server: gentle snowfall anywhere, twinkling holiday lights on spruce trees, lanterns and fences, Santa hats on players and mobs, a Christmas / New Year countdown HUD and a Jingle Bells chime. Client-only.",
+      "folder": "holiday-snow-and-lights",
+      "category": "Fun & Utility",
+      "command": "/holiday",
+      "files": [
+        {
+          "name": "holiday-snow-and-lights-1.0.0+mc26.3.jar",
+          "size": 65277
+        },
+        {
+          "name": "holiday-snow-and-lights-1.0.0+mc26.4.jar",
+          "size": 65367
+        }
+      ]
+    },
+    {
       "slug": "horse-stats",
       "name": "Horse Stats",
       "description": "Shows the speed, jump, health and taming of a horse, donkey, mule, llama or camel you look at or ride.",
