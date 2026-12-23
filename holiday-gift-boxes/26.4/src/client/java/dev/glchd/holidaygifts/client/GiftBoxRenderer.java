@@ -243,7 +243,7 @@ public final class GiftBoxRenderer {
 		}
 	}
 
-	/** Called from LevelRenderEvents.BEFORE_GIZMOS each frame. */
+	/** Called from LevelExtractionEvents.END_EXTRACTION each frame. */
 	static void render() {
 		GiftConfig c = GiftConfigStore.get();
 		if (!c.enabled || GIFTS.isEmpty()) {
@@ -262,7 +262,8 @@ public final class GiftBoxRenderer {
 			}
 			for (Part p : parts) {
 				int rgb = p.role() == GiftMath.BOW ? col[1] : col[0];
-				Gizmos.cuboid(aabb(p.box()), GizmoStyle.fill(GiftMath.argb(rgb, c.opacity)));
+				// Solid ribbon/bow colours: always fully opaque (0xFF alpha) so they render visibly.
+				Gizmos.cuboid(aabb(p.box()), GizmoStyle.fill(0xFF000000 | (rgb & 0xFFFFFF)));
 			}
 		}
 	}

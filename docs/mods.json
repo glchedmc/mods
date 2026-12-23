@@ -818,12 +818,12 @@
       "command": "/holidaygifts",
       "files": [
         {
-          "name": "holiday_gift_boxes-1.0.0+mc26.3.jar",
-          "size": 53879
+          "name": "holiday_gift_boxes-1.0.1+mc26.3.jar",
+          "size": 53907
         },
         {
-          "name": "holiday_gift_boxes-1.0.0+mc26.4.jar",
-          "size": 53932
+          "name": "holiday_gift_boxes-1.0.1+mc26.4.jar",
+          "size": 53954
         }
       ]
     },
