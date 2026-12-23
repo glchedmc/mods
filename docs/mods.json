@@ -694,6 +694,24 @@
       ]
     },
     {
+      "slug": "spotify-voice-chat",
+      "name": "Spotify Voice Chat",
+      "description": "Play Spotify music through Simple Voice Chat on any server running it. Captures Spotify audio from a loopback device (BlackHole on Mac, VB-Cable / Stereo Mix on Windows) and mixes it into your voice chat, with Mix with Mic / Music Only, mic ducking and a test chime. Controls Spotify from a Spotify-styled screen. Client-only.",
+      "folder": "spotify-voice-chat",
+      "category": "Fun & Utility",
+      "command": "/spotifyvc",
+      "files": [
+        {
+          "name": "spotify-voice-chat-1.0.0+mc26.3.jar",
+          "size": 79260
+        },
+        {
+          "name": "spotify-voice-chat-1.0.0+mc26.4.jar",
+          "size": 79345
+        }
+      ]
+    },
+    {
       "slug": "wall-builder",
       "name": "Wall Builder",
       "description": "Build walls, bridges, floors, pillars, rooms and stairs with two right-clicks.",

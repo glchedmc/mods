@@ -49,6 +49,7 @@ Requirements: Java 25, Fabric Loader 0.20.1 or newer, Fabric API, and optionally
 | [Target Block Info](target-block-info/) | A client HUD that shows the exact distance, name, and coordinates of the block under your crosshair, far beyond vanilla reach. | 26.3, 26.4 |
 | [Villager Trade Lookup](villager-trade-lookup/) | Look at a villager to see its profession, level and trades without opening the trade menu. | 26.3, 26.4 |
 | [Voice Changer](voice-changer/) | Change your own voice in Simple Voice Chat with sliders: pitch, formant, distortion, robot, echo, reverb, EQ, bitcrush, plus presets (Deep Voice, Chipmunk, Robot, Radio, Demon, Girl-ish, Cave Echo) and your own. | 26.3, 26.4 |
+| [Spotify Voice Chat](spotify-voice-chat/) | Play Spotify music through Simple Voice Chat on any server running it: captures Spotify audio from a loopback device (BlackHole on Mac, VB-Cable / Stereo Mix on Windows) and mixes it into your voice chat, with Mix with Mic / Music Only, mic ducking and a test chime. Controls Spotify (macOS app or Web API) from a Spotify-styled screen. Commands: /spotifyvc or /svc. Client-only. | 26.3, 26.4 |
 | [Wall Builder](wall-builder/) | Build walls, bridges, floors, pillars, rooms and stairs with two right-clicks. | 26.3, 26.4 |
 | [XP Rate Tracker](xp-rate-tracker/) | Tracks XP per minute and per hour, session total, level progress, and time until your next or target level. | 26.3, 26.4 |
 

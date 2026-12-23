@@ -1,0 +1,33 @@
+{
+	"schemaVersion": 1,
+	"id": "spotify_voice_chat",
+	"version": "${version}",
+	"name": "Spotify Voice Chat",
+	"description": "Play Spotify music through Simple Voice Chat. Captures your computer's Spotify audio from a loopback device (BlackHole on Mac, VB-Cable / Stereo Mix on Windows, Monitor on Linux) and mixes it into your outgoing voice chat on any server running Simple Voice Chat. Controls the Spotify app on macOS or Spotify through the Web API, with a Spotify-styled player screen. Opens with /spotifyvc or /svc. Client-side; Simple Voice Chat optional.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"icon": "assets/spotify_voice_chat/icon.png",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Spotify Voice Chat",
+			"class": "dev.glchd.spotifyvc.client.HubControl"
+		}
+	},
+	"entrypoints": {
+		"client": ["dev.glchd.spotifyvc.client.SpotifyVoiceChatClient"],
+		"modmenu": ["dev.glchd.spotifyvc.client.ModMenuCompat"],
+		"voicechat": ["dev.glchd.spotifyvc.client.svc.SpotifyVoicechatPlugin"]
+	},
+	"suggests": {
+		"voicechat": ">=2.6.0",
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "${mc}",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
