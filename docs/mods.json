@@ -289,6 +289,24 @@
       ]
     },
     {
+      "slug": "holiday-cosmetics",
+      "name": "Holiday Cosmetics",
+      "description": "Client-side 3D holiday wardrobe: Santa Hat, Reindeer Antlers with Rudolph nose, Frost Halo, Candy Cane Wings, Festive Scarf and a Snowflake Trail, with presets, colors, scale and height sliders, and Show on Self / Show on Other Players. Commands: /cosmetics or /holidaycosmetics. Client-only.",
+      "folder": "holiday-cosmetics",
+      "category": "Fun & Utility",
+      "command": "/cosmetics",
+      "files": [
+        {
+          "name": "holiday-cosmetics-1.0.0+mc26.3.jar",
+          "size": 58046
+        },
+        {
+          "name": "holiday-cosmetics-1.0.0+mc26.4.jar",
+          "size": 58150
+        }
+      ]
+    },
+    {
       "slug": "holiday-snow-and-lights",
       "name": "Holiday Snow and Lights",
       "description": "Festive client-side fun for any server: gentle snowfall anywhere, twinkling holiday lights on spruce trees, lanterns and fences, Santa hats on players and mobs, a Christmas / New Year countdown HUD and a Jingle Bells chime. Client-only.",
