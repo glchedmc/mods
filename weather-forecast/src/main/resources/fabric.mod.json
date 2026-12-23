@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "weather_forecast",
+	"version": "${version}",
+	"name": "Weather Forecast",
+	"description": "Tells you when it is going to rain or snow. Singleplayer: exact countdown until rain/snow starts or stops, and thunderstorms. Multiplayer servers: current weather, how long it has lasted, the vanilla estimate, and early alerts when rain starts or clears. Knows rain vs snow vs dry biomes. Dark HUD card with settings via /weatherforecast, /wf, Mod Hub or Mod Menu. Client-side.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"icon": "assets/weather_forecast/icon.png",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Weather Forecast",
+			"class": "dev.glchd.weatherforecast.client.HubControl"
+		}
+	},
+	"entrypoints": {
+		"client": ["dev.glchd.weatherforecast.client.WeatherForecastClient"],
+		"modmenu": ["dev.glchd.weatherforecast.client.ModMenuCompat"]
+	},
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "${mc}",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
