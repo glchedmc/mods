@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "holiday_music_player",
+	"version": "${version}",
+	"name": "Holiday Music Player",
+	"description": "Cozy client-side holiday music box: Jingle Bells, We Wish You a Merry Christmas, Silent Night, Deck the Halls and Carol of the Bells played with Minecraft's own note-block bells, chimes, harp and bass. Play/pause, next/prev, loop and shuffle, volume, tempo, instrument styles and a Now Playing HUD. Open with /holidaymusic or /hmusic, Mod Hub or Mod Menu. 100% client-side.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Holiday Music Player",
+			"class": "dev.glchd.holidaymusic.client.HubControl"
+		}
+	},
+	"entrypoints": {
+		"client": ["dev.glchd.holidaymusic.client.HolidayMusicClient"],
+		"modmenu": ["dev.glchd.holidaymusic.client.ModMenuCompat"]
+	},
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "${mc}",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

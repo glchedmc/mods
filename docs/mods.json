@@ -790,6 +790,24 @@
           "size": 47495
         }
       ]
+    },
+    {
+      "slug": "holiday-music-player",
+      "name": "Holiday Music Player",
+      "description": "Cozy client-side holiday music box: Jingle Bells, We Wish You a Merry Christmas, Silent Night, Deck the Halls and Carol of the Bells played with Minecraft note-block bells, chimes, harp and bass. Play/pause, next/prev, loop playlist / loop single / shuffle, volume, tempo, instrument styles and a Now Playing HUD. Commands: /holidaymusic or /hmusic. Client-only.",
+      "folder": "holiday-music-player",
+      "category": "Fun & Utility",
+      "command": "/holidaymusic",
+      "files": [
+        {
+          "name": "holiday-music-player-1.0.0+mc26.3.jar",
+          "size": 64591
+        },
+        {
+          "name": "holiday-music-player-1.0.0+mc26.4.jar",
+          "size": 64685
+        }
+      ]
     }
   ]
 }
