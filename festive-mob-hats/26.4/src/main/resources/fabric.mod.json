@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "festivemobhats",
+	"version": "${version}",
+	"name": "Festive Mob Hats",
+	"description": "Puts 3D festive hats on nearby mobs, client-side: Santa Hat, Elf Hat and sculpted 3D Reindeer Antlers (with an optional red nose), seated flush on each mob's head and following its head movement. Choose Mixed, Santa, Elf or Antlers, pick which mobs wear them, and set distance, size and colors. Settings via /mobhats, Mod Hub or Mod Menu. 100% client-side.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"icon": "assets/festivemobhats/icon.png",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Festive Mob Hats",
+			"class": "dev.glchd.festivemobhats.client.HubControl"
+		}
+	},
+	"entrypoints": {
+		"client": ["dev.glchd.festivemobhats.client.FestiveMobHatsClient"],
+		"modmenu": ["dev.glchd.festivemobhats.client.ModMenuCompat"]
+	},
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "${mc}",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
