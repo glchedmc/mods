@@ -14,13 +14,16 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 
 /** Scans nearby loaded blocks (cached, rescanned every few seconds or when you move) and draws twinkling holiday bulbs with gizmos. */
 public final class HolidayLightsRenderer {
 	private record Bulb(int x, int y, int z, double bx, double by, double bz, Target t) {
 	}
 
+	private record Strand(Vec3 a, Vec3 b) {}
 	private static final List<Bulb> BULBS = new ArrayList<>();
+	private static final List<Strand> STRANDS = new ArrayList<>();
 	private static final int MAX_BULBS = 2500;
 	private static int ticksSinceScan = 1000;
 	private static BlockPos lastCenter = BlockPos.ZERO;
@@ -36,6 +39,8 @@ public final class HolidayLightsRenderer {
 		HolidayConfig c = HolidayConfigStore.get();
 		if (!c.enabled || !c.lights || mc.level == null || mc.player == null) {
 			BULBS.clear();
+		STRANDS.clear();
+			STRANDS.clear();
 			ticksSinceScan = 1000;
 			return;
 		}
@@ -98,6 +103,29 @@ public final class HolidayLightsRenderer {
 				}
 			}
 		}
+		buildStrands();
+	}
+
+	private static void buildStrands() {
+		int n = BULBS.size();
+		for (int i = 0; i < n && STRANDS.size() < MAX_BULBS; i++) {
+			Bulb a = BULBS.get(i);
+			double bestD2 = 2.6 * 2.6;
+			Bulb best = null;
+			for (int j = i + 1; j < n; j++) {
+				Bulb b = BULBS.get(j);
+				if (b.t != a.t) continue;
+				double dx = a.bx - b.bx, dy = a.by - b.by, dz = a.bz - b.bz;
+				double d2 = dx * dx + dy * dy + dz * dz;
+				if (d2 > 0.25 && d2 < bestD2) {
+					bestD2 = d2;
+					best = b;
+				}
+			}
+			if (best != null) {
+				STRANDS.add(new Strand(new Vec3(a.bx, a.by, a.bz), new Vec3(best.bx, best.by, best.bz)));
+			}
+		}
 	}
 
 	private static Target classify(BlockState s, int mask) {
@@ -136,13 +164,20 @@ public final class HolidayLightsRenderer {
 		}
 		int[] pal = HolidayMath.palette(c.lightPreset, new int[]{c.customColor1, c.customColor2, c.customColor3, c.customColor4});
 		double time = System.nanoTime() / 1.0e9;
+		for (Strand s : STRANDS) {
+			Gizmos.line(s.a(), s.b(), 0xFF1A2B1D, 2.5f);
+		}
 		for (Bulb b : BULBS) {
 			int rgb = HolidayMath.bulbColor(b.x, b.y, b.z, pal) & 0xFFFFFF;
 			float tw = HolidayMath.twinkle(b.x, b.y, b.z, time, c.twinkleSpeed);
-			double size = b.t == Target.LANTERN ? 0.07 : 0.085;
-			int fill = ((int) (255 * Math.min(1f, 0.55f + 0.45f * tw)) << 24) | rgb;
-			int glow = ((int) (70 * tw) << 24) | rgb;
-			Gizmos.cuboid(new AABB(b.bx - size * 2.1, b.by - size * 2.1, b.bz - size * 2.1, b.bx + size * 2.1, b.by + size * 2.1, b.bz + size * 2.1), GizmoStyle.fill(glow));
+			double size = b.t == Target.LANTERN ? 0.085 : 0.105;
+			float k = Math.min(1f, 0.65f + 0.35f * tw);
+			int cr = Math.min(255, (int) (((rgb >> 16) & 255) * k));
+			int cg = Math.min(255, (int) (((rgb >> 8) & 255) * k));
+			int cb = Math.min(255, (int) ((rgb & 255) * k));
+			int fill = 0xFF000000 | (cr << 16) | (cg << 8) | cb;
+			int glow = ((int) (95 * tw) << 24) | rgb;
+			Gizmos.cuboid(new AABB(b.bx - size * 2.0, b.by - size * 2.0, b.bz - size * 2.0, b.bx + size * 2.0, b.by + size * 2.0, b.bz + size * 2.0), GizmoStyle.fill(glow));
 			Gizmos.cuboid(new AABB(b.bx - size, b.by - size, b.bz - size, b.bx + size, b.by + size, b.bz + size), GizmoStyle.fill(fill));
 		}
 	}

@@ -1,6 +1,8 @@
 package dev.glchd.holiday.client;
 
 import dev.glchd.holiday.core.HolidayConfig;
+import net.minecraft.client.Camera;
+import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.gizmos.GizmoStyle;
 import net.minecraft.gizmos.Gizmos;
@@ -13,19 +15,20 @@ import net.minecraft.world.phys.Vec3;
 
 /** Draws a small red-and-white Santa hat (white trim, red tiers, fluffy pom-pom) above players' and optionally mobs' heads. Client-only. */
 public final class SantaHatRenderer {
-	private static final int RED = 0xF0D92632;
-	private static final int RED_DARK = 0xF0B81E28;
-	private static final int WHITE = 0xF8F6F6FA;
+	private static final int RED = 0xFFD92632;
+	private static final int RED_DARK = 0xFFB81E28;
+	private static final int WHITE = 0xFFF6F6FA;
 
 	private SantaHatRenderer() {
 	}
 
-	static void render(Minecraft mc, float partial) {
+	static void render(Minecraft mc, Camera camera, DeltaTracker delta) {
 		HolidayConfig c = HolidayConfigStore.get();
 		if (!c.enabled || !c.hats || mc.level == null || mc.player == null) {
 			return;
 		}
-		boolean firstPerson = !mc.gameRenderer.mainCamera().isDetached();
+		float partial = delta.getGameTimeDeltaPartialTick(false);
+		boolean firstPerson = !camera.isDetached();
 		for (Entity e : mc.level.entitiesForRendering()) {
 			if (!(e instanceof LivingEntity le) || !le.isAlive() || le.isInvisible() || le instanceof ArmorStand) {
 				continue;

@@ -297,12 +297,12 @@
       "command": "/cosmetics",
       "files": [
         {
-          "name": "holiday-cosmetics-1.0.0+mc26.3.jar",
-          "size": 58046
+          "name": "holiday-cosmetics-1.0.1+mc26.3.jar",
+          "size": 60392
         },
         {
-          "name": "holiday-cosmetics-1.0.0+mc26.4.jar",
-          "size": 58150
+          "name": "holiday-cosmetics-1.0.1+mc26.4.jar",
+          "size": 60488
         }
       ]
     },
@@ -315,12 +315,12 @@
       "command": "/holiday",
       "files": [
         {
-          "name": "holiday-snow-and-lights-1.0.0+mc26.3.jar",
-          "size": 65277
+          "name": "holiday-snow-and-lights-1.0.1+mc26.3.jar",
+          "size": 67018
         },
         {
-          "name": "holiday-snow-and-lights-1.0.0+mc26.4.jar",
-          "size": 65367
+          "name": "holiday-snow-and-lights-1.0.1+mc26.4.jar",
+          "size": 67103
         }
       ]
     },

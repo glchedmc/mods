@@ -6,6 +6,7 @@
 	"description": "A client-side 3D holiday wardrobe for any server: Santa Hat, Reindeer Antlers with Rudolph nose, Frost Halo, Candy Cane Wings, Festive Scarf and a Snowflake Trail, with presets, colors and fit sliders. Settings via /cosmetics or /holidaycosmetics, Mod Hub or Mod Menu. 100% client-side.",
 	"authors": ["GLCHD", "Grok"],
 	"license": "MIT",
+	"icon": "assets/holiday_cosmetics/icon.png",
 	"environment": "client",
 	"custom": {
 		"mod_hub:control": {

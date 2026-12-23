@@ -2,6 +2,8 @@ package dev.glchd.holidaycosmetics.client;
 
 import dev.glchd.holidaycosmetics.core.CosmeticMath;
 import dev.glchd.holidaycosmetics.core.CosmeticsConfig;
+import net.minecraft.client.Camera;
+import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.gizmos.GizmoStyle;
 import net.minecraft.gizmos.Gizmos;
@@ -20,7 +22,7 @@ public final class CosmeticsRenderer {
 	private CosmeticsRenderer() {
 	}
 
-	static void render(Minecraft mc, float partial) {
+	static void render(Minecraft mc, Camera camera, DeltaTracker delta) {
 		CosmeticsConfig c = CosmeticsStore.get();
 		if (!c.enabled || mc.level == null || mc.player == null) {
 			return;
@@ -29,7 +31,8 @@ public final class CosmeticsRenderer {
 		if (mask == 0) {
 			return;
 		}
-		boolean firstPerson = !mc.gameRenderer.mainCamera().isDetached();
+		float partial = delta.getGameTimeDeltaPartialTick(false);
+		boolean firstPerson = !camera.isDetached();
 		double time = (mc.level.getGameTime() + partial) / 20.0 * c.animationSpeed;
 		for (var e : mc.level.players()) {
 			if (!(e instanceof Player p) || !p.isAlive() || p.isInvisible() || p.isSpectator()) {
@@ -118,14 +121,14 @@ public final class CosmeticsRenderer {
 		for (int side = -1; side <= 1; side += 2) {
 			double x = side * 3.0;
 			// main beam going up and outward
-			line(f, x, base, 0, side * 4.2, base + 7.5, -0.5, col, 3.0f);
-			line(f, side * 4.2, base + 7.5, -0.5, side * 5.2, base + 10.0, -0.2, col, 2.5f);
+			line(f, x, base, 0, side * 4.2, base + 7.5, -0.5, col, 4.5f);
+			line(f, side * 4.2, base + 7.5, -0.5, side * 5.2, base + 10.0, -0.2, col, 3.8f);
 			// front tine
-			line(f, side * 3.4, base + 2.6, 0, side * 4.6, base + 4.2, 3.2, col, 2.2f);
-			line(f, side * 4.6, base + 4.2, 3.2, side * 4.8, base + 6.2, 3.8, col, 2.0f);
+			line(f, side * 3.4, base + 2.6, 0, side * 4.6, base + 4.2, 3.2, col, 3.4f);
+			line(f, side * 4.6, base + 4.2, 3.2, side * 4.8, base + 6.2, 3.8, col, 3.0f);
 			// middle / back tines
-			line(f, side * 3.9, base + 5.0, -0.3, side * 6.4, base + 6.4, -2.4, col, 2.2f);
-			line(f, side * 4.8, base + 8.4, -0.4, side * 7.0, base + 9.2, 0.8, col, 2.0f);
+			line(f, side * 3.9, base + 5.0, -0.3, side * 6.4, base + 6.4, -2.4, col, 3.4f);
+			line(f, side * 4.8, base + 8.4, -0.4, side * 7.0, base + 9.2, 0.8, col, 3.0f);
 		}
 	}
 
@@ -259,12 +262,17 @@ public final class CosmeticsRenderer {
 	/** 8 corners indexed by (dx*4 + dy*2 + dz). */
 	private static void quads(Vec3[] q, int col) {
 		GizmoStyle st = GizmoStyle.fill(col);
-		Gizmos.rect(q[0], q[1], q[3], q[2], st); // dx=0
-		Gizmos.rect(q[4], q[5], q[7], q[6], st); // dx=1
-		Gizmos.rect(q[0], q[1], q[5], q[4], st); // dy=0
-		Gizmos.rect(q[2], q[3], q[7], q[6], st); // dy=1
-		Gizmos.rect(q[0], q[2], q[6], q[4], st); // dz=0
-		Gizmos.rect(q[1], q[3], q[7], q[5], st); // dz=1
+		quad2(q[0], q[1], q[3], q[2], st); // dx=0
+		quad2(q[4], q[5], q[7], q[6], st); // dx=1
+		quad2(q[0], q[1], q[5], q[4], st); // dy=0
+		quad2(q[2], q[3], q[7], q[6], st); // dy=1
+		quad2(q[0], q[2], q[6], q[4], st); // dz=0
+		quad2(q[1], q[3], q[7], q[5], st); // dz=1
+	}
+
+	private static void quad2(Vec3 a, Vec3 b, Vec3 c, Vec3 d, GizmoStyle st) {
+		Gizmos.rect(a, b, c, d, st);
+		Gizmos.rect(a, d, c, b, st);
 	}
 
 	private static void line(Frame f, double x0, double y0, double z0, double x1, double y1, double z1, int col, float width) {
@@ -272,7 +280,7 @@ public final class CosmeticsRenderer {
 	}
 
 	static int opaque(int rgb) {
-		return 0xF2000000 | (rgb & 0xFFFFFF);
+		return 0xFF000000 | (rgb & 0xFFFFFF);
 	}
 
 	static int shade(int rgb, double k) {
