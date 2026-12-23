@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "holiday_gift_boxes",
+	"version": "${version}",
+	"name": "Holiday Gift Boxes",
+	"description": "Festive client-side gift wrap for any server: loaded chests, trapped chests, ender chests, barrels and shulker boxes get 3D ribbons and top bows in Classic Red/Gold, Pine Green/Silver, Icy Blue/White or Rainbow colors, with optional sparkles when a container opens. Settings via /holidaygifts, Mod Hub or Mod Menu. 100% client-side.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"icon": "assets/holiday_gift_boxes/icon.png",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Holiday Gift Boxes",
+			"class": "dev.glchd.holidaygifts.client.HubControl"
+		}
+	},
+	"entrypoints": {
+		"client": ["dev.glchd.holidaygifts.client.GiftClient"],
+		"modmenu": ["dev.glchd.holidaygifts.client.ModMenuCompat"]
+	},
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "${mc}",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

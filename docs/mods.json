@@ -808,6 +808,24 @@
           "size": 64685
         }
       ]
+    },
+    {
+      "slug": "holiday-gift-boxes",
+      "name": "Holiday Gift Boxes",
+      "description": "Festive client-side gift wrap for any server: loaded chests, trapped chests, ender chests, barrels and shulker boxes get 3D ribbons and top bows in Classic Red/Gold, Pine Green/Silver, Icy Blue/White or Rainbow (per container) colors, with optional sparkles when a container opens. Ribbon width, opacity and glow sliders. Commands: /holidaygifts. Client-only.",
+      "folder": "holiday-gift-boxes",
+      "category": "Fun & Utility",
+      "command": "/holidaygifts",
+      "files": [
+        {
+          "name": "holiday_gift_boxes-1.0.0+mc26.3.jar",
+          "size": 53879
+        },
+        {
+          "name": "holiday_gift_boxes-1.0.0+mc26.4.jar",
+          "size": 53932
+        }
+      ]
     }
   ]
 }

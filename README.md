@@ -64,6 +64,7 @@ Requirements: Java 25, Fabric Loader 0.20.1 or newer, Fabric API, and optionally
 | [mob-hp-tags](mob-hp-tags/) | Mob Health Tags: shows a health name tag on every mob (README only, source not included) |
 | [modder-mods](modder-mods/) | Placeholder README from the old modder-mods repo (the econ pack zip is not included) |
 | [OBS Studio Control](obs-control/) | Control OBS Studio from the game: record, stream, switch scenes and clip the last 2 minutes with one key. Auto-clips deaths, totem pops, advancements, kills and close calls. Includes a 9:16 Shorts frame. | 26.3, 26.4 |
+| [Holiday Gift Boxes](holiday-gift-boxes/) | Festive client-side gift wrap for any server: loaded chests, trapped chests, ender chests, barrels and shulker boxes get 3D ribbons and top bows in Classic Red/Gold, Pine Green/Silver, Icy Blue/White or Rainbow colors, with optional sparkles when a container opens. Commands: /holidaygifts. Client-only. | 26.3, 26.4 |
 
 Binary files (jars, zips, gradle-wrapper.jar) from these old repos could not be copied through the GitHub connector and are not here.
 
