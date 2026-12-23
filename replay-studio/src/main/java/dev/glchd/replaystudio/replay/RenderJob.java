@@ -8,6 +8,7 @@ import dev.glchd.replaystudio.Ver;
 import dev.glchd.replaystudio.capture.Capture;
 import dev.glchd.replaystudio.core.Pixels;
 import dev.glchd.replaystudio.core.Project;
+import dev.glchd.replaystudio.core.RenderPreset;
 import dev.glchd.replaystudio.core.ReplayData;
 import dev.glchd.replaystudio.core.ShortsEdit;
 import java.awt.image.BufferedImage;
@@ -37,7 +38,7 @@ public final class RenderJob {
 
 	static final class Job {
 		final double[] times;
-		final int fps, format;
+		final int fps, format, preset;
 		final boolean half, vertical;
 		final Path out;
 		final @Nullable ShortsEdit shorts;
@@ -60,10 +61,11 @@ public final class RenderJob {
 		});
 		final long started = System.currentTimeMillis();
 
-		Job(double[] times, int fps, int format, boolean half, boolean vertical, Path out, @Nullable ShortsEdit shorts, @Nullable ReplayData data) {
+		Job(double[] times, int fps, int format, int preset, boolean half, boolean vertical, Path out, @Nullable ShortsEdit shorts, @Nullable ReplayData data) {
 			this.times = times;
 			this.fps = fps;
 			this.format = format;
+			this.preset = preset;
 			this.half = half;
 			this.vertical = vertical;
 			this.out = out;
@@ -113,7 +115,8 @@ public final class RenderJob {
 		String base = "Render_" + Studio.stamp() + (p.renderVertical ? "_9x16" : "");
 		Path out = mp4 ? Studio.unique(Studio.renders(), base, ".mp4") : Studio.unique(Studio.renders(), base + "_png", "");
 		Playback.Session sess = Playback.session();
-		J = new Job(times, p.renderFps, mp4 ? 0 : 1, p.renderHalf, p.renderVertical || (p.shorts != null && p.shorts.enabled), out, p.shorts, sess == null ? null : sess.data);
+		boolean vert = p.renderVertical || p.renderPreset == RenderPreset.SHORTS_9_16.ordinal() || (p.shorts != null && p.shorts.enabled);
+		J = new Job(times, p.renderFps, mp4 ? 0 : 1, p.renderPreset, p.renderHalf, vert, out, p.shorts, sess == null ? null : sess.data);
 		Hud.toast(mp4 ? "Rendering to " + out.getFileName() : (p.renderFormat == 0 ? "ffmpeg not found: rendering PNG frames" : "Rendering PNG frames"), Hud.INFO);
 		return null;
 	}
@@ -186,8 +189,9 @@ public final class RenderJob {
 			j.cw = v[2];
 			j.ch = v[3];
 		}
-		j.ow = (j.half ? j.cw / 2 : j.cw) & ~1;
-		j.oh = (j.half ? j.ch / 2 : j.ch) & ~1;
+		int[] dims = RenderPreset.byIndex(j.preset).dimensions(w, h, j.vertical, j.half);
+		j.ow = dims[0];
+		j.oh = dims[1];
 		if (j.format == 0) {
 			List<String> a = new ArrayList<>(List.of(Studio.ffmpeg(), "-hide_banner", "-loglevel", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s",
 				j.ow + "x" + j.oh, "-framerate", Integer.toString(j.fps), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p",
@@ -196,6 +200,10 @@ public final class RenderJob {
 			j.os = j.proc.getOutputStream();
 		} else {
 			Files.createDirectories(j.out);
+			try {
+				Files.writeString(j.out.resolve("render_to_mp4.txt"), RenderPreset.ffmpegCommand(j.out, j.fps) + "\n");
+			} catch (Exception ignored) {
+			}
 		}
 	}
 

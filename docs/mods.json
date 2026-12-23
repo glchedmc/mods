@@ -612,17 +612,28 @@
     {
       "slug": "replaystudio",
       "name": "Replay and Clip Studio",
-      "description": "Record replays and edit them on a keyframe timeline: free camera, camera moves, character animation tracks and pose presets, other players' POVs, a green screen, and MP4 renders. Also has an OBS-style rolling clip buffer with auto-clips for kills, deaths, big advancements and rare ores, 9:16 export and a gallery. Client-only.",
+      "description": "Record replays with one-click Pause/Title menu buttons, hotkeys or /replay commands, watch them in a built-in Replay Viewer (speed controls, Free-Cam, Follow, POV, Path), and edit them in a full Flashback-style keyframe timeline editor with 3D camera path preview, Undo/Redo, 9:16 Shorts editor, character animation, and 720p/1080p/9:16/4K MP4 or PNG export. Also includes an OBS-style rolling clip buffer with auto-clips. Client-only.",
       "folder": "replay-studio",
       "category": "Utility",
       "files": [
         {
-          "name": "replaystudio-1.1.0+mc26.3.jar",
-          "size": 227188
+          "name": "replaystudio-1.2.0+mc26.3.jar",
+          "size": 255129
         },
         {
-          "name": "replaystudio-1.1.0+mc26.4.jar",
-          "size": 228008
+          "name": "replaystudio-1.2.0+mc26.4.jar",
+          "size": 255955
+        }
+      ],
+      "version": "1.2.0",
+      "jars": [
+        {
+          "name": "replaystudio-1.2.0+mc26.3.jar",
+          "size": 255129
+        },
+        {
+          "name": "replaystudio-1.2.0+mc26.4.jar",
+          "size": 255955
         }
       ]
     },

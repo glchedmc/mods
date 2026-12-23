@@ -55,6 +55,10 @@ public final class Recorder {
 	private static @Nullable ClientLevel level;
 	private static double ox, oy, oz;
 	private static long startedAt;
+	private static long pausedAt;
+	private static long pausedTotal;
+	private static boolean paused;
+	private static int markerCount;
 	private static int joinDelay = -1;
 
 	private Recorder() {
@@ -64,8 +68,44 @@ public final class Recorder {
 		return writer != null;
 	}
 
+	public static boolean paused() {
+		return recording() && paused;
+	}
+
+	public static int markerCount() {
+		return recording() ? markerCount : 0;
+	}
+
+	public static void togglePause() {
+		if (!recording()) {
+			Hud.toast("Not recording a replay", Hud.WARN);
+			return;
+		}
+		if (paused) {
+			pausedTotal += System.currentTimeMillis() - pausedAt;
+			paused = false;
+			Hud.toast("Replay recording resumed", Hud.GOOD);
+		} else {
+			pausedAt = System.currentTimeMillis();
+			paused = true;
+			Hud.toast("Replay recording paused", Hud.WARN);
+		}
+	}
+
 	public static double seconds() {
-		return writer == null ? 0 : (System.currentTimeMillis() - startedAt) / 1000.0;
+		if (!recording()) return 0;
+		long now = paused ? pausedAt : System.currentTimeMillis();
+		return Math.max(0, (now - startedAt - pausedTotal) / 1000.0);
+	}
+
+	public static @Nullable Path latestReplay() {
+		try (var s = Files.list(Studio.replays())) {
+			return s.filter(p -> p.getFileName().toString().endsWith(".rsr"))
+				.max(java.util.Comparator.comparingLong(p -> p.toFile().lastModified()))
+				.orElse(null);
+		} catch (Exception e) {
+			return null;
+		}
 	}
 
 	public static void onJoin() {
@@ -110,12 +150,16 @@ public final class Recorder {
 			meta.put("recorder", mc.player.getGameProfile().name());
 			meta.put("minecraft", SharedConstants.getCurrentVersion().name());
 			meta.put("started", Long.toString(System.currentTimeMillis()));
-			meta.put("mod", "Replay and Clip Studio 1.1.0");
+			meta.put("mod", "Replay and Clip Studio 1.2.0");
 			Path f = Studio.unique(Studio.replays(), "Replay_" + Studio.stamp() + "_" + Studio.safe(world), ".rsr");
 			sink = new ReplayIO.Sink(Files.newOutputStream(f));
 			writer = new ReplayIO.Writer(meta, ox, oy, oz);
 			file = f;
 			startedAt = System.currentTimeMillis();
+			pausedAt = 0;
+			pausedTotal = 0;
+			paused = false;
+			markerCount = 0;
 			Capture.still(img -> Capture.writeThumb(img, f));
 			Hud.toast("Replay recording started", Hud.BAD);
 		} catch (IOException e) {
@@ -134,6 +178,7 @@ public final class Recorder {
 		}
 		writer = null;
 		sink = null;
+		paused = false;
 		w.end();
 		byte[] last = w.drain();
 		IO.execute(() -> {
@@ -148,10 +193,18 @@ public final class Recorder {
 	}
 
 	public static void marker() {
+		marker(null);
+	}
+
+	public static void marker(@Nullable String customLabel) {
 		ReplayIO.Writer w = writer;
 		if (w != null) {
-			w.marker("Marker " + Studio.fmtTime(seconds()).replaceAll("\\.\\d+$", ""));
-			Hud.toast("Marker added", Hud.INFO);
+			String lbl = (customLabel == null || customLabel.isBlank())
+				? "Marker " + Studio.fmtTime(seconds()).replaceAll("\\.\\d+$", "")
+				: customLabel.trim();
+			w.marker(lbl);
+			markerCount++;
+			Hud.toast("Marker added: " + lbl, Hud.INFO);
 		} else {
 			Hud.toast("Not recording a replay", Hud.WARN);
 		}
@@ -165,7 +218,7 @@ public final class Recorder {
 			}
 		}
 		ReplayIO.Writer w = writer;
-		if (w == null) {
+		if (w == null || paused) {
 			return;
 		}
 		if (mc.level == null || mc.player == null) {

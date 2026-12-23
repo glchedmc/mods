@@ -9,6 +9,7 @@ import dev.glchd.replaystudio.ReplayStudio;
 import dev.glchd.replaystudio.capture.Capture;
 import dev.glchd.replaystudio.core.Channel;
 import dev.glchd.replaystudio.core.Project;
+import dev.glchd.replaystudio.core.ProjectHistory;
 import dev.glchd.replaystudio.core.ReplayData;
 import dev.glchd.replaystudio.core.ReplayIO;
 import dev.glchd.replaystudio.core.Snap;
@@ -50,7 +51,7 @@ import org.jspecify.annotations.Nullable;
  */
 public final class Playback {
 	public enum Cam {
-		FREE("Free"), PATH("Path"), POV("POV");
+		FREE("Free"), FOLLOW("Follow"), PATH("Path"), POV("POV");
 
 		public final String label;
 
@@ -67,12 +68,19 @@ public final class Playback {
 
 	public static final class Session {
 		public final ReplayData data;
-		public final Project proj;
+		public Project proj;
 		public final Path file;
+		public final ProjectHistory history = new ProjectHistory();
+		public boolean viewerMode;
+		public double playbackSpeed = 1.0;
 		public double t;
 		public boolean playing;
 		public Cam mode = Cam.FREE;
 		public int povId = Integer.MIN_VALUE;
+		public int followTarget = Integer.MIN_VALUE;
+		public double followDist = 5.5;
+		public double followYaw = 0.0;
+		public double followPitch = 18.0;
 		public int selected = Integer.MIN_VALUE;
 		public final double[] free = new double[6];
 		public final double[] pose = new double[6];
@@ -147,6 +155,20 @@ public final class Playback {
 
 	// ============================================================================================ open / close
 	public static void open(Path file, @Nullable Screen parent) {
+		open(file, parent, false);
+	}
+
+	public static void openLatest(@Nullable Screen parent, boolean viewerMode) {
+		Path latest = Recorder.latestReplay();
+		if (latest == null) {
+			Hud.toast("No saved replays yet - start one with /replay start or '", Hud.WARN);
+			Minecraft.getInstance().gui.setScreen(new dev.glchd.replaystudio.screen.GalleryScreen(parent, 1));
+			return;
+		}
+		open(latest, parent, viewerMode);
+	}
+
+	public static void open(Path file, @Nullable Screen parent, boolean viewerMode) {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.level == null || mc.player == null) {
 			Hud.toast("Join the world where you recorded, then open the replay", Hud.WARN);
@@ -170,7 +192,7 @@ public final class Playback {
 				}
 				Project proj = p == null ? new Project() : p;
 				proj.normalize(d.ticks);
-				mc.execute(() -> begin(d, proj, file, parent));
+				mc.execute(() -> begin(d, proj, file, parent, viewerMode));
 			} catch (Exception e) {
 				ReplayStudio.LOG.warn("Replay Studio: could not open replay", e);
 				Hud.toast("Could not open replay: " + e.getMessage(), Hud.BAD);
@@ -180,7 +202,7 @@ public final class Playback {
 		th.start();
 	}
 
-	private static void begin(ReplayData d, Project proj, Path file, @Nullable Screen parent) {
+	private static void begin(ReplayData d, Project proj, Path file, @Nullable Screen parent, boolean viewerMode) {
 		Minecraft mc = Minecraft.getInstance();
 		if (mc.level == null || mc.player == null) {
 			return;
@@ -196,7 +218,15 @@ public final class Playback {
 		Capture.stopVideo();
 		Session s = new Session(d, proj, file, mc.level);
 		S = s;
+		s.viewerMode = viewerMode;
 		s.t = proj.in;
+		s.playing = viewerMode;
+		for (ReplayData.Ent e : d.ents.values()) {
+			if ("minecraft:player".equals(e.type)) {
+				s.followTarget = e.id;
+				if (e.name != null && e.name.equals(d.meta.get("recorder"))) break;
+			}
+		}
 		double[] c = d.camera(s.t);
 		System.arraycopy(c, 0, s.free, 0, 6);
 		System.arraycopy(c, 0, s.pose, 0, 6);
@@ -270,10 +300,17 @@ public final class Playback {
 		if (RenderJob.active()) {
 			s.t = RenderJob.time();
 		} else if (s.playing) {
-			s.t = p.advance(s.t, dt);
+			s.t = p.advance(s.t, dt * s.playbackSpeed);
+			if (p.shorts != null && p.shorts.enabled) {
+				s.t = p.shorts.skipCuts(s.t);
+			}
 			if (s.t >= p.out) {
-				s.t = p.out;
-				s.playing = false;
+				if (p.loop) {
+					s.t = p.in;
+				} else {
+					s.t = p.out;
+					s.playing = false;
+				}
 			}
 		}
 		s.t = Math.max(0, Math.min(s.data.ticks - 1, s.t));
@@ -309,6 +346,27 @@ public final class Playback {
 		if (m == Cam.PATH && !p.camera.isEmpty()) {
 			System.arraycopy(p.camera.sample(s.t), 0, s.pose, 0, 6);
 			return;
+		}
+		if (m == Cam.FOLLOW) {
+			int tid = s.selected != Integer.MIN_VALUE ? s.selected : s.followTarget;
+			if (tid == Integer.MIN_VALUE && !s.data.ents.isEmpty()) {
+				tid = s.data.ents.keySet().iterator().next();
+			}
+			double[] w = tid != Integer.MIN_VALUE ? sampleEntity(tid, s.t) : null;
+			if (w != null) {
+				double dist = Math.max(1.5, Math.min(32.0, s.followDist));
+				double yawRad = Math.toRadians(s.followYaw);
+				double pitchRad = Math.toRadians(Math.max(-80, Math.min(80, s.followPitch)));
+				double cp = Math.cos(pitchRad);
+				double tx = w[0], ty = w[1] + 1.35, tz = w[2];
+				s.pose[0] = tx + Math.sin(yawRad) * cp * dist;
+				s.pose[1] = ty + Math.sin(pitchRad) * dist;
+				s.pose[2] = tz - Math.cos(yawRad) * cp * dist;
+				s.pose[3] = s.followYaw;
+				s.pose[4] = Math.max(-80, Math.min(80, s.followPitch));
+				s.pose[5] = s.free[5] > 5 ? s.free[5] : 70.0;
+				return;
+			}
 		}
 		if (m == Cam.POV) {
 			ReplayData.Ent e = s.data.ents.get(s.povId);

@@ -48,11 +48,14 @@ public class ConfigScreen extends ThemedScreen {
 	protected void build() {
 		master(() -> c().enabled, v -> c().enabled = v, "Turn the whole mod on or off (also in Mod Hub, F8).");
 
-		Section open = section("Studio");
-		buttons(open, new String[] {"Clips & Replays", "Open folder"}, new Runnable[] {
-			() -> Minecraft.getInstance().gui.setScreen(new GalleryScreen(this)),
+		Section open = section("Studio & Quick Controls");
+		buttons(open, new String[] {"Replay Library", "Watch Latest", "Edit Latest", "Open Folder"}, new Runnable[] {
+			() -> Minecraft.getInstance().gui.setScreen(new GalleryScreen(this, 1)),
+			() -> dev.glchd.replaystudio.replay.Playback.openLatest(this, true),
+			() -> dev.glchd.replaystudio.replay.Playback.openLatest(this, false),
 			() -> Studio.open(Studio.root())
-		}, new String[] {"Browse clips, recordings, replays and renders.", "Open .minecraft/replaystudio"});
+		}, new String[] {"Browse saved replays, clips and renders.", "Open your newest replay in the Replay Viewer.", "Open your newest replay in the Full Editor.", "Open .minecraft/replaystudio"});
+		note(open, "Commands: /replay, /replay start, /replay stop, /replay pause, /replay marker, /replay viewer, /replay editor, /replay settings");
 
 		Section clip = section("Clip buffer (no OBS needed)");
 		toggle(clip, "Keep a rolling clip buffer", () -> c().clipBuffer, v -> c().clipBuffer = v,
@@ -88,8 +91,10 @@ public class ConfigScreen extends ThemedScreen {
 		keyInfo(rep, "Add marker while recording", ReplayStudio.MARKER);
 		keyInfo(rep, "Open Clips & Replays", ReplayStudio.STUDIO);
 
-		Section hud = section("HUD");
-		toggle(hud, "Show REC indicators", () -> c().showHud, v -> c().showHud = v, null);
+		Section hud = section("HUD & Menus");
+		toggle(hud, "Show REC indicators", () -> c().showHud, v -> c().showHud = v, "Shows the pulsing recording pill and timer while recording.");
+		toggle(hud, "Pause menu Start/Stop Replay buttons", () -> c().pauseMenuButtons, v -> c().pauseMenuButtons = v, "Adds one-click Start/Stop Replay and Replay Studio buttons on the Esc Pause screen.");
+		toggle(hud, "Title screen Replay Studio button", () -> c().titleMenuButton, v -> c().titleMenuButton = v, "Adds a Replay Studio button on the main menu.");
 
 		Section ff = section("ffmpeg");
 		note(ff, "MP4 clips and renders use the ffmpeg program on your computer (Mac: brew install ffmpeg). Without it, clips are saved as JPEG frames and renders as PNG frames.");

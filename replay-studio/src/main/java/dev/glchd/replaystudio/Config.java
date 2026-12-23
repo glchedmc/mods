@@ -40,8 +40,10 @@ public final class Config {
 	public boolean autoRecord = false;
 	public int recordRadius = 96;
 
-	// HUD
+	// HUD & menus
 	public boolean showHud = true;
+	public boolean pauseMenuButtons = true;
+	public boolean titleMenuButton = true;
 
 	// tools
 	public String ffmpegPath = "";

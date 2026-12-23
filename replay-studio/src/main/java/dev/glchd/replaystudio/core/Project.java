@@ -25,6 +25,9 @@ public final class Project {
 
 	public int renderFps = 30;
 	public int renderFormat = 0; // 0 mp4 (ffmpeg), 1 png frames
+	public int renderPreset = 2; // 0 Window, 1 720p, 2 1080p, 3 Shorts 9:16, 4 4K
+	public boolean loop = true;
+	public boolean showPath3d = true;
 	public boolean renderHalf = false;
 	public boolean renderVertical = false;
 
@@ -94,6 +97,7 @@ public final class Project {
 		if (out < 0 || out > max) out = max;
 		in = Math.max(0, Math.min(in, out - 1));
 		renderFps = renderFps == 24 || renderFps == 60 ? renderFps : 30;
+		renderPreset = Math.max(0, Math.min(RenderPreset.values().length - 1, renderPreset));
 		if (shorts == null) shorts = new ShortsEdit();
 		shorts.normalize();
 	}

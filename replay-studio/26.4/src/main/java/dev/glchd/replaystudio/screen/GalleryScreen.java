@@ -1,15 +1,18 @@
 package dev.glchd.replaystudio.screen;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.platform.NativeImage;
 import dev.glchd.replaystudio.Hud;
 import dev.glchd.replaystudio.Studio;
 import dev.glchd.replaystudio.Ver;
+import dev.glchd.replaystudio.core.ReplayMeta;
 import dev.glchd.replaystudio.replay.Playback;
 import dev.glchd.replaystudio.replay.Recorder;
 import dev.glchd.replaystudio.ui.Ui;
 import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.time.Instant;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
@@ -18,32 +21,43 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Stream;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.network.chat.Component;
 import org.jspecify.annotations.Nullable;
 
-/** Clips & Replays: thumbnails grid with details, open in the editor, open the file or folder, delete. */
+/** Replay Library, Clips & Renders: dark ui-kit cards with world/duration/keyframe metadata, Watch, Edit, Rename and Delete. */
 public class GalleryScreen extends Panel {
 	private static final String[] TABS = {"Clips", "Replays", "Renders"};
 	private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("MMM d, HH:mm").withZone(ZoneId.systemDefault());
-	private static int tab = 0;
+	private static int tab = 1;
+	private static final Map<String, ReplayMeta> META_CACHE = new ConcurrentHashMap<>();
 	private final List<Item> items = new ArrayList<>();
 	private final Map<Path, Ver.Img> thumbs = new HashMap<>();
 	private @Nullable Item selected;
 	private int scroll;
 	private long deleteArmed;
 	private long scannedAt;
+	private long lastClick;
+	private boolean renaming;
+	private String renameDraft = "";
 
 	record Item(Path path, String name, boolean folder, long size, long modified) {
 	}
 
 	public GalleryScreen(@Nullable Screen parent) {
-		super("Clips & Replays", parent);
+		super("Replay Studio", parent);
+	}
+
+	public GalleryScreen(@Nullable Screen parent, int initialTab) {
+		super("Replay Studio", parent);
+		tab = Math.max(0, Math.min(TABS.length - 1, initialTab));
 	}
 
 	@Override
@@ -72,6 +86,20 @@ public class GalleryScreen extends Panel {
 		}
 	}
 
+	private static ReplayMeta metaFor(Item it) {
+		String key = it.path().toString() + ":" + it.modified() + ":" + it.size();
+		Path pf = it.path().resolveSibling(it.name() + ".json");
+		if (Files.exists(pf)) {
+			key += ":" + pf.toFile().lastModified();
+		}
+		ReplayMeta cached = META_CACHE.get(key);
+		if (cached != null) return cached;
+		ReplayMeta m = ReplayMeta.read(it.path());
+		if (META_CACHE.size() > 128) META_CACHE.clear();
+		META_CACHE.put(key, m);
+		return m;
+	}
+
 	private void rescan() {
 		items.clear();
 		scannedAt = System.currentTimeMillis();
@@ -89,14 +117,16 @@ public class GalleryScreen extends Panel {
 		items.sort(Comparator.comparingLong(Item::modified).reversed());
 		if (selected != null && items.stream().noneMatch(i -> i.path().equals(selected.path()))) {
 			selected = null;
+			renaming = false;
+		}
+		if (selected == null && !items.isEmpty()) {
+			selected = items.get(0);
 		}
 	}
 
 	private Ver.Img thumb(Path p) {
 		Ver.Img t = thumbs.get(p);
-		if (t != null) {
-			return t;
-		}
+		if (t != null) return t;
 		t = Ver.NONE;
 		Path f = Studio.thumbFor(p);
 		if (Files.exists(f)) {
@@ -111,15 +141,13 @@ public class GalleryScreen extends Panel {
 
 	@Override
 	public void removed() {
-		for (Ver.Img i : thumbs.values()) {
-			Ver.release(i);
-		}
+		for (Ver.Img i : thumbs.values()) Ver.release(i);
 		thumbs.clear();
 	}
 
 	@Override
 	public void tick() {
-		if (System.currentTimeMillis() - scannedAt > 3000) {
+		if (!renaming && System.currentTimeMillis() - scannedAt > 3000) {
 			rescan();
 			for (Ver.Img i : thumbs.values()) {
 				if (i == Ver.NONE) {
@@ -133,34 +161,42 @@ public class GalleryScreen extends Panel {
 	@Override
 	protected void draw(GuiGraphicsExtractor g) {
 		g.fill(0, 0, width, height, Ui.C_DIM);
-		int pw = Math.min(width - 10, 560), ph = Math.min(height - 10, 340);
+		int pw = Math.min(width - 10, 600), ph = Math.min(height - 10, 356);
 		int px = (width - pw) / 2, py = (height - ph) / 2;
 		Ui.rrb(g, px - 1, py - 1, pw + 2, ph + 2, 6, Ui.C_PANEL, Ui.C_PANEL_BORDER);
 		Ui.rr(g, px + 8, py + 8, 3, 12, 1, Ui.C_ACCENT);
-		Component t = Component.literal("Clips & Replays").withStyle(ChatFormatting.BOLD);
-		g.text(font, t, px + 16, py + 10, Ui.C_TEXT, false);
+		Component title = Component.literal("Replay Studio").withStyle(ChatFormatting.BOLD);
+		g.text(font, title, px + 16, py + 10, Ui.C_TEXT, false);
+
 		int bx = px + pw - 22;
 		button(g, bx, py + 6, 14, 14, "x", false, true, this::onClose, "Close (Esc)");
 		bx -= 58;
-		button(g, bx, py + 6, 54, 14, "Settings", false, true, () -> Minecraft.getInstance().gui.setScreen(new ConfigScreen(this)), null);
-		bx -= 76;
-		button(g, bx, py + 6, 72, 14, Recorder.recording() ? "Stop replay" : "Record replay", Recorder.recording(), Minecraft.getInstance().level != null,
-			Recorder::toggle, "Start or stop recording a replay of what you see.");
-		int tx = px + 16 + font.width(t) + 12;
+		button(g, bx, py + 6, 54, 14, "Settings", false, true, () -> Minecraft.getInstance().gui.setScreen(new ConfigScreen(this)), "Open Replay Studio settings (/replay settings)");
+		boolean inWorld = Minecraft.getInstance().level != null;
+		if (Recorder.recording()) {
+			bx -= 48;
+			button(g, bx, py + 6, 44, 14, Recorder.paused() ? "Resume" : "Pause", Recorder.paused(), true, Recorder::togglePause, "Pause or resume recording");
+		}
+		bx -= 86;
+		button(g, bx, py + 6, 82, 14, Recorder.recording() ? "■ Stop Replay" : "● Start Replay", Recorder.recording(), inWorld,
+			Recorder::toggle, inWorld ? "Start or stop recording a replay (hotkey: ')" : "Join a world or server to record a replay.");
+
+		int tx = px + 16 + font.width(title) + 12;
 		for (int i = 0; i < TABS.length; i++) {
 			final int k = i;
 			button(g, tx, py + 6, 54, 14, TABS[i], tab == i, true, () -> {
 				tab = k;
 				selected = null;
+				renaming = false;
 				scroll = 0;
 				rescan();
 			}, null);
 			tx += 58;
 		}
 
-		int gx = px + 8, gy = py + 28, gw = pw - 16, gh = ph - 28 - 52;
-		int cols = Math.max(2, gw / 170);
-		int cw = (gw - (cols - 1) * 6) / cols, th = cw * 9 / 16, ch = th + 24;
+		int gx = px + 8, gy = py + 28, gw = pw - 16, gh = ph - 28 - 64;
+		int cols = Math.max(2, gw / 176);
+		int cw = (gw - (cols - 1) * 6) / cols, th = cw * 9 / 16, ch = th + (tab == 1 ? 34 : 24);
 		int rows = (items.size() + cols - 1) / cols;
 		int total = rows * (ch + 6);
 		scroll = Math.max(0, Math.min(Math.max(0, total - gh), scroll));
@@ -168,77 +204,101 @@ public class GalleryScreen extends Panel {
 		clip(gx, gy, gx + gw, gy + gh);
 		if (items.isEmpty()) {
 			String msg = switch (tab) {
-				case 1 -> "No replays yet. Press ' in game (or Record replay) to start one.";
-				case 2 -> "No renders yet. Open a replay and press Render.";
-				default -> "No clips yet. Press F6 to save the last seconds, F10 to record.";
+				case 1 -> "No replays yet. Click ● Start Replay above, press ', or run /replay start.";
+				case 2 -> "No renders yet. Open a replay in the Editor and click Render.";
+				default -> "No clips yet. Press F6 to save the last seconds, F10 to record video.";
 			};
 			centered(g, msg, gx + gw / 2, gy + gh / 2 - 4, Ui.C_SUB);
 		}
 		for (int i = 0; i < items.size(); i++) {
 			Item it = items.get(i);
 			int cx = gx + (i % cols) * (cw + 6), cy = gy + (i / cols) * (ch + 6) - scroll;
-			if (cy + ch < gy || cy > gy + gh) {
-				continue;
-			}
+			if (cy + ch < gy || cy > gy + gh) continue;
 			boolean sel = selected != null && selected.path().equals(it.path());
 			boolean hov = hover(cx, cy, cw, ch);
-			Ui.rrb(g, cx, cy, cw, ch, 4, hov ? 0xFF1F1F2B : Ui.C_CARD, sel ? Ui.C_ACCENT : Ui.C_CARD_BORDER);
+			Ui.rrb(g, cx, cy, cw, ch, 5, sel ? 0xFF1F283B : hov ? 0xFF1F1F2B : Ui.C_CARD, sel ? Ui.C_ACCENT : Ui.C_CARD_BORDER);
 			Ver.Img img = thumb(it.path());
+			g.fill(cx + 2, cy + 2, cx + cw - 2, cy + th, 0xFF0A0A10);
 			if (img.id() != null) {
 				Ver.draw(g, img, cx + 2, cy + 2, cw - 4, th - 2);
 			} else {
-				g.fill(cx + 2, cy + 2, cx + cw - 2, cy + th, 0xFF0D0D13);
-				centered(g, tab == 1 ? "REPLAY" : it.folder() ? "FRAMES" : "VIDEO", cx + cw / 2, cy + th / 2 - 4, 0xFF4A4A60);
+				centered(g, tab == 1 ? "REPLAY" : it.folder() ? "FRAMES" : "VIDEO", cx + cw / 2, cy + th / 2 - 4, 0xFF505064);
 			}
+			String cleanName = it.name().replace(".rsr", "").replace(".mp4", "").replace(".mov", "");
+			label(g, clipText(cleanName, cw - 8), cx + 4, cy + th + 3, Ui.C_TEXT);
 			if (tab == 1) {
-				Ui.rr(g, cx + 5, cy + 5, 36, 10, 3, 0xCC000000);
-				g.text(font, "\u25B6 3D", cx + 9, cy + 6, Ui.C_GOOD, false);
+				ReplayMeta m = metaFor(it);
+				String dur = Studio.fmtTime(m.durationSeconds()).replaceAll("\\.\\d+$", "");
+				String badge = dur + " • " + m.keyframeCount + " kf";
+				int bw = font.width(badge) + 6;
+				Ui.rr(g, cx + cw - bw - 4, cy + 4, bw, 11, 3, 0xCC0D1018);
+				g.text(font, badge, cx + cw - bw - 1, cy + 6, Ui.C_ACCENT, false);
+				label(g, clipText(m.world, cw - 8), cx + 4, cy + th + 13, 0xFFB0B8CC);
+				label(g, DATE.format(Instant.ofEpochMilli(it.modified())) + "  •  " + Studio.fmtSize(it.size()), cx + 4, cy + th + 23, Ui.C_SUB);
+			} else {
+				label(g, DATE.format(Instant.ofEpochMilli(it.modified())) + "  •  " + Studio.fmtSize(it.size()), cx + 4, cy + th + 13, Ui.C_SUB);
 			}
-			g.text(font, clipText(it.name().replace(".rsr", "").replace(".mp4", ""), cw - 8), cx + 5, cy + th + 3, Ui.C_TEXT, false);
-			g.text(font, DATE.format(Instant.ofEpochMilli(it.modified())) + "  " + Studio.fmtSize(it.size()), cx + 5, cy + th + 13, Ui.C_SUB, false);
-			Hit h = hit(cx, cy, cw, ch);
-			if (h != null) {
-				h.left = () -> {
-					if (selected != null && selected.path().equals(it.path()) && System.currentTimeMillis() - lastClick < 400) {
-						primary(it);
+			Hit cardHit = hit(cx, cy, cw, ch);
+			if (cardHit != null) {
+				cardHit.tip = tab == 1 ? "Click to select, double-click to Watch" : "Click to select, double-click to open";
+				cardHit.left = () -> {
+					long now = System.currentTimeMillis();
+					if (sel && now - lastClick < 350) {
+						if (tab == 1) openReplay(it, true);
+						else Studio.open(it.path());
+					} else {
+						selected = it;
+						renaming = false;
+						deleteArmed = 0;
 					}
-					selected = it;
-					lastClick = System.currentTimeMillis();
+					lastClick = now;
 				};
 			}
 		}
 		g.disableScissor();
 		clip(0, 0, width, height);
-		if (total > gh) {
-			int bh = Math.max(14, gh * gh / total);
-			int by = gy + (int) ((long) (gh - bh) * scroll / Math.max(1, total - gh));
-			Ui.rr(g, gx + gw + 2, by, 3, bh, 1, 0xFF5A5A72);
-		}
 
-		// details / actions
-		int dy = py + ph - 48;
-		g.fill(px + 8, dy, px + pw - 8, dy + 1, 0xFF2A2A38);
-		if (selected == null) {
-			label(g, "Select a " + (tab == 1 ? "replay" : "clip") + " (double-click opens it).", px + 12, dy + 8, Ui.C_SUB);
+		// Bottom action bar
+		int fy = py + ph - 58;
+		g.fill(px + 8, fy, px + pw - 8, fy + 1, Ui.C_CARD_BORDER);
+		Item it = selected;
+		if (it == null) {
+			label(g, "Tip: Use /replay start, press ', or click ● Start Replay on the Pause menu to record.", px + 10, fy + 12, Ui.C_SUB);
+		} else if (renaming && tab == 1) {
+			label(g, "Rename replay:", px + 10, fy + 7, Ui.C_TEXT);
+			Ui.rrb(g, px + 92, fy + 4, 240, 15, 3, 0xFF10131C, Ui.C_ACCENT);
+			label(g, clipText(renameDraft + "_", 232), px + 96, fy + 8, Ui.C_TEXT);
+			button(g, px + 338, fy + 4, 52, 15, "Save", true, !renameDraft.isBlank(), () -> finishRename(it), "Save new name (Enter)");
+			button(g, px + 394, fy + 4, 52, 15, "Cancel", false, true, () -> renaming = false, "Cancel rename (Esc)");
 		} else {
-			Item it = selected;
-			label(g, clipText(it.name(), pw - 24), px + 12, dy + 6, Ui.C_TEXT);
-			label(g, Studio.fmtSize(it.size()) + "  -  " + DATE.format(Instant.ofEpochMilli(it.modified())) + "  -  " + it.path().getParent(), px + 12, dy + 17,
-				Ui.C_SUB);
-			int ax = px + 12, ay = dy + 30;
+			String info = it.name().replace(".rsr", "");
 			if (tab == 1) {
-				boolean inWorld = Minecraft.getInstance().level != null;
-				button(g, ax, ay, 104, 14, "Open in editor", true, inWorld, () -> primary(it),
-					inWorld ? "Plays back in the world you're in now; stand where you recorded." : "Join the world where you recorded first.");
-				ax += 108;
+				ReplayMeta m = metaFor(it);
+				String dur = Studio.fmtTime(m.durationSeconds()).replaceAll("\\.\\d+$", "");
+				info += "  •  " + m.world + "  •  " + dur + "  •  " + m.keyframeCount + " keyframes  •  " + Studio.fmtSize(it.size());
 			} else {
-				button(g, ax, ay, 70, 14, it.folder() ? "Open frames" : "Play", true, true, () -> Studio.open(it.path()), null);
-				ax += 74;
+				info += "  •  " + Studio.fmtSize(it.size());
 			}
-			button(g, ax, ay, 80, 14, "Show folder", false, true, () -> Studio.open(it.path().getParent()), null);
-			ax += 84;
+			label(g, clipText(info, pw - 20), px + 10, fy + 6, Ui.C_TEXT);
+			int ax = px + 10, ay = fy + 20;
+			if (tab == 1) {
+				button(g, ax, ay, 64, 15, "▶ Watch", true, inWorld, () -> openReplay(it, true), "Open in the clean Replay Viewer");
+				ax += 68;
+				button(g, ax, ay, 64, 15, "Edit", true, inWorld, () -> openReplay(it, false), "Open in the Full Keyframe Replay Editor");
+				ax += 68;
+				button(g, ax, ay, 58, 15, "Rename", false, true, () -> {
+					renaming = true;
+					renameDraft = it.name().replace(".rsr", "");
+				}, "Rename this replay file and its project");
+				ax += 62;
+			} else {
+				button(g, ax, ay, 72, 15, it.folder() ? "Open frames" : "Play", true, true, () -> Studio.open(it.path()), null);
+				ax += 76;
+			}
+			button(g, ax, ay, 76, 15, "Show folder", false, true, () -> Studio.open(it.path().getParent()), null);
+			ax += 80;
 			boolean armed = System.currentTimeMillis() - deleteArmed < 3000;
-			button(g, ax, ay, 70, 14, armed ? "Sure?" : "Delete", armed, true, () -> {
+			button(g, ax, ay, 66, 15, armed ? "Sure?" : "Delete", armed, true, () -> {
 				if (System.currentTimeMillis() - deleteArmed < 3000) {
 					delete(it);
 					deleteArmed = 0;
@@ -247,20 +307,56 @@ public class GalleryScreen extends Panel {
 				}
 			}, "Deletes the file from your computer (click twice).");
 		}
-		label(g, Studio.ffmpegStatus(), px + pw - 8 - Math.min(font.width(Studio.ffmpegStatus()), 250), py + ph - 12, Studio.hasFfmpeg() ? 0xFF5E7A68 : Ui.C_WARN);
+		String status = Studio.ffmpegStatus();
+		label(g, clipText(status, pw - 20), px + 10, py + ph - 14, Studio.hasFfmpeg() ? 0xFF5E7A68 : Ui.C_WARN);
 	}
 
-	private long lastClick;
+	private void openReplay(Item it, boolean viewerMode) {
+		if (Minecraft.getInstance().level == null) {
+			Hud.toast("Join the world where you recorded first", Hud.WARN);
+			return;
+		}
+		Playback.open(it.path(), parent, viewerMode);
+	}
 
-	private void primary(Item it) {
-		if (tab == 1) {
-			if (Minecraft.getInstance().level == null) {
-				Hud.toast("Join the world where you recorded first", Hud.WARN);
-				return;
+	private void finishRename(Item it) {
+		String clean = Studio.safe(renameDraft.trim());
+		if (clean.isEmpty()) {
+			renaming = false;
+			return;
+		}
+		Path target = it.path().resolveSibling(clean + ".rsr");
+		if (target.equals(it.path())) {
+			renaming = false;
+			return;
+		}
+		if (Files.exists(target)) {
+			Hud.toast("A replay named " + clean + " already exists", Hud.WARN);
+			return;
+		}
+		try {
+			Files.move(it.path(), target, StandardCopyOption.ATOMIC_MOVE);
+			Path oldJson = it.path().resolveSibling(it.name() + ".json");
+			if (Files.exists(oldJson)) {
+				Files.move(oldJson, target.resolveSibling(target.getFileName() + ".json"), StandardCopyOption.REPLACE_EXISTING);
 			}
-			Playback.open(it.path(), parent);
-		} else {
-			Studio.open(it.path());
+			Path oldThumb = Studio.thumbFor(it.path());
+			if (Files.exists(oldThumb)) {
+				Files.move(oldThumb, Studio.thumbFor(target), StandardCopyOption.REPLACE_EXISTING);
+			}
+			META_CACHE.clear();
+			renaming = false;
+			selected = null;
+			rescan();
+			for (Item cand : items) {
+				if (cand.path().equals(target)) {
+					selected = cand;
+					break;
+				}
+			}
+			Hud.toast("Renamed to " + clean, Hud.GOOD);
+		} catch (Exception e) {
+			Hud.toast("Could not rename: " + e.getMessage(), Hud.BAD);
 		}
 	}
 
@@ -276,9 +372,8 @@ public class GalleryScreen extends Panel {
 			}
 			Files.deleteIfExists(Studio.thumbFor(it.path()));
 			Ver.Img t = thumbs.remove(it.path());
-			if (t != null) {
-				Ver.release(t);
-			}
+			if (t != null) Ver.release(t);
+			META_CACHE.clear();
 			selected = null;
 			rescan();
 		} catch (Exception e) {
@@ -294,6 +389,34 @@ public class GalleryScreen extends Panel {
 
 	@Override
 	public boolean keyPressed(KeyEvent event) {
+		if (renaming) {
+			int k = event.key();
+			if (k == InputConstants.KEY_ESCAPE) {
+				renaming = false;
+				return true;
+			}
+			if (k == InputConstants.KEY_RETURN || k == InputConstants.KEY_NUMPADENTER) {
+				if (selected != null) finishRename(selected);
+				return true;
+			}
+			if (k == InputConstants.KEY_BACKSPACE && !renameDraft.isEmpty()) {
+				renameDraft = renameDraft.substring(0, renameDraft.length() - 1);
+				return true;
+			}
+			return true;
+		}
 		return super.keyPressed(event);
+	}
+
+	@Override
+	public boolean charTyped(CharacterEvent event) {
+		if (renaming) {
+			int cp = event.codepoint();
+			if (cp >= 32 && cp < 127 && renameDraft.length() < 40) {
+				renameDraft += (char) cp;
+			}
+			return true;
+		}
+		return super.charTyped(event);
 	}
 }

@@ -12,7 +12,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 
-/** Small glass pills: replay/video REC indicators, buffer status and toasts. */
+/** Small glass pills: replay/video REC indicators, pause state, marker count and toasts. */
 public final class Hud {
 	public static final int GOOD = Ui.C_GOOD, BAD = Ui.C_BAD, WARN = Ui.C_WARN, INFO = Ui.C_ACCENT;
 	private static String toast = "";
@@ -40,17 +40,27 @@ public final class Hud {
 		if (c.enabled && c.showHud && !mc.gui.hud.isHidden()) {
 			List<HudPanel.Line> lines = new ArrayList<>();
 			boolean blink = (now / 500) % 2 == 0;
+			int accent = Ui.C_BAD;
 			if (Recorder.recording()) {
-				lines.add(HudPanel.Line.of((blink ? "\u25CF " : "  ") + "REPLAY " + Studio.fmtTime(Recorder.seconds()).replaceAll("\\.\\d+$", ""), Ui.C_BAD));
+				String clock = Studio.fmtTime(Recorder.seconds()).replaceAll("\\.\\d+$", "");
+				int mk = Recorder.markerCount();
+				String mkStr = mk > 0 ? "  • " + mk + (mk == 1 ? " marker" : " markers") : "";
+				if (Recorder.paused()) {
+					accent = Ui.C_WARN;
+					lines.add(HudPanel.Line.of("|| PAUSED  " + clock + mkStr, Ui.C_WARN));
+				} else {
+					lines.add(HudPanel.Line.of((blink ? "● " : "  ") + "REC REPLAY  " + clock + mkStr, Ui.C_BAD));
+				}
+				lines.add(HudPanel.Line.of("' Stop  •  /replay pause  •  /replay marker", Ui.C_SUB));
 			}
 			if (Capture.videoRecording()) {
-				lines.add(HudPanel.Line.of((blink ? "\u25CF " : "  ") + "VIDEO " + Studio.fmtTime(Capture.videoSeconds()).replaceAll("\\.\\d+$", ""), Ui.C_BAD));
+				lines.add(HudPanel.Line.of((blink ? "● " : "  ") + "VIDEO " + Studio.fmtTime(Capture.videoSeconds()).replaceAll("\\.\\d+$", ""), Ui.C_BAD));
 			}
 			if (Capture.saving() > 0) {
 				lines.add(HudPanel.Line.of("Saving clip...", Ui.C_WARN));
 			}
 			if (!lines.isEmpty()) {
-				HudPanel.draw(g, font, 6, 6, lines, Ui.C_BAD, 0.9f);
+				HudPanel.draw(g, font, 6, 6, lines, accent, 0.92f);
 			}
 		}
 		if (now < toastUntil && !toast.isEmpty()) {

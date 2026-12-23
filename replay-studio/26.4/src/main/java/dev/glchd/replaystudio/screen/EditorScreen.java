@@ -10,6 +10,7 @@ import dev.glchd.replaystudio.core.Moves;
 import dev.glchd.replaystudio.core.Pixels;
 import dev.glchd.replaystudio.core.Poses;
 import dev.glchd.replaystudio.core.Project;
+import dev.glchd.replaystudio.core.RenderPreset;
 import dev.glchd.replaystudio.core.ShortsEdit;
 import dev.glchd.replaystudio.core.ReplayData;
 import dev.glchd.replaystudio.replay.Playback;
@@ -64,6 +65,8 @@ public class EditorScreen extends Panel {
 	private static final int[] CAP_COLORS = {0xFFFFFFFF, 0xFFFFE04A, 0xFF5CE1E6, 0xFFFF5E5E, 0xFF6BFF7B, 0xFFD580FF};
 	private static final String[] CAP_COLOR_NAMES = {"W", "Y", "C", "R", "G", "P"};
 	private static final String[] CAP_POS_NAMES = {"Top", "Mid", "Bot"};
+	private static final double[] VIEWER_SPEEDS = {0.1, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0};
+	private static final String[] VIEWER_SPEED_LABELS = {"0.1x", "0.25x", "0.5x", "1x", "2x", "4x", "8x"};
 	// layout
 	private int tlY, ax0, ax1, insX, insY, insW, insH;
 
@@ -102,6 +105,43 @@ public class EditorScreen extends Panel {
 	private void setT(Session s, double t) {
 		s.t = Math.max(0, Math.min(s.data.ticks - 1, t));
 		s.playing = false;
+	}
+
+	private void checkpoint(Session s) {
+		s.history.checkpoint(s.proj);
+	}
+
+	private void doUndo(Session s) {
+		Project prev = s.history.undo(s.proj, s.data.ticks);
+		if (prev != null) {
+			s.proj = prev;
+			sel = null;
+			Hud.toast("Undo (" + s.history.undoCount() + " left)", Hud.INFO);
+		} else {
+			Hud.toast("Nothing to undo", Hud.WARN);
+		}
+	}
+
+	private void doRedo(Session s) {
+		Project next = s.history.redo(s.proj, s.data.ticks);
+		if (next != null) {
+			s.proj = next;
+			sel = null;
+			Hud.toast("Redo (" + s.history.redoCount() + " left)", Hud.INFO);
+		} else {
+			Hud.toast("Nothing to redo", Hud.WARN);
+		}
+	}
+
+	private void previewPath(Session s) {
+		if (s.proj.camera.isEmpty()) {
+			Hud.toast("Add at least 2 camera keyframes (K) to preview path", Hud.WARN);
+			return;
+		}
+		s.mode = Cam.PATH;
+		s.t = s.proj.in;
+		s.playing = true;
+		Hud.toast("Previewing camera path", Hud.INFO);
 	}
 
 	private void autoKey(Channel c, double[] v, Session s) {
@@ -244,9 +284,18 @@ public class EditorScreen extends Panel {
 			label(g, "Tab: show editor   Space: play   " + time(s.t), 6, height - 12, 0xAAFFFFFF);
 			return;
 		}
-		drawTop(g, s);
-		drawTimeline(g, s);
-		drawInspector(g, s);
+		if (s.viewerMode) {
+			drawViewerTop(g, s);
+			drawViewerBar(g, s);
+			insX = width;
+			insY = height;
+			insW = 0;
+			insH = 0;
+		} else {
+			drawTop(g, s);
+			drawTimeline(g, s);
+			drawInspector(g, s);
+		}
 		if (s.selected != Integer.MIN_VALUE) {
 			Entity e = Playback.ghost(s.selected);
 			String txt = "Selected: " + entName(s, s.selected) + (e == null ? " (not in this moment)" : "");
@@ -261,35 +310,137 @@ public class EditorScreen extends Panel {
 		}
 	}
 
+	// ============================================================================================ viewer mode UI
+	private void drawViewerTop(GuiGraphicsExtractor g, Session s) {
+		Ui.rrb(g, 4, 2, width - 8, 18, 5, Ui.C_PANEL, Ui.C_PANEL_BORDER);
+		int x = 8;
+		button(g, x, 4, 40, 14, "Close", false, true, this::onClose, "Leave the replay viewer.");
+		x += 44;
+		Component t = Component.literal("Replay Viewer").withStyle(ChatFormatting.BOLD);
+		g.text(font, t, x, 7, Ui.C_TEXT, false);
+		x += font.width(t) + 8;
+		String name = s.file.getFileName().toString().replace(".rsr", "");
+		label(g, clipText(name, Math.max(20, width / 2 - x - 90)), x, 7, Ui.C_SUB);
+
+		int rx = width - 8;
+		rx -= 64;
+		button(g, rx, 4, 62, 14, "Open Editor", true, true, () -> s.viewerMode = false, "Switch to the full keyframe Replay Editor.");
+		rx -= 22;
+		button(g, rx, 4, 20, 14, "?", modal == 3, true, () -> modal = modal == 3 ? 0 : 3, "Controls");
+		rx -= 50;
+		button(g, rx, 4, 48, 14, "Players", s.mode == Cam.POV, true, () -> modal = 2, "Pick a recorded player for POV or Follow.");
+		for (int i = Cam.values().length - 1; i >= 0; i--) {
+			Cam c = Cam.values()[i];
+			int bw = c == Cam.FOLLOW ? 42 : 34;
+			rx -= bw + 2;
+			final Cam cc = c;
+			button(g, rx, 4, bw, 14, c.label, s.mode == c, true, () -> setMode(s, cc),
+				switch (c) {
+					case FREE -> "Fly freely (WASD, E/Q, right-drag to look).";
+					case FOLLOW -> "Orbit and follow the target player (right-drag to orbit, scroll to zoom).";
+					case PATH -> "Follow edited camera keyframes.";
+					case POV -> "First-person view of a recorded player.";
+				});
+		}
+		rx -= 6;
+		String clock = time(s.t) + " / " + time(s.data.ticks - 1);
+		label(g, clock, rx - font.width(clock), 7, Ui.C_TEXT);
+	}
+
+	private void drawViewerBar(GuiGraphicsExtractor g, Session s) {
+		Project p = s.proj;
+		int barH = 44;
+		tlY = height - barH - 4;
+		int bx = 8, bw = width - 16;
+		Ui.rrb(g, bx, tlY, bw, barH, 6, Ui.C_PANEL, Ui.C_PANEL_BORDER);
+
+		// Scrubbable timeline bar on top row
+		ax0 = bx + 10;
+		ax1 = bx + bw - 10;
+		int sy = tlY + 7;
+		int sh = 10;
+		Ui.rr(g, ax0, sy, ax1 - ax0, sh, 3, 0xFF15151D);
+		int ix = Math.max(ax0, Math.min(ax1, tToX(p.in)));
+		int ox = Math.max(ax0, Math.min(ax1, tToX(p.out)));
+		if (ox > ix) g.fill(ix, sy + 1, ox, sy + sh - 1, 0x335CE1E6);
+		int px = Math.max(ax0, Math.min(ax1, tToX(s.t)));
+		Ui.rr(g, ax0, sy + 2, Math.max(2, px - ax0), sh - 4, 2, Ui.C_ACCENT);
+		g.fill(px - 1, sy - 2, px + 2, sy + sh + 2, 0xFFFFFFFF);
+		// Markers on viewer bar
+		for (ReplayData.Marker m : s.data.markers) {
+			int mx = tToX(m.tick());
+			if (mx >= ax0 && mx <= ax1) g.fill(mx, sy, mx + 2, sy + sh, Ui.C_WARN);
+		}
+		for (Project.Marker m : p.markers) {
+			int mx = tToX(m.t);
+			if (mx >= ax0 && mx <= ax1) g.fill(mx, sy, mx + 2, sy + sh, Ui.C_WARN);
+		}
+		Hit shHit = hit(ax0, sy - 2, ax1 - ax0, sh + 4);
+		if (shHit != null) {
+			shHit.drag = (mx, my) -> setT(s, xToT(mx));
+		}
+
+		// Transport + speed pills on bottom row
+		int x = bx + 10, y = tlY + 23;
+		button(g, x, y, 20, 15, "|<", false, true, () -> setT(s, p.in), "Jump to start (Home)");
+		x += 22;
+		button(g, x, y, 20, 15, "<", false, true, () -> setT(s, s.t - 1), "Step back 1 tick (,)");
+		x += 22;
+		button(g, x, y, 34, 15, s.playing ? "||" : "▶", s.playing, true, () -> togglePlay(s), "Play / Pause (Space)");
+		x += 36;
+		button(g, x, y, 20, 15, ">", false, true, () -> setT(s, s.t + 1), "Step forward 1 tick (.)");
+		x += 22;
+		button(g, x, y, 20, 15, ">|", false, true, () -> setT(s, p.out), "Jump to end (End)");
+		x += 26;
+		button(g, x, y, 38, 15, "Loop", p.loop, true, () -> p.loop = !p.loop, "Loop playback (L)");
+		x += 46;
+		label(g, "Speed:", x, y + 3, Ui.C_SUB);
+		x += font.width("Speed:") + 5;
+		for (int i = 0; i < VIEWER_SPEEDS.length; i++) {
+			final double sp = VIEWER_SPEEDS[i];
+			int sw = i == 1 ? 30 : 24;
+			if (x + sw > bx + bw - 8) break;
+			button(g, x, y, sw, 15, VIEWER_SPEED_LABELS[i], Math.abs(s.playbackSpeed - sp) < 1e-4, true, () -> s.playbackSpeed = sp, "Playback speed " + VIEWER_SPEED_LABELS[i]);
+			x += sw + 2;
+		}
+	}
+
 	// ============================================================================================ top bar
 	private void drawTop(GuiGraphicsExtractor g, Session s) {
 		Ui.rrb(g, 4, 2, width - 8, 18, 5, Ui.C_PANEL, Ui.C_PANEL_BORDER);
 		int x = 8;
-		button(g, x, 4, 40, 14, "Close", false, true, this::onClose, "Leave the editor (saves the project).");
-		x += 44;
-		Component t = Component.literal("Replay Editor").withStyle(ChatFormatting.BOLD);
-		g.text(font, t, x, 7, Ui.C_TEXT, false);
-		x += font.width(t) + 8;
+		button(g, x, 4, 38, 14, "Close", false, true, this::onClose, "Leave the editor (saves the project).");
+		x += 41;
+		button(g, x, 4, 42, 14, "Viewer", false, true, () -> s.viewerMode = true, "Switch to distraction-free Replay Viewer mode.");
+		x += 45;
+		button(g, x, 4, 34, 14, "Undo", false, s.history.canUndo(), () -> doUndo(s), "Undo (Ctrl+Z)");
+		x += 36;
+		button(g, x, 4, 34, 14, "Redo", false, s.history.canRedo(), () -> doRedo(s), "Redo (Ctrl+Y)");
+		x += 38;
 		String name = s.file.getFileName().toString().replace(".rsr", "");
-		label(g, clipText(name, Math.max(20, width / 2 - x - 120)), x, 7, Ui.C_SUB);
+		label(g, clipText(name, Math.max(16, width / 2 - x - 110)), x, 7, Ui.C_SUB);
 		int rx = width - 8;
-		rx -= 52;
-		button(g, rx, 4, 50, 14, "Render", true, true, () -> modal = 1, "Render the in-out range to MP4 (ffmpeg) or PNG frames.");
-		rx -= 54;
+		rx -= 48;
+		button(g, rx, 4, 46, 14, "Render", true, true, () -> modal = 1, "Render the in-out range to MP4 (ffmpeg) or PNG frames.");
+		rx -= 48;
 		boolean shOn = s.proj.shorts != null && s.proj.shorts.enabled;
-		button(g, rx, 4, 52, 14, "Shorts", shOn, true, () -> toggleShorts(s), "Toggle 9:16 Shorts Editor & Mouse-Follow (V).");
-		rx -= 22;
-		button(g, rx, 4, 20, 14, "?", modal == 3, true, () -> modal = modal == 3 ? 0 : 3, "Controls");
-		rx -= 52;
-		button(g, rx, 4, 50, 14, "Players", s.mode == Cam.POV, true, () -> modal = 2, "Jump into a recorded player's first-person view (P).");
+		button(g, rx, 4, 46, 14, "Shorts", shOn, true, () -> toggleShorts(s), "Toggle 9:16 Shorts Editor & Mouse-Follow (V).");
+		rx -= 44;
+		button(g, rx, 4, 42, 14, "3D Path", s.proj.showPath3d, true, () -> s.proj.showPath3d = !s.proj.showPath3d, "Toggle 3D spline camera path preview in-world.");
+		rx -= 20;
+		button(g, rx, 4, 18, 14, "?", modal == 3, true, () -> modal = modal == 3 ? 0 : 3, "Controls");
+		rx -= 48;
+		button(g, rx, 4, 46, 14, "Players", s.mode == Cam.POV, true, () -> modal = 2, "Jump into a recorded player's first-person view.");
 		for (int i = Cam.values().length - 1; i >= 0; i--) {
 			Cam c = Cam.values()[i];
-			rx -= 36;
+			int bw = c == Cam.FOLLOW ? 40 : 32;
+			rx -= bw + 2;
 			final Cam cc = c;
-			button(g, rx, 4, 34, 14, c.label, s.mode == c, true, () -> setMode(s, cc),
+			button(g, rx, 4, bw, 14, c.label, s.mode == c, true, () -> setMode(s, cc),
 				switch (c) {
 					case FREE -> "Fly freely (WASD, E/Q, right-drag to look).";
-					case PATH -> "Follow the camera keyframes.";
+					case FOLLOW -> "Orbit & follow the selected player (right-drag to orbit, scroll to zoom).";
+					case PATH -> "Follow the camera keyframes (P to preview).";
 					case POV -> "First-person view of a recorded player.";
 				});
 		}
@@ -343,7 +494,11 @@ public class EditorScreen extends Panel {
 		button(g, x, y, 54, 14, "+ Key (K)", false, true, () -> addCamKey(s), "Camera keyframe from the current view.");
 		x += 56;
 		button(g, x, y, 54, 14, "Marker (M)", false, true, () -> addMarker(s), "Marker at the playhead. Right-click a marker to delete it.");
-		x += 60;
+		x += 56;
+		button(g, x, y, 48, 14, "Preview", s.mode == Cam.PATH && s.playing, true, () -> previewPath(s), "Preview camera path from In point (P).");
+		x += 50;
+		button(g, x, y, 34, 14, "Loop", p.loop, true, () -> p.loop = !p.loop, "Loop playback between In and Out (L).");
+		x += 38;
 		String sp = String.format(Locale.ROOT, "speed %.2fx", p.speedAt(s.t));
 		label(g, sp, x, y + 3, Ui.C_SUB);
 		x += font.width(sp) + 10;
@@ -573,11 +728,13 @@ public class EditorScreen extends Panel {
 			case K_CAM -> {
 				slider(g, x, y, w, "Field of view", 10, 140, 1, k.v[5], String.format(Locale.ROOT, "%.0f", k.v[5]), v -> k.v[5] = v, null);
 				y += 24;
-				button(g, x, y, w, 14, "Set to current view", false, true, () -> {
+				button(g, x, y, w, 14, "Update to current view (U)", false, true, () -> {
+					checkpoint(s);
 					double fov = k.v[5];
 					k.v = s.pose.clone();
 					k.v[5] = fov;
-				}, "Replace this key's position and angle with what you see now.");
+					Hud.toast("Updated camera keyframe", Hud.GOOD);
+				}, "Replace this key's position and angle with what you see now (U).");
 				y += 18;
 			}
 			case K_SPEED -> {
@@ -600,12 +757,24 @@ public class EditorScreen extends Panel {
 			}
 		}
 		int bw = (w - 4) / 3;
-		button(g, x, y, bw, 14, "Jump", false, true, () -> setT(s, k.t), "Move the playhead to this key.");
-		button(g, x + bw + 2, y, bw, 14, "Delete", false, true, () -> {
+		button(g, x, y, bw, 14, "Jump (J)", false, true, () -> {
+			setT(s, k.t);
+			if (se.kind() == K_CAM && k.v.length >= 6) {
+				System.arraycopy(k.v, 0, s.free, 0, 6);
+			}
+		}, "Jump playhead and camera to this keyframe (J).");
+		button(g, x + bw + 2, y, bw, 14, "Dup", false, true, () -> {
+			checkpoint(s);
+			double nt = Math.min(s.data.ticks - 1, k.t + 20);
+			Channel.Key nk = se.ch().put(nt, k.v.clone(), k.ease);
+			sel = new Sel(se.kind(), se.ch(), nk, se.track());
+			Hud.toast("Duplicated keyframe +1s", Hud.INFO);
+		}, "Duplicate this keyframe 1 second later.");
+		button(g, x + (bw + 2) * 2, y, bw, 14, "Delete", false, true, () -> {
+			checkpoint(s);
 			se.ch().keys.remove(k);
 			sel = null;
-		}, "Delete (Del)");
-		button(g, x + (bw + 2) * 2, y, bw, 14, "Done", false, true, () -> sel = null, null);
+		}, "Delete keyframe (Del)");
 		return y + 18;
 	}
 
@@ -1047,21 +1216,25 @@ public class EditorScreen extends Panel {
 	}
 
 	private void setIn(Session s) {
+		checkpoint(s);
 		s.proj.in = Math.max(0, Math.min(s.t, s.proj.out - 1));
 	}
 
 	private void setOut(Session s) {
+		checkpoint(s);
 		s.proj.out = Math.min(s.data.ticks - 1, Math.max(s.t, s.proj.in + 1));
 	}
 
 	private void addCamKey(Session s) {
+		checkpoint(s);
 		Channel.Key k = s.proj.camera.put(s.t, s.pose.clone(), Ease.SMOOTH);
-		sel = null;
+		sel = new Sel(K_CAM, s.proj.camera, k, null);
 		int n = s.proj.camera.keys.size();
-		Hud.toast("Camera key " + n + " at " + time(k.t) + (n == 2 ? " - press Path to follow it" : ""), Hud.GOOD);
+		Hud.toast("Camera key " + n + " at " + time(k.t) + (n == 2 ? " - press P to preview path" : ""), Hud.GOOD);
 	}
 
 	private void addMarker(Session s) {
+		checkpoint(s);
 		s.proj.markers.add(new Project.Marker(s.t, "Marker " + (s.proj.markers.size() + 1)));
 	}
 
@@ -1133,10 +1306,19 @@ public class EditorScreen extends Panel {
 			button(g, x + 110 + i * 56, y, 52, 14, f + " fps", p.renderFps == f, true, () -> p.renderFps = f, null);
 		}
 		y += 18;
-		label(g, "Size", x, y + 3, Ui.C_TEXT);
+		label(g, "Preset", x, y + 3, Ui.C_TEXT);
 		int mw = Minecraft.getInstance().getWindow().getWidth(), mh = Minecraft.getInstance().getWindow().getHeight();
-		button(g, x + 110, y, 80, 14, "Full " + mh + "p", !p.renderHalf, true, () -> p.renderHalf = false, "The window's own resolution.");
-		button(g, x + 194, y, 80, 14, "Half " + (mh / 2) + "p", p.renderHalf, true, () -> p.renderHalf = true, null);
+		RenderPreset[] presets = RenderPreset.values();
+		int px0 = x + 46;
+		for (int i = 0; i < presets.length; i++) {
+			final int idx = i;
+			int pw0 = i == 3 ? 62 : 40;
+			button(g, px0, y, pw0, 14, presets[i].label, p.renderPreset == i, true, () -> {
+				p.renderPreset = idx;
+				p.renderVertical = presets[idx].vertical;
+			}, null);
+			px0 += pw0 + 2;
+		}
 		y += 18;
 		label(g, "Shape", x, y + 3, Ui.C_TEXT);
 		button(g, x + 110, y, 80, 14, "16:9", !p.renderVertical, true, () -> p.renderVertical = false, null);
@@ -1145,18 +1327,10 @@ public class EditorScreen extends Panel {
 		label(g, "Format", x, y + 3, Ui.C_TEXT);
 		boolean ff = Studio.hasFfmpeg();
 		button(g, x + 110, y, 80, 14, "MP4", p.renderFormat == 0 && ff, ff, () -> p.renderFormat = 0, ff ? "H.264 via ffmpeg" : "Needs ffmpeg");
-		button(g, x + 194, y, 80, 14, "PNG frames", p.renderFormat == 1 || !ff, true, () -> p.renderFormat = 1, "Numbered PNGs in a folder.");
+		button(g, x + 194, y, 80, 14, "PNG frames", p.renderFormat == 1 || !ff, true, () -> p.renderFormat = 1, "Numbered PNGs + ffmpeg command file.");
 		y += 20;
-		int ow = mw, oh = mh;
-		if (p.renderVertical) {
-			int[] v = Pixels.vertical(mw, mh);
-			ow = v[2];
-			oh = v[3];
-		}
-		if (p.renderHalf) {
-			ow /= 2;
-			oh /= 2;
-		}
+		int[] dims = RenderPreset.byIndex(p.renderPreset).dimensions(mw, mh, p.renderVertical, p.renderHalf);
+		int ow = dims[0], oh = dims[1];
 		label(g, "Output " + (ow & ~1) + "x" + (oh & ~1) + (p.chroma ? "  -  green screen on" : "") + (p.camera.isEmpty() ? "  -  free camera" : ""), x, y,
 			Ui.C_SUB);
 		y += 11;
@@ -1243,6 +1417,11 @@ public class EditorScreen extends Panel {
 			return false;
 		}
 		if (button == InputConstants.MOUSE_BUTTON_RIGHT) {
+			if (s.mode == Cam.FOLLOW) {
+				s.followYaw += dx * 0.35;
+				s.followPitch = Math.max(-75, Math.min(75, s.followPitch + dy * 0.35));
+				return true;
+			}
 			if (s.mode != Cam.FREE) {
 				System.arraycopy(s.pose, 0, s.free, 0, 6);
 				s.mode = Cam.FREE;
@@ -1284,6 +1463,10 @@ public class EditorScreen extends Panel {
 			}
 			return true;
 		}
+		if (s.mode == Cam.FOLLOW) {
+			s.followDist = Math.max(1.5, Math.min(32.0, s.followDist * (sy > 0 ? 0.88 : 1.14)));
+			return true;
+		}
 		Config c = Config.get();
 		c.flySpeed = Math.max(0.5, Math.min(100, c.flySpeed * (sy > 0 ? 1.15 : 1 / 1.15)));
 		Hud.toast(String.format(Locale.ROOT, "Fly speed %.1f blocks/s", c.flySpeed), Hud.INFO);
@@ -1297,8 +1480,7 @@ public class EditorScreen extends Panel {
 		if (s == null) {
 			return super.keyPressed(event);
 		}
-		if (RenderJob.active()) {
-			if (typingCaption) {
+		if (typingCaption) {
 			if (k == InputConstants.KEY_ESCAPE || k == InputConstants.KEY_RETURN || k == InputConstants.KEY_NUMPADENTER) {
 				typingCaption = false;
 			} else if (k == InputConstants.KEY_BACKSPACE && !captionDraft.isEmpty()) {
@@ -1306,7 +1488,8 @@ public class EditorScreen extends Panel {
 			}
 			return true;
 		}
-		if (k == InputConstants.KEY_ESCAPE) {
+		if (RenderJob.active()) {
+			if (k == InputConstants.KEY_ESCAPE) {
 				RenderJob.cancel();
 			}
 			return true;
@@ -1347,8 +1530,32 @@ public class EditorScreen extends Panel {
 			addCamKey(s);
 		} else if (k == InputConstants.KEY_M) {
 			addMarker(s);
+		} else if (k == InputConstants.KEY_COMMA) {
+			setT(s, s.t - 1);
+		} else if (k == InputConstants.KEY_PERIOD) {
+			setT(s, s.t + 1);
+		} else if (k == InputConstants.KEY_L) {
+			s.proj.loop = !s.proj.loop;
+			Hud.toast("Loop: " + (s.proj.loop ? "ON" : "OFF"), Hud.INFO);
+		} else if (k == InputConstants.KEY_U && sel != null && sel.kind() == K_CAM) {
+			checkpoint(s);
+			double fov = sel.key().v[5];
+			sel.key().v = s.pose.clone();
+			sel.key().v[5] = fov;
+			Hud.toast("Updated camera keyframe", Hud.GOOD);
+		} else if (k == InputConstants.KEY_J && sel != null) {
+			setT(s, sel.key().t);
+			if (sel.kind() == K_CAM && sel.key().v.length >= 6) {
+				System.arraycopy(sel.key().v, 0, s.free, 0, 6);
+			}
+		} else if (k == InputConstants.KEY_Z && ctrl) {
+			if (shift) doRedo(s);
+			else doUndo(s);
+		} else if (k == InputConstants.KEY_Y && ctrl) {
+			doRedo(s);
 		} else if (k == InputConstants.KEY_DELETE || k == InputConstants.KEY_BACKSPACE) {
 			if (sel != null) {
+				checkpoint(s);
 				sel.ch().keys.remove(sel.key());
 				sel = null;
 			}
@@ -1356,7 +1563,7 @@ public class EditorScreen extends Panel {
 			Cam[] cs = Cam.values();
 			setMode(s, cs[(s.mode.ordinal() + 1) % cs.length]);
 		} else if (k == InputConstants.KEY_P) {
-			modal = 2;
+			previewPath(s);
 		} else if (k == InputConstants.KEY_G) {
 			s.proj.verticalGuide = !s.proj.verticalGuide;
 		} else if (k == InputConstants.KEY_V) {

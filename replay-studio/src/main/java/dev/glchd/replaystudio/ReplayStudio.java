@@ -1,21 +1,38 @@
 package dev.glchd.replaystudio;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import dev.glchd.replaystudio.capture.Capture;
+import dev.glchd.replaystudio.replay.PathRenderer;
 import dev.glchd.replaystudio.replay.Playback;
 import dev.glchd.replaystudio.replay.Recorder;
 import dev.glchd.replaystudio.screen.ConfigScreen;
 import dev.glchd.replaystudio.screen.GalleryScreen;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
+import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionEvents;
+import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
+import net.fabricmc.fabric.api.client.screen.v1.Screens;
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.components.events.GuiEventListener;
+import net.minecraft.client.gui.screens.PauseScreen;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionResult;
 import org.slf4j.Logger;
@@ -43,6 +60,13 @@ public class ReplayStudio implements ClientModInitializer {
 		MARKER = key("marker", none);
 		SETTINGS = key("settings", none);
 		HudElementRegistry.addLast(Identifier.fromNamespaceAndPath(MOD_ID, "hud"), Hud::render);
+		LevelExtractionEvents.END_EXTRACTION.register(context -> {
+			try {
+				PathRenderer.render();
+			} catch (Throwable t) {
+				LOG.debug("Replay path render skipped: {}", t.toString());
+			}
+		});
 		ClientTickEvents.END_CLIENT_TICK.register(ReplayStudio::onTick);
 		ClientPlayConnectionEvents.JOIN.register((handler, sender, mc) -> Recorder.onJoin());
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, mc) -> {
@@ -61,10 +85,113 @@ public class ReplayStudio implements ClientModInitializer {
 			Recorder.stop("game closing");
 			Capture.stopVideo();
 		});
+		ScreenEvents.AFTER_INIT.register(ReplayStudio::onScreenInit);
+		ClientCommandRegistrationCallback.EVENT.register((dispatcher, ctx) -> {
+			for (String name : new String[] {"replay", "replaystudio"}) {
+				dispatcher.register(buildCommand(name));
+			}
+		});
 		Thread t = new Thread(Studio::probe, "Replay Studio ffmpeg probe");
 		t.setDaemon(true);
 		t.start();
-		LOG.info("Replay and Clip Studio ready. Save clip: F6, video: F10, replay: ', studio: [");
+		LOG.info("Replay and Clip Studio 1.2.0 ready. /replay, Save clip: F6, video: F10, replay: ', studio: [");
+	}
+
+	private static LiteralArgumentBuilder<FabricClientCommandSource> buildCommand(String name) {
+		return ClientCommands.literal(name)
+			.executes(c -> {
+				Minecraft mc = Minecraft.getInstance();
+				mc.execute(() -> mc.gui.setScreen(new GalleryScreen(null, 1)));
+				return 1;
+			})
+			.then(ClientCommands.literal("start").executes(c -> {
+				Minecraft.getInstance().execute(Recorder::start);
+				return 1;
+			}))
+			.then(ClientCommands.literal("stop").executes(c -> {
+				Minecraft.getInstance().execute(() -> {
+					if (Recorder.recording()) Recorder.stop("stopped via /replay");
+					else Hud.toast("Not recording a replay", Hud.WARN);
+				});
+				return 1;
+			}))
+			.then(ClientCommands.literal("pause").executes(c -> {
+				Minecraft.getInstance().execute(Recorder::togglePause);
+				return 1;
+			}))
+			.then(ClientCommands.literal("marker")
+				.executes(c -> {
+					Minecraft.getInstance().execute(Recorder::marker);
+					return 1;
+				})
+				.then(ClientCommands.argument("label", StringArgumentType.greedyString()).executes(c -> {
+					String lbl = StringArgumentType.getString(c, "label");
+					Minecraft.getInstance().execute(() -> Recorder.marker(lbl));
+					return 1;
+				})))
+			.then(ClientCommands.literal("viewer").executes(c -> {
+				Minecraft.getInstance().execute(() -> Playback.openLatest(null, true));
+				return 1;
+			}))
+			.then(ClientCommands.literal("editor").executes(c -> {
+				Minecraft.getInstance().execute(() -> Playback.openLatest(null, false));
+				return 1;
+			}))
+			.then(ClientCommands.literal("settings").executes(c -> {
+				Minecraft mc = Minecraft.getInstance();
+				mc.execute(() -> mc.gui.setScreen(new ConfigScreen(null)));
+				return 1;
+			}));
+	}
+
+	private static int freeX(Screen screen, int startX, int y, int bw, int bh) {
+		int x = startX;
+		boolean moved = true;
+		while (moved) {
+			moved = false;
+			for (GuiEventListener l : Screens.getWidgets(screen)) {
+				if (l instanceof AbstractWidget o
+					&& o.getX() < x + bw && o.getX() + o.getWidth() > x
+					&& o.getY() < y + bh && o.getY() + o.getHeight() > y) {
+					x = o.getX() + o.getWidth() + 4;
+					moved = true;
+				}
+			}
+		}
+		return x;
+	}
+
+	private static void onScreenInit(Minecraft client, Screen screen, int w, int h) {
+		Config cfg = Config.get();
+		if (!cfg.enabled) {
+			return;
+		}
+		if (screen instanceof PauseScreen && cfg.pauseMenuButtons && client.level != null && !Playback.active()) {
+			int y = 4, bh = 20;
+			int bw1 = 88;
+			int x1 = freeX(screen, 4, y, bw1, bh);
+			String recLabel = Recorder.recording() ? "■ Stop Replay" : "● Start Replay";
+			Screens.getWidgets(screen).add(Button.builder(Component.literal(recLabel), b -> {
+					Recorder.toggle();
+					b.setMessage(Component.literal(Recorder.recording() ? "■ Stop Replay" : "● Start Replay"));
+				})
+				.bounds(x1, y, bw1, bh)
+				.tooltip(Tooltip.create(Component.literal("Start or stop recording a replay (hotkey: ' or /replay start)")))
+				.build());
+			int bw2 = 82;
+			int x2 = freeX(screen, x1 + bw1 + 4, y, bw2, bh);
+			Screens.getWidgets(screen).add(Button.builder(Component.literal("Replay Studio"), b -> client.gui.setScreen(new GalleryScreen(screen, 1)))
+				.bounds(x2, y, bw2, bh)
+				.tooltip(Tooltip.create(Component.literal("Open your Replay Library, Viewer & Editor (hotkey: [ or /replay)")))
+				.build());
+		} else if (screen instanceof TitleScreen && cfg.titleMenuButton) {
+			int y = 4, bw = 82, bh = 20;
+			int x = freeX(screen, 4, y, bw, bh);
+			Screens.getWidgets(screen).add(Button.builder(Component.literal("Replay Studio"), b -> client.gui.setScreen(new GalleryScreen(screen, 1)))
+				.bounds(x, y, bw, bh)
+				.tooltip(Tooltip.create(Component.literal("Browse your saved replays, clips and renders")))
+				.build());
+		}
 	}
 
 	private static void drain(KeyMapping k) {
@@ -87,7 +214,7 @@ public class ReplayStudio implements ClientModInitializer {
 			while (VIDEO.consumeClick()) Capture.toggleVideo();
 			while (REPLAY.consumeClick()) Recorder.toggle();
 			while (MARKER.consumeClick()) Recorder.marker();
-			while (STUDIO.consumeClick()) mc.gui.setScreen(new GalleryScreen(null));
+			while (STUDIO.consumeClick()) mc.gui.setScreen(new GalleryScreen(null, 1));
 			while (SETTINGS.consumeClick()) mc.gui.setScreen(new ConfigScreen(null));
 		} else {
 			for (KeyMapping k : all) drain(k);
