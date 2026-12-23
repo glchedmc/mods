@@ -1,0 +1,32 @@
+{
+	"schemaVersion": 1,
+	"id": "snowball_fight_stats",
+	"version": "${version}",
+	"name": "Snowball Fight Stats",
+	"description": "Snowball fight tracker: counts the snowballs you throw, your hits and misses, accuracy %, current streak and best streak, with a frost burst and chime on hits and a compact dark-glass scoreboard HUD. Settings via /snowballstats, Mod Hub or Mod Menu. Client-only.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"icon": "assets/snowball_fight_stats/icon.png",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Snowball Fight Stats",
+			"class": "dev.glchd.snowballstats.client.HubControl"
+		}
+	},
+	"entrypoints": {
+		"client": ["dev.glchd.snowballstats.client.SnowballFightStatsClient"],
+		"modmenu": ["dev.glchd.snowballstats.client.ModMenuCompat"]
+	},
+	"mixins": ["snowball_fight_stats.mixins.json"],
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "${mc}",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

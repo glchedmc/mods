@@ -1,0 +1,12 @@
+{
+	"required": false,
+	"minVersion": "0.8",
+	"package": "dev.glchd.snowballstats.client.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"ProjectileMixin"
+	],
+	"injectors": {
+		"defaultRequire": 0
+	}
+}

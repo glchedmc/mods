@@ -826,6 +826,24 @@
           "size": 53932
         }
       ]
+    },
+    {
+      "slug": "snowball_fight_stats",
+      "name": "Snowball Fight Stats",
+      "description": "Snowball fight tracker: thrown snowballs, hits, misses, accuracy %, current and best streak, with frost-burst particles and a chime on hits, and a compact dark-glass scoreboard HUD with corner and color options. Client-only.",
+      "folder": "snowball-fight-stats",
+      "category": "Fun & Utility",
+      "command": "/snowballstats",
+      "files": [
+        {
+          "name": "snowball_fight_stats-1.0.0+mc26.3.jar",
+          "size": 59767
+        },
+        {
+          "name": "snowball_fight_stats-1.0.0+mc26.4.jar",
+          "size": 59889
+        }
+      ]
     }
   ]
 }

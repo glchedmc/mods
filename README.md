@@ -55,6 +55,7 @@ Requirements: Java 25, Fabric Loader 0.20.1 or newer, Fabric API, and optionally
 | [Holiday Music Player](holiday-music-player/) | Cozy client-side holiday music box: Jingle Bells, We Wish You a Merry Christmas, Silent Night, Deck the Halls and Carol of the Bells played with Minecraft note-block bells, chimes, harp and bass. Play/pause, next/prev, loop/shuffle, volume, tempo, instrument styles, Now Playing HUD. Commands: /holidaymusic or /hmusic. Client-only. | 26.3, 26.4 |
 | [Wall Builder](wall-builder/) | Build walls, bridges, floors, pillars, rooms and stairs with two right-clicks. | 26.3, 26.4 |
 | [XP Rate Tracker](xp-rate-tracker/) | Tracks XP per minute and per hour, session total, level progress, and time until your next or target level. | 26.3, 26.4 |
+| [Snowball Fight Stats](snowball-fight-stats/) | Snowball fight tracker: thrown snowballs, hits, misses, accuracy %, current and best streak, with frost-burst particles and a chime on hits, and a compact dark-glass scoreboard HUD with corner and color options. Client-only. | 26.3, 26.4 |
 
 ## Older mods and experiments
 
