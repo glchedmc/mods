@@ -24,7 +24,10 @@ public final class ChessConfig {
 	public int musicVolume = 60;
 	// board
 	public int boardTheme = 0;
+	public boolean view3d = true;
 	public boolean minecraftPieces = true;
+	public String[] whiteMobs = defaultMobArray(true);
+	public String[] blackMobs = defaultMobArray(false);
 	public boolean rankBadges = true;
 	public boolean coordinates = true;
 	public boolean legalHints = true;
@@ -102,6 +105,8 @@ public final class ChessConfig {
 		if (stats == null) {
 			stats = new ChessStats();
 		}
+		whiteMobs = sanitizeMobs(whiteMobs, true);
+		blackMobs = sanitizeMobs(blackMobs, false);
 		stats.sanitize();
 	}
 
@@ -113,6 +118,57 @@ public final class ChessConfig {
 		} catch (Exception e) {
 			ChessClient.LOGGER.warn("Could not save Minecraft Chess settings", e);
 		}
+	}
+
+
+	private static String[] defaultMobArray(boolean white) {
+		String[] out = new String[7];
+		out[0] = "";
+		for (int t = 1; t <= 6; t++) {
+			out[t] = MobPiece.defaultFor(white, t).name();
+		}
+		return out;
+	}
+
+	private static String[] sanitizeMobs(String[] arr, boolean white) {
+		String[] out = defaultMobArray(white);
+		if (arr != null) {
+			for (int t = 1; t <= 6 && t < arr.length; t++) {
+				out[t] = MobPiece.byName(arr[t], MobPiece.defaultFor(white, t)).name();
+			}
+		}
+		return out;
+	}
+
+	public MobPiece mobFor(int piece) {
+		boolean white = piece > 0;
+		int t = Math.abs(piece);
+		if (t < 1 || t > 6) {
+			return MobPiece.VILLAGER;
+		}
+		String[] arr = white ? whiteMobs : blackMobs;
+		if (arr == null || t >= arr.length) {
+			return MobPiece.defaultFor(white, t);
+		}
+		return MobPiece.byName(arr[t], MobPiece.defaultFor(white, t));
+	}
+
+	public void setMob(boolean white, int type, MobPiece mob) {
+		if (type < 1 || type > 6 || mob == null) {
+			return;
+		}
+		if (white) {
+			whiteMobs = sanitizeMobs(whiteMobs, true);
+			whiteMobs[type] = mob.name();
+		} else {
+			blackMobs = sanitizeMobs(blackMobs, false);
+			blackMobs[type] = mob.name();
+		}
+	}
+
+	public void resetMobs() {
+		whiteMobs = defaultMobArray(true);
+		blackMobs = defaultMobArray(false);
 	}
 
 	public BoardTheme theme() {

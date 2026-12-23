@@ -77,14 +77,56 @@ public final class ChessSettingsScreen extends ThemedScreen {
 		segmented(board, "Board", new String[]{"Oak", "Quartz", "Birch", "Prism"}, () -> c.boardTheme, v -> c.boardTheme = v,
 			"Oak & Dark Oak / Quartz & Deepslate / Birch & Spruce / Prismarine & Blackstone");
 		info(board, "Theme", () -> themes[Math.floorMod(c.boardTheme, themes.length)].label);
+		segmented(board, "View", new String[]{"3D", "2D"}, () -> c.view3d ? 0 : 1, v -> c.view3d = v == 0,
+			"3D perspective board with standing Minecraft mob models, or classic flat 2D board");
 		segmented(board, "Pieces", new String[]{"Minecraft", "Classic"}, () -> c.minecraftPieces ? 0 : 1, v -> c.minecraftPieces = v == 0,
-			"Minecraft: Villager, Iron Golem, Horse, Evoker, Alex, Technoblade pig vs Zombie, Piglin, Skeleton Horse, Witch, Ender Dragon, Technoblade pig");
+			"Minecraft: Villager, Iron Golem, Horse, Evoker, Albino Dragon, Technoblade pig vs Zombie, Piglin, Skeleton Horse, Witch, Ender Dragon, Technoblade pig");
 		toggle(board, "Rank badges (K Q R B N P)", () -> c.rankBadges, v -> c.rankBadges = v, "Small letter in the corner of each piece");
 		toggle(board, "Coordinates (a-h, 1-8)", () -> c.coordinates, v -> c.coordinates = v, null);
 		toggle(board, "Legal move hints", () -> c.legalHints, v -> c.legalHints = v, "Dots for moves, rings for captures");
 		toggle(board, "Highlight last move", () -> c.highlightLastMove, v -> c.highlightLastMove = v, null);
 		toggle(board, "Flip board when playing Black", () -> c.autoFlip, v -> c.autoFlip = v, null);
 		toggle(board, "Move sounds", () -> c.moveSounds, v -> c.moveSounds = v, "Wood/stone place on moves, hit on captures, bell on check, fanfare on a win");
+
+		Section mobs = section("Mob pieces");
+		note(mobs, "Choose which Minecraft mob represents each White and Black piece (updates 3D & 2D).");
+		int[] pieceOrder = {
+			dev.glchd.chess.core.ChessEngine.KING,
+			dev.glchd.chess.core.ChessEngine.QUEEN,
+			dev.glchd.chess.core.ChessEngine.ROOK,
+			dev.glchd.chess.core.ChessEngine.KNIGHT,
+			dev.glchd.chess.core.ChessEngine.BISHOP,
+			dev.glchd.chess.core.ChessEngine.PAWN
+		};
+		row(mobs, 14, (g, x, y, w) -> {
+			int colW = (w - 64) / 2;
+			g.text(font, "Piece", x + 8, y + 3, Ui.C_SUB, false);
+			g.text(font, "White", x + 56, y + 3, 0xFFFFF3C4, false);
+			g.text(font, "Black", x + 56 + colW + 4, y + 3, 0xFFFF9C9C, false);
+		});
+		for (int type : pieceOrder) {
+			String pName = PieceArt.PIECE_NAMES[type];
+			row(mobs, 17, (g, x, y, w) -> {
+				int colW = (w - 64) / 2;
+				g.text(font, pName, x + 8, y + 4, Ui.C_TEXT, false);
+				MobPiece wm = c.mobFor(type);
+				MobPiece bm = c.mobFor(-type);
+				int wx = x + 54;
+				int bx0 = wx + colW + 4;
+				// White selector (< name >)
+				chip(g, wx, y + 1, 13, 14, "<", false, () -> { c.setMob(true, type, wm.step(-1)); save(); }, "Previous mob for White " + pName);
+				chip(g, wx + 14, y + 1, colW - 28, 14, wm.label, false, () -> { c.setMob(true, type, wm.step(1)); save(); }, "Click to cycle White " + pName + " mob");
+				chip(g, wx + colW - 13, y + 1, 13, 14, ">", false, () -> { c.setMob(true, type, wm.step(1)); save(); }, "Next mob for White " + pName);
+				// Black selector (< name >)
+				chip(g, bx0, y + 1, 13, 14, "<", false, () -> { c.setMob(false, type, bm.step(-1)); save(); }, "Previous mob for Black " + pName);
+				chip(g, bx0 + 14, y + 1, colW - 28, 14, bm.label, false, () -> { c.setMob(false, type, bm.step(1)); save(); }, "Click to cycle Black " + pName + " mob");
+				chip(g, bx0 + colW - 13, y + 1, 13, 14, ">", false, () -> { c.setMob(false, type, bm.step(1)); save(); }, "Next mob for Black " + pName);
+			});
+		}
+		buttons(mobs, new String[]{"Reset Defaults"}, new Runnable[]{() -> {
+			c.resetMobs();
+			save();
+		}}, new String[]{"Restore default Minecraft mobs for all White and Black pieces"});
 
 		Section game = section("New game defaults");
 		ChessAi.Level[] levels = ChessAi.Level.values();

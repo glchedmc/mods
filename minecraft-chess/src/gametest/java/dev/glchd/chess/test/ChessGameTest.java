@@ -4,7 +4,6 @@ import dev.glchd.chess.client.ChessConfig;
 import dev.glchd.chess.client.ChessGame;
 import dev.glchd.chess.client.ChessScreen;
 import dev.glchd.chess.client.PieceArt;
-import dev.glchd.chess.core.ChessEngine;
 import dev.glchd.chess.core.TimeControl;
 import java.lang.reflect.Field;
 import java.nio.file.Files;
@@ -19,7 +18,7 @@ import net.minecraft.client.gui.screens.TitleScreen;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/** Opens the chess board and saves screenshots of the HD mob pieces and the Technoblade kings. Test-only source set. */
+/** Opens the 3D chess board and captures real in-game screenshots of the 3D mobs, Albino & Ender Dragon Queens, and Technoblade Kings. */
 public class ChessGameTest implements FabricClientGameTest {
 	private static final Logger LOG = LoggerFactory.getLogger("ChessTest");
 	private static final Path OUT = Path.of("/workspace/minecraft-chess/shots");
@@ -50,11 +49,12 @@ public class ChessGameTest implements FabricClientGameTest {
 		results.add("move " + r);
 	}
 
-	private void freshBoard(ClientGameTestContext ctx, int theme) {
+	private void freshBoard(ClientGameTestContext ctx, int theme, boolean view3d) {
 		ctx.runOnClient(mc -> {
 			ChessConfig c = ChessConfig.get();
 			c.boardTheme = theme;
 			c.minecraftPieces = true;
+			c.view3d = view3d;
 			c.autoFlip = false;
 			ChessGame.startLocal(TimeControl.RAPID_10_0);
 			ChessScreen s = new ChessScreen(null);
@@ -89,41 +89,34 @@ public class ChessGameTest implements FabricClientGameTest {
 				});
 				ctx.waitTicks(40);
 
-				// 0: title screen with the Chess button
-				ctx.runOnClient(mc -> mc.gui.setScreen(new TitleScreen()));
-				ctx.waitTicks(20);
-				shot(ctx, "hd-title-button", 2);
+				// 1: Starting position in 3D mode (Oak theme)
+				freshBoard(ctx, 0, true);
+				shot(ctx, "3d-board", 2);
 
-				// 1: starting position, HD mob pieces, oak
-				freshBoard(ctx, 0);
-				shot(ctx, "hd-mob-board", 2);
-				shot(ctx, "hd-mob-board-large", 3);
-
-				// 2: kings side by side in the centre (white king e4, black king d5), quartz
-				freshBoard(ctx, 1);
-				for (String m : new String[] {"e2e4", "d7d5", "e1e2", "e8d7", "e2e3", "d7d6", "e3e4", "d6d5"}) {
+				// 2: Bring Albino Dragon Queen (d1->f3->d5), Ender Dragon Queen (d8->f6->e5), and both Technoblade Kings into the center (Quartz theme)
+				freshBoard(ctx, 1, true);
+				for (String m : new String[] {"e2e4", "e7e5", "d1f3", "d8f6", "e1e2", "e8e7", "f3d3", "f6d6", "e2e3", "e7e6"}) {
 					play(ctx, m);
 					ctx.waitTicks(3);
 				}
-				shot(ctx, "hd-technoblade-king", 2);
-				shot(ctx, "hd-technoblade-king-large", 3);
+				shot(ctx, "3d-dragons-kings", 2);
 
-				// 3: mid-game with captures, prismarine
-				freshBoard(ctx, 3);
-				for (String m : new String[] {"e2e4", "e7e5", "g1f3", "b8c6", "f1b5", "a7a6", "b5c6", "d7c6", "e1g1", "f8d6", "d2d4", "e5d4"}) {
-					play(ctx, m);
-					ctx.waitTicks(3);
-				}
-				shot(ctx, "hd-mob-midgame-prismarine", 2);
-
-				// 4: classic pieces still available
-				ctx.runOnClient(mc -> ChessConfig.get().minecraftPieces = false);
-				ctx.waitTicks(5);
-				shot(ctx, "hd-classic-check", 2);
+				// 3: Settings screen scrolled to Mob pieces selector
+				dev.glchd.chess.client.ChessSettingsScreen[] ssRef = new dev.glchd.chess.client.ChessSettingsScreen[1];
 				ctx.runOnClient(mc -> {
-					ChessConfig.get().minecraftPieces = true;
-					mc.gui.setScreen(null);
+					ssRef[0] = new dev.glchd.chess.client.ChessSettingsScreen(null);
+					mc.gui.setScreen(ssRef[0]);
 				});
+				ctx.waitTicks(8);
+				ctx.runOnClient(mc -> {
+					if (ssRef[0] != null) {
+						ssRef[0].mouseScrolled(320, 180, 0, -14);
+					}
+				});
+				ctx.waitTicks(5);
+				shot(ctx, "3d-mob-selector", 2);
+
+				ctx.runOnClient(mc -> mc.gui.setScreen(null));
 				ctx.waitTicks(5);
 			}
 		} catch (Throwable t) {
@@ -131,7 +124,7 @@ public class ChessGameTest implements FabricClientGameTest {
 			results.add("CRASH " + t);
 		}
 		try {
-			Files.write(OUT.resolve("TEST-RESULTS-1.0.3.txt"), results);
+			Files.write(OUT.resolve("TEST-RESULTS-1.0.4.txt"), results);
 		} catch (Exception ignored) {
 		}
 		LOG.info("[test] DONE");

@@ -10,7 +10,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 /**
  * Hand-made pixel-art pieces, drawn with plain fills (no textures needed).
  * Minecraft set (HD 24x24 since v1.0.3) - Overworld (White): Villager pawn, Horse knight, Evoker bishop, Iron Golem rook,
- * Alex queen, Technoblade pig king. Nether / mobs (Black): Zombie pawn, Skeleton Horse knight, Witch bishop, Piglin rook,
+ * Albino Dragon queen, Technoblade pig king. Nether / mobs (Black): Zombie pawn, Skeleton Horse knight, Witch bishop, Piglin rook,
  * Ender Dragon queen, Technoblade pig king. Every mob has a team outline (ivory for White, near-black for Black) and a
  * team sash, plus the side-coloured pedestal, so the two sides are easy to tell apart.
  * Classic set: Staunton-style silhouettes. Each piece sits on a side-coloured pedestal so the colour is always clear.
@@ -195,31 +195,31 @@ public final class PieceArt {
 			"#wwwwwwwwwwGgwwwwwwwwww#",
 			"###LLLLLLLLggLLLLLLLL###",
 			"..#iiiiiiiiiiiiiiiiii#.."},
-		{ // WQ
-			"....#Y###Y####Y###Y#....",
-			"....#GGGGGGGGGGGGGG#....",
-			"....#YYYYYYYYYYYYYY#....",
-			"...##GGRGGGEEGGG3Gg##...",
-			"...#UggggggggggggggU#...",
-			"...#hhhhhhhhhhhhhhCC#...",
-			"...#hhUUUUUUUUUUUUCC#...",
-			"...#hhhhhhhhhhhhhhCC#...",
-			"...#hhhhSSSSSSSSCCCC#...",
-			"...#hhhhWWESSEWWCCCC#...",
-			"...#hhhhWWESSEWWCCCC#...",
-			"...#hhhhSSSSSSSSCCCC#...",
-			"...#hhhhSSSSSSSSCCCC#...",
-			"...#hhhhSSssssSSCCCC#...",
-			"...#hhhhSSSSSSSSCCCC#...",
-			"...#hhhhssssssssCCCC#...",
-			"...#hhhhhhhhhhhhhhCC#...",
-			"...#^EEEEEEEEEEEEEEV#...",
-			"...#^EEEEEEEEEEEEEEV#...",
-			"...#^EEEEEEEEEEEEEEV#...",
-			"...#^EEEEEEEEEEEEEEV#...",
-			"...#wwwwwwwGgwwwwwww#...",
-			"...#LLLLLLLggLLLLLLL#...",
-			"...#VVVVVVVVVVVVVVVV#..."},
+		{ // WQ - Albino Dragon
+			"....#W##........##W#....",
+			"....#WI#........#IW#....",
+			"....##I##.......#I##....",
+			"....##WI#########IW#....",
+			"###.#WWWWWWWWWWWWWW#.###",
+			"WW###W222222222222I###WW",
+			"WWI##W22WWWWWWWW22I##IWW",
+			"WWIIWW@uu@2222@uu@WIIWWW",
+			"WWIIWWuWWu2222uWWuWIIWWW",
+			"#WWIIW22WWWWWWWW22IWWII#",
+			"##WWII22WWWWWWWW22IIW###",
+			".##WWII2I222222I2IIW##..",
+			"..###WIIW222222WIIW##...",
+			"....#IWIIIIIIIIIIWI#....",
+			"....###222222222I###....",
+			".....#WW2222222IWW#.....",
+			".....##W2IIIIII2W##.....",
+			".....##W22222222W##.....",
+			".....#WW2222222IWW#.....",
+			".....##W2IIIIII2W##.....",
+			"......#W2222222IW#......",
+			"......#wwwwGgwwww#......",
+			"......#LLLLggLLLL#......",
+			"......#II222222II#......"},
 		{ // WK
 			"...#YG#####YG#####YG#...",
 			"...#Gg##G##Gg##G##Gg#...",
@@ -482,7 +482,7 @@ public final class PieceArt {
 			".KKKKKKKKKK.",
 			"............"}};
 
-	public static final String[] MC_NAMES_WHITE = {"", "Villager", "Horse", "Evoker", "Iron Golem", "Alex", "Technoblade"};
+	public static final String[] MC_NAMES_WHITE = {"", "Villager", "Horse", "Evoker", "Iron Golem", "Albino Dragon", "Technoblade"};
 	public static final String[] MC_NAMES_BLACK = {"", "Zombie", "Skeleton Horse", "Witch", "Piglin", "Ender Dragon", "Technoblade"};
 	public static final String[] PIECE_NAMES = {"", "Pawn", "Knight", "Bishop", "Rook", "Queen", "King"};
 
@@ -495,7 +495,7 @@ public final class PieceArt {
 		if (!minecraft) {
 			return side + PIECE_NAMES[t];
 		}
-		return (piece > 0 ? MC_NAMES_WHITE[t] : MC_NAMES_BLACK[t]) + " (" + side + PIECE_NAMES[t] + ")";
+		return ChessConfig.get().mobFor(piece).label + " (" + side + PIECE_NAMES[t] + ")";
 	}
 
 	/** Draws a piece filling a size x size box. small = captured-tray size (no pedestal or badge). */
@@ -505,7 +505,12 @@ public final class PieceArt {
 		}
 		int t = Math.abs(piece);
 		boolean white = piece > 0;
-		String[] spr = minecraft ? (white ? HD_WHITE : HD_BLACK)[t] : CLASSIC[t];
+		MobPiece mob = minecraft ? ChessConfig.get().mobFor(piece) : null;
+		String[] spr = minecraft ? spriteForMob(mob, white) : CLASSIC[t];
+		if (minecraft && spr == null) {
+			drawTextured2D(g, font, mob, white, t, x, y, size, badge, small);
+			return;
+		}
 		int fill = white ? 0xFFF3EFE6 : 0xFF2C2A33;
 		int outline = white ? 0xFF1C1C1C : 0xFFCFCFD8;
 		int n = spr.length; // 24 for the HD Minecraft set, 12 for the classic set
@@ -552,6 +557,76 @@ public final class PieceArt {
 		g.pose().popMatrix();
 		if (badge && !small && size >= 20) {
 			String l = " PNBRQK".substring(t, t + 1);
+			float s = size >= 30 ? 0.75f : 0.6f;
+			g.pose().pushMatrix();
+			g.pose().translate(x + size - 1 - font.width(l) * s - 1, y + 1);
+			g.pose().scale(s, s);
+			g.text(font, l, 0, 0, white ? 0xFFFFF3C4 : 0xFFFF9C9C, true);
+			g.pose().popMatrix();
+		}
+	}
+
+
+	private static String[] spriteForMob(MobPiece mob, boolean white) {
+		return switch (mob) {
+			case VILLAGER -> HD_WHITE[1];
+			case HORSE -> HD_WHITE[2];
+			case EVOKER -> HD_WHITE[3];
+			case IRON_GOLEM -> HD_WHITE[4];
+			case ALBINO_DRAGON -> HD_WHITE[5];
+			case ZOMBIE -> HD_BLACK[1];
+			case SKELETON_HORSE -> HD_BLACK[2];
+			case WITCH -> HD_BLACK[3];
+			case PIGLIN -> HD_BLACK[4];
+			case ENDER_DRAGON -> HD_BLACK[5];
+			case TECHNOBLADE -> white ? HD_WHITE[6] : HD_BLACK[6];
+			default -> null; // Creeper, Skeleton, Wither Skeleton, Enderman, Pillager, Steve, Alex -> live vanilla texture 2D draw
+		};
+	}
+
+	/** Draws a real vanilla Minecraft mob head + shoulders in 2D mode (for Creeper, Skeleton, Enderman, Steve, Alex, etc.). */
+	private static void drawTextured2D(GuiGraphicsExtractor g, Font font, MobPiece mob, boolean white, int type, float x, float y, float size, boolean badge, boolean small) {
+		if (!small) {
+			int pw = Math.round(size * 0.74f), ph = Math.max(2, Math.round(size * 0.13f));
+			int bx = Math.round(x + (size - pw) / 2f), by = Math.round(y + size * 0.84f);
+			Ui.rr(g, bx, by + 1, pw, ph, 2, 0x55000000);
+			Ui.rrb(g, bx, by, pw, ph, 2, white ? 0xFFEDE6D6 : 0xFF2A1E2C, white ? 0xFFB8945F : 0xFFB03434);
+		}
+		MobTextures.Kind kind = switch (mob) {
+			case CREEPER -> MobTextures.Kind.CREEPER;
+			case SKELETON -> MobTextures.Kind.SKELETON;
+			case WITHER_SKELETON -> MobTextures.Kind.WITHER_SKELETON;
+			case ENDERMAN -> MobTextures.Kind.ENDERMAN;
+			case PILLAGER -> MobTextures.Kind.PILLAGER;
+			case STEVE -> MobTextures.Kind.STEVE;
+			case ALEX -> MobTextures.Kind.ALEX;
+			default -> MobTextures.Kind.STEVE;
+		};
+		MobTextures.Tex tex = MobTextures.get(kind);
+		int hu = 8, hv = 8, hw = 8, hh = (mob == MobPiece.PILLAGER ? 10 : 8);
+		float boxW = size * (small ? 0.76f : 0.62f);
+		float boxH = boxW * (hh / 8f);
+		float ox = x + (size - boxW) / 2f;
+		float oy = y + (small ? (size - boxH) / 2f : size * 0.12f);
+		int teamOutline = white ? 0xFFF8F4EA : 0xFF0C0C10;
+		g.fill(Math.round(ox) - 1, Math.round(oy) - 1, Math.round(ox + boxW) + 1, Math.round(oy + boxH) + 1, teamOutline);
+		if (tex != null) {
+			float pxW = boxW / hw;
+			float pxH = boxH / hh;
+			for (int r = 0; r < hh; r++) {
+				for (int c = 0; c < hw; c++) {
+					int col = tex.pixel(hu + c, hv + r);
+					if (((col >>> 24) & 0xFF) < 40) {
+						col = 0xFF808080;
+					}
+					g.fill(Math.round(ox + c * pxW), Math.round(oy + r * pxH), Math.round(ox + (c + 1) * pxW), Math.round(oy + (r + 1) * pxH), col | 0xFF000000);
+				}
+			}
+		} else {
+			g.fill(Math.round(ox), Math.round(oy), Math.round(ox + boxW), Math.round(oy + boxH), white ? 0xFFE8E4DC : 0xFF3A3A44);
+		}
+		if (badge && !small && size >= 20) {
+			String l = " PNBRQK".substring(type, type + 1);
 			float s = size >= 30 ? 0.75f : 0.6f;
 			g.pose().pushMatrix();
 			g.pose().translate(x + size - 1 - font.width(l) * s - 1, y + 1);

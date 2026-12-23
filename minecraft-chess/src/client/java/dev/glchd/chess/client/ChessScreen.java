@@ -192,6 +192,13 @@ public final class ChessScreen extends Screen {
 		}
 		int sw = font.width("Settings") + 14;
 		chip(g, x, py + 6, sw, 15, "Settings", false, () -> Minecraft.getInstance().gui.setScreen(new ChessSettingsScreen(this)), "Music, board theme, pieces, sounds, online options");
+		int vx = x + sw + 3;
+		String vLabel = cfg().view3d ? "3D" : "2D";
+		int vw = font.width(vLabel) + 12;
+		chip(g, vx, py + 6, vw, 15, vLabel, cfg().view3d, () -> {
+			cfg().view3d = !cfg().view3d;
+			ChessConfig.save();
+		}, "Switch between 3D perspective board with 3D mob models and flat 2D board");
 		// close
 		int cx = px + pw - 22;
 		boolean closeHover = in(cx, py + 6, 14, 14);
@@ -203,7 +210,7 @@ public final class ChessScreen extends Screen {
 		String label = (t.sound() == null ? "\u266A Off" : "\u266A " + t.name());
 		int mw = Math.min(100, Math.max(56, font.width(label) + 14));
 		int mxx = cx - 6 - mw;
-		if (mxx > x + sw + 6) {
+		if (mxx > vx + vw + 6) {
 			chip(g, mxx, py + 6, mw, 15, label, musicPopup, () -> musicPopup = !musicPopup, "Music: pick a track and volume (Pigstep by default)");
 			popupRect[0] = mxx;
 			popupRect[1] = py + 23;
@@ -243,6 +250,10 @@ public final class ChessScreen extends Screen {
 			}
 		}
 		int hover = squareAt(mx, my);
+		if (c.view3d) {
+			Board3D.draw(g, font, bx, by, size, e, game, c, flip, selected, hover, dragFrom, dragMoved, mx, my, targets);
+			return;
+		}
 		for (int s = 0; s < 64; s++) {
 			int f = ChessEngine.file(s), r = ChessEngine.rank(s);
 			int x = sqX(s, flip), y = sqY(s, flip);
@@ -369,7 +380,13 @@ public final class ChessScreen extends Screen {
 	}
 
 	private int squareAt(double x, double y) {
-		if (tab != Tab.PLAY || x < bx || y < by || x >= bx + sq * 8 || y >= by + sq * 8) {
+		if (tab != Tab.PLAY) {
+			return -1;
+		}
+		if (cfg().view3d) {
+			return Board3D.squareAt(bx, by, sq * 8, x, y, flipped());
+		}
+		if (x < bx || y < by || x >= bx + sq * 8 || y >= by + sq * 8) {
 			return -1;
 		}
 		int c = (int) ((x - bx) / sq), r = (int) ((y - by) / sq);
