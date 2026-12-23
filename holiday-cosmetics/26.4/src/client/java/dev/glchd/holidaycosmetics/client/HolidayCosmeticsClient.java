@@ -12,6 +12,7 @@ import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.level.LevelExtractionEvents;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
@@ -41,12 +42,20 @@ public final class HolidayCosmeticsClient implements ClientModInitializer {
 				LOGGER.debug("Trail tick failed: {}", t.toString());
 			}
 		});
+		// Solid 3D cosmetics submitted in the opaque entity pass for proper depth-testing with the player model
+		LevelRenderEvents.COLLECT_SUBMITS.register(context -> {
+			try {
+				CosmeticsRenderer.submitSolid(Minecraft.getInstance(), context.poseStack(), context.submitNodeCollector(), context.levelState());
+			} catch (Throwable t) {
+				LOGGER.warn("Cosmetic solid submit failed: {}", t.toString());
+			}
+		});
+		// Glowing Frost Halo ring via Gizmos
 		LevelExtractionEvents.END_EXTRACTION.register(context -> {
 			try {
-				Minecraft mc = Minecraft.getInstance();
-				CosmeticsRenderer.render(mc, context.camera(), context.deltaTracker());
+				CosmeticsRenderer.renderHalo(Minecraft.getInstance(), context.camera(), context.deltaTracker());
 			} catch (Throwable t) {
-				LOGGER.warn("Cosmetic render failed: {}", t.toString());
+				LOGGER.warn("Cosmetic halo render failed: {}", t.toString());
 			}
 		});
 		ClientCommandRegistrationCallback.EVENT.register((dispatcher, ctx) -> {

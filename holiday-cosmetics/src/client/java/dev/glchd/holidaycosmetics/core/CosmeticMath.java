@@ -11,9 +11,12 @@ public final class CosmeticMath {
 	public static final int CANDY_WINGS = 1 << 3;
 	public static final int SCARF = 1 << 4;
 	public static final int SNOW_TRAIL = 1 << 5;
-	public static final int ALL = 0x3F;
-	public static final int COUNT = 6;
-	public static final String[] NAMES = {"Santa Hat", "Reindeer Antlers", "Frost Halo", "Candy Cane Wings", "Festive Scarf", "Snowflake Trail"};
+	public static final int CHRISTMAS_SWEATER = 1 << 6;
+	public static final int ALL = 0x7F;
+	public static final int COUNT = 7;
+	public static final String[] NAMES = {
+		"Santa Hat", "Reindeer Antlers", "Frost Halo", "Candy Cane Wings", "Festive Scarf", "Snowflake Trail", "Christmas Sweater"
+	};
 	public static final String[] PRESETS = {"santa", "reindeer", "angel", "all", "off"};
 	public static final String[] PRESET_LABELS = {"Santa", "Reindeer", "Winter Angel", "All On", "All Off"};
 
@@ -26,8 +29,8 @@ public final class CosmeticMath {
 			return -1;
 		}
 		return switch (preset.trim().toLowerCase(java.util.Locale.ROOT)) {
-			case "santa" -> SANTA_HAT | SCARF;
-			case "reindeer" -> ANTLERS | SCARF;
+			case "santa" -> SANTA_HAT | CHRISTMAS_SWEATER | SCARF;
+			case "reindeer" -> ANTLERS | CHRISTMAS_SWEATER | SCARF;
 			case "angel", "winter angel", "winterangel" -> FROST_HALO | CANDY_WINGS | SNOW_TRAIL;
 			case "all", "all on", "allon" -> ALL;
 			case "off", "all off", "alloff", "none" -> 0;

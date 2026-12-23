@@ -3,8 +3,9 @@
 A client-side 3D holiday wardrobe for Minecraft 26.3 and 26.4. It only draws on your own screen, so it works on any server. Authors: GLCHD, Grok.
 
 ## Cosmetics (mix and match)
-- **Santa Hat** - red cone, white trim and a fluffy white pom-pom. The hat color and trim color can be changed.
-- **Reindeer Antlers** - branched 3D antlers on top of the head, with an optional glowing red Rudolph nose.
+- **Christmas Sweater** - full-overlay 3D festive knit sweater wrapping the torso and sleeves with knit bands and a pixel-art Christmas tree motif.
+- **Santa Hat** - red cone seated flush on the head with white fur trim and a fluffy white pom-pom. The hat color and trim color can be changed.
+- **Reindeer Antlers** - chunky sculpted 3D cuboid antlers attached to the head, with an optional glowing red Rudolph nose.
 - **Frost Halo** - an icy ring that slowly rotates and bobs above the head. It blends between the halo color and a sparkle color.
 - **Candy Cane Wings** - striped wings on the back that sway when idle and flap more when you walk, sprint, jump or fly.
 - **Festive Scarf** - a striped scarf around the neck with two trailing ends that sway.
@@ -20,7 +21,7 @@ Each cosmetic follows the player's head or body rotation. You can choose **Show 
 
 The screen also opens from Mod Hub, Mod Menu, or an unbound key.
 
-Presets: Santa (hat + scarf), Reindeer (antlers with Rudolph nose + scarf), Winter Angel (halo + wings + trail), All On, All Off.
+Presets: Santa (hat + sweater + scarf), Reindeer (antlers with Rudolph nose + sweater + scarf), Winter Angel (halo + wings + trail), All On, All Off.
 
 ## Settings (config/holiday_cosmetics.json)
 Master switch, a toggle for each cosmetic, Rudolph nose, show on self, show on other players, scale (0.5-2x), height offset (-0.5 to 0.5 blocks), trail density, animation speed, and colors for the hat and trim, antlers, nose, halo and its sparkle, wings and stripes, and scarf and stripes.

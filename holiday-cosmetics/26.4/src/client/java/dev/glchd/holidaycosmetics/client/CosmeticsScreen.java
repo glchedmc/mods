@@ -55,13 +55,17 @@ public final class CosmeticsScreen extends ThemedScreen {
 			acts[i] = () -> c.applyPreset(p);
 		}
 		buttons(presets, CosmeticMath.PRESET_LABELS, acts, new String[]{
-			"Santa Hat + Festive Scarf", "Reindeer Antlers (Rudolph nose) + Festive Scarf",
-			"Frost Halo + Candy Cane Wings + Snowflake Trail", "Wear every cosmetic", "Take everything off"});
+			"Santa Hat + Christmas Sweater + Festive Scarf",
+			"Reindeer Antlers (Rudolph nose) + Christmas Sweater + Festive Scarf",
+			"Frost Halo + Candy Cane Wings + Snowflake Trail",
+			"Wear every cosmetic",
+			"Take everything off"});
 		info(presets, "Wearing", () -> c.enabled ? CosmeticMath.describe(c.mask()) + " (" + c.activeCount() + "/" + CosmeticMath.COUNT + ")" : "Off");
 
 		Section w = section("Wardrobe");
-		toggle(w, "Santa Hat", () -> c.santaHat, v -> c.santaHat = v, "Classic red cone, white trim and a fluffy white pom-pom");
-		toggle(w, "Reindeer Antlers", () -> c.antlers, v -> c.antlers = v, "Branched 3D antlers on top of the head");
+		toggle(w, "Christmas Sweater", () -> c.christmasSweater, v -> c.christmasSweater = v, "Full-overlay 3D festive knit sweater with sleeves and a pixel-art Christmas tree");
+		toggle(w, "Santa Hat", () -> c.santaHat, v -> c.santaHat = v, "Classic red cone seated flush on the head with white fur trim and pom-pom");
+		toggle(w, "Reindeer Antlers", () -> c.antlers, v -> c.antlers = v, "Chunky 3D sculpted Minecraft-style antlers attached to the head");
 		toggle(w, "Rudolph Nose", () -> c.rudolphNose, v -> c.rudolphNose = v, "Glowing red nose, shown with the antlers");
 		toggle(w, "Frost Halo", () -> c.frostHalo, v -> c.frostHalo = v, "Gently rotating, bobbing icy ring floating above the head");
 		toggle(w, "Candy Cane Wings", () -> c.candyWings, v -> c.candyWings = v, "Striped wings on the back that flap when you move or jump");
@@ -79,6 +83,9 @@ public final class CosmeticsScreen extends ThemedScreen {
 		slider(fit, "Animation speed", 0.25, 3.0, 0.05, () -> c.animationSpeed, v -> c.animationSpeed = Math.round(v * 20) / 20.0, "x", "Halo rotation, wing flap and scarf sway speed");
 
 		Section col = section("Colors");
+		color(col, "Sweater base", () -> c.sweaterPrimary, v -> c.sweaterPrimary = v, 0xC81E2B, null);
+		color(col, "Sweater tree & bands", () -> c.sweaterAccent, v -> c.sweaterAccent = v, 0x1E8A3E, null);
+		color(col, "Sweater collar & cuffs", () -> c.sweaterTrim, v -> c.sweaterTrim = v, 0xF5F2E8, null);
 		color(col, "Santa Hat", () -> c.hatPrimary, v -> c.hatPrimary = v, 0xD92632, null);
 		color(col, "Santa Hat trim & pom-pom", () -> c.hatTrim, v -> c.hatTrim = v, 0xF6F6FA, null);
 		color(col, "Antlers", () -> c.antlerColor, v -> c.antlerColor = v, 0x8B5A2B, null);

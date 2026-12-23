@@ -24,37 +24,37 @@ public final class SelfTest {
 
 	public static void main(String[] args) throws Exception {
 		// Presets
-		check("santa preset", CosmeticMath.presetMask("santa") == (CosmeticMath.SANTA_HAT | CosmeticMath.SCARF));
-		check("reindeer preset", CosmeticMath.presetMask("reindeer") == (CosmeticMath.ANTLERS | CosmeticMath.SCARF));
+		check("santa preset", CosmeticMath.presetMask("santa") == (CosmeticMath.SANTA_HAT | CosmeticMath.CHRISTMAS_SWEATER | CosmeticMath.SCARF));
+		check("reindeer preset", CosmeticMath.presetMask("reindeer") == (CosmeticMath.ANTLERS | CosmeticMath.CHRISTMAS_SWEATER | CosmeticMath.SCARF));
 		check("angel preset", CosmeticMath.presetMask("angel") == (CosmeticMath.FROST_HALO | CosmeticMath.CANDY_WINGS | CosmeticMath.SNOW_TRAIL));
 		check("angel alias", CosmeticMath.presetMask("Winter Angel") == CosmeticMath.presetMask("angel"));
 		check("all preset", CosmeticMath.presetMask("all") == CosmeticMath.ALL);
 		check("off preset", CosmeticMath.presetMask("off") == 0);
 		check("case-insensitive", CosmeticMath.presetMask("SANTA") == CosmeticMath.presetMask("santa"));
 		check("unknown preset", CosmeticMath.presetMask("pumpkin") == -1 && CosmeticMath.presetMask(null) == -1);
-		check("six cosmetics", CosmeticMath.COUNT == 6 && CosmeticMath.count(CosmeticMath.ALL) == 6 && CosmeticMath.NAMES.length == 6);
+		check("seven cosmetics", CosmeticMath.COUNT == 7 && CosmeticMath.count(CosmeticMath.ALL) == 7 && CosmeticMath.NAMES.length == 7);
 
 		// Bitmask / active counts
 		CosmeticsConfig c = new CosmeticsConfig();
-		check("default mask santa hat", c.mask() == CosmeticMath.SANTA_HAT && c.activeCount() == 1);
+		check("default mask hat + sweater", c.mask() == (CosmeticMath.SANTA_HAT | CosmeticMath.CHRISTMAS_SWEATER) && c.activeCount() == 2);
 		for (String p : CosmeticMath.PRESETS) {
 			check("apply " + p, c.applyPreset(p) && c.mask() == CosmeticMath.presetMask(p));
 		}
 		c.applyPreset("all");
-		check("all count 6", c.activeCount() == 6 && c.matchingPreset() == 3);
+		check("all count 7", c.activeCount() == 7 && c.matchingPreset() == 3);
 		c.enabled = false;
 		check("master off -> 0 active", c.activeCount() == 0 && c.mask() == CosmeticMath.ALL);
 		c.applyPreset("santa");
-		check("preset turns master back on", c.enabled && c.activeCount() == 2 && c.matchingPreset() == 0);
+		check("preset turns master back on", c.enabled && c.activeCount() == 3 && c.matchingPreset() == 0);
 		c.applyPreset("off");
 		check("off keeps master state", c.mask() == 0 && c.activeCount() == 0);
 		check("bad preset rejected", !c.applyPreset("nope"));
-		c.setMask(CosmeticMath.ANTLERS | CosmeticMath.FROST_HALO);
-		check("setMask round trip", c.antlers && c.frostHalo && !c.santaHat && !c.scarf && c.activeCount() == 2);
+		c.setMask(CosmeticMath.ANTLERS | CosmeticMath.CHRISTMAS_SWEATER);
+		check("setMask round trip", c.antlers && c.christmasSweater && !c.santaHat && !c.scarf && c.activeCount() == 2);
 		c.setMask(0xFF);
-		check("setMask ignores high bits in count", CosmeticMath.count(c.mask()) == 6);
+		check("setMask ignores high bits in count", CosmeticMath.count(c.mask()) == 7);
 		check("describe none", CosmeticMath.describe(0).equals("None"));
-		check("describe list", CosmeticMath.describe(CosmeticMath.SANTA_HAT | CosmeticMath.SNOW_TRAIL).equals("Santa Hat, Snowflake Trail"));
+		check("describe list", CosmeticMath.describe(CosmeticMath.SANTA_HAT | CosmeticMath.CHRISTMAS_SWEATER).equals("Santa Hat, Christmas Sweater"));
 		c.setMask(CosmeticMath.CANDY_WINGS);
 		check("custom combo no preset match", c.matchingPreset() == -1);
 
@@ -97,6 +97,10 @@ public final class SelfTest {
 		Path f = dir.resolve("config").resolve("holiday_cosmetics.json");
 		CosmeticsConfig s = new CosmeticsConfig();
 		s.applyPreset("angel");
+		s.christmasSweater = true;
+		s.sweaterPrimary = 0xAA1122;
+		s.sweaterAccent = 0x117733;
+		s.sweaterTrim = 0xEEEEEE;
 		s.showOnOthers = true;
 		s.scale = 1.35;
 		s.heightOffset = -0.2;
@@ -104,7 +108,8 @@ public final class SelfTest {
 		s.trailDensity = 2.5;
 		s.save(f);
 		CosmeticsConfig l = CosmeticsConfig.load(f);
-		check("save/load mask", l.mask() == s.mask() && l.candyWings && l.frostHalo && l.snowTrail);
+		check("save/load mask", l.mask() == s.mask() && l.candyWings && l.frostHalo && l.snowTrail && l.christmasSweater);
+		check("save/load sweater colors", l.sweaterPrimary == 0xAA1122 && l.sweaterAccent == 0x117733 && l.sweaterTrim == 0xEEEEEE);
 		check("save/load values", l.showOnOthers && near(l.scale, 1.35) && near(l.heightOffset, -0.2) && l.wingPrimary == 0x123456 && near(l.trailDensity, 2.5));
 		CosmeticsConfig bad = new CosmeticsConfig();
 		bad.scale = 99;
@@ -112,15 +117,16 @@ public final class SelfTest {
 		bad.trailDensity = Double.NaN;
 		bad.animationSpeed = 0;
 		bad.hatPrimary = 0xFFD92632;
+		bad.sweaterPrimary = 0xFFC81E2B;
 		bad.save(f);
 		CosmeticsConfig cl = CosmeticsConfig.load(f);
 		check("clamp scale", near(cl.scale, 2.0));
 		check("clamp height", near(cl.heightOffset, -0.5));
 		check("NaN density -> default", near(cl.trailDensity, 1.0));
 		check("clamp anim speed", near(cl.animationSpeed, 0.25));
-		check("color strips alpha", cl.hatPrimary == 0xD92632);
+		check("color strips alpha", cl.hatPrimary == 0xD92632 && cl.sweaterPrimary == 0xC81E2B);
 		Files.writeString(f, "{ not json");
-		check("corrupt file -> defaults", CosmeticsConfig.load(f).mask() == CosmeticMath.SANTA_HAT);
+		check("corrupt file -> defaults", CosmeticsConfig.load(f).mask() == (CosmeticMath.SANTA_HAT | CosmeticMath.CHRISTMAS_SWEATER));
 		check("missing file -> defaults", CosmeticsConfig.load(dir.resolve("missing.json")).enabled);
 		Files.deleteIfExists(f);
 		Files.deleteIfExists(f.getParent());

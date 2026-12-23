@@ -11,6 +11,7 @@ public final class CosmeticsConfig {
 	public boolean enabled = true;
 
 	// Cosmetics
+	public boolean christmasSweater = true;
 	public boolean santaHat = true;
 	public boolean antlers = false;
 	public boolean rudolphNose = true;
@@ -30,6 +31,9 @@ public final class CosmeticsConfig {
 	public double animationSpeed = 1.0;
 
 	// Colors (0xRRGGBB)
+	public int sweaterPrimary = 0xC81E2B;
+	public int sweaterAccent = 0x1E8A3E;
+	public int sweaterTrim = 0xF5F2E8;
 	public int hatPrimary = 0xD92632;
 	public int hatTrim = 0xF6F6FA;
 	public int antlerColor = 0x8B5A2B;
@@ -52,6 +56,7 @@ public final class CosmeticsConfig {
 		if (candyWings) m |= CosmeticMath.CANDY_WINGS;
 		if (scarf) m |= CosmeticMath.SCARF;
 		if (snowTrail) m |= CosmeticMath.SNOW_TRAIL;
+		if (christmasSweater) m |= CosmeticMath.CHRISTMAS_SWEATER;
 		return m;
 	}
 
@@ -62,6 +67,7 @@ public final class CosmeticsConfig {
 		candyWings = (m & CosmeticMath.CANDY_WINGS) != 0;
 		scarf = (m & CosmeticMath.SCARF) != 0;
 		snowTrail = (m & CosmeticMath.SNOW_TRAIL) != 0;
+		christmasSweater = (m & CosmeticMath.CHRISTMAS_SWEATER) != 0;
 	}
 
 	/** Applies a preset by name. Returns false if the name is unknown. */
