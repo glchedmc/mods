@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "minecraft_chess",
+	"version": "${version}",
+	"name": "Minecraft Chess",
+	"description": "Minecraft-themed chess inside the game. Full chess rules, an AI with Easy/Medium/Hard, Local 2-Player, and online matches against other players on any server (hidden /msg whispers, no plugin). 3D perspective chessboard (with 3D/2D toggle) and standing 3D Minecraft mob models textured with real vanilla mob faces (Villager, Iron Golem, Horse, Evoker, Albino Dragon vs Zombie, Piglin, Skeleton Horse, Witch, Ender Dragon; both kings are Technoblade pigs with jeweled golden crowns) or classic pieces, block board themes, chess clocks, Elo rating, head-to-head record and match history, and Pigstep (or any music disc) while you play. Open with /chess, Mod Hub or Mod Menu. Client-side.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"icon": "assets/minecraft_chess/icon.png",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Minecraft Chess",
+			"class": "dev.glchd.chess.client.HubControl"
+		}
+	},
+	"entrypoints": {
+		"client": ["dev.glchd.chess.client.ChessClient"],
+		"modmenu": ["dev.glchd.chess.client.ModMenuCompat"]
+	},
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "${mc}",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
