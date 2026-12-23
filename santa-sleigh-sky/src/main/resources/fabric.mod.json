@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "santasleigh",
+	"version": "${version}",
+	"name": "Santa Sleigh Sky",
+	"description": "Client-side Christmas sky show for any server: a 3D Santa sleigh with a gift sack, pulled by animated reindeer (Rudolph's nose glows), flies across the sky above you with a sparkling trail and soft jingle bells. Night-only option, Fly Now!, /santasleigh fly, dark settings menu via /santasleigh, Mod Hub or Mod Menu. 100% client-side.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"icon": "assets/santasleigh/icon.png",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Santa Sleigh Sky",
+			"class": "dev.glchd.santasleigh.client.HubControl"
+		}
+	},
+	"entrypoints": {
+		"client": ["dev.glchd.santasleigh.client.SantaSleighClient"],
+		"modmenu": ["dev.glchd.santasleigh.client.ModMenuCompat"]
+	},
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "${mc}",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
