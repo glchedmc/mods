@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<canvas id="snow-canvas" aria-hidden="true"></canvas>
 <div class="bg" aria-hidden="true"><span class="orb a"></span><span class="orb b"></span><span class="orb c"></span></div>
 
 <header class="nav glass">
@@ -18,12 +19,16 @@
     <a href="#mods">Mods</a>
     <a href="#install">Install</a>
     <a href="https://glchedmc.github.io/saturn-releases/" target="_blank" rel="noopener">Saturn Launcher</a>
+    <button class="snow-toggle" id="snowToggle" type="button" aria-pressed="true" title="Turn falling snow on or off"><i data-lucide="snowflake"></i><span class="snow-label">Snow</span><span class="snow-state">On</span></button>
     <a class="gh" href="https://github.com/glchedmc/mods" target="_blank" rel="noopener"><i data-lucide="github"></i><span>GitHub</span></a>
   </nav>
 </header>
 
+<div class="lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
 <main id="top">
   <section class="hero">
+    <p class="holiday-badge"><i data-lucide="snowflake"></i><span>Holiday Edition · Happy Holidays</span></p>
     <img class="logo" src="mods.svg" alt="GLCHD Mods logo" width="132" height="132">
     <h1>GLCHD Mods</h1>
     <p class="tag">Fabric mods for Minecraft Java Edition 26.3 and 26.4, by GLCHD and Grok.</p>

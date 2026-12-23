@@ -134,3 +134,66 @@
     }
   })();
 })();
+
+// Festive holiday update: gentle falling snow with a Snow on/off toggle (saved in localStorage).
+(function () {
+  const canvas = document.getElementById('snow-canvas');
+  const btn = document.getElementById('snowToggle');
+  if (!canvas || !btn || !canvas.getContext) return;
+  const ctx = canvas.getContext('2d');
+  const KEY = 'glched-snow';
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let enabled = true;
+  try { enabled = localStorage.getItem(KEY) !== 'off'; } catch (e) { /* storage optional */ }
+  let flakes = [], raf = 0, w = 0, h = 0, last = 0;
+
+  function make(anyY) {
+    const r = 0.8 + Math.random() * 2.2;
+    return { x: Math.random() * w, y: anyY ? Math.random() * h : -6, r,
+      vy: 14 + r * 12 + Math.random() * 10, drift: (Math.random() - 0.5) * 10,
+      phase: Math.random() * Math.PI * 2, sway: 6 + Math.random() * 14, a: 0.28 + Math.random() * 0.42 };
+  }
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth; h = window.innerHeight;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(Math.min(110, Math.max(30, (w * h) / 16000)));
+    flakes = Array.from({ length: n }, () => make(true));
+  }
+  function frame(t) {
+    raf = 0;
+    const dt = Math.min(0.05, last ? (t - last) / 1000 : 0.016); last = t;
+    ctx.clearRect(0, 0, w, h);
+    for (const f of flakes) {
+      f.phase += dt * 0.8;
+      f.y += f.vy * dt;
+      f.x += (f.drift + Math.sin(f.phase) * f.sway) * dt;
+      if (f.y - f.r > h) Object.assign(f, make(false));
+      if (f.x < -8) f.x = w + 8; else if (f.x > w + 8) f.x = -8;
+      ctx.beginPath();
+      ctx.fillStyle = 'rgba(236,244,255,' + f.a.toFixed(2) + ')';
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    raf = requestAnimationFrame(frame);
+  }
+  function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; last = 0; ctx.clearRect(0, 0, w, h); }
+  function active() { return enabled && !reduced.matches && !document.hidden; }
+  function sync() {
+    btn.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+    const s = btn.querySelector('.snow-state'); if (s) s.textContent = enabled ? 'On' : 'Off';
+    canvas.hidden = !enabled || reduced.matches;
+    if (active()) { if (!raf) { if (!flakes.length) resize(); raf = requestAnimationFrame(frame); } } else stop();
+  }
+  btn.addEventListener('click', () => {
+    enabled = !enabled;
+    try { localStorage.setItem(KEY, enabled ? 'on' : 'off'); } catch (e) { /* storage optional */ }
+    sync();
+  });
+  document.addEventListener('visibilitychange', sync);
+  window.addEventListener('resize', () => { if (enabled) resize(); });
+  if (reduced.addEventListener) reduced.addEventListener('change', sync);
+  resize();
+  sync();
+})();
