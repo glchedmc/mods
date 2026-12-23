@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "christmascountdown",
+	"version": "${version}",
+	"name": "Christmas Countdown HUD",
+	"description": "On-screen countdown to Christmas (and, in Auto mode, to New Year after Dec 25) using your local clock, with a once-a-day festive login burst, greeting and bell chime. Settings via /xmascountdown, Mod Hub or Mod Menu. Client-only.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"icon": "assets/christmascountdown/icon.png",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Christmas Countdown HUD",
+			"class": "dev.glchd.christmascountdown.client.HubControl"
+		}
+	},
+	"entrypoints": {
+		"client": ["dev.glchd.christmascountdown.client.ChristmasCountdownClient"],
+		"modmenu": ["dev.glchd.christmascountdown.client.ModMenuCompat"]
+	},
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "${mc}",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
