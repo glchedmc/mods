@@ -240,7 +240,7 @@ public class GalleryScreen extends Panel {
 			}
 			Hit cardHit = hit(cx, cy, cw, ch);
 			if (cardHit != null) {
-				cardHit.tip = tab == 1 ? "Click to select, double-click to Watch" : "Click to select, double-click to open";
+				cardHit.tip = tab == 1 ? "Click to select, double-click to open in the Replay Editor" : "Click to select, double-click to open";
 				cardHit.left = () -> {
 					long now = System.currentTimeMillis();
 					if (sel && now - lastClick < 350) {
@@ -292,7 +292,12 @@ public class GalleryScreen extends Panel {
 				}, "Rename this replay file and its project");
 				ax += 62;
 			} else {
-				button(g, ax, ay, 72, 15, it.folder() ? "Open frames" : "Play", true, true, () -> Studio.open(it.path()), null);
+				if (!it.folder()) {
+					button(g, ax, ay, 56, 15, "Edit", true, true, () -> Minecraft.getInstance().gui.setScreen(new ClipEditorScreen(this, it.path())),
+						"Open this clip in the in-game Clip Editor (trim, speed, 9:16 Shorts, captions, export)");
+					ax += 60;
+				}
+				button(g, ax, ay, 72, 15, it.folder() ? "Open frames" : "Play", false, true, () -> Studio.open(it.path()), "Open in your computer's video player");
 				ax += 76;
 			}
 			button(g, ax, ay, 76, 15, "Show folder", false, true, () -> Studio.open(it.path().getParent()), null);

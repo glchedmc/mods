@@ -58,6 +58,33 @@ public final class ClipRing {
 		return out;
 	}
 
+	/**
+	 * Retrospective clip window: only frames captured at or before the trigger instant, within windowNanos before it,
+	 * oldest first. Frames captured after the trigger (even if they land in the ring before the snapshot runs) are never
+	 * included, so Save Clip always returns the PREVIOUS seconds.
+	 */
+	public synchronized List<Frame> snapshotBefore(long triggerNanos, long windowNanos) {
+		List<Frame> out = new ArrayList<>();
+		for (Frame f : frames) {
+			long age = triggerNanos - f.nanos();
+			if (age >= 0 && age <= windowNanos) {
+				out.add(f);
+			}
+		}
+		out.sort(Comparator.comparingLong(Frame::nanos));
+		return out;
+	}
+
+	/** True if a frame captured after the given instant has already been stored (used to stop waiting for late encodes). */
+	public synchronized boolean hasFrameAfter(long nanos) {
+		for (Frame f : frames) {
+			if (f.nanos() > nanos) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	public synchronized void clear() {
 		frames.clear();
 		bytes = 0;

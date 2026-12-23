@@ -44,6 +44,8 @@ public final class ReplayStudioSelfTest {
 		testShortsEditMath();
 		testRenderPresets();
 		testConfigRoundTrip();
+		testRetrospectiveClips();
+		testClipEdit();
 
 		System.out.println("ReplayStudioSelfTest: " + passed + " passed, " + failed + " failed");
 		if (failed > 0) {
@@ -261,6 +263,101 @@ public final class ReplayStudioSelfTest {
 		check("RenderPreset 4K", p4k[0] == 3840 && p4k[1] == 2160);
 		String cmd = RenderPreset.ffmpegCommand(Path.of("/tmp/test_png"), 60);
 		check("RenderPreset ffmpegCommand includes fps and libx264", cmd.contains("-framerate 60") && cmd.contains("libx264"));
+	}
+
+	private static ClipRing.Frame fr(long nanos) {
+		return new ClipRing.Frame(nanos, new byte[] {(byte) (nanos / 1_000_000_000L)}, 2, 2);
+	}
+
+	private static void testRetrospectiveClips() {
+		long S = 1_000_000_000L;
+		ClipRing r = new ClipRing(1L << 30, 1000 * S);
+		// 100 seconds of frames, 10 per second
+		for (int i = 0; i <= 1000; i++) r.add(fr(i * S / 10));
+		long T = 100 * S;
+		List<ClipRing.Frame> snap = r.snapshotBefore(T, 30 * S);
+		check("Retro clip has frames", snap.size() > 2);
+		check("Retro clip starts at T-30s", snap.get(0).nanos() >= T - 30 * S && snap.get(0).nanos() <= T - 30 * S + S / 10);
+		check("Retro clip ends at T", snap.get(snap.size() - 1).nanos() <= T);
+		// frames recorded AFTER the trigger arrive before the snapshot runs
+		for (int i = 1; i <= 50; i++) r.add(fr(T + i * S / 10));
+		List<ClipRing.Frame> later = r.snapshotBefore(T, 30 * S);
+		boolean anyAfter = false, ordered = true;
+		for (int i = 0; i < later.size(); i++) {
+			if (later.get(i).nanos() > T) anyAfter = true;
+			if (i > 0 && later.get(i).nanos() < later.get(i - 1).nanos()) ordered = false;
+		}
+		check("Retro clip excludes frames after T", !anyAfter);
+		check("Retro clip stays chronological", ordered);
+		check("Retro clip unchanged by later frames", later.size() == snap.size());
+		check("hasFrameAfter detects post-trigger frames", r.hasFrameAfter(T));
+
+		// wraparound: small byte cap forces oldest frames out; add out-of-order encoded frames
+		ClipRing w = new ClipRing(40, 1000 * S);
+		java.util.Random rnd = new java.util.Random(7);
+		List<Long> times = new java.util.ArrayList<>();
+		for (int i = 0; i <= 600; i++) times.add(i * S / 10);
+		for (int i = 0; i < times.size(); i++) {
+			// occasionally swap neighbours to simulate encoder threads finishing out of order
+			if (i % 7 == 3 && i + 1 < times.size()) {
+				w.add(fr(times.get(i + 1)));
+				w.add(fr(times.get(i)));
+				i++;
+			} else {
+				w.add(fr(times.get(i)));
+			}
+		}
+		long TW = 60 * S + S / 20;
+		List<ClipRing.Frame> ws = w.snapshotBefore(TW, 30 * S);
+		boolean ok = !ws.isEmpty();
+		for (int i = 0; i < ws.size(); i++) {
+			long n = ws.get(i).nanos();
+			if (n > TW || n < TW - 30 * S) ok = false;
+			if (i > 0 && ws.get(i).nanos() < ws.get(i - 1).nanos()) ok = false;
+		}
+		check("Wraparound ring keeps only [T-30, T] in order", ok);
+		check("Wraparound ring dropped old frames", w.seconds() < 1000);
+	}
+
+	private static void testClipEdit() {
+		ClipEdit e = new ClipEdit();
+		e.duration = 20;
+		e.in = 5;
+		e.out = 15;
+		e.speed = 2.0;
+		e.normalize();
+		near("ClipEdit output length", e.outputLength(), 5.0, 1e-6);
+		near("ClipEdit toOutputTime", e.toOutputTime(9), 2.0, 1e-6);
+		int[] r = ClipEdit.cropRect(1920, 1080, 0.5, 0.5, 1.0);
+		check("ClipEdit 9:16 crop even", (r[2] & 1) == 0 && (r[3] & 1) == 0 && r[3] == 1080);
+		int[] edge = ClipEdit.cropRect(1920, 1080, 0.0, 1.0, 2.0);
+		check("ClipEdit crop clamped", edge[0] == 0 && edge[1] + edge[3] == 1080);
+		e.vertical = true;
+		e.captions.add(new ClipEdit.Caption("Big: win, 100%", 6, 9, 0, 1));
+		e.normalize();
+		String gph = e.filterGraph(1920, 1080, "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf");
+		check("ClipEdit graph trims", gph.contains("trim=start=5.0000:end=15.0000"));
+		check("ClipEdit graph speeds", gph.contains("setpts=PTS/2.0000"));
+		check("ClipEdit graph crops", gph.contains("crop="));
+		check("ClipEdit graph caption", gph.contains("drawtext=") && gph.contains("Big\\: win\\, 100\\%"));
+		check("ClipEdit caption output timing", gph.contains("between(t,0.5000,2.0000)"));
+		e.followCursor = true;
+		e.cursorTrack = new java.util.ArrayList<>();
+		for (int i = 0; i <= 200; i++) e.cursorTrack.add(new double[] {i / 10.0, i / 200.0, 0.5, 0});
+		double[] f = e.focusAt(10);
+		near("ClipEdit follow cursor focus", f[0], 0.5, 0.02);
+		String g2 = e.filterGraph(1920, 1080, null);
+		check("ClipEdit follow graph varies crop x", g2.contains("if(gte(t,"));
+		Gson gg = new Gson();
+		ClipEdit back = gg.fromJson(gg.toJson(e), ClipEdit.class);
+		check("ClipEdit JSON round trip", back != null && Math.abs(back.in - 5) < 1e-9 && back.captions.size() == 1);
+		ClipEdit bad = new ClipEdit();
+		bad.duration = 10;
+		bad.in = 12;
+		bad.out = 3;
+		bad.speed = 99;
+		bad.normalize();
+		check("ClipEdit normalizes bad trim/speed", bad.in < bad.out && bad.out <= 10 && bad.speed == 4.0);
 	}
 
 	private static void testConfigRoundTrip() {

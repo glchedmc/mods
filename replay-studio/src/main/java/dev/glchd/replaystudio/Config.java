@@ -34,7 +34,7 @@ public final class Config {
 	public boolean autoAdvancement = true;
 	public boolean autoOre = true;
 	public int autoCooldown = 15;
-	public int autoDelay = 3;
+	public int autoDelay = 0;
 
 	// replays
 	public boolean autoRecord = false;

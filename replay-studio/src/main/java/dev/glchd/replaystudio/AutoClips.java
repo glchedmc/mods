@@ -33,6 +33,7 @@ public final class AutoClips {
 	private static long mineAt;
 	private static String pending = "";
 	private static long pendingAt;
+	private static long pendingTrigger;
 
 	private AutoClips() {
 	}
@@ -48,6 +49,7 @@ public final class AutoClips {
 			return;
 		}
 		pending = reason;
+		pendingTrigger = System.nanoTime();
 		pendingAt = System.currentTimeMillis() + Config.get().autoDelay * 1000L;
 	}
 
@@ -92,7 +94,9 @@ public final class AutoClips {
 		if (!pending.isEmpty() && now >= pendingAt) {
 			String r = pending;
 			pending = "";
-			Capture.saveClip(r, false);
+			// Window ends at the event (+ optional post-roll autoDelay), never at a later "current" moment.
+			long end = pendingTrigger + Config.get().autoDelay * 1_000_000_000L;
+			Capture.saveClipAt(r, false, Math.min(end, System.nanoTime()));
 		}
 		if (!on() || ticks < 60) {
 			return;

@@ -207,6 +207,11 @@ public final class Capture {
 	// ============================================================================================ clips
 	/** Saves the last N seconds. reason is added to the file name (e.g. "kill"); manual = from the key. */
 	public static void saveClip(String reason, boolean manual) {
+		saveClipAt(reason, manual, System.nanoTime());
+	}
+
+	/** Saves the clipSeconds of footage captured BEFORE triggerNanos (retrospective, like an OBS replay buffer). */
+	public static void saveClipAt(String reason, boolean manual, long triggerNanos) {
 		Config c = Config.get();
 		if (!c.clipBuffer) {
 			Hud.toast("Clip buffer is off (turn it on in settings)", Hud.WARN);
@@ -217,8 +222,8 @@ public final class Capture {
 			return;
 		}
 		clipCooldownUntil = now + c.autoCooldown * 1000L;
-		List<ClipRing.Frame> frames = RING.snapshot(c.clipSeconds * 1_000_000_000L);
-		if (frames.size() < 2) {
+		long window = c.clipSeconds * 1_000_000_000L;
+		if (RING.snapshotBefore(triggerNanos, window).size() < 2 && !RING.hasFrameAfter(triggerNanos)) {
 			Hud.toast("Nothing buffered yet", Hud.WARN);
 			return;
 		}
@@ -227,8 +232,24 @@ public final class Capture {
 		boolean vertical = c.clipVertical;
 		SAVING.incrementAndGet();
 		Hud.toast("Saving clip" + (reason.isEmpty() ? "" : " (" + reason + ")") + "...", Hud.INFO);
+		long trigger = triggerNanos;
 		SAVE.execute(() -> {
 			try {
+				// Frames captured just before the trigger may still be encoding: wait briefly for them, but only keep
+				// frames with capture time <= trigger, so nothing recorded after the press gets in.
+				long deadline = System.currentTimeMillis() + 400;
+				while (INFLIGHT.get() > 0 && System.currentTimeMillis() < deadline && !RING.hasFrameAfter(trigger)) {
+					try {
+						Thread.sleep(10);
+					} catch (InterruptedException ignored) {
+						break;
+					}
+				}
+				List<ClipRing.Frame> frames = RING.snapshotBefore(trigger, window);
+				if (frames.size() < 2) {
+					Hud.toast("Nothing buffered before the clip", Hud.WARN);
+					return;
+				}
 				Path out = writeFrames(frames, fps, vertical, Studio.clips(), base);
 				Hud.toast("Clip saved: " + out.getFileName(), Hud.GOOD);
 			} catch (Throwable t) {
@@ -282,6 +303,7 @@ public final class Capture {
 				throw new IOException("ffmpeg failed (see replaystudio/ffmpeg.log)");
 			}
 			thumb(frames.get(frames.size() / 2).data(), out);
+			writeCursorTrack(frames, out);
 			return out;
 		}
 		Path folder = Studio.unique(dir, base + "_frames", "");
@@ -296,6 +318,22 @@ public final class Capture {
 		thumb(frames.get(frames.size() / 2).data(), folder);
 		Hud.toast("ffmpeg not found: saved JPEG frames + MAKE-MP4.txt", Hud.WARN);
 		return folder;
+	}
+
+	/** Saves the recorded cursor positions ({t seconds, x, y, click}) next to the clip for follow-cursor Shorts cropping. */
+	static void writeCursorTrack(List<ClipRing.Frame> frames, Path out) {
+		try {
+			long t0 = frames.get(0).nanos();
+			StringBuilder b = new StringBuilder("[");
+			for (int i = 0; i < frames.size(); i++) {
+				ClipRing.Frame f = frames.get(i);
+				if (i > 0) b.append(',');
+				b.append(String.format(Locale.ROOT, "[%.3f,%.4f,%.4f,%d]", (f.nanos() - t0) / 1e9, f.cursorX(), f.cursorY(), f.cursorClick() ? 1 : 0));
+			}
+			b.append(']');
+			Files.writeString(out.resolveSibling(out.getFileName() + ".cursor.json"), b.toString());
+		} catch (Exception ignored) {
+		}
 	}
 
 	static void thumb(byte[] jpeg, Path forFile) {
