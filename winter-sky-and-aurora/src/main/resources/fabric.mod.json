@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "winter_sky_and_aurora",
+	"version": "${version}",
+	"name": "Winter Sky and Aurora",
+	"description": "Animated Northern Lights across the night sky with color palettes, intensity and speed sliders, an always-on option, and gentle frosty breath puffs. Settings via /aurora, Mod Hub or Mod Menu. 100% client-side.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"icon": "assets/winter_sky_and_aurora/icon.png",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Winter Sky and Aurora",
+			"class": "dev.glchd.winteraurora.client.HubControl"
+		}
+	},
+	"entrypoints": {
+		"client": ["dev.glchd.winteraurora.client.WinterAuroraClient"],
+		"modmenu": ["dev.glchd.winteraurora.client.ModMenuCompat"]
+	},
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "${mc}",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

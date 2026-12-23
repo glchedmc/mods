@@ -844,6 +844,24 @@
           "size": 59889
         }
       ]
+    },
+    {
+      "slug": "winter-sky-and-aurora",
+      "name": "Winter Sky and Aurora",
+      "description": "Animated Northern Lights across the night sky with color palettes, intensity and speed sliders, an always-on option, and gentle frosty breath puffs. Client-only.",
+      "folder": "winter-sky-and-aurora",
+      "category": "Fun & Utility",
+      "command": "/aurora",
+      "files": [
+        {
+          "name": "winter_sky_and_aurora-1.0.0+mc26.3.jar",
+          "size": 61751
+        },
+        {
+          "name": "winter_sky_and_aurora-1.0.0+mc26.4.jar",
+          "size": 61846
+        }
+      ]
     }
   ]
 }
