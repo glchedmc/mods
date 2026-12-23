@@ -57,6 +57,33 @@ jar {
 	}
 }
 
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "minecraft_chess_test"
+		enableGameTests = false
+		enableClientGameTests = true
+		eula = true
+	}
+}
+
+loom {
+	runs {
+		configureEach {
+			vmArg "-Xmx3G"
+			programArgs "--username", "GLCHD"
+		}
+	}
+}
+
+// Test-only: start each game-test run with a fresh chess config.
+tasks.matching { it.name == "runClientGameTest" }.configureEach {
+	doFirst {
+		file("build/run/clientGameTest/config/minecraft_chess.json").delete()
+	}
+}
+
+
 // 26.4 port: ./gradlew runClientGameTest -Pallmods26=/dir/of/other/26.4/jars
 if (project.hasProperty("allmods26")) {
 	dependencies {

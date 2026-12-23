@@ -684,11 +684,16 @@ public final class ChessScreen extends Screen {
 			Ui.rrb(g, x, y, w, 70, 6, Ui.C_CARD, Ui.C_CARD_BORDER);
 			g.text(font, Component.literal("Play people online").withStyle(ChatFormatting.BOLD), x + 10, y + 10, Ui.C_TEXT, false);
 			int yy = y + 24;
-			for (String line : wrap("Join any multiplayer server (DonutSMP too) and everyone there with Minecraft Chess shows up here. Moves travel as hidden /msg whispers, so no server plugin is needed. Until then, play vs AI or Local 2-Player in the Play tab.", w - 20)) {
+			for (String line : wrap("Join a multiplayer server to challenge other players — Play vs AI and Local 2-Player work right here from the title screen!", w - 20)) {
 				g.text(font, line, x + 10, yy, Ui.C_SUB, false);
 				yy += 10;
 			}
-			button(g, x + 10, y + 76, 120, 18, "Play vs AI", 1, true, () -> {
+			String sub = "On a server (DonutSMP too), everyone there with Minecraft Chess shows up here. Moves travel as hidden /msg whispers, so no server plugin is needed.";
+			for (String line : wrap(sub, w - 20)) {
+			g.text(font, line, x + 10, yy, Ui.C_SUB, false);
+			yy += 10;
+		}
+		button(g, x + 10, yy + 6, 120, 18, "Play vs AI", 1, true, () -> {
 				tab = Tab.PLAY;
 				setup = true;
 				setupMode = 0;

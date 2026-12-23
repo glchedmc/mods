@@ -8,9 +8,11 @@ import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 /**
- * Hand-made 12x12 pixel-art pieces, drawn with plain fills (no textures needed).
- * Minecraft set - Overworld (White): Villager pawn, Iron Golem rook, Horse knight, Evoker bishop, Alex queen, Steve king.
- * Nether / mobs (Black): Zombie pawn, Piglin rook, Skeleton Horse knight, Witch bishop, Ender Dragon queen, Wither king.
+ * Hand-made pixel-art pieces, drawn with plain fills (no textures needed).
+ * Minecraft set (HD 24x24 since v1.0.3) - Overworld (White): Villager pawn, Horse knight, Evoker bishop, Iron Golem rook,
+ * Alex queen, Technoblade pig king. Nether / mobs (Black): Zombie pawn, Skeleton Horse knight, Witch bishop, Piglin rook,
+ * Ender Dragon queen, Technoblade pig king. Every mob has a team outline (ivory for White, near-black for Black) and a
+ * team sash, plus the side-coloured pedestal, so the two sides are easy to tell apart.
  * Classic set: Staunton-style silhouettes. Each piece sits on a side-coloured pedestal so the colour is always clear.
  */
 public final class PieceArt {
@@ -21,201 +23,383 @@ public final class PieceArt {
 		PAL.put('W', 0xFFFFFFFF);
 		PAL.put('S', 0xFFC8956B); // skin
 		PAL.put('s', 0xFFA8754F);
-		PAL.put('H', 0xFF4A3220); // brown hair
+		PAL.put('H', 0xFF3A2614); // villager brow
 		PAL.put('h', 0xFFE0782A); // Alex hair
 		PAL.put('B', 0xFF3B5BA8); // blue
 		PAL.put('b', 0xFF2EA8B0); // cyan shirt
-		PAL.put('E', 0xFF3E9A48); // green
+		PAL.put('E', 0xFF2FA84A); // green / emerald
 		PAL.put('G', 0xFFF2C230); // gold
 		PAL.put('g', 0xFFB8861E);
-		PAL.put('I', 0xFFDAD5CC); // iron
-		PAL.put('i', 0xFFA8A39A);
+		PAL.put('I', 0xFFC8C8C8); // iron
+		PAL.put('i', 0xFF9A9A9A);
 		PAL.put('V', 0xFF4C7A2A); // vines
-		PAL.put('R', 0xFFC02828); // red
+		PAL.put('R', 0xFFD8262C); // red / ruby
 		PAL.put('N', 0xFF9C6A48); // villager nose
 		PAL.put('n', 0xFF6B4A2B); // robe brown
+		PAL.put('!', 0xFF7A2E3A); // nostril
+		PAL.put('@', 0xFFC060F0); // ender dragon eyes
 		PAL.put('c', 0xFF3A2614); // dark brown
 		PAL.put('C', 0xFF8A5A30); // horse
 		PAL.put('Z', 0xFF5E9E4A); // zombie
 		PAL.put('z', 0xFF3E6E30);
-		PAL.put('P', 0xFFE79A9A); // piglin
-		PAL.put('p', 0xFFC06C6C);
+		PAL.put('P', 0xFFF0A0A0); // pig / piglin
+		PAL.put('p', 0xFFC87878);
 		PAL.put('X', 0xFFE2E2D2); // bone
 		PAL.put('x', 0xFF9E9E90);
 		PAL.put('M', 0xFF5A2A7A); // witch purple
 		PAL.put('m', 0xFF3A1650);
-		PAL.put('D', 0xFF1E1E26); // dragon
+		PAL.put('D', 0xFF34343F); // dragon
 		PAL.put('d', 0xFF44444F);
-		PAL.put('Q', 0xFFD070FF); // ender purple
+		PAL.put('Q', 0xFFFBD0D0); // pig snout highlight
 		PAL.put('O', 0xFF2B2B2B); // wither
 		PAL.put('o', 0xFF4E4E4E);
-		PAL.put('Y', 0xFFB4B4AA); // evoker skin
-		PAL.put('k', 0xFFECE6D8); // evoker light robe
+		PAL.put('Y', 0xFFC6C6BC); // evoker skin
+		PAL.put('k', 0xFF4A4A58);
 		PAL.put('T', 0xFF8E8E84);
+		// HD palette (v1.0.3)
+		PAL.put('#', 0x00000000); // team outline, resolved per side in color()
+		PAL.put('t', 0xFFDCAB82); // skin highlight
+		PAL.put('v', 0xFF7A4E30); // nose shadow
+		PAL.put('a', 0xFF7DBE66); // zombie highlight
+		PAL.put('5', 0xFF4ED0D6); // cyan highlight
+		PAL.put('f', 0xFFB07A48); // horse light
+		PAL.put('F', 0xFF6A4224); // horse shade
+		PAL.put('j', 0xFF2A1A0C); // mane dark
+		PAL.put('0', 0xFFD8D2B4); // robe shade
+		PAL.put('y', 0xFFEDE8D4); // light
+		PAL.put('U', 0xFFE6C48F); // hair highlight
+		PAL.put('q', 0xFFF4AAAA); // pig light
+		PAL.put('u', 0xFFE8889A); // blush
+		PAL.put('%', 0xFFE4E4E4); // iron highlight
+		PAL.put('$', 0xFF6E6E6E); // iron dark
+		PAL.put('^', 0xFF6FA040); // vine light
+		PAL.put('r', 0xFF8E8E84); // grey shade
+		PAL.put('O', 0xFFB08A62); // evoker nose
+		PAL.put('d', 0xFF4E4E5C); // dragon light
+		PAL.put('e', 0xFF1C1C24); // dragon dark
+		PAL.put('L', 0xFFF4EFE2); // white-team cape
+		PAL.put('l', 0xFFBFB6A0); // white-team cape shade
+		PAL.put('w', 0xFFFFFFFF);
+		PAL.put('1', 0xFF23232E); // black-team cape
+		PAL.put('J', 0xFF121218); // black-team cape shade
+		PAL.put('k', 0xFF4A4A58); // black-team cape highlight
+		PAL.put('7', 0xFF3B3F8F); // royal tunic
+		PAL.put('8', 0xFF5558B0);
+		PAL.put('6', 0xFF26285E);
+		PAL.put('3', 0xFF2F6FE0); // sapphire
+		PAL.put('4', 0xFF6FA0FF);
+		PAL.put('9', 0xFF8A1018); // ruby shade
+		PAL.put('2', 0xFFE8E8F0);
 	}
 
-	// index [type] (1..6), White Minecraft set
-	private static final String[][] MC_WHITE = {
+	// index [type] (1..6): 1 pawn, 2 knight, 3 bishop, 4 rook, 5 queen, 6 king. HD 24x24 art (v1.0.3).
+	private static final String[][] HD_WHITE = {
 		null,
-		{ // Villager
-			"............",
-			"............",
-			"...HHHHHH...",
-			"...SSSSSS...",
-			"...cccccc...",
-			"...WESSEW...",
-			"...SSNNSS...",
-			"...SSNNSS...",
-			"....SNNS....",
-			"...nnnnnn...",
-			"..nnnnnnnn..",
-			"..nnnnnnnn.."},
-		{ // Horse
-			"............",
-			"......cc....",
-			".....cCCc...",
-			"....CCCCCc..",
-			"...CCACCCc..",
-			"..CCCCCCCc..",
-			".CCCCCCCCc..",
-			".sCCc.CCCc..",
-			"..ss..CCCc..",
-			"......CCCCc.",
-			".....CCCCCc.",
-			"....CCCCCCC."},
-		{ // Evoker
-			".....kk.....",
-			"....kGGk....",
-			"...kYYYYk...",
-			"...YAAAAY...",
-			"...YWAAWY...",
-			"...YYNNYY...",
-			"...YYNNYY...",
-			"....YYYY....",
-			"...kkGGkk...",
-			"..kkkGGkkk..",
-			"..kkkGGkkk..",
-			"..kkkkkkkk.."},
-		{ // Iron Golem
-			"............",
-			"..IIIIIIII..",
-			"..IIIIIIII..",
-			"..iAAiiAAi..",
-			"..IRIIIIRI..",
-			"..IIIiiIII..",
-			"..IIIiiIII..",
-			"..VIIiiIIV..",
-			"..VIIIIIIV..",
-			".IIIIIIIIII.",
-			".IIIIVIIIII.",
-			".IIIIIIIIII."},
-		{ // Alex with tiara
-			"..G.G..G.G..",
-			"..GGGGGGGG..",
-			"..hhhhhhhh..",
-			"..hhhhhhhh..",
-			"..hSSSSSSh..",
-			"..hWESSEWh..",
-			"..hSSSSSSh..",
-			"..hSSssSSh..",
-			"..hSSSSSSh..",
-			"...EEEEEE...",
-			"..EEEEEEEE..",
-			"..EEEEEEEE.."},
-		{ // Steve with crown
-			"..G..GG..G..",
-			"..GGGGGGGG..",
-			"..GRGGGGRG..",
-			"..HHHHHHHH..",
-			"..HSSSSSSH..",
-			"..SWBSSBWS..",
-			"..SSSssSSS..",
-			"..SSHHHHSS..",
-			"..SSSSSSSS..",
-			"...bbbbbb...",
-			"..bbbbbbbb..",
-			"..bbbbbbbb.."}};
+		{ // WP
+			"........................",
+			"........................",
+			"....################....",
+			"....#tsssssssssssss#....",
+			"....#tsssssssssssss#....",
+			"....#tSSSSSSSSSSSSs#....",
+			"....#tSSSSSSSSSSSSs#....",
+			"....#HHHHHHHHHHHHHH#....",
+			"....#HHHHHSSSNHHHHH#....",
+			"....#tWWEENNNvEEWWs#....",
+			"....#tWWEENNNvEEWWs#....",
+			"....#tSSSSNNNvSSSSs#....",
+			"....#tSSSSNNNvSSSSs#....",
+			"....#tSSSSNvvvSSSSs#....",
+			"....#tSSSsSSSSsSSSs#....",
+			"...##ssssssssssssss##...",
+			"...#CCCCCCCCCCCCCCCc#...",
+			"...#Cnnnnnnccnnnnnnc#...",
+			"...#Cnnnnnnccnnnnnnc#...",
+			"...#Cnnnnnnccnnnnnnc#...",
+			"...#Cnnnnnnccnnnnnnc#...",
+			"...#wwwwwwwGgwwwwwww#...",
+			"...#LLLLLLLggLLLLLLL#...",
+			"...#cccccccccccccccc#..."},
+		{ // WN
+			".............#####......",
+			".............#fff###....",
+			"...........###fFfcc#....",
+			".....#######cccFfcc####.",
+			".....#CCCCCCcccffccccj#.",
+			".....#ffffffcccfffcccj#.",
+			".#####ffffWAffffffcccj#.",
+			".#CCCCCfffAAffffffcccj#.",
+			".#FffffffffffffFFFcccj#.",
+			".#FAfffffffffffFFFcccj#.",
+			".#FffffffffffffFFFcccj#.",
+			".#FFFffffffffCffffcccj#.",
+			".####FFFFFFFFCffffcccj#.",
+			"....#########Cffffcccj#.",
+			"............#Cffffcccj#.",
+			"............#fffffcccj#.",
+			"............#fffffcccj#.",
+			"............#fffffcccj#.",
+			"............#fffffcccj#.",
+			"..........###fffffcccj#.",
+			"..........#Ggwwwwwwwww#.",
+			"..........#ggLLLLLLL###.",
+			"..........##ffffffff#...",
+			"...........#ffffffff#..."},
+		{ // WB
+			"..........####..........",
+			".....######GG######.....",
+			"....##WWWWWWWWWWWW##....",
+			"....#yWyyyyyyyyyy00#....",
+			"....#yyyyyyyyyyyy00#....",
+			"....#yyyyyyyyyyyr00#....",
+			"....#yyyYYYYYYYYr00#....",
+			"....#yyrWErrrrEWr00#....",
+			"....#yyrWErOOrEWr00#....",
+			"....#yyyYYYOOYYYr00#....",
+			"....#yyyYYYOOYYYr00#....",
+			"....#yyyYYYOvYYYr00#....",
+			"....#yyyYYYYYYYYr00#....",
+			"...##yyrrrrrrrrrr00##...",
+			"...#W000000000000000#...",
+			"...#W000000000000000#...",
+			"...#WyyyyyyGGyyyyyy0#...",
+			"...#W000000GG0000000#...",
+			"...#W000000GG0000000#...",
+			"...#WrrrrrrGGrrrrrr0#...",
+			"...#WyyyyyyGGyyyyyy0#...",
+			"...#wwwwwwwGgwwwwwww#...",
+			"...#LLLLLLLggLLLLLLL#...",
+			"...#0000000GG0000000#..."},
+		{ // WR
+			"........................",
+			"........................",
+			"........................",
+			"..####################..",
+			"..#%%%%%%%%%%%%%%%%%%#..",
+			"..#%IIIIIIIIIIIIIIIIi#..",
+			"..#%VIIIIIIIIIIIIIIIi#..",
+			"..#%ViiiiiiiiiiiiiiIi#..",
+			"..#%IViiiiiiiiiiiiiIi#..",
+			"###%II$AA$IIii$AA$IIi###",
+			"#Ii%VI$AA$IIii$AA$IIii$#",
+			"#Ii%IIIIIIIIiiIIIII^ii$#",
+			"#Ii%IIIIIIIIiiIIII^Iii$#",
+			"#Ii%IIIIIIIIiiIIIII^ii$#",
+			"#Ii%VIIIII$$$$IIIIIIii$#",
+			"#Ii%IVIIIIIIIIIIIIIIii$#",
+			"#Ii%VIIIIIIIIIIIIIIIii$#",
+			"#Ii%IIiIiiiiiiiVIII^ii$#",
+			"#Ii%IIIiIIIIIIIIII^Iii$#",
+			"#Ii%IIIIIIIIIIIIIII^ii$#",
+			"#Ii%IIIIVIIIIIIIiIIIii$#",
+			"#wwwwwwwwwwGgwwwwwwwwww#",
+			"###LLLLLLLLggLLLLLLLL###",
+			"..#iiiiiiiiiiiiiiiiii#.."},
+		{ // WQ
+			"....#Y###Y####Y###Y#....",
+			"....#GGGGGGGGGGGGGG#....",
+			"....#YYYYYYYYYYYYYY#....",
+			"...##GGRGGGEEGGG3Gg##...",
+			"...#UggggggggggggggU#...",
+			"...#hhhhhhhhhhhhhhCC#...",
+			"...#hhUUUUUUUUUUUUCC#...",
+			"...#hhhhhhhhhhhhhhCC#...",
+			"...#hhhhSSSSSSSSCCCC#...",
+			"...#hhhhWWESSEWWCCCC#...",
+			"...#hhhhWWESSEWWCCCC#...",
+			"...#hhhhSSSSSSSSCCCC#...",
+			"...#hhhhSSSSSSSSCCCC#...",
+			"...#hhhhSSssssSSCCCC#...",
+			"...#hhhhSSSSSSSSCCCC#...",
+			"...#hhhhssssssssCCCC#...",
+			"...#hhhhhhhhhhhhhhCC#...",
+			"...#^EEEEEEEEEEEEEEV#...",
+			"...#^EEEEEEEEEEEEEEV#...",
+			"...#^EEEEEEEEEEEEEEV#...",
+			"...#^EEEEEEEEEEEEEEV#...",
+			"...#wwwwwwwGgwwwwwww#...",
+			"...#LLLLLLLggLLLLLLL#...",
+			"...#VVVVVVVVVVVVVVVV#..."},
+		{ // WK
+			"...#YG#####YG#####YG#...",
+			"...#Gg##G##Gg##G##Gg#...",
+			"..##GgGGGGGGgGGGGGGg##..",
+			"..#YYYYYYYYYYYYYYYYYg#..",
+			"..#GYG34GYGR9GYGEeGGg#..",
+			"..#gggggggggggggggggg#..",
+			"..##qqqqqqqqqqqqqqqq##..",
+			".###qPPPPPPPPPPPPPPp###.",
+			"##ppqPppppPPPPppppPppp##",
+			"#pppqPWWWAPPPPAWWWPpppp#",
+			"#pqpqPWWWAPPPPAWWWPppqp#",
+			"#pqpqPPPQQQQQQQQPPPppqp#",
+			"##qpquPPQq!qq!qpPPuppq##",
+			".##pquPPQq!qq!qpPPupp##.",
+			"..##qPPPQq!qq!qpPPPp##..",
+			"...#qPPPqpppppppPPPp#...",
+			"...#qPPPPPPppPPPPPPp#...",
+			"####Pppppppppppppppp####",
+			"#GGGGGGGGGGGGGGGGGGGGGG#",
+			"#wwLLL87777GG77776LLLll#",
+			"#wwLLL87777GG77776LLLll#",
+			"#wALLL87777GG77776LLAll#",
+			"#wwALL87777GG77776LLLAl#",
+			"#lllll87777GG77776lllll#"}
+	};
 
-	private static final String[][] MC_BLACK = {
+	private static final String[][] HD_BLACK = {
 		null,
-		{ // Zombie
-			"............",
-			"............",
-			"...zzzzzz...",
-			"...ZZZZZZ...",
-			"...ZZZZZZ...",
-			"...AAZZAA...",
-			"...ZZzzZZ...",
-			"...ZzzzzZ...",
-			"....ZZZZ....",
-			"...bbbbbb...",
-			"..bbbbbbbb..",
-			"..BBBBBBBB.."},
-		{ // Skeleton horse
-			"............",
-			"......xx....",
-			".....xXXx...",
-			"....XXXXXx..",
-			"...XXAXXXx..",
-			"..XXXXXXXx..",
-			".XXxXXXXXx..",
-			".AXXx.XXXx..",
-			"..xx..XxXx..",
-			"......XXXXx.",
-			".....XxXxXx.",
-			"....XXXXXXX."},
-		{ // Witch
-			".....mm.....",
-			"....mMMm....",
-			"....MMEM....",
-			"...MMMMMM...",
-			"..mmmmmmmm..",
-			"...SSSSSS...",
-			"...AASSAA...",
-			"...SSNNSS...",
-			"...SSNNSS...",
-			"....SEES....",
-			"..MMMMMMMM..",
-			"..MMMMMMMM.."},
-		{ // Piglin
-			"............",
-			"..PPPPPPPP..",
-			".pPPPPPPPPp.",
-			".pPWAPPAWPp.",
-			"..PPPPPPPP..",
-			"..PPppppPP..",
-			"..PPpAApPP..",
-			"..PPppppPP..",
-			"..GPPPPPPG..",
-			"..nnnnnnnn..",
-			".nnnGnnGnnn.",
-			".nnnnnnnnnn."},
-		{ // Ender Dragon
-			"..d......d..",
-			"..dd....dd..",
-			"..DDDDDDDD..",
-			"..DDDDDDDD..",
-			"..DQQDDQQD..",
-			"..DDDDDDDD..",
-			"..dDDDDDDd..",
-			".DDDDDDDDDD.",
-			".DddDDDDddD.",
-			".DDDDDDDDDD.",
-			"..dWdDDdWd..",
-			"...DDDDDD..."},
-		{ // Wither
-			"...G.GG.G...",
-			"....OOOO....",
-			"....OAAO....",
-			"OOO.OOOO.OOO",
-			"OAO.OooO.OAO",
-			"OOO.OOOO.OOO",
-			"..oooooooo..",
-			".....oo.....",
-			"...oooooo...",
-			".....oo.....",
-			"...oooooo...",
-			".....oo....."}};
+		{ // BP
+			"........................",
+			"........................",
+			"....################....",
+			"....#azzzzaaaazzzaz#....",
+			"....#azzzzZZZZZZZZz#....",
+			"....#aZZZZZZZZZZZZz#....",
+			"....#aZZZZZZZZZZzZz#....",
+			"....#aZZZZZZZZZZZZz#....",
+			"....#aZZZZZZZZZZZZz#....",
+			"....#aAAAZZZZZZAAAz#....",
+			"....#aAAAZZZZZZAAAz#....",
+			"....#aZZZZzzzzZZZZz#....",
+			"....#aZZZZzzzzZZzZz#....",
+			"....#aZzzAAzzAAzZZz#....",
+			"....#aZZzAAzzAAzZZz#....",
+			"...##zzzzzzzzzzzzzz##...",
+			"...#555555ZZZZ55555B#...",
+			"...#5bbbbbZZZZbbbbbB#...",
+			"...#5bbbbbZZZZbbbbbB#...",
+			"...#5bbbbbbbbbbbbbbB#...",
+			"...#5bbbbbbbbbbbbbbB#...",
+			"...#kkkkkkkGgkkkkkkk#...",
+			"...#1111111gg1111111#...",
+			"...#BBBBBBBBBBBBBBBB#..."},
+		{ // BN
+			".............#####......",
+			".............#XXX###....",
+			".............#XxXTT#....",
+			".....#########XxXTT####.",
+			".....#yyyyyyyyXXXTTTTx#.",
+			".....#XXXXXXXXXXXXTTTx#.",
+			".#####XXxXAAXXXXXXTTTx#.",
+			".#yyyyyXXXAAXXXXXXTTTx#.",
+			".#xXXXXXXXXXXXXxxxTTTx#.",
+			".#xAXXXxXXXXXXXxxxTTTx#.",
+			".#xXXAxAxXXXXXXxxxTTTx#.",
+			".#xxxXXXXXXXXyXXXXTTTx#.",
+			".####xxxxxxxxyXXXXTTTx#.",
+			"....#########yxxxxxTTx#.",
+			"............#yXXXXTTTx#.",
+			"............#XXXxXTTTx#.",
+			"............#XXXXXTTTx#.",
+			"............#XxxxxxTTx#.",
+			"............#XXXXXTTTx#.",
+			"..........###XXxXXTTTx#.",
+			"..........#Ggkkkkkkkkk#.",
+			"..........#gg1111111###.",
+			"..........##XXXXXxXX#...",
+			"...........#XXXXXXXX#..."},
+		{ // BB
+			"........#PMMMM#.........",
+			".......##PMMMM##........",
+			".......#MMMMMMM#........",
+			"......##MMMMMMM###......",
+			"......#GGGGEEGGGG#......",
+			"...####MMMMEEMMMM####...",
+			"...#MMMMMMMMMMMMMMMM#...",
+			"...#mmmmmmmmmmmmmmmm#...",
+			"...###nn########nn###...",
+			".....#nnZZZZZZZZnn#.....",
+			".....#nnQmaaaamQnn#.....",
+			".....#nnQmaZZamQnn#.....",
+			".....#nnaaaZZaaann#.....",
+			".....#nnaaVZZaaann#.....",
+			".....#nnaaaZzaaann#.....",
+			"...###nnzzzzzzzznn###...",
+			"...#PPPPPPPPPPPPPPPm#...",
+			"...#PMMMMMMMMMMMMMMm#...",
+			"...#PMMMMMMMMMMMMMMm#...",
+			"...#PMMMMMMMMMMMMMMm#...",
+			"...#cccccccGGccccccc#...",
+			"...#kkkkkkkGgkkkkkkk#...",
+			"...#1111111gg1111111#...",
+			"...#mmmmmmmmmmmmmmmm#..."},
+		{ // BR
+			"........................",
+			"........................",
+			"........................",
+			"...##################...",
+			"####qqqqqqqqqqqqqqqp####",
+			"#pp#qPPPPPPPPPPPPPPp#pp#",
+			"#pppqPPPPPPPPPPPPPPpppp#",
+			"#pppqPWAWPPPPPPWAWPpppp#",
+			"#qppqPWAWPPPPPPWAWPpppq#",
+			"##ppqPPPQQQQQQQQPPPppp##",
+			".##GqPPPQq!qq!qpPPPpG##.",
+			"..##qPPPQq!qq!qpPPPp##..",
+			"...#qPyXQq!qq!qpXXPp#...",
+			"...#qPXXqpppppppXXPp#...",
+			"...#qPXXPPPPPPPPXxPp#...",
+			"...#pppppppppppppppp#...",
+			"...#CCCCCCCCCCCCCCCc#...",
+			"...#CnnnnnnGGnnnnnnc#...",
+			"...#CnnnnnnGGnnnnnnc#...",
+			"...#Cnnnnnnnnnnnnnnc#...",
+			"...#Cnnnnnnnnnnnnnnc#...",
+			"...#kkkkkkkGgkkkkkkk#...",
+			"...#1111111gg1111111#...",
+			"...#cccccccccccccccc#..."},
+		{ // BQ
+			"....#d##........##d#....",
+			"....#dd#........#dd#....",
+			"....##d##.......#d##....",
+			"....##dd#########dd#....",
+			"###.#dddddddddddddd#.###",
+			"dd###dDDDDDDDDDDDDe###dd",
+			"ddd##dDDDDDDDDDDDDe##ddd",
+			"ddddddWmm@DDDD@mmWeddddd",
+			"dddddd@mm@DDDD@mm@eddddd",
+			"#dddddDDDDDDDDDDDDedddd#",
+			"##ddddDDDDDDDDDDDDedd###",
+			".##dddddeddddddedded##..",
+			"..###dddWddddddWdde##...",
+			"....#edeeeeeeeeeede#....",
+			"....###ddddddddde###....",
+			".....#ddDddddddDed#.....",
+			".....##dDeeeeeeDe##.....",
+			".....##dDddddddDe##.....",
+			".....#ddDddddddDed#.....",
+			".....##dDeeeeeeDe##.....",
+			"......#dDddddddDe#......",
+			"......#kkkkGgkkkk#......",
+			"......#1111gg1111#......",
+			"......#eeddddddee#......"},
+		{ // BK
+			"...#YG#####YG#####YG#...",
+			"...#Gg##G##Gg##G##Gg#...",
+			"..##GgGGGGGGgGGGGGGg##..",
+			"..#YYYYYYYYYYYYYYYYYg#..",
+			"..#GYG34GYGR9GYGEeGGg#..",
+			"..#gggggggggggggggggg#..",
+			"..##qqqqqqqqqqqqqqqq##..",
+			".###qPPPPPPPPPPPPPPp###.",
+			"##ppqPppppPPPPppppPppp##",
+			"#pppqPWWWAPPPPAWWWPpppp#",
+			"#pqpqPWWWAPPPPAWWWPppqp#",
+			"#pqpqPPPQQQQQQQQPPPppqp#",
+			"##qpquPPQq!qq!qpPPuppq##",
+			".##pquPPQq!qq!qpPPupp##.",
+			"..##qPPPQq!qq!qpPPPp##..",
+			"...#qPPPqpppppppPPPp#...",
+			"...#qPPPPPPppPPPPPPp#...",
+			"####Pppppppppppppppp####",
+			"#GGGGGGGGGGGGGGGGGGGGGG#",
+			"#kk11187777GG77776111JJ#",
+			"#kk11187777GG77776111JJ#",
+			"#kK11187777GG7777611KJJ#",
+			"#kkK1187777GG77776111KJ#",
+			"#JJJJJ87777GG77776JJJJJ#"}
+	};
 
 	private static final String[][] CLASSIC = {
 		null,
@@ -298,8 +482,8 @@ public final class PieceArt {
 			".KKKKKKKKKK.",
 			"............"}};
 
-	public static final String[] MC_NAMES_WHITE = {"", "Villager", "Horse", "Evoker", "Iron Golem", "Alex", "Steve"};
-	public static final String[] MC_NAMES_BLACK = {"", "Zombie", "Skeleton Horse", "Witch", "Piglin", "Ender Dragon", "Wither"};
+	public static final String[] MC_NAMES_WHITE = {"", "Villager", "Horse", "Evoker", "Iron Golem", "Alex", "Technoblade"};
+	public static final String[] MC_NAMES_BLACK = {"", "Zombie", "Skeleton Horse", "Witch", "Piglin", "Ender Dragon", "Technoblade"};
 	public static final String[] PIECE_NAMES = {"", "Pawn", "Knight", "Bishop", "Rook", "Queen", "King"};
 
 	private PieceArt() {
@@ -321,11 +505,12 @@ public final class PieceArt {
 		}
 		int t = Math.abs(piece);
 		boolean white = piece > 0;
-		String[] spr = minecraft ? (white ? MC_WHITE : MC_BLACK)[t] : CLASSIC[t];
+		String[] spr = minecraft ? (white ? HD_WHITE : HD_BLACK)[t] : CLASSIC[t];
 		int fill = white ? 0xFFF3EFE6 : 0xFF2C2A33;
 		int outline = white ? 0xFF1C1C1C : 0xFFCFCFD8;
-		float px = size * (small ? 0.083f : 0.068f);
-		float sw = px * 12;
+		int n = spr.length; // 24 for the HD Minecraft set, 12 for the classic set
+		float px = size * (small ? 0.083f : 0.068f) * 12f / n;
+		float sw = px * n;
 		float ox = x + (size - sw) / 2f;
 		float oy = y + (small ? (size - sw) / 2f : size * 0.06f);
 		if (!small) {
@@ -338,23 +523,25 @@ public final class PieceArt {
 		g.pose().pushMatrix();
 		g.pose().translate(ox, oy);
 		g.pose().scale(px, px);
-		// soft drop shadow, then the sprite (runs of equal colour are merged into one fill)
-		for (int pass = 0; pass < 2; pass++) {
-			for (int r = 0; r < 12; r++) {
+		// soft drop shadow (two offset layers for depth), then the sprite (runs of equal colour are merged into one fill)
+		for (int pass = 0; pass < 3; pass++) {
+			for (int r = 0; r < n; r++) {
 				String row = spr[r];
 				int c = 0;
-				while (c < 12) {
+				while (c < n) {
 					char ch = row.charAt(c);
 					if (ch == '.') {
 						c++;
 						continue;
 					}
 					int start = c;
-					int col = color(ch, fill, outline);
-					while (c < 12 && row.charAt(c) != '.' && (pass == 0 || color(row.charAt(c), fill, outline) == col)) {
+					int col = color(ch, fill, outline, white);
+					while (c < n && row.charAt(c) != '.' && (pass < 2 || color(row.charAt(c), fill, outline, white) == col)) {
 						c++;
 					}
 					if (pass == 0) {
+						g.fill(start + 2, r + 2, c + 2, r + 3, 0x28000000);
+					} else if (pass == 1) {
 						g.fill(start + 1, r + 1, c + 1, r + 2, 0x50000000);
 					} else {
 						g.fill(start, r, c, r + 1, col);
@@ -374,7 +561,10 @@ public final class PieceArt {
 		}
 	}
 
-	private static int color(char ch, int fill, int outline) {
+	private static int color(char ch, int fill, int outline, boolean white) {
+		if (ch == '#') {
+			return white ? 0xFFF8F4EA : 0xFF0C0C10; // team outline: ivory for White, near-black for Black
+		}
 		if (ch == 'F') {
 			return fill;
 		}
@@ -385,16 +575,18 @@ public final class PieceArt {
 		return c == null ? 0xFFFF00FF : c;
 	}
 
-	/** Self-check used by the self-test: every sprite is 12x12 and only uses known colours. */
+	/** Self-check: HD Minecraft sprites are 24x24, classic sprites 12x12, and only known colours are used. */
 	public static String validate() {
-		String[][][] sets = {MC_WHITE, MC_BLACK, CLASSIC};
-		for (String[][] set : sets) {
+		String[][][] sets = {HD_WHITE, HD_BLACK, CLASSIC};
+		for (int si = 0; si < sets.length; si++) {
+			String[][] set = sets[si];
+			int n = si < 2 ? 24 : 12;
 			for (int t = 1; t <= 6; t++) {
-				if (set[t].length != 12) {
+				if (set[t].length != n) {
 					return "rows " + t;
 				}
 				for (String row : set[t]) {
-					if (row.length() != 12) {
+					if (row.length() != n) {
 						return "width " + t + " '" + row + "'";
 					}
 					for (char ch : row.toCharArray()) {

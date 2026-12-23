@@ -56,3 +56,30 @@ jar {
 		rename { "${it}_${project.name}" }
 	}
 }
+
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "minecraft_chess_test"
+		enableGameTests = false
+		enableClientGameTests = true
+		eula = true
+	}
+}
+
+loom {
+	runs {
+		configureEach {
+			vmArg "-Xmx3G"
+			programArgs "--username", "GLCHD"
+		}
+	}
+}
+
+// Test-only: start each game-test run with a fresh chess config.
+tasks.matching { it.name == "runClientGameTest" }.configureEach {
+	doFirst {
+		file("build/run/clientGameTest/config/minecraft_chess.json").delete()
+	}
+}
+

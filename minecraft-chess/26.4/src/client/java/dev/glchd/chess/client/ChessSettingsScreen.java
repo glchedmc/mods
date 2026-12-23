@@ -78,7 +78,7 @@ public final class ChessSettingsScreen extends ThemedScreen {
 			"Oak & Dark Oak / Quartz & Deepslate / Birch & Spruce / Prismarine & Blackstone");
 		info(board, "Theme", () -> themes[Math.floorMod(c.boardTheme, themes.length)].label);
 		segmented(board, "Pieces", new String[]{"Minecraft", "Classic"}, () -> c.minecraftPieces ? 0 : 1, v -> c.minecraftPieces = v == 0,
-			"Minecraft: Villager, Iron Golem, Horse, Evoker, Alex, Steve vs Zombie, Piglin, Skeleton Horse, Witch, Ender Dragon, Wither");
+			"Minecraft: Villager, Iron Golem, Horse, Evoker, Alex, Technoblade pig vs Zombie, Piglin, Skeleton Horse, Witch, Ender Dragon, Technoblade pig");
 		toggle(board, "Rank badges (K Q R B N P)", () -> c.rankBadges, v -> c.rankBadges = v, "Small letter in the corner of each piece");
 		toggle(board, "Coordinates (a-h, 1-8)", () -> c.coordinates, v -> c.coordinates = v, null);
 		toggle(board, "Legal move hints", () -> c.legalHints, v -> c.legalHints = v, "Dots for moves, rings for captures");
@@ -99,6 +99,7 @@ public final class ChessSettingsScreen extends ThemedScreen {
 		toggle(online, "Looking for a match (auto-accept)", () -> c.lookingForMatch, v -> c.lookingForMatch = v, "Instantly accept the next challenge or quick match");
 		segmented(online, "Whisper", new String[]{"/msg", "/w", "/tell", "/m"}, () -> c.whisperCmd, v -> c.whisperCmd = v, "The private-message command your server uses");
 		note(online, "Online play sends hidden /msg whispers, so it works on any server with no plugin. Both players need this mod.");
+		toggle(online, "Chess button on the title screen", () -> c.titleButton, v -> c.titleButton = v, "Shows a Chess button on the main menu, next to Minecraft Wrapped's button");
 		if (ChessClient.OPEN != null) {
 			keyInfo(online, "Open key", ChessClient.OPEN);
 		}

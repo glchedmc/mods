@@ -18,6 +18,7 @@ public final class ChessConfig {
 	public static final String[] WHISPER_CMDS = {"msg", "w", "tell", "m"};
 
 	public boolean enabled = true;
+	public boolean titleButton = true;
 	// music
 	public String track = "pigstep";
 	public int musicVolume = 60;

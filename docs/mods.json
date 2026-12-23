@@ -422,18 +422,18 @@
     {
       "slug": "minecraft-chess",
       "name": "Minecraft Chess",
-      "description": "Minecraft-themed chess in game: full rules, an Easy/Medium/Hard AI, Local 2-Player, and online challenges and quick matches on any server through hidden /msg whispers. Minecraft pieces (Villager, Iron Golem, Steve and Alex against Zombie, Piglin, Witch, Ender Dragon and Wither) or classic pieces, block board themes, chess clocks, Elo, head-to-head records and match history, and Pigstep or any music disc while you play. Client-only.",
+      "description": "Minecraft-themed chess in game: full rules, an Easy/Medium/Hard AI, Local 2-Player, and online challenges and quick matches on any server through hidden /msg whispers. Minecraft pieces (Villager, Iron Golem, Alex against Zombie, Piglin, Witch, Ender Dragon and Wither, with a Technoblade pig king wearing a crown, now as higher-definition mob models) or classic pieces, block board themes, chess clocks, Elo, head-to-head records and match history, and Pigstep or any music disc while you play. Client-only.",
       "folder": "minecraft-chess",
       "category": "Fun & Utility",
       "command": "/chess",
       "files": [
         {
-          "name": "minecraft-chess-1.0.1+mc26.3.jar",
-          "size": 150282
+          "name": "minecraft-chess-1.0.3+mc26.3.jar",
+          "size": 153835
         },
         {
-          "name": "minecraft-chess-1.0.1+mc26.4.jar",
-          "size": 150417
+          "name": "minecraft-chess-1.0.3+mc26.4.jar",
+          "size": 153958
         }
       ]
     },

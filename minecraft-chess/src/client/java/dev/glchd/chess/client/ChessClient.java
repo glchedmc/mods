@@ -8,10 +8,16 @@ import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallba
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
+import net.fabricmc.fabric.api.client.screen.v1.Screens;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.Nullable;
@@ -42,6 +48,31 @@ public final class ChessClient implements ClientModInitializer {
 				g.tick();
 			}
 			ChessMusic.tick(mc);
+		});
+		// Title screen "Chess" button: play from the main menu without loading a world or server.
+		ScreenEvents.AFTER_INIT.register((client, screen, w, h) -> {
+			ChessConfig cfg = ChessConfig.get();
+			if (!cfg.enabled || !cfg.titleButton || !(screen instanceof TitleScreen)) {
+				return;
+			}
+			// Minecraft Wrapped's button sits at (4, 4, 66x20). Start right beside it and move further right past any
+			// other widget already in that row, so the button never overlaps Wrapped or vanilla buttons.
+			int x = 74, y = 4, bw = 52, bh = 20;
+			boolean moved = true;
+			while (moved) {
+				moved = false;
+				for (GuiEventListener l : Screens.getWidgets(screen)) {
+					if (l instanceof net.minecraft.client.gui.components.AbstractWidget o
+						&& o.getX() < x + bw && o.getX() + o.getWidth() > x && o.getY() < y + bh && o.getY() + o.getHeight() > y) {
+						x = o.getX() + o.getWidth() + 4;
+						moved = true;
+					}
+				}
+			}
+			Screens.getWidgets(screen).add(Button.builder(Component.literal("\u265F Chess"), b -> client.gui.setScreen(new ChessScreen(screen)))
+				.bounds(x, y, bw, bh)
+				.tooltip(Tooltip.create(Component.literal("Minecraft Chess: play vs AI or Local 2-Player right here, or challenge players on a server")))
+				.build());
 		});
 		ClientReceiveMessageEvents.ALLOW_GAME.register((message, overlay) -> overlay || ChessNet.allow(message, false));
 		ClientReceiveMessageEvents.ALLOW_CHAT.register((message, signed, sender, params, time) -> ChessNet.allowChat(message, sender, params));
@@ -74,7 +105,7 @@ public final class ChessClient implements ClientModInitializer {
 				}
 				return 1;
 			})))));
-		LOGGER.info("Minecraft Chess ready: /chess, /chess challenge <player>, /chess stats, Mod Hub, Mod Menu.");
+		LOGGER.info("Minecraft Chess ready: Chess button on the title screen, /chess, /chess challenge <player>, /chess stats, Mod Hub, Mod Menu.");
 	}
 
 	private static void challenge(String player, @Nullable String clock) {
