@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "iceboatracing",
+	"version": "${version}",
+	"name": "Ice Boat Racing",
+	"description": "Top-down blue-ice drift boat racing inside the game: 3 tracks (Frozen River, Nether Highway, Glacier Circuit with a shortcut lane), 60 Hz drift physics with handbrake drifts and boost pads, checkpoint-validated laps, time trials with a personal-best ghost, saved best race and lap times, and online 1v1 races with Join Queue matchmaking and challenges. Open with /boatrace. Client-only.",
+	"authors": [
+		"GLCHD",
+		"Grok"
+	],
+	"license": "MIT",
+	"icon": "assets/iceboatracing/icon.png",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Ice Boat Racing",
+			"class": "dev.glchd.iceboatracing.client.HubControl"
+		}
+	},
+	"entrypoints": {
+		"client": [
+			"dev.glchd.iceboatracing.client.IceBoatRacingClient"
+		],
+		"modmenu": [
+			"dev.glchd.iceboatracing.client.ModMenuCompat"
+		]
+	},
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "${mc}",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
