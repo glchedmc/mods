@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "mobtycoon",
+	"version": "${version}",
+	"name": "Mob Tycoon",
+	"description": "Idle tycoon inside Minecraft. Mine a block that grows from Oak Log to Beacon, hire and level up 8 real 3D mob workers (Allay, Villager, Snow Golem, Bee, Fox, Iron Golem, Blaze, Warden), upgrade your pickaxe, catch Golden Emeralds for a 5x boost, collect offline earnings and Beacon Prestige for permanent stars. Online 3-minute 1v1 Tycoon Sprints with a matchmaking queue and challenges, over hidden /msg whispers on any server. Open with /tycoon. Client-only.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"icon": "assets/mobtycoon/icon.png",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Mob Tycoon",
+			"class": "dev.glchd.mobtycoon.client.HubControl"
+		}
+	},
+	"entrypoints": {
+		"client": ["dev.glchd.mobtycoon.client.MobTycoonClient"],
+		"modmenu": ["dev.glchd.mobtycoon.client.ModMenuCompat"]
+	},
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "${mc}",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
