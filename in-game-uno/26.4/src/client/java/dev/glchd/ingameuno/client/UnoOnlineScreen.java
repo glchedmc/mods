@@ -254,61 +254,111 @@ public final class UnoOnlineScreen extends Screen {
 	}
 
 	// ------------------------------------------------------------------ matchmaking lobby
-	private void drawLobby(GuiGraphicsExtractor g) {
-		int y = py + 30;
-		if (!GameNet.online()) {
-			g.text(font, "Join a multiplayer server to play online with other players.", px + 10, y, Ui.C_WARN, false);
-		} else {
-			g.text(font, "Play Uno online with 2-4 players who have the mod (AI can fill empty seats).", px + 10, y, Ui.C_SUB, false);
+	private List<String> wrapLines(String text, int maxW) {
+		List<String> out = new ArrayList<>();
+		StringBuilder line = new StringBuilder();
+		for (String word : text.split(" ")) {
+			String cand = line.length() == 0 ? word : line + " " + word;
+			if (font.width(cand) > maxW && line.length() > 0) {
+				out.add(line.toString());
+				line = new StringBuilder(word);
+			} else {
+				line = new StringBuilder(cand);
+			}
 		}
-		y += 14;
-		int bw = (pw - 28) / 2;
+		if (line.length() > 0) out.add(line.toString());
+		return out;
+	}
+
+	private void drawLobby(GuiGraphicsExtractor g) {
+		int top = py + 30;
+		int leftW = (pw - 28) * 54 / 100;
+		int rightX = px + 10 + leftW + 8;
+		int rightW = px + pw - 10 - rightX;
+		int bottom = py + ph - 10;
+		int y = top;
+
+		g.text(font, "Online Multiplayer Uno", px + 10, y, Ui.C_TEXT, false);
+		y += 12;
+		String intro = GameNet.online() ? "Play 2-4 player Uno on any server (AI can fill empty seats)." : "Join a multiplayer server to play Uno with friends. Solo vs. AI works anywhere.";
+		for (String ln : wrapLines(intro, leftW)) {
+			g.text(font, ln, px + 10, y, GameNet.online() ? Ui.C_SUB : Ui.C_WARN, false);
+			y += 10;
+		}
+		y += 4;
+
+		// Matchmaking Queue card
+		int qh = Online.queued ? 64 : 58;
+		Ui.rrb(g, px + 10, y, leftW, qh, 4, Ui.C_CARD, Online.queued ? Ui.C_ACCENT : Ui.C_CARD_BORDER);
+		g.text(font, "Matchmaking Queue", px + 16, y + 6, Ui.C_TEXT, false);
 		if (Online.queued) {
 			String dots = ".".repeat((int) ((System.currentTimeMillis() / 400) % 4));
-			button(g, px + 10, y, bw, 18, "Searching Queue" + dots + " (" + Online.queueSeconds() + "s)", () -> { }, 1);
-			button(g, px + 18 + bw, y, bw, 18, "Cancel", () -> { Online.cancelQueue(); click(); }, 3);
+			g.text(font, "Searching Queue" + dots + " (" + Online.queueSeconds() + "s)", px + 16, y + 19, Ui.C_WARN, false);
+			button(g, px + 16, y + 36, leftW - 12, 18, "Cancel Queue", () -> { Online.cancelQueue(); click(); }, 3);
 		} else {
-			button(g, px + 10, y, bw, 18, "Join Queue", GameNet.online() ? () -> { Online.joinQueue(); click(); } : null, 2);
-			button(g, px + 18 + bw, y, bw, 18, "Find Mod Users", GameNet.online() ? () -> { Online.pingAll(); click(); } : null, 0);
+			g.text(font, trim("Pairs you with the next queued player.", leftW - 12), px + 16, y + 19, Ui.C_SUB, false);
+			button(g, px + 16, y + 33, leftW - 12, 18, "Join Queue", GameNet.online() ? () -> { Online.joinQueue(); click(); } : null, 2);
 		}
-		y += 24;
-		if (!Online.status.isEmpty()) {
-			g.text(font, trim(Online.status, pw - 20), px + 10, y, Ui.C_SUB, false);
-		}
-		y += 13;
+		y += qh + 8;
 
+		if (GameNet.online() && !Online.status.isEmpty() && !Online.status.startsWith("Join a multiplayer server")) {
+			g.text(font, trim(Online.status, leftW), px + 10, y, Ui.C_SUB, false);
+			y += 12;
+		}
+
+		// Incoming / outgoing challenges
 		for (Online.Invite inv : new ArrayList<>(Online.incoming)) {
-			Ui.rrb(g, px + 10, y, pw - 20, 20, 4, 0xFF1E2A1E, Ui.C_GOOD);
-			g.text(font, trim(inv.player + (inv.rematch ? " wants a rematch" : " challenges you!"), pw - 130), px + 16, y + 6, Ui.C_TEXT, false);
-			button(g, px + pw - 112, y + 2, 48, 16, "Accept", () -> { Online.accept(inv); click(); }, 2);
-			button(g, px + pw - 60, y + 2, 48, 16, "Decline", () -> { Online.decline(inv); click(); }, 3);
-			y += 24;
+			if (y + 34 > bottom) break;
+			Ui.rrb(g, px + 10, y, leftW, 34, 4, 0xFF1E2A1E, Ui.C_GOOD);
+			g.text(font, trim(inv.player + (inv.rematch ? " wants a rematch" : " challenges you!"), leftW - 12), px + 16, y + 5, Ui.C_TEXT, false);
+			int hw = (leftW - 16) / 2;
+			button(g, px + 16, y + 17, hw, 13, "Accept", () -> { Online.accept(inv); click(); }, 2);
+			button(g, px + 20 + hw, y + 17, hw, 13, "Decline", () -> { Online.decline(inv); click(); }, 3);
+			y += 38;
 		}
 		for (Online.Invite inv : new ArrayList<>(Online.outgoing)) {
-			Ui.rrb(g, px + 10, y, pw - 20, 20, 4, Ui.C_CARD, Ui.C_CARD_BORDER);
-			g.text(font, trim("Waiting for " + inv.player + " to accept...", pw - 90), px + 16, y + 6, Ui.C_SUB, false);
-			button(g, px + pw - 64, y + 2, 52, 16, "Cancel", () -> { Online.cancelChallenge(inv); click(); }, 3);
-			y += 24;
+			if (y + 30 > bottom) break;
+			Ui.rrb(g, px + 10, y, leftW, 30, 4, Ui.C_CARD, Ui.C_CARD_BORDER);
+			g.text(font, trim("Waiting for " + inv.player + "...", leftW - 12), px + 16, y + 4, Ui.C_WARN, false);
+			button(g, px + 16, y + 15, leftW - 12, 12, "Cancel Challenge", () -> { Online.cancelChallenge(inv); click(); }, 3);
+			y += 34;
 		}
 
-		g.text(font, "Players online (Challenge Player)", px + 10, y, Ui.C_TEXT, false);
-		y += 12;
+		// How online play works
+		if (y + 24 < bottom) {
+			for (String ln : wrapLines("How it works: join the queue for an instant 1v1, or challenge up to 3 friends into a shared table lobby. Works on any server — no plugins needed.", leftW)) {
+				if (y + 10 > bottom) break;
+				g.text(font, ln, px + 10, y, Ui.C_SUB, false);
+				y += 10;
+			}
+		}
+
+		// Right column: Players online (Challenge Player)
+		Ui.rrb(g, rightX, top, rightW, bottom - top, 4, Ui.C_CARD, Ui.C_CARD_BORDER);
+		g.text(font, "Challenge Player", rightX + 8, top + 6, Ui.C_TEXT, false);
+		int scanW = Math.min(70, font.width("Find Users") + 10);
+		button(g, rightX + rightW - scanW - 6, top + 4, scanW, 13, "Find Users", GameNet.online() ? () -> { Online.pingAll(); click(); } : null, 0);
+		g.fill(rightX + 6, top + 20, rightX + rightW - 6, top + 21, Ui.C_CARD_BORDER);
+
+		int pyRow = top + 25;
 		List<String> names = GameNet.online() ? GameNet.onlineNames() : List.of();
-		int bottom = py + ph - 8;
-		int rows = Math.max(1, (bottom - y) / 18);
+		int rows = Math.max(1, (bottom - 6 - pyRow) / 18);
 		if (names.isEmpty()) {
-			g.text(font, GameNet.online() ? "No other players online." : "Not on a server.", px + 10, y + 2, Ui.C_SUB, false);
+			g.text(font, GameNet.online() ? "No other players online." : "Not on a server", rightX + 8, pyRow + 2, Ui.C_SUB, false);
 		}
 		playerScroll = Math.min(playerScroll, Math.max(0, names.size() - rows));
 		for (int i = playerScroll; i < names.size() && i < playerScroll + rows; i++) {
 			String n = names.get(i);
-			Ui.rrb(g, px + 10, y, pw - 20, 16, 3, Ui.C_CARD, Ui.C_CARD_BORDER);
-			g.text(font, n, px + 16, y + 4, Ui.C_TEXT, false);
+			Ui.rrb(g, rightX + 6, pyRow, rightW - 12, 16, 3, 0xFF14141D, Ui.C_CARD_BORDER);
 			boolean known = Online.knows(n);
-			String badge = known ? "has mod" : "?";
-			g.text(font, badge, px + pw - 100 - font.width(badge), y + 4, known ? Ui.C_GOOD : Ui.C_SUB, false);
-			button(g, px + pw - 92, y + 1, 70, 14, "Challenge", Online.queued || !GameNet.online() ? null : () -> { Online.challenge(n, false); click(); }, 1);
-			y += 18;
+			int chW = 54;
+			int badgeW = known ? font.width("MOD") + 4 : 0;
+			g.text(font, trim(n, rightW - chW - badgeW - 24), rightX + 10, pyRow + 4, Ui.C_TEXT, false);
+			if (known) {
+				g.text(font, "MOD", rightX + rightW - chW - 12 - font.width("MOD"), pyRow + 4, Ui.C_GOOD, false);
+			}
+			button(g, rightX + rightW - chW - 8, pyRow + 1, chW, 14, "Challenge", Online.queued ? null : () -> { Online.challenge(n, false); click(); }, 1);
+			pyRow += 18;
 		}
 	}
 

@@ -402,8 +402,28 @@ public final class MobTdScreen extends Screen {
 	private void drawLobbyOnline(GuiGraphicsExtractor g) {
 		int top = py + 46;
 		if (!MtdNet.online()) {
-			g.text(font, "Join a multiplayer server to play online with friends who have this mod.", px + 10, top + 6, Ui.C_WARN, false);
-			g.text(font, "Solo and Endless work anywhere.", px + 10, top + 18, Ui.C_SUB, false);
+			int leftW = (pw - 30) / 2;
+			g.text(font, "Online Versus", px + 10, top, Ui.C_TEXT, false);
+			int ty = top + 12;
+			for (String line : wrapText("Join a multiplayer server to use the matchmaking queue or challenge friends with Mob Tower Defense. Solo and Endless work anywhere.", leftW)) {
+				g.text(font, line, px + 10, ty, Ui.C_SUB, false);
+				ty += 10;
+			}
+			ty += 6;
+			Ui.rrb(g, px + 10, ty, leftW, 56, 4, Ui.C_CARD, Ui.C_CARD_BORDER);
+			g.text(font, "Matchmaking Queue", px + 16, ty + 6, Ui.C_TEXT, false);
+			g.text(font, "Get paired with the next player on your server.", px + 16, ty + 18, Ui.C_SUB, false);
+			button(g, px + 16, ty + 33, Math.min(120, leftW - 12), 16, "Join Queue", false, false, () -> {});
+			ty += 64;
+			for (String line : wrapText("How Versus works: both players defend the same map and identical waves. Spend emeralds to Send Rush Mobs to your opponent's path. Last player standing wins — works on any server, no plugins needed.", leftW)) {
+				g.text(font, line, px + 10, ty, Ui.C_SUB, false);
+				ty += 10;
+			}
+			int lx = px + 20 + leftW;
+			int lw = px + pw - 10 - lx;
+			Ui.rrb(g, lx, top, lw, ph - (top - py) - 10, 4, Ui.C_CARD, Ui.C_CARD_BORDER);
+			g.text(font, "Challenge Player", lx + 8, top + 6, Ui.C_TEXT, false);
+			g.text(font, "Not on a server", lx + 8, top + 20, Ui.C_SUB, false);
 			return;
 		}
 		int leftW = (pw - 30) / 2;
@@ -503,12 +523,25 @@ public final class MobTdScreen extends Screen {
 		ix += font.width(wv) + 8;
 		g.text(font, m.label, ix, py + 6, Ui.C_SUB, false);
 
-		int rbx = px + pw - 20;
-		button(g, rbx, py + 4, 14, 13, "x", true, false, this::onClose);
-		button(g, rbx - 54, py + 4, 50, 13, "Menu", true, false, () -> view = View.LOBBY);
-		button(g, rbx - 80, py + 4, 23, 13, game.speed + "x", true, game.speed == 2, game::toggleSpeed);
-		button(g, rbx - 112, py + 4, 29, 13, game.paused ? "Play" : "Pause", !game.over(), game.paused, game::togglePause);
-		button(g, rbx - 152, py + 4, 37, 13, "Auto:" + (game.autoWave ? "On" : "Off"), true, game.autoWave, () -> game.autoWave = !game.autoWave);
+		int rx = px + pw - 6;
+		rx -= 14;
+		button(g, rx, py + 4, 14, 13, "x", true, false, this::onClose);
+		String menuLbl = "Menu";
+		int wMenu = Math.max(36, font.width(menuLbl) + 10);
+		rx -= wMenu + 4;
+		button(g, rx, py + 4, wMenu, 13, menuLbl, true, false, () -> view = View.LOBBY);
+		String spdLbl = game.speed + "x";
+		int wSpd = Math.max(22, font.width(spdLbl) + 10);
+		rx -= wSpd + 4;
+		button(g, rx, py + 4, wSpd, 13, spdLbl, true, game.speed == 2, game::toggleSpeed);
+		String pauseLbl = game.paused ? "Play" : "Pause";
+		int wPause = Math.max(34, font.width(pauseLbl) + 10);
+		rx -= wPause + 4;
+		button(g, rx, py + 4, wPause, 13, pauseLbl, !game.over(), game.paused, game::togglePause);
+		String autoLbl = "Auto:" + (game.autoWave ? "On" : "Off");
+		int wAuto = Math.max(46, font.width(autoLbl) + 10);
+		rx -= wAuto + 4;
+		button(g, rx, py + 4, wAuto, 13, autoLbl, true, game.autoWave, () -> game.autoWave = !game.autoWave);
 
 		// map tiles
 		for (int cx = 0; cx < TdMap.COLS; cx++) {
@@ -699,8 +732,8 @@ public final class MobTdScreen extends Screen {
 				boolean afford = game.emeralds >= k.cost;
 				boolean hov = hover(x + 3, cy, w - 6, rowH - 1);
 				Ui.rrb(g, x + 3, cy, w - 6, rowH - 1, 3, sel ? 0xFF2A3A5A : hov ? 0xFF222230 : 0xFF1C1C26, sel ? Ui.C_ACCENT : Ui.C_CARD_BORDER);
-				float ms = Math.min(8f, rowH * 0.45f);
-				if (!MobModels.draw(g, MobModels.keyFor(k), x + 11, cy + rowH - 3, ms, game.time * 20f, false, 0, 0, 0, 0)) {
+				float ms = k == TowerKind.IRON_GOLEM ? 6.0f : Math.min(7.5f, rowH * 0.43f);
+				if (!MobModels.draw(g, MobModels.keyFor(k), x + 12, cy + rowH - 3, ms, game.time * 20f, false, x + 4, cy + 1, x + 19, cy + rowH - 1)) {
 					g.fill(x + 7, cy + 4, x + 15, cy + 12, k.color);
 				}
 				g.text(font, k.label, x + 20, cy + 4, afford ? Ui.C_TEXT : Ui.C_SUB, false);

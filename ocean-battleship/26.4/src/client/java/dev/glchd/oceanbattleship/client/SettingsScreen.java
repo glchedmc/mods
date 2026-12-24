@@ -76,7 +76,7 @@ public final class SettingsScreen extends ThemedScreen {
 		buttons(stats, new String[]{"Reset Stats"}, new Runnable[]{() -> { c().resetStats(); save(); }}, new String[]{"Clear all Battleship stats."});
 
 		Section help = section("Commands & Keybinds");
-		note(help, "/battleship opens the game. /battleship new starts a fresh match. /battleship settings opens this screen. In placement, press R or right-click to rotate.");
+		note(help, "/battleship opens the game. /battleship new starts a match. /battleship online and /battleship queue open 1v1 multiplayer. /battleship settings opens this screen. Press R or right-click to rotate.");
 		keyInfo(help, "Open Ocean Battleship", OceanBattleshipClient.OPEN_KEY);
 	}
 }

@@ -210,8 +210,8 @@ public final class GuessWhoScreen extends Screen {
 			tab = Tab.ONLINE;
 		}
 		g.fill(0, 0, width, height, 0x99080810);
-		pw = Math.min(560, width - 6);
-		ph = Math.min(330, height - 6);
+		pw = Math.min(616, width - 8);
+		ph = Math.min(346, height - 8);
 		px = (width - pw) / 2;
 		py = (height - ph) / 2;
 		Ui.rrb(g, px, py, pw, ph, 7, 0xFF101016, 0xFF2E2E3E);
@@ -312,7 +312,7 @@ public final class GuessWhoScreen extends Screen {
 
 	// ------------------------------------------------------------------ match
 	private void drawMatch(GuiGraphicsExtractor g, GuessGame game) {
-		int sideW = 176;
+		int sideW = 198;
 		int gx = px + 8;
 		int gy = py + 26;
 		int gw = pw - sideW - 20;
@@ -423,19 +423,19 @@ public final class GuessWhoScreen extends Screen {
 		// your secret
 		String sec = game.mySecret == null ? "Your secret: (none)" : "Your secret: " + game.mySecret.label;
 		g.text(font, sec, x + 6, cy, Ui.C_ACCENT, false);
-		cy += 11;
+		cy += 10;
 		String opp = game.mode == GuessGame.Mode.AI ? "AI (" + game.difficulty.label + ")" : game.opponent;
 		g.text(font, "Opponent: " + clipText(opp, w - 60), x + 6, cy, Ui.C_SUB, false);
-		cy += 11;
+		cy += 10;
 		g.text(font, "Your candidates: " + game.myRemaining(), x + 6, cy, Ui.C_TEXT, false);
 		String tr = opp.startsWith("AI") ? "AI" : "Them";
 		String t2 = tr + ": " + game.theirRemaining();
 		g.text(font, t2, x + w - 6 - font.width(t2), cy, Ui.C_TEXT, false);
-		cy += 12;
+		cy += 11;
 
-		int actionsH = 34;
-		int logH = 58;
-		int qBottom = y + h - actionsH - logH - 4;
+		int actionsH = 30;
+		int logH = 66;
+		int qBottom = y + h - actionsH - logH - 3;
 		if (game.phase == GuessGame.Phase.PLAY || game.phase == GuessGame.Phase.OVER) {
 			// trait question buttons, grouped by category
 			String cat = "";
@@ -448,22 +448,25 @@ public final class GuessWhoScreen extends Screen {
 						cy += 11;
 						bx = x + 5;
 					}
+					if (cy + 19 > qBottom) {
+						break;
+					}
 					g.text(font, cat, x + 6, cy, Ui.C_SUB, false);
-					cy += 10;
+					cy += 9;
 				}
 				boolean asked = game.myAsked.contains(t);
-				boolean can = game.canAsk() && !guessMode && !asked && cy + 11 <= qBottom;
-				if (cy + 11 > qBottom) {
+				boolean can = game.canAsk() && !guessMode && !asked && cy + 10 <= qBottom;
+				if (cy + 10 > qBottom) {
 					continue;
 				}
 				int col = bx;
 				String label = (asked ? "- " : "") + t.label;
-				button(g, col, cy, bw, 11, label, can ? () -> ask(game, t) : null, 0);
+				button(g, col, cy, bw, 10, label, can ? () -> ask(game, t) : null, 0);
 				if (bx == x + 5) {
 					bx = x + 5 + bw + 4;
 				} else {
 					bx = x + 5;
-					cy += 12;
+					cy += 11;
 				}
 			}
 		} else {
@@ -505,7 +508,7 @@ public final class GuessWhoScreen extends Screen {
 					click();
 				} : null, 2);
 				ay += 16;
-				String tip = cfg().manualFlip ? "Manual flip: click cards to flip them" : "Eliminated cards flip down automatically";
+				String tip = cfg().manualFlip ? "Manual flip: click cards to flip" : "Auto-flipping eliminated cards";
 				g.text(font, clipText(tip, w - 12), x + 6, ay + 2, Ui.C_SUB, false);
 			} else {
 				int hw = (w - 14) / 2;
@@ -522,28 +525,45 @@ public final class GuessWhoScreen extends Screen {
 			}
 		}
 
-		// Q&A log
+		// Q&A log (wrapped cleanly so questions never truncate awkwardly)
 		int ly = y + h - logH;
 		g.fill(x + 4, ly, x + w - 4, ly + 1, Ui.C_CARD_BORDER);
-		List<GuessGame.Entry> log = game.log;
+		record LogLine(String text, String ans, int ansCol, int textCol) {}
+		List<LogLine> lines = new ArrayList<>();
+		int textW = w - 24;
+		for (GuessGame.Entry e : game.log) {
+			String compact = e.text.replaceFirst("^You asked: ", "You: ").replaceFirst("^AI asked: ", "AI: ");
+			String ans = e.answer == 1 ? " Yes" : e.answer == 0 ? " No" : "";
+			int ac = e.answer == 1 ? Ui.C_GOOD : Ui.C_BAD;
+			int tc = e.mine ? Ui.C_TEXT : 0xFFB8B8D0;
+			List<String> wrapped = wrap(compact, textW);
+			for (int k = 0; k < wrapped.size(); k++) {
+				String ln = wrapped.get(k);
+				boolean last = k == wrapped.size() - 1;
+				if (last && !ans.isEmpty() && font.width(ln) + font.width(ans) > textW) {
+					lines.add(new LogLine(ln, "", 0, tc));
+					lines.add(new LogLine("  ", ans.trim(), ac, tc));
+				} else {
+					lines.add(new LogLine(ln, last ? ans : "", ac, tc));
+				}
+			}
+		}
 		int rows = (logH - 6) / 10;
-		int maxScroll = Math.max(0, log.size() - rows);
+		int maxScroll = Math.max(0, lines.size() - rows);
 		logScroll = Math.min(logScroll, maxScroll);
-		int end = log.size() - logScroll;
+		int end = lines.size() - logScroll;
 		int start = Math.max(0, end - rows);
 		int yy = ly + 4;
 		for (int i = start; i < end; i++) {
-			GuessGame.Entry e = log.get(i);
-			String ans = e.answer == 1 ? " Yes" : e.answer == 0 ? " No" : "";
-			String txt = clipText(e.text, w - 14 - font.width(ans));
-			g.text(font, txt, x + 6, yy, e.mine ? Ui.C_TEXT : 0xFFB8B8D0, false);
-			if (!ans.isEmpty()) {
-				g.text(font, ans, x + 6 + font.width(txt), yy, e.answer == 1 ? Ui.C_GOOD : Ui.C_BAD, false);
+			LogLine ln = lines.get(i);
+			g.text(font, ln.text, x + 6, yy, ln.textCol, false);
+			if (!ln.ans.isEmpty()) {
+				g.text(font, ln.ans, x + 6 + font.width(ln.text), yy, ln.ansCol, false);
 			}
 			yy += 10;
 		}
 		if (maxScroll > 0) {
-			g.text(font, "^v", x + w - 14, ly + 3, Ui.C_SUB, false);
+			g.text(font, "^v", x + w - 15, ly + 4, Ui.C_SUB, false);
 		}
 	}
 

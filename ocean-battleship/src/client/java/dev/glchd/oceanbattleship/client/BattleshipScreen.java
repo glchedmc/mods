@@ -450,7 +450,7 @@ public final class BattleshipScreen extends Screen {
 			// mini ship
 			int shipCol = Ui.withAlpha(cfg().shipColor, 255);
 			for (int i = 0; i < t.length; i++) {
-				g.fill(sx + 4 + i * 5, y + 5, sx + 8 + i * 5, y + 11, placed ? shipCol : 0xFF3A3A4A);
+				g.fill(sx + 4 + i * 5, y + 5, sx + 8 + i * 5, y + 11, placed ? shipCol : (sel ? 0xFF8FB4F0 : 0xFF4A4A5E));
 			}
 			String lbl = t.label;
 			g.text(font, lbl, sx + 33, y + 4, placed ? Ui.C_GOOD : Ui.C_TEXT, false);

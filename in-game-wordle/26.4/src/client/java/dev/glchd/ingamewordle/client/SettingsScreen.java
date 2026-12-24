@@ -84,7 +84,7 @@ public final class SettingsScreen extends ThemedScreen {
 		}}, new String[]{"Reset played, wins, streaks, and 1-6 guess distribution to zero."});
 
 		Section help = section("Commands & Keybinds");
-		note(help, "/wordle opens the game. /wordle daily, /wordle unlimited, /wordle minecraft jump straight into that mode. /wordle settings opens this screen.");
+		note(help, "/wordle opens the game. /wordle daily, unlimited, or minecraft picks a mode. /wordle online and /wordle queue open multiplayer. /wordle settings opens this screen.");
 		keyInfo(help, "Open Wordle", InGameWordleClient.OPEN_KEY);
 		keyInfo(help, "Open Settings", InGameWordleClient.SETTINGS_KEY);
 	}

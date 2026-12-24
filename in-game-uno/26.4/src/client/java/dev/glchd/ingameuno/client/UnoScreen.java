@@ -305,14 +305,18 @@ public final class UnoScreen extends Screen {
 		String name = UnoGame.NAMES[p];
 		int n = game.handSize(p);
 		if (horizontal) {
-			g.text(font, name, x + 6, y + 7, act ? 0xFFFFFFFF : Ui.C_TEXT, false);
-			int bx = x + 10 + font.width(name);
 			int shown = Math.min(n, 9);
+			int nameW = font.width(name);
+			int cardsW = shown > 0 ? (shown - 1) * 5 + 10 : 0;
+			int badgeW = Math.max(14, font.width(String.valueOf(n)) + 8);
+			int totalW = nameW + 6 + cardsW + 8 + badgeW;
+			int sx = x + Math.max(6, (w - totalW) / 2);
+			g.text(font, name, sx, y + 7, act ? 0xFFFFFFFF : Ui.C_TEXT, false);
+			int bx = sx + nameW + 6;
 			for (int i = 0; i < shown; i++) {
 				drawBack(g, bx + i * 5, y + 4, 10, 14);
 			}
-			// Extra gap so the last card back never overlaps the card-count badge.
-			badge(g, bx + shown * 5 + 15, y + 5, n, p);
+			badge(g, bx + cardsW + 8 + badgeW / 2, y + 5, n, p);
 		} else {
 			g.text(font, name, x + (w - font.width(name)) / 2, y + 4, act ? 0xFFFFFFFF : Ui.C_TEXT, false);
 			int shown = Math.min(n, 5);

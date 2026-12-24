@@ -25,14 +25,14 @@ public final class Waves {
 		{g(SPIDER, 8, 0.45f, 0), g(CREEPER, 3, 0.9f, 3)},
 		{g(ZOMBIE, 10, 0.6f, 0), g(PILLAGER, 3, 1.0f, 2)},
 		{g(SKELETON, 8, 0.6f, 0), g(WITCH, 2, 1.5f, 3)},
-		{g(HUSK, 8, 0.7f, 0), g(CREEPER, 5, 0.7f, 2), g(SPIDER, 6, 0.4f, 2)},
-		{g(PILLAGER, 6, 0.8f, 0), g(WITCH, 3, 1.2f, 2)},
-		{g(ZOMBIE, 12, 0.5f, 0), g(RAVAGER, 1, 1f, 3)},
-		{g(SPIDER, 12, 0.35f, 0), g(SKELETON, 8, 0.5f, 2)},
-		{g(CREEPER, 8, 0.6f, 0), g(WITCH, 4, 1.0f, 2), g(PILLAGER, 5, 0.8f, 2)},
-		{g(HUSK, 10, 0.6f, 0), g(RAVAGER, 2, 4f, 3)},
-		{g(PILLAGER, 8, 0.6f, 0), g(WITCH, 5, 0.9f, 2), g(CREEPER, 6, 0.5f, 2), g(SPIDER, 10, 0.3f, 2)},
-		{g(ZOMBIE, 10, 0.5f, 0), g(RAVAGER, 2, 3f, 2), g(WITCH, 4, 1f, 2), g(WARDEN, 1, 1f, 4)},
+		{g(HUSK, 10, 0.65f, 0), g(CREEPER, 6, 0.65f, 2), g(SPIDER, 8, 0.38f, 2)},
+		{g(PILLAGER, 8, 0.7f, 0), g(WITCH, 4, 1.1f, 2), g(SKELETON, 6, 0.55f, 2)},
+		{g(ZOMBIE, 14, 0.45f, 0), g(HUSK, 6, 0.6f, 2), g(RAVAGER, 1, 1f, 2.5f)},
+		{g(SPIDER, 14, 0.32f, 0), g(SKELETON, 10, 0.45f, 2), g(CREEPER, 5, 0.55f, 2)},
+		{g(CREEPER, 10, 0.55f, 0), g(WITCH, 4, 0.95f, 2), g(PILLAGER, 7, 0.7f, 2), g(RAVAGER, 1, 1f, 2.5f)},
+		{g(HUSK, 12, 0.55f, 0), g(RAVAGER, 2, 3.5f, 2.5f), g(WITCH, 3, 1.0f, 2)},
+		{g(PILLAGER, 10, 0.55f, 0), g(WITCH, 5, 0.85f, 2), g(CREEPER, 8, 0.48f, 2), g(SPIDER, 12, 0.28f, 2)},
+		{g(ZOMBIE, 12, 0.45f, 0), g(RAVAGER, 2, 2.8f, 2), g(WITCH, 5, 0.9f, 2), g(WARDEN, 1, 1f, 3.5f)},
 	};
 
 	private Waves() {
@@ -92,12 +92,15 @@ public final class Waves {
 		return c;
 	}
 
-	/** Enemy health multiplier: 1.0 for waves 1..15, growing in Endless. */
+	/** Enemy health multiplier: gentle ramp for waves 1..7, sharper challenge for waves 8..15, steeper in Endless. */
 	public static float hpScale(int wave) {
-		if (wave <= HANDCRAFTED) {
-			return 1f + (wave - 1) * 0.06f;
+		if (wave <= 7) {
+			return 1f + (wave - 1) * 0.07f;
 		}
-		return hpScale(HANDCRAFTED) * (1f + 0.16f * (wave - HANDCRAFTED));
+		if (wave <= HANDCRAFTED) {
+			return 1.42f + (wave - 7) * 0.14f;
+		}
+		return hpScale(HANDCRAFTED) * (1f + 0.18f * (wave - HANDCRAFTED));
 	}
 
 	/** Distinct enemy kinds in a wave, in order of first appearance (for the next-wave preview). */

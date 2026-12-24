@@ -97,7 +97,7 @@ public final class SettingsScreen extends ThemedScreen {
 		}}, new String[]{"Reset all Uno stats to zero."});
 
 		Section help = section("Commands & Keybinds");
-		note(help, "/uno opens the table. /uno new deals a fresh match. /uno settings opens this screen.");
+		note(help, "/uno opens the table. /uno new deals a fresh match. /uno online and /uno queue open multiplayer. /uno settings opens this screen.");
 		keyInfo(help, "Open Uno", InGameUnoClient.OPEN_KEY);
 		keyInfo(help, "Open Settings", InGameUnoClient.SETTINGS_KEY);
 	}
