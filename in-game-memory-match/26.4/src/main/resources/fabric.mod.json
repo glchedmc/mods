@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "memorymatch",
+	"version": "${version}",
+	"name": "In-Game Memory Match",
+	"description": "In-Game Memory Match inside the game: flip cards to find matching pairs on 4x4, 6x4 or 6x6 boards with real 3D vanilla mobs, vanilla item icons or a mix of both. Combo streaks, timers and personal bests. Online 1v1 turn-based matches on a shared board with live synced flips, matchmaking queue and challenges over hidden private messages on any server. Open with /memory. Client-only.",
+	"authors": [
+		"GLCHD",
+		"Grok"
+	],
+	"license": "MIT",
+	"icon": "assets/memorymatch/icon.png",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "In-Game Memory Match",
+			"class": "dev.glchd.memorymatch.client.HubControl"
+		}
+	},
+	"entrypoints": {
+		"client": [
+			"dev.glchd.memorymatch.client.MemoryMatchClient"
+		],
+		"modmenu": [
+			"dev.glchd.memorymatch.client.ModMenuCompat"
+		]
+	},
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "${mc}",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
