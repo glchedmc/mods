@@ -439,6 +439,25 @@ public final class MobTycoonScreen extends Screen {
 		return s + e;
 	}
 
+	/** Centred label that shrinks (down to 60%) instead of truncating when it does not fit. */
+	private void centeredFit(GuiGraphicsExtractor g, String s, int cx, int y, int maxW, int color) {
+		int tw = font.width(s);
+		if (tw <= maxW) {
+			centered(g, s, cx, y, color);
+			return;
+		}
+		float sc = Math.max(0.6f, maxW / (float) tw);
+		if (tw * sc > maxW + 0.5f) {
+			centered(g, clipStr(s, (int) (maxW / sc)), cx, y, color);
+			return;
+		}
+		g.pose().pushMatrix();
+		g.pose().translate(cx, y + 4);
+		g.pose().scale(sc, sc);
+		g.text(font, s, -tw / 2, -4, color, false);
+		g.pose().popMatrix();
+	}
+
 	private void centered(GuiGraphicsExtractor g, String s, int cx, int y, int color) {
 		g.text(font, s, cx - font.width(s) / 2, y, color, false);
 	}
@@ -718,7 +737,7 @@ public final class MobTycoonScreen extends Screen {
 				g.fill(cx + 2, cy + 2, cx + cw - 2, cy + ch - 11, 0x99101016);
 			}
 			String lbl = hired ? k.label + " x" + owned : k.label;
-			centered(g, clipStr(lbl, cw - 4), cx + cw / 2, cy + ch - 10, hired ? Ui.C_TEXT : Ui.C_SUB);
+			centeredFit(g, lbl, cx + cw / 2, cy + ch - 10, cw - 4, hired ? Ui.C_TEXT : Ui.C_SUB);
 		}
 	}
 
@@ -886,8 +905,9 @@ public final class MobTycoonScreen extends Screen {
 		if (!TycoonNet.online()) {
 			g.text(font, "Join a multiplayer server to play Tycoon Sprints with friends who have this mod.", px + 10, top + 6, Ui.C_WARN, false);
 			g.text(font, "Your solo tycoon works anywhere.", px + 10, top + 18, Ui.C_SUB, false);
-			return;
+			top += 34;
 		}
+		boolean net = TycoonNet.online();
 		int leftW = (pw - 30) / 2;
 		Ui.rrb(g, px + 10, top, leftW, 86, 4, Ui.C_CARD, Ui.C_CARD_BORDER);
 		g.text(font, "Matchmaking Queue", px + 16, top + 5, Ui.C_TEXT, false);
@@ -896,11 +916,11 @@ public final class MobTycoonScreen extends Screen {
 			int s = Online.queueSeconds();
 			g.text(font, String.format("Searching... %d:%02d", s / 60, s % 60), px + 16, top + 30, Ui.C_WARN, false);
 			g.text(font, "Other queued players seen: " + Online.queuedPlayersSeen(), px + 16, top + 41, Ui.C_SUB, false);
-			button(g, px + 16, top + 60, leftW - 12, 16, "Cancel", true, false, Online::leaveQueue);
+			button(g, px + 16, top + 60, leftW - 12, 16, "Cancel", net, false, Online::leaveQueue);
 		} else {
 			g.text(font, "Pairs you with the next player", px + 16, top + 30, Ui.C_SUB, false);
 			g.text(font, "searching on this server.", px + 16, top + 40, Ui.C_SUB, false);
-			button(g, px + 16, top + 60, leftW - 12, 16, "Join Queue", true, true, Online::joinQueue);
+			button(g, px + 16, top + 60, leftW - 12, 16, "Join Queue", net, true, Online::joinQueue);
 		}
 		int iy = top + 92;
 		if (!Online.incoming.isEmpty()) {
@@ -937,7 +957,7 @@ public final class MobTycoonScreen extends Screen {
 		int rows = Math.max(1, (ph - (top - py) - 30) / rowH);
 		playerScroll = Math.min(playerScroll, Math.max(0, names.size() - rows));
 		if (names.isEmpty()) {
-			g.text(font, "Nobody else is online.", lx + 6, top + 20, Ui.C_SUB, false);
+			g.text(font, net ? "Nobody else is online." : "Not on a server.", lx + 6, top + 20, Ui.C_SUB, false);
 		}
 		for (int i = 0; i < rows && i + playerScroll < names.size(); i++) {
 			String nm = names.get(i + playerScroll);
@@ -946,7 +966,7 @@ public final class MobTycoonScreen extends Screen {
 			g.text(font, clipStr(nm, lw - 96), lx + 6, y + 3, Ui.C_TEXT, false);
 			String badge = mod ? "MOD" : "?";
 			g.text(font, badge, lx + lw - 62 - font.width(badge), y + 3, mod ? Ui.C_GOOD : Ui.C_SUB, false);
-			button(g, lx + lw - 58, y + 1, 54, 13, "Challenge", true, mod, () -> {
+			button(g, lx + lw - 58, y + 1, 54, 13, "Challenge", net, mod, () -> {
 				if (Online.challenge(nm)) toast("Challenge sent to " + nm);
 			});
 		}
@@ -987,11 +1007,29 @@ public final class MobTycoonScreen extends Screen {
 			g.text(font, s2, x + 26, y + 16, 0xFF5CFFA8, false);
 			hits.add(new Hit(x, y, w, 28, () -> offlineUntil = 0, null));
 		}
-		if (!banner.isEmpty() && now < bannerUntil) {
-			int tw = font.width(banner) + 14;
-			int x = px + (pw - tw) / 2, y = py + ph - 46;
+		boolean playShown = !(view == View.ONLINE && !(sprintView && Online.match != null));
+		if (!banner.isEmpty() && now < bannerUntil && playShown && canvasW > 0) {
+			// bottom of the mine canvas, just above the hint lines (and above the sprint score strip),
+			// so it never covers the header, the "Shop" title / "hired" count, or the worker bay
+			boolean sprinting = sprintView && Online.match != null;
+			int reserve = sprinting ? 50 : 26;
+			int maxW = canvasW - 10;
+			int textW = font.width(banner);
+			float sc = Math.min(1f, (maxW - 14) / (float) Math.max(1, textW));
+			sc = Math.max(0.5f, sc);
+			int tw = Math.min(maxW, Math.round(textW * sc) + 14);
+			int x = canvasX + (canvasW - tw) / 2;
+			int y = canvasY + canvasH - reserve - 17;
 			Ui.rrb(g, x, y, tw, 14, 4, 0xF0181822, bannerColor);
-			g.text(font, banner, x + 7, y + 3, bannerColor, false);
+			if (sc >= 0.999f) {
+				g.text(font, banner, x + (tw - textW) / 2, y + 3, bannerColor, false);
+			} else {
+				g.pose().pushMatrix();
+				g.pose().translate(x + tw / 2f, y + 7);
+				g.pose().scale(sc, sc);
+				g.text(font, banner, -textW / 2, -4, bannerColor, false);
+				g.pose().popMatrix();
+			}
 		}
 		if (!toast.isEmpty() && now < toastUntil) {
 			int tw = font.width(toast) + 12;

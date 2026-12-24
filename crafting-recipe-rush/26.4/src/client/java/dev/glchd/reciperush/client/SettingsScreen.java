@@ -57,7 +57,7 @@ public final class SettingsScreen extends ThemedScreen {
 		master(() -> c().enabled, v -> c().enabled = v, "Turn the mod on or off (also in Mod Hub, F8).");
 
 		Section play = section("Gameplay");
-			buttons(play, new String[]{"Difficulty: All", "Easy only", "Medium only", "Hard only"}, new Runnable[]{
+			buttons(play, new String[]{"All", "Easy", "Medium", "Hard"}, new Runnable[]{
 			() -> setDiff(-1), () -> setDiff(0), () -> setDiff(1), () -> setDiff(2)
 		}, new String[]{"All recipes in Speedrun and Endless.", "Easy recipes only.", "Medium recipes only.", "Hard recipes only. Hardcore always uses Hard recipes."});
 		info(play, "Current difficulty filter", () -> c().difficultyName());

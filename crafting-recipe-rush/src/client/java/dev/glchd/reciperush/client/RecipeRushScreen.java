@@ -96,6 +96,7 @@ public final class RecipeRushScreen extends Screen {
 
 	static ItemStack stack(String id) {
 		if (id == null || id.isEmpty()) return ItemStack.EMPTY;
+		if (id.startsWith("#")) id = RecipeBook.displayItem(id);
 		return STACKS.computeIfAbsent(id, k -> {
 			Identifier rid = Identifier.tryParse(k.contains(":") ? k : "minecraft:" + k);
 			if (rid != null && BuiltInRegistries.ITEM.containsKey(rid)) {
@@ -595,7 +596,7 @@ public final class RecipeRushScreen extends Screen {
 		// buttons under grid
 		int btnY = gy + gridW + 8;
 		if (btnY + 16 < palY - 13) {
-			int bw = 52;
+			int bw = 62;
 			int bxx = gx + gridW / 2 - bw - 3;
 			button(g, bxx, btnY, bw, 15, "Clear (C)", canPlay ? () -> { s.clearGrid(); click(); } : null, 0);
 			button(g, bxx + bw + 6, btnY, bw, 15, "Skip (Tab)", canPlay ? () -> skip(s) : null, 0);

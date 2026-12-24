@@ -68,7 +68,8 @@ public final class RecipeBook {
 				for (String r : rows) {
 					for (int i = 0; i < r.length(); i++) {
 						if (r.charAt(i) != ' ') {
-							t.add(String.valueOf(r.charAt(i)));
+							// map the single-letter pattern key ("K") to its real token ("stick" / "#planks")
+							t.add(token(r.charAt(i)));
 						}
 					}
 				}

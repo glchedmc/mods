@@ -793,8 +793,9 @@ public class PinballScreen extends Screen {
 		// place hints above buttons if room
 		int hintTop = by - 2;
 		int avail = hintTop; // unused
-		if (cy + 30 < by) {
-			int yy = Math.max(cy, by - 31);
+		int buttonsTop = y + h - 6 - 4 * bh - 3 * gap;
+		if (cy + 31 <= buttonsTop) {
+			int yy = buttonsTop - 31;
 			for (String hint : hints) {
 				if (font.width(hint) <= iw) g.text(font, hint, ix + (iw - font.width(hint)) / 2, yy, 0xFF7A7A8C, false);
 				yy += 10;
