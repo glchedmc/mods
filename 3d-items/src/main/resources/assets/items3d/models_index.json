@@ -1,0 +1,324 @@
+{
+ "models": {
+  "acacia_boat": {
+   "model": "items3d:item/acacia_boat",
+   "category": "boats"
+  },
+  "acacia_chest_boat": {
+   "model": "items3d:item/acacia_chest_boat",
+   "category": "boats"
+  },
+  "apple": {
+   "model": "items3d:item/apple",
+   "category": "hero"
+  },
+  "axolotl_bucket": {
+   "model": "items3d:item/axolotl_bucket",
+   "category": "buckets"
+  },
+  "bamboo_chest_raft": {
+   "model": "items3d:item/bamboo_chest_raft",
+   "category": "boats"
+  },
+  "bamboo_raft": {
+   "model": "items3d:item/bamboo_raft",
+   "category": "boats"
+  },
+  "bell": {
+   "model": "items3d:item/bell",
+   "category": "hero"
+  },
+  "birch_boat": {
+   "model": "items3d:item/birch_boat",
+   "category": "boats"
+  },
+  "birch_chest_boat": {
+   "model": "items3d:item/birch_chest_boat",
+   "category": "boats"
+  },
+  "book": {
+   "model": "items3d:item/book",
+   "category": "hero"
+  },
+  "bread": {
+   "model": "items3d:item/bread",
+   "category": "hero"
+  },
+  "brewing_stand": {
+   "model": "items3d:item/brewing_stand",
+   "category": "hero"
+  },
+  "bucket": {
+   "model": "items3d:item/bucket",
+   "category": "buckets"
+  },
+  "cake": {
+   "model": "items3d:item/cake",
+   "category": "hero"
+  },
+  "campfire": {
+   "model": "items3d:item/campfire",
+   "category": "hero"
+  },
+  "cauldron": {
+   "model": "items3d:item/cauldron",
+   "category": "hero"
+  },
+  "cherry_boat": {
+   "model": "items3d:item/cherry_boat",
+   "category": "boats"
+  },
+  "cherry_chest_boat": {
+   "model": "items3d:item/cherry_chest_boat",
+   "category": "boats"
+  },
+  "chest_minecart": {
+   "model": "items3d:item/chest_minecart",
+   "category": "minecarts"
+  },
+  "clock": {
+   "model": "items3d:item/clock",
+   "category": "hero"
+  },
+  "cod_bucket": {
+   "model": "items3d:item/cod_bucket",
+   "category": "buckets"
+  },
+  "compass": {
+   "model": "items3d:item/compass",
+   "category": "hero"
+  },
+  "cooked_beef": {
+   "model": "items3d:item/cooked_beef",
+   "category": "hero"
+  },
+  "dark_oak_boat": {
+   "model": "items3d:item/dark_oak_boat",
+   "category": "boats"
+  },
+  "dark_oak_chest_boat": {
+   "model": "items3d:item/dark_oak_chest_boat",
+   "category": "boats"
+  },
+  "diamond": {
+   "model": "items3d:item/diamond",
+   "category": "hero"
+  },
+  "dragon_breath": {
+   "model": "items3d:item/dragon_breath",
+   "category": "potions"
+  },
+  "emerald": {
+   "model": "items3d:item/emerald",
+   "category": "hero"
+  },
+  "enchanted_book": {
+   "model": "items3d:item/enchanted_book",
+   "category": "hero"
+  },
+  "enchanted_golden_apple": {
+   "model": "items3d:item/enchanted_golden_apple",
+   "category": "hero"
+  },
+  "ender_eye": {
+   "model": "items3d:item/ender_eye",
+   "category": "hero"
+  },
+  "ender_pearl": {
+   "model": "items3d:item/ender_pearl",
+   "category": "hero"
+  },
+  "experience_bottle": {
+   "model": "items3d:item/experience_bottle",
+   "category": "potions"
+  },
+  "furnace_minecart": {
+   "model": "items3d:item/furnace_minecart",
+   "category": "minecarts"
+  },
+  "glass_bottle": {
+   "model": "items3d:item/glass_bottle",
+   "category": "potions"
+  },
+  "gold_ingot": {
+   "model": "items3d:item/gold_ingot",
+   "category": "hero"
+  },
+  "golden_apple": {
+   "model": "items3d:item/golden_apple",
+   "category": "hero"
+  },
+  "honey_bottle": {
+   "model": "items3d:item/honey_bottle",
+   "category": "potions"
+  },
+  "hopper": {
+   "model": "items3d:item/hopper",
+   "category": "hero"
+  },
+  "hopper_minecart": {
+   "model": "items3d:item/hopper_minecart",
+   "category": "minecarts"
+  },
+  "iron_ingot": {
+   "model": "items3d:item/iron_ingot",
+   "category": "hero"
+  },
+  "jungle_boat": {
+   "model": "items3d:item/jungle_boat",
+   "category": "boats"
+  },
+  "jungle_chest_boat": {
+   "model": "items3d:item/jungle_chest_boat",
+   "category": "boats"
+  },
+  "lantern": {
+   "model": "items3d:item/lantern",
+   "category": "hero"
+  },
+  "lava_bucket": {
+   "model": "items3d:item/lava_bucket",
+   "category": "buckets"
+  },
+  "lingering_potion": {
+   "model": "items3d:item/lingering_potion",
+   "category": "potions"
+  },
+  "mace": {
+   "model": "items3d:item/mace",
+   "category": "mace"
+  },
+  "mangrove_boat": {
+   "model": "items3d:item/mangrove_boat",
+   "category": "boats"
+  },
+  "mangrove_chest_boat": {
+   "model": "items3d:item/mangrove_chest_boat",
+   "category": "boats"
+  },
+  "milk_bucket": {
+   "model": "items3d:item/milk_bucket",
+   "category": "buckets"
+  },
+  "minecart": {
+   "model": "items3d:item/minecart",
+   "category": "minecarts"
+  },
+  "netherite_ingot": {
+   "model": "items3d:item/netherite_ingot",
+   "category": "hero"
+  },
+  "oak_boat": {
+   "model": "items3d:item/oak_boat",
+   "category": "boats"
+  },
+  "oak_chest_boat": {
+   "model": "items3d:item/oak_chest_boat",
+   "category": "boats"
+  },
+  "ominous_bottle": {
+   "model": "items3d:item/ominous_bottle",
+   "category": "potions"
+  },
+  "pale_oak_boat": {
+   "model": "items3d:item/pale_oak_boat",
+   "category": "boats"
+  },
+  "pale_oak_chest_boat": {
+   "model": "items3d:item/pale_oak_chest_boat",
+   "category": "boats"
+  },
+  "poplar_boat": {
+   "model": "items3d:item/poplar_boat",
+   "category": "boats"
+  },
+  "poplar_chest_boat": {
+   "model": "items3d:item/poplar_chest_boat",
+   "category": "boats"
+  },
+  "potion": {
+   "model": "items3d:item/potion",
+   "category": "potions"
+  },
+  "powder_snow_bucket": {
+   "model": "items3d:item/powder_snow_bucket",
+   "category": "buckets"
+  },
+  "pufferfish_bucket": {
+   "model": "items3d:item/pufferfish_bucket",
+   "category": "buckets"
+  },
+  "recovery_compass": {
+   "model": "items3d:item/recovery_compass",
+   "category": "hero"
+  },
+  "redstone_torch": {
+   "model": "items3d:item/redstone_torch",
+   "category": "hero"
+  },
+  "salmon_bucket": {
+   "model": "items3d:item/salmon_bucket",
+   "category": "buckets"
+  },
+  "soul_campfire": {
+   "model": "items3d:item/soul_campfire",
+   "category": "hero"
+  },
+  "soul_lantern": {
+   "model": "items3d:item/soul_lantern",
+   "category": "hero"
+  },
+  "soul_torch": {
+   "model": "items3d:item/soul_torch",
+   "category": "hero"
+  },
+  "splash_potion": {
+   "model": "items3d:item/splash_potion",
+   "category": "potions"
+  },
+  "spruce_boat": {
+   "model": "items3d:item/spruce_boat",
+   "category": "boats"
+  },
+  "spruce_chest_boat": {
+   "model": "items3d:item/spruce_chest_boat",
+   "category": "boats"
+  },
+  "spyglass": {
+   "model": "items3d:item/spyglass",
+   "category": "hero"
+  },
+  "sulfur_cube_bucket": {
+   "model": "items3d:item/sulfur_cube_bucket",
+   "category": "buckets"
+  },
+  "tadpole_bucket": {
+   "model": "items3d:item/tadpole_bucket",
+   "category": "buckets"
+  },
+  "tnt_minecart": {
+   "model": "items3d:item/tnt_minecart",
+   "category": "minecarts"
+  },
+  "torch": {
+   "model": "items3d:item/torch",
+   "category": "hero"
+  },
+  "totem_of_undying": {
+   "model": "items3d:item/totem_of_undying",
+   "category": "hero"
+  },
+  "tropical_fish_bucket": {
+   "model": "items3d:item/tropical_fish_bucket",
+   "category": "buckets"
+  },
+  "water_bucket": {
+   "model": "items3d:item/water_bucket",
+   "category": "buckets"
+  },
+  "writable_book": {
+   "model": "items3d:item/writable_book",
+   "category": "hero"
+  }
+ }
+}

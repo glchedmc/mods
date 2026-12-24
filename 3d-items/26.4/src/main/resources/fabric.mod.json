@@ -1,0 +1,44 @@
+{
+	"schemaVersion": 1,
+	"id": "items3d",
+	"version": "${version}",
+	"name": "3D Items",
+	"description": "Makes items look genuinely 3D: handcrafted 3D models for buckets and mob buckets (including the axolotl bucket), boats and chest boats, the mace, minecarts, potions, bottles and many hero items, plus adjustable extra 3D thickness for every other flat item. Toggle everything live in /3ditems settings. Client-only.",
+	"authors": [
+		"GLCHD",
+		"Grok"
+	],
+	"license": "MIT",
+	"icon": "assets/items3d/icon.png",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "3D Items",
+			"class": "dev.glchd.items3d.client.HubControl"
+		}
+	},
+	"entrypoints": {
+		"client": [
+			"dev.glchd.items3d.client.Items3dClient"
+		],
+		"modmenu": [
+			"dev.glchd.items3d.client.ModMenuCompat"
+		]
+	},
+	"mixins": [
+		{
+			"config": "items3d.mixins.json",
+			"environment": "client"
+		}
+	],
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "${mc}",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

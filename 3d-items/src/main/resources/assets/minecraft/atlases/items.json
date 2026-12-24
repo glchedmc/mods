@@ -1,0 +1,449 @@
+{
+ "sources": [
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/amethyst_block",
+   "sprite": "items3d:block/amethyst_block"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/brewing_stand",
+   "sprite": "items3d:block/brewing_stand"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/brewing_stand_base",
+   "sprite": "items3d:block/brewing_stand_base"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/cake_bottom",
+   "sprite": "items3d:block/cake_bottom"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/cake_side",
+   "sprite": "items3d:block/cake_side"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/cake_top",
+   "sprite": "items3d:block/cake_top"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/campfire_fire",
+   "sprite": "items3d:block/campfire_fire"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/campfire_log",
+   "sprite": "items3d:block/campfire_log"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/campfire_log_lit",
+   "sprite": "items3d:block/campfire_log_lit"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/cauldron_bottom",
+   "sprite": "items3d:block/cauldron_bottom"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/cauldron_inner",
+   "sprite": "items3d:block/cauldron_inner"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/cauldron_side",
+   "sprite": "items3d:block/cauldron_side"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/cauldron_top",
+   "sprite": "items3d:block/cauldron_top"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/copper_block",
+   "sprite": "items3d:block/copper_block"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/dark_oak_planks",
+   "sprite": "items3d:block/dark_oak_planks"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/emerald_block",
+   "sprite": "items3d:block/emerald_block"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/furnace_front",
+   "sprite": "items3d:block/furnace_front"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/furnace_side",
+   "sprite": "items3d:block/furnace_side"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/furnace_top",
+   "sprite": "items3d:block/furnace_top"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/glass",
+   "sprite": "items3d:block/glass"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/gold_block",
+   "sprite": "items3d:block/gold_block"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/heavy_core",
+   "sprite": "items3d:block/heavy_core"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/honey_block_side",
+   "sprite": "items3d:block/honey_block_side"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/hopper_inside",
+   "sprite": "items3d:block/hopper_inside"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/hopper_outside",
+   "sprite": "items3d:block/hopper_outside"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/hopper_top",
+   "sprite": "items3d:block/hopper_top"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/iron_block",
+   "sprite": "items3d:block/iron_block"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/lantern",
+   "sprite": "items3d:block/lantern"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/lava_still",
+   "sprite": "items3d:block/lava_still"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/oak_planks",
+   "sprite": "items3d:block/oak_planks"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/powder_snow",
+   "sprite": "items3d:block/powder_snow"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/redstone_torch",
+   "sprite": "items3d:block/redstone_torch"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/soul_campfire_fire",
+   "sprite": "items3d:block/soul_campfire_fire"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/soul_campfire_log_lit",
+   "sprite": "items3d:block/soul_campfire_log_lit"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/soul_lantern",
+   "sprite": "items3d:block/soul_lantern"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/soul_torch",
+   "sprite": "items3d:block/soul_torch"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/tnt_bottom",
+   "sprite": "items3d:block/tnt_bottom"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/tnt_side",
+   "sprite": "items3d:block/tnt_side"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/tnt_top",
+   "sprite": "items3d:block/tnt_top"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/torch",
+   "sprite": "items3d:block/torch"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/water_still",
+   "sprite": "items3d:block/water_still"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/white_wool",
+   "sprite": "items3d:block/white_wool"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:entity/axolotl/axolotl_lucy",
+   "sprite": "items3d:entity/axolotl/axolotl_lucy"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:entity/bell/bell_body",
+   "sprite": "items3d:entity/bell/bell_body"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:entity/boat/acacia",
+   "sprite": "items3d:entity/boat/acacia"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:entity/boat/bamboo",
+   "sprite": "items3d:entity/boat/bamboo"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:entity/boat/birch",
+   "sprite": "items3d:entity/boat/birch"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:entity/boat/cherry",
+   "sprite": "items3d:entity/boat/cherry"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:entity/boat/dark_oak",
+   "sprite": "items3d:entity/boat/dark_oak"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:entity/boat/jungle",
+   "sprite": "items3d:entity/boat/jungle"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:entity/boat/mangrove",
+   "sprite": "items3d:entity/boat/mangrove"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:entity/boat/oak",
+   "sprite": "items3d:entity/boat/oak"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:entity/boat/pale_oak",
+   "sprite": "items3d:entity/boat/pale_oak"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:entity/boat/poplar",
+   "sprite": "items3d:entity/boat/poplar"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:entity/boat/spruce",
+   "sprite": "items3d:entity/boat/spruce"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:entity/chest/normal",
+   "sprite": "items3d:entity/chest/normal"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:entity/fish/cod",
+   "sprite": "items3d:entity/fish/cod"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:entity/fish/pufferfish",
+   "sprite": "items3d:entity/fish/pufferfish"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:entity/fish/salmon",
+   "sprite": "items3d:entity/fish/salmon"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:entity/fish/tropical_a",
+   "sprite": "items3d:entity/fish/tropical_a"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:entity/minecart/minecart",
+   "sprite": "items3d:entity/minecart/minecart"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:entity/sulfur_cube/sulfur_cube_outer_small",
+   "sprite": "items3d:entity/sulfur_cube/sulfur_cube_outer_small"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:entity/tadpole/tadpole",
+   "sprite": "items3d:entity/tadpole/tadpole"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:item/apple",
+   "sprite": "items3d:item/apple"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:item/book",
+   "sprite": "items3d:item/book"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:item/bread",
+   "sprite": "items3d:item/bread"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:item/breeze_rod",
+   "sprite": "items3d:item/breeze_rod"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:item/clock_00",
+   "sprite": "items3d:item/clock_00"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:item/compass_16",
+   "sprite": "items3d:item/compass_16"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:item/cooked_beef",
+   "sprite": "items3d:item/cooked_beef"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:item/diamond",
+   "sprite": "items3d:item/diamond"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:item/dragon_breath",
+   "sprite": "items3d:item/dragon_breath"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:item/emerald",
+   "sprite": "items3d:item/emerald"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:item/enchanted_book",
+   "sprite": "items3d:item/enchanted_book"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:item/ender_eye",
+   "sprite": "items3d:item/ender_eye"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:item/ender_pearl",
+   "sprite": "items3d:item/ender_pearl"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:item/experience_bottle",
+   "sprite": "items3d:item/experience_bottle"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:item/gold_ingot",
+   "sprite": "items3d:item/gold_ingot"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:item/golden_apple",
+   "sprite": "items3d:item/golden_apple"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:item/gunpowder",
+   "sprite": "items3d:item/gunpowder"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:item/iron_ingot",
+   "sprite": "items3d:item/iron_ingot"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:item/netherite_ingot",
+   "sprite": "items3d:item/netherite_ingot"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:item/ominous_bottle",
+   "sprite": "items3d:item/ominous_bottle"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:item/paper",
+   "sprite": "items3d:item/paper"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:item/potion_overlay",
+   "sprite": "items3d:item/potion_overlay"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:item/recovery_compass_16",
+   "sprite": "items3d:item/recovery_compass_16"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:item/spyglass_model",
+   "sprite": "items3d:item/spyglass_model"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:item/totem_of_undying",
+   "sprite": "items3d:item/totem_of_undying"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:item/writable_book",
+   "sprite": "items3d:item/writable_book"
+  }
+ ]
+}

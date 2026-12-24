@@ -1,0 +1,756 @@
+{
+ "gui_light": "side",
+ "textures": {},
+ "elements": [
+  {
+   "from": [
+    4,
+    1,
+    4
+   ],
+   "to": [
+    12,
+    2,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/iron_block"
+    },
+    "south": {
+     "texture": "items3d:block/iron_block"
+    },
+    "east": {
+     "texture": "items3d:block/iron_block"
+    },
+    "west": {
+     "texture": "items3d:block/iron_block"
+    },
+    "up": {
+     "texture": "items3d:block/iron_block"
+    },
+    "down": {
+     "texture": "items3d:block/iron_block"
+    }
+   }
+  },
+  {
+   "from": [
+    3.5,
+    2,
+    3.5
+   ],
+   "to": [
+    12.5,
+    5,
+    4.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/iron_block"
+    },
+    "south": {
+     "texture": "items3d:block/iron_block"
+    },
+    "east": {
+     "texture": "items3d:block/iron_block"
+    },
+    "west": {
+     "texture": "items3d:block/iron_block"
+    },
+    "up": {
+     "texture": "items3d:block/iron_block"
+    },
+    "down": {
+     "texture": "items3d:block/iron_block"
+    }
+   }
+  },
+  {
+   "from": [
+    3.5,
+    2,
+    11.5
+   ],
+   "to": [
+    12.5,
+    5,
+    12.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/iron_block"
+    },
+    "south": {
+     "texture": "items3d:block/iron_block"
+    },
+    "east": {
+     "texture": "items3d:block/iron_block"
+    },
+    "west": {
+     "texture": "items3d:block/iron_block"
+    },
+    "up": {
+     "texture": "items3d:block/iron_block"
+    },
+    "down": {
+     "texture": "items3d:block/iron_block"
+    }
+   }
+  },
+  {
+   "from": [
+    3.5,
+    2,
+    4.5
+   ],
+   "to": [
+    4.5,
+    5,
+    11.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/iron_block"
+    },
+    "south": {
+     "texture": "items3d:block/iron_block"
+    },
+    "east": {
+     "texture": "items3d:block/iron_block"
+    },
+    "west": {
+     "texture": "items3d:block/iron_block"
+    },
+    "up": {
+     "texture": "items3d:block/iron_block"
+    },
+    "down": {
+     "texture": "items3d:block/iron_block"
+    }
+   }
+  },
+  {
+   "from": [
+    11.5,
+    2,
+    4.5
+   ],
+   "to": [
+    12.5,
+    5,
+    11.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/iron_block"
+    },
+    "south": {
+     "texture": "items3d:block/iron_block"
+    },
+    "east": {
+     "texture": "items3d:block/iron_block"
+    },
+    "west": {
+     "texture": "items3d:block/iron_block"
+    },
+    "up": {
+     "texture": "items3d:block/iron_block"
+    },
+    "down": {
+     "texture": "items3d:block/iron_block"
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    5,
+    3
+   ],
+   "to": [
+    13,
+    9,
+    4
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/iron_block"
+    },
+    "south": {
+     "texture": "items3d:block/iron_block"
+    },
+    "east": {
+     "texture": "items3d:block/iron_block"
+    },
+    "west": {
+     "texture": "items3d:block/iron_block"
+    },
+    "up": {
+     "texture": "items3d:block/iron_block"
+    },
+    "down": {
+     "texture": "items3d:block/iron_block"
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    5,
+    12
+   ],
+   "to": [
+    13,
+    9,
+    13
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/iron_block"
+    },
+    "south": {
+     "texture": "items3d:block/iron_block"
+    },
+    "east": {
+     "texture": "items3d:block/iron_block"
+    },
+    "west": {
+     "texture": "items3d:block/iron_block"
+    },
+    "up": {
+     "texture": "items3d:block/iron_block"
+    },
+    "down": {
+     "texture": "items3d:block/iron_block"
+    }
+   }
+  },
+  {
+   "from": [
+    3,
+    5,
+    4
+   ],
+   "to": [
+    4,
+    9,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/iron_block"
+    },
+    "south": {
+     "texture": "items3d:block/iron_block"
+    },
+    "east": {
+     "texture": "items3d:block/iron_block"
+    },
+    "west": {
+     "texture": "items3d:block/iron_block"
+    },
+    "up": {
+     "texture": "items3d:block/iron_block"
+    },
+    "down": {
+     "texture": "items3d:block/iron_block"
+    }
+   }
+  },
+  {
+   "from": [
+    12,
+    5,
+    4
+   ],
+   "to": [
+    13,
+    9,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/iron_block"
+    },
+    "south": {
+     "texture": "items3d:block/iron_block"
+    },
+    "east": {
+     "texture": "items3d:block/iron_block"
+    },
+    "west": {
+     "texture": "items3d:block/iron_block"
+    },
+    "up": {
+     "texture": "items3d:block/iron_block"
+    },
+    "down": {
+     "texture": "items3d:block/iron_block"
+    }
+   }
+  },
+  {
+   "from": [
+    2.5,
+    9,
+    2.5
+   ],
+   "to": [
+    13.5,
+    10,
+    4
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/iron_block"
+    },
+    "south": {
+     "texture": "items3d:block/iron_block"
+    },
+    "east": {
+     "texture": "items3d:block/iron_block"
+    },
+    "west": {
+     "texture": "items3d:block/iron_block"
+    },
+    "up": {
+     "texture": "items3d:block/iron_block"
+    },
+    "down": {
+     "texture": "items3d:block/iron_block"
+    }
+   }
+  },
+  {
+   "from": [
+    2.5,
+    9,
+    12
+   ],
+   "to": [
+    13.5,
+    10,
+    13.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/iron_block"
+    },
+    "south": {
+     "texture": "items3d:block/iron_block"
+    },
+    "east": {
+     "texture": "items3d:block/iron_block"
+    },
+    "west": {
+     "texture": "items3d:block/iron_block"
+    },
+    "up": {
+     "texture": "items3d:block/iron_block"
+    },
+    "down": {
+     "texture": "items3d:block/iron_block"
+    }
+   }
+  },
+  {
+   "from": [
+    2.5,
+    9,
+    4
+   ],
+   "to": [
+    4,
+    10,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/iron_block"
+    },
+    "south": {
+     "texture": "items3d:block/iron_block"
+    },
+    "east": {
+     "texture": "items3d:block/iron_block"
+    },
+    "west": {
+     "texture": "items3d:block/iron_block"
+    },
+    "up": {
+     "texture": "items3d:block/iron_block"
+    },
+    "down": {
+     "texture": "items3d:block/iron_block"
+    }
+   }
+  },
+  {
+   "from": [
+    12,
+    9,
+    4
+   ],
+   "to": [
+    13.5,
+    10,
+    12
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/iron_block"
+    },
+    "south": {
+     "texture": "items3d:block/iron_block"
+    },
+    "east": {
+     "texture": "items3d:block/iron_block"
+    },
+    "west": {
+     "texture": "items3d:block/iron_block"
+    },
+    "up": {
+     "texture": "items3d:block/iron_block"
+    },
+    "down": {
+     "texture": "items3d:block/iron_block"
+    }
+   }
+  },
+  {
+   "from": [
+    2.2,
+    9.5,
+    7.4
+   ],
+   "to": [
+    3.2,
+    12.5,
+    8.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/iron_block"
+    },
+    "south": {
+     "texture": "items3d:block/iron_block"
+    },
+    "east": {
+     "texture": "items3d:block/iron_block"
+    },
+    "west": {
+     "texture": "items3d:block/iron_block"
+    },
+    "up": {
+     "texture": "items3d:block/iron_block"
+    },
+    "down": {
+     "texture": "items3d:block/iron_block"
+    }
+   }
+  },
+  {
+   "from": [
+    12.8,
+    9.5,
+    7.4
+   ],
+   "to": [
+    13.8,
+    12.5,
+    8.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/iron_block"
+    },
+    "south": {
+     "texture": "items3d:block/iron_block"
+    },
+    "east": {
+     "texture": "items3d:block/iron_block"
+    },
+    "west": {
+     "texture": "items3d:block/iron_block"
+    },
+    "up": {
+     "texture": "items3d:block/iron_block"
+    },
+    "down": {
+     "texture": "items3d:block/iron_block"
+    }
+   }
+  },
+  {
+   "from": [
+    2.2,
+    12.5,
+    7.4
+   ],
+   "to": [
+    13.8,
+    13.5,
+    8.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/iron_block"
+    },
+    "south": {
+     "texture": "items3d:block/iron_block"
+    },
+    "east": {
+     "texture": "items3d:block/iron_block"
+    },
+    "west": {
+     "texture": "items3d:block/iron_block"
+    },
+    "up": {
+     "texture": "items3d:block/iron_block"
+    },
+    "down": {
+     "texture": "items3d:block/iron_block"
+    }
+   }
+  },
+  {
+   "from": [
+    4.5,
+    2,
+    4.5
+   ],
+   "to": [
+    11.5,
+    8.0,
+    11.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/water_still"
+    },
+    "south": {
+     "texture": "items3d:block/water_still"
+    },
+    "east": {
+     "texture": "items3d:block/water_still"
+    },
+    "west": {
+     "texture": "items3d:block/water_still"
+    },
+    "up": {
+     "texture": "items3d:block/water_still"
+    },
+    "down": {
+     "texture": "items3d:block/water_still"
+    }
+   }
+  },
+  {
+   "from": [
+    4.8,
+    6.8,
+    4.8
+   ],
+   "to": [
+    11.2,
+    13.2,
+    11.2
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:entity/sulfur_cube/sulfur_cube_outer_small",
+     "uv": [
+      1.6,
+      1.6,
+      3.2,
+      3.2
+     ]
+    },
+    "south": {
+     "texture": "items3d:entity/sulfur_cube/sulfur_cube_outer_small",
+     "uv": [
+      4.8,
+      1.6,
+      6.4,
+      3.2
+     ]
+    },
+    "east": {
+     "texture": "items3d:entity/sulfur_cube/sulfur_cube_outer_small",
+     "uv": [
+      3.2,
+      1.6,
+      4.8,
+      3.2
+     ]
+    },
+    "west": {
+     "texture": "items3d:entity/sulfur_cube/sulfur_cube_outer_small",
+     "uv": [
+      0.0,
+      1.6,
+      1.6,
+      3.2
+     ]
+    },
+    "up": {
+     "texture": "items3d:entity/sulfur_cube/sulfur_cube_outer_small",
+     "uv": [
+      1.6,
+      0.0,
+      3.2,
+      1.6
+     ]
+    },
+    "down": {
+     "texture": "items3d:entity/sulfur_cube/sulfur_cube_outer_small",
+     "uv": [
+      3.2,
+      1.6,
+      4.8,
+      0.0
+     ]
+    }
+   }
+  }
+ ],
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.575,
+    0.575,
+    0.575
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    3,
+    0
+   ],
+   "scale": [
+    0.276,
+    0.276,
+    0.276
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.46,
+    0.46,
+    0.46
+   ]
+  },
+  "head": {
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.92,
+    0.92,
+    0.92
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    2.5,
+    0
+   ],
+   "scale": [
+    0.345,
+    0.345,
+    0.345
+   ]
+  },
+  "thirdperson_lefthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    2.5,
+    0
+   ],
+   "scale": [
+    0.345,
+    0.345,
+    0.345
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.368,
+    0.368,
+    0.368
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    0,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.368,
+    0.368,
+    0.368
+   ]
+  }
+ }
+}

@@ -1,0 +1,490 @@
+{
+ "gui_light": "side",
+ "textures": {},
+ "elements": [
+  {
+   "from": [
+    1,
+    0,
+    0
+   ],
+   "to": [
+    5,
+    4,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/campfire_log"
+    },
+    "south": {
+     "texture": "items3d:block/campfire_log"
+    },
+    "east": {
+     "texture": "items3d:block/campfire_log_lit",
+     "uv": [
+      0,
+      1,
+      16,
+      5
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/campfire_log"
+    },
+    "up": {
+     "texture": "items3d:block/campfire_log"
+    },
+    "down": {
+     "texture": "items3d:block/campfire_log"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    3,
+    11
+   ],
+   "to": [
+    16,
+    7,
+    15
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/campfire_log_lit",
+     "uv": [
+      16,
+      0,
+      0,
+      4
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/campfire_log_lit",
+     "uv": [
+      0,
+      0,
+      16,
+      4
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/campfire_log"
+    },
+    "west": {
+     "texture": "items3d:block/campfire_log"
+    },
+    "up": {
+     "texture": "items3d:block/campfire_log"
+    },
+    "down": {
+     "texture": "items3d:block/campfire_log_lit",
+     "uv": [
+      0,
+      4,
+      16,
+      8
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    11,
+    0,
+    0
+   ],
+   "to": [
+    15,
+    4,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/campfire_log",
+     "uv": [
+      0,
+      4,
+      4,
+      8
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/campfire_log",
+     "uv": [
+      0,
+      4,
+      4,
+      8
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/campfire_log",
+     "uv": [
+      0,
+      0,
+      16,
+      4
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/campfire_log",
+     "uv": [
+      16,
+      0,
+      0,
+      4
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/campfire_log",
+     "uv": [
+      0,
+      0,
+      16,
+      4
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/campfire_log",
+     "uv": [
+      0,
+      0,
+      16,
+      4
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    3,
+    1
+   ],
+   "to": [
+    16,
+    7,
+    5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/campfire_log_lit",
+     "uv": [
+      0,
+      0,
+      16,
+      4
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/campfire_log_lit",
+     "uv": [
+      16,
+      0,
+      0,
+      4
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/campfire_log"
+    },
+    "west": {
+     "texture": "items3d:block/campfire_log"
+    },
+    "up": {
+     "texture": "items3d:block/campfire_log"
+    },
+    "down": {
+     "texture": "items3d:block/campfire_log_lit",
+     "uv": [
+      0,
+      4,
+      16,
+      8
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    0,
+    0
+   ],
+   "to": [
+    11,
+    1,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/campfire_log"
+    },
+    "south": {
+     "texture": "items3d:block/campfire_log"
+    },
+    "up": {
+     "texture": "items3d:block/campfire_log_lit",
+     "uv": [
+      0,
+      8,
+      16,
+      14
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/campfire_log"
+    }
+   }
+  },
+  {
+   "from": [
+    0.8,
+    1,
+    8
+   ],
+   "to": [
+    15.2,
+    17,
+    8
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/campfire_fire",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/campfire_fire",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/campfire_fire"
+    },
+    "west": {
+     "texture": "items3d:block/campfire_fire"
+    },
+    "up": {
+     "texture": "items3d:block/campfire_fire"
+    },
+    "down": {
+     "texture": "items3d:block/campfire_fire"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   },
+   "light_emission": 15
+  },
+  {
+   "from": [
+    8,
+    1,
+    0.8
+   ],
+   "to": [
+    8,
+    17,
+    15.2
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/campfire_fire"
+    },
+    "south": {
+     "texture": "items3d:block/campfire_fire"
+    },
+    "east": {
+     "texture": "items3d:block/campfire_fire",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/campfire_fire",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/campfire_fire"
+    },
+    "down": {
+     "texture": "items3d:block/campfire_fire"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   },
+   "light_emission": 15
+  }
+ ],
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.5312,
+    0.5312,
+    0.5312
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    3,
+    0
+   ],
+   "scale": [
+    0.255,
+    0.255,
+    0.255
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.425,
+    0.425,
+    0.425
+   ]
+  },
+  "head": {
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.85,
+    0.85,
+    0.85
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    2.5,
+    0
+   ],
+   "scale": [
+    0.3187,
+    0.3187,
+    0.3187
+   ]
+  },
+  "thirdperson_lefthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    2.5,
+    0
+   ],
+   "scale": [
+    0.3187,
+    0.3187,
+    0.3187
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.34,
+    0.34,
+    0.34
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    0,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.34,
+    0.34,
+    0.34
+   ]
+  }
+ }
+}

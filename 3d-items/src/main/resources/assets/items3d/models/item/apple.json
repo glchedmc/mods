@@ -1,0 +1,272 @@
+{
+ "gui_light": "side",
+ "textures": {},
+ "elements": [
+  {
+   "from": [
+    3.5,
+    1,
+    4.5
+   ],
+   "to": [
+    12.5,
+    12,
+    11.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/apple"
+    },
+    "south": {
+     "texture": "items3d:item/apple"
+    },
+    "east": {
+     "texture": "items3d:item/apple"
+    },
+    "west": {
+     "texture": "items3d:item/apple"
+    },
+    "up": {
+     "texture": "items3d:item/apple"
+    },
+    "down": {
+     "texture": "items3d:item/apple"
+    }
+   }
+  },
+  {
+   "from": [
+    2.5,
+    2.5,
+    4.5
+   ],
+   "to": [
+    13.5,
+    10.5,
+    11.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/apple"
+    },
+    "south": {
+     "texture": "items3d:item/apple"
+    },
+    "east": {
+     "texture": "items3d:item/apple"
+    },
+    "west": {
+     "texture": "items3d:item/apple"
+    },
+    "up": {
+     "texture": "items3d:item/apple"
+    },
+    "down": {
+     "texture": "items3d:item/apple"
+    }
+   }
+  },
+  {
+   "from": [
+    3.5,
+    2.5,
+    3.5
+   ],
+   "to": [
+    12.5,
+    10.5,
+    12.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/apple"
+    },
+    "south": {
+     "texture": "items3d:item/apple"
+    },
+    "east": {
+     "texture": "items3d:item/apple"
+    },
+    "west": {
+     "texture": "items3d:item/apple"
+    },
+    "up": {
+     "texture": "items3d:item/apple"
+    },
+    "down": {
+     "texture": "items3d:item/apple"
+    }
+   }
+  },
+  {
+   "from": [
+    7.4,
+    12,
+    7.4
+   ],
+   "to": [
+    8.6,
+    15,
+    8.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/oak_planks"
+    },
+    "south": {
+     "texture": "items3d:block/oak_planks"
+    },
+    "east": {
+     "texture": "items3d:block/oak_planks"
+    },
+    "west": {
+     "texture": "items3d:block/oak_planks"
+    },
+    "up": {
+     "texture": "items3d:block/oak_planks"
+    },
+    "down": {
+     "texture": "items3d:block/oak_planks"
+    }
+   }
+  }
+ ],
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.625,
+    0.625,
+    0.625
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    3,
+    0
+   ],
+   "scale": [
+    0.3,
+    0.3,
+    0.3
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  "head": {
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    2.5,
+    0
+   ],
+   "scale": [
+    0.375,
+    0.375,
+    0.375
+   ]
+  },
+  "thirdperson_lefthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    2.5,
+    0
+   ],
+   "scale": [
+    0.375,
+    0.375,
+    0.375
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.4,
+    0.4,
+    0.4
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    0,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.4,
+    0.4,
+    0.4
+   ]
+  }
+ }
+}
