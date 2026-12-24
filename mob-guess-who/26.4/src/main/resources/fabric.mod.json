@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "mobguesswho",
+	"version": "${version}",
+	"name": "Mob Guess Who",
+	"description": "Mob Guess Who inside the game: a 6x4 board of 24 mobs shown as real 3D Minecraft mob models. Pick a secret mob, ask yes/no trait questions and guess the opponent's mob. Play vs Easy, Normal or Smart AI, or online against other players with the mod: matchmaking queue or direct challenges over hidden private messages on any server. Open with /guesswho. Client-only.",
+	"authors": [
+		"GLCHD",
+		"Grok"
+	],
+	"license": "MIT",
+	"icon": "assets/mobguesswho/icon.png",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Mob Guess Who",
+			"class": "dev.glchd.mobguesswho.client.HubControl"
+		}
+	},
+	"entrypoints": {
+		"client": [
+			"dev.glchd.mobguesswho.client.MobGuessWhoClient"
+		],
+		"modmenu": [
+			"dev.glchd.mobguesswho.client.ModMenuCompat"
+		]
+	},
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "${mc}",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
