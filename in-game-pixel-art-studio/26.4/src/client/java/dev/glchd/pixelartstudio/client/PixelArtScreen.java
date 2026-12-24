@@ -479,9 +479,10 @@ public class PixelArtScreen extends Screen {
 		y += h + 3;
 		button(g, x, y, w, h, grid ? "Grid:On" : "Grid:Off", () -> { grid = !grid; click(1.2f); }, grid ? 5 : 0);
 		y += h + 8;
-		int hw = (w - 3) / 2;
-		button(g, x, y, hw, h, "Undo", canvas.canUndo() ? this::undo : null, 0);
-		button(g, x + hw + 3, y, hw, h, "Redo", canvas.canRedo() ? this::redo : null, 0);
+		// Full-width Undo / Redo: half-width buttons truncated the labels to "Un.." / "Re..".
+		button(g, x, y, w, h, "Undo", canvas.canUndo() ? this::undo : null, 0);
+		y += h + 3;
+		button(g, x, y, w, h, "Redo", canvas.canRedo() ? this::redo : null, 0);
 		y += h + 3;
 		button(g, x, y, w, h, confirmClear ? "Sure?" : "Clear", () -> {
 			if (confirmClear) clearCanvas();

@@ -58,7 +58,7 @@ public final class SettingsScreen extends ThemedScreen {
 
 		Section gal = section("Gallery");
 		info(gal, "Saved artworks", () -> c().gallery.size() + " / " + StudioConfig.MAX_ARTWORKS);
-		info(gal, "PNG exports", () -> "screenshots/pixelart/art_<time>.png");
+		info(gal, "PNG exports", () -> "screenshots/pixelart/");
 		buttons(gal, new String[] {"Open Studio"}, new Runnable[] {
 			() -> { save(); Minecraft.getInstance().gui.setScreen(new PixelArtScreen(parent)); }
 		}, new String[] {"Open the pixel art studio and gallery."});
