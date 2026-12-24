@@ -20,6 +20,8 @@ import net.minecraft.world.entity.LivingEntity;
 public final class MobModels {
 	private static final Map<String, LivingEntity> CACHE = new HashMap<>();
 	private static ClientLevel cachedLevel;
+	// ClientLevel does not assign entity ids; renderers that read getId() need an id.
+	private static int nextId = 0x40000000;
 
 	private MobModels() {
 	}
@@ -89,6 +91,7 @@ public final class MobModels {
 			if (e == null) {
 				return null;
 			}
+			e.setId(nextId++);
 			CACHE.put(key, e);
 		}
 		return e;
@@ -112,12 +115,16 @@ public final class MobModels {
 			int y0 = Math.round(feetY - h - scale * 0.2f), y1 = Math.round(feetY + scale * 0.15f);
 			// keep the mouse "look" point at the centre so the mob faces forward
 			boolean clip = clipX1 > clipX0 && clipY1 > clipY0;
-			if (clip) {
-				g.enableScissor(clipX0, clipY0, clipX1, clipY1);
-			}
-			Ver.entity(g, e, x0, y0, x1, y1, scale, (x0 + x1) / 2f, (y0 + y1) / 2f);
-			if (clip) {
-				g.disableScissor();
+			try {
+				if (clip) {
+					g.enableScissor(clipX0, clipY0, clipX1, clipY1);
+				}
+				Ver.entity(g, e, x0, y0, x1, y1, scale, (x0 + x1) / 2f, (y0 + y1) / 2f);
+			} finally {
+				if (clip) {
+					// always undo clipping, even if drawing the model threw, so later UI (e.g. the side panel) is not cut off
+					g.disableScissor();
+				}
 			}
 			return true;
 		} catch (RuntimeException ex) {

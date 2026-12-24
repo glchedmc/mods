@@ -325,7 +325,7 @@ public final class MobTdScreen extends Screen {
 	// ================================================================== lobby
 	private void drawLobby(GuiGraphicsExtractor g) {
 		g.text(font, "Mob Tower Defense", px + 10, py + 8, Ui.C_TEXT, false);
-		g.text(font, "Defend with real Minecraft mobs", px + 12 + font.width("Mob Tower Defense"), py + 8, Ui.C_SUB, false);
+		g.text(font, "Defend with real Minecraft mobs", px + 10 + font.width("Mob Tower Defense") + 8, py + 8, Ui.C_SUB, false);
 		button(g, px + pw - 20, py + 5, 14, 14, "x", true, false, this::onClose);
 		button(g, px + pw - 74, py + 5, 50, 14, "Settings", true, false, () -> Minecraft.getInstance().gui.setScreen(new SettingsScreen(this)));
 
