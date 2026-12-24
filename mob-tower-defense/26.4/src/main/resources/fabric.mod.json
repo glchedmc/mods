@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "mobtowerdefense",
+	"version": "${version}",
+	"name": "Mob Tower Defense",
+	"description": "Tower defense inside Minecraft with real 3D mob models. Place Snow Golems, Skeleton Archers, Iron Golems, Blazes and Evokers to stop 15 waves (plus Endless) of Zombies, Husks, Spiders, Skeletons, Creepers, Pillagers, Witches, Ravagers and the Warden across 3 maps. Online Versus with a matchmaking queue, challenges and rush mobs, over hidden /msg whispers on any server. Open with /mobtd. Client-only.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"icon": "assets/mobtowerdefense/icon.png",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Mob Tower Defense",
+			"class": "dev.glchd.mobtowerdefense.client.HubControl"
+		}
+	},
+	"entrypoints": {
+		"client": ["dev.glchd.mobtowerdefense.client.MobTowerDefenseClient"],
+		"modmenu": ["dev.glchd.mobtowerdefense.client.ModMenuCompat"]
+	},
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "${mc}",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
