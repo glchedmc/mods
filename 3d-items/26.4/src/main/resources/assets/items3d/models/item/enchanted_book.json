@@ -1,6 +1,10 @@
 {
  "gui_light": "side",
- "textures": {},
+ "textures": {
+  "items3d:item/enchanted_book": "items3d:item/enchanted_book",
+  "items3d:item/paper": "items3d:item/paper",
+  "particle": "items3d:item/enchanted_book"
+ },
  "elements": [
   {
    "from": [
@@ -144,8 +148,8 @@
   },
   "fixed": {
    "rotation": [
-    0,
-    0,
+    15,
+    25,
     0
    ],
    "translation": [

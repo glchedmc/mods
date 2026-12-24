@@ -1,6 +1,11 @@
 {
  "gui_light": "side",
- "textures": {},
+ "textures": {
+  "items3d:block/brewing_stand": "items3d:block/brewing_stand",
+  "items3d:block/brewing_stand_base": "items3d:block/brewing_stand_base",
+  "items3d:block/glass": "items3d:block/glass",
+  "particle": "items3d:block/brewing_stand"
+ },
  "elements": [
   {
    "from": [
@@ -300,8 +305,8 @@
   },
   "fixed": {
    "rotation": [
-    0,
-    0,
+    15,
+    25,
     0
    ],
    "translation": [

@@ -1,6 +1,9 @@
 {
  "gui_light": "side",
- "textures": {},
+ "textures": {
+  "items3d:block/straw_bed": "items3d:block/straw_bed",
+  "particle": "items3d:block/straw_bed"
+ },
  "elements": [
   {
    "from": [
@@ -8472,8 +8475,8 @@
   },
   "fixed": {
    "rotation": [
-    0,
-    0,
+    15,
+    25,
     0
    ],
    "translation": [

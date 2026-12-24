@@ -1,6 +1,9 @@
 {
  "gui_light": "side",
- "textures": {},
+ "textures": {
+  "items3d:item/crossbow_standby": "items3d:item/crossbow_standby",
+  "particle": "items3d:item/crossbow_standby"
+ },
  "elements": [
   {
    "from": [
@@ -1876,8 +1879,8 @@
   },
   "fixed": {
    "rotation": [
-    0,
-    0,
+    15,
+    25,
     0
    ],
    "translation": [

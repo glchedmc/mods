@@ -1,6 +1,9 @@
 {
  "gui_light": "side",
- "textures": {},
+ "textures": {
+  "items3d:item/oak_door": "items3d:item/oak_door",
+  "particle": "items3d:item/oak_door"
+ },
  "elements": [
   {
    "from": [
@@ -584,8 +587,8 @@
   },
   "fixed": {
    "rotation": [
-    0,
-    0,
+    15,
+    25,
     0
    ],
    "translation": [

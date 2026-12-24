@@ -1,6 +1,9 @@
 {
  "gui_light": "side",
- "textures": {},
+ "textures": {
+  "items3d:item/armor_stand": "items3d:item/armor_stand",
+  "particle": "items3d:item/armor_stand"
+ },
  "elements": [
   {
    "from": [
@@ -1060,8 +1063,8 @@
   },
   "fixed": {
    "rotation": [
-    0,
-    0,
+    15,
+    25,
     0
    ],
    "translation": [

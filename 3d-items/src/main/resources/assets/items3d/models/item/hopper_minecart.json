@@ -1,6 +1,13 @@
 {
  "gui_light": "side",
- "textures": {},
+ "textures": {
+  "items3d:entity/minecart/minecart": "items3d:entity/minecart/minecart",
+  "items3d:block/iron_block": "items3d:block/iron_block",
+  "items3d:block/hopper_top": "items3d:block/hopper_top",
+  "items3d:block/hopper_inside": "items3d:block/hopper_inside",
+  "items3d:block/hopper_outside": "items3d:block/hopper_outside",
+  "particle": "items3d:entity/minecart/minecart"
+ },
  "elements": [
   {
    "from": [
@@ -624,8 +631,8 @@
   },
   "fixed": {
    "rotation": [
-    0,
-    0,
+    15,
+    25,
     0
    ],
    "translation": [

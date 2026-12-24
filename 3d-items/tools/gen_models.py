@@ -72,6 +72,18 @@ def entity_uvs(u, v, w, h, d, tw, th, flip_y=True):
     """Face UVs (0..16 space) of a Minecraft entity-model box at texOffs(u, v) with size w,h,d.
     Entity models are Y-down; our item boxes are Y-up, so entity UP lands on the item's DOWN face
     (and vice versa) when flip_y is True."""
+    # The unwrap spans 2*(w+d) x (d+h) texture pixels; if the box is bigger than the
+    # texture's unwrap (e.g. bell, tadpole) shrink the UV footprint so every face stays
+    # inside the sprite (otherwise baking fails with "translucency out of bounds").
+    span_u = u + 2.0 * (w + d)
+    span_v = v + d + h
+    k = 1.0
+    if span_u > tw:
+        k = min(k, tw / span_u)
+    if span_v > th:
+        k = min(k, th / span_v)
+    if k < 1.0:
+        u, v, w, h, d = u * k, v * k, w * k, h * k, d * k
     s, t = 16.0 / tw, 16.0 / th
     def r(a, b, c, e):
         return [a * s, b * t, c * s, e * t]
@@ -95,7 +107,7 @@ def ebox(frm, to, texture, u, v, tw, th, tint=None, rotation=None, light=None, i
 DISPLAY = {
     "gui": {"rotation": [30, 225, 0], "translation": [0, 0, 0], "scale": [0.625, 0.625, 0.625]},
     "ground": {"rotation": [0, 0, 0], "translation": [0, 3, 0], "scale": [0.3, 0.3, 0.3]},
-    "fixed": {"rotation": [0, 0, 0], "translation": [0, 0, 0], "scale": [0.5, 0.5, 0.5]},
+    "fixed": {"rotation": [15, 25, 0], "translation": [0, 0, 0], "scale": [0.5, 0.5, 0.5]},
     "head": {"rotation": [0, 180, 0], "translation": [0, 0, 0], "scale": [1, 1, 1]},
     "thirdperson_righthand": {"rotation": [75, 45, 0], "translation": [0, 2.5, 0], "scale": [0.375, 0.375, 0.375]},
     "thirdperson_lefthand": {"rotation": [75, 45, 0], "translation": [0, 2.5, 0], "scale": [0.375, 0.375, 0.375]},
@@ -106,7 +118,7 @@ DISPLAY = {
 HANDHELD_DISPLAY = {
     "gui": {"rotation": [30, 225, 0], "translation": [0, 0, 0], "scale": [0.6, 0.6, 0.6]},
     "ground": {"rotation": [0, 0, 0], "translation": [0, 3, 0], "scale": [0.3, 0.3, 0.3]},
-    "fixed": {"rotation": [0, 180, 0], "translation": [0, 0, 0], "scale": [0.6, 0.6, 0.6]},
+    "fixed": {"rotation": [15, 205, 0], "translation": [0, 0, 0], "scale": [0.6, 0.6, 0.6]},
     "head": {"rotation": [0, 180, 0], "translation": [0, 8, 0], "scale": [1, 1, 1]},
     "thirdperson_righthand": {"rotation": [0, -90, 55], "translation": [0, 4.0, 0.5], "scale": [0.85, 0.85, 0.85]},
     "thirdperson_lefthand": {"rotation": [0, 90, -55], "translation": [0, 4.0, 0.5], "scale": [0.85, 0.85, 0.85]},
@@ -114,14 +126,42 @@ HANDHELD_DISPLAY = {
     "firstperson_lefthand": {"rotation": [0, 90, -25], "translation": [1.13, 3.2, 1.13], "scale": [0.68, 0.68, 0.68]},
 }
 
+def face_viewer(display, chest=False, dy=1.6):
+    """First-person transforms turned ~180 deg so the model's north (-Z) face (axolotl face /
+    screaming chest mouth) looks at the player, with a slight X tilt and raised Y so the item
+    is not clipped at the bottom edge of the screen."""
+    out = json.loads(json.dumps(display))
+    for key in ("firstperson_righthand", "firstperson_lefthand"):
+        t = out[key]
+        # left hand negates Y and Z (ItemTransform left-hand fix), so mirror the right-hand yaw: -225 == 135
+        if chest:
+            yaw = 135 if key == "firstperson_righthand" else 225
+        else:
+            # (+90 deg from the default 45/225: a quarter turn brings the side view round to the face)
+            yaw = 135 if key == "firstperson_righthand" else 225
+        t["rotation"] = [-10, yaw, 0]
+        tr = list(t.get("translation", [0, 0, 0]))
+        tr[1] = tr[1] + dy
+        t["translation"] = tr
+    return out
+
 MODELS = {}  # item id -> category
 VARIANT_FILES = set()
 
 def write_model(item, elements, category, display=None, particle=None):
-    m = {"gui_light": "side", "textures": {}, "elements": elements,
-         "display": display or DISPLAY}
+    # Always list every texture the model uses (plus particle) so the model never loads with missing textures.
+    textures = {}
+    for el in elements:
+        for fc in el.get("faces", {}).values():
+            t = fc.get("texture")
+            if t and not t.startswith("#"):
+                textures.setdefault(t, t)
     if particle:
-        m["textures"]["particle"] = particle
+        textures["particle"] = particle
+    elif textures:
+        textures["particle"] = next(iter(textures))
+    m = {"gui_light": "side", "textures": textures, "elements": elements,
+         "display": display or DISPLAY}
     with open(os.path.join(MODEL_DIR, item + ".json"), "w") as f:
         json.dump(m, f, indent=1)
     MODELS[item] = category
@@ -193,7 +233,7 @@ def buckets():
     els.append(box([11.0, 9.6, 3.4], [11.7, 14.2, 3.9], ax, entity_uvs(11, 40, 3, 7, 0.5, tw, th)))
     # tail fin rising out of the water at the back
     els.append(box([7.8, 9.0, 12.0], [8.2, 13.0, 15.6], ax, [4 * 16 / tw, 19 * 16 / th, 12 * 16 / tw, 24 * 16 / th]))
-    write_model("axolotl_bucket", els, cat, scaled_display(DISPLAY, 0.92))
+    write_model("axolotl_bucket", els, cat, face_viewer(scaled_display(DISPLAY, 0.92)))
 
     fish = {
         "cod_bucket": ("entity/fish/cod", (1.6, 3.2, 6.0)),
@@ -826,7 +866,7 @@ for _ox in ("", "exposed_", "weathered_", "oxidized_"):
 CHEST_DISPLAY = {
     "gui": {"rotation": [30, 45, 0], "translation": [0, 0, 0], "scale": [0.625, 0.625, 0.625]},
     "ground": {"rotation": [0, 0, 0], "translation": [0, 3, 0], "scale": [0.25, 0.25, 0.25]},
-    "fixed": {"rotation": [0, 180, 0], "translation": [0, 0, 0], "scale": [0.5, 0.5, 0.5]},
+    "fixed": {"rotation": [15, 205, 0], "translation": [0, 0, 0], "scale": [0.5, 0.5, 0.5]},
     "head": {"rotation": [0, 180, 0], "translation": [0, 0, 0], "scale": [1, 1, 1]},
     "thirdperson_righthand": {"rotation": [75, 315, 0], "translation": [0, 2.5, 0], "scale": [0.375, 0.375, 0.375]},
     "thirdperson_lefthand": {"rotation": [75, 315, 0], "translation": [0, 2.5, 0], "scale": [0.375, 0.375, 0.375]},
@@ -900,7 +940,7 @@ def chests():
         els = []
         chest_screaming(els, texture, 1, 1, 1, 14, 14, 9, 4.5)
         name = item + "_falling"
-        write_model(name, els, "hero", CHEST_DISPLAY)
+        write_model(name, els, "hero", face_viewer(CHEST_DISPLAY, chest=True))
         VARIANTS[item] = (name, "hero")
 
 def falling_variants():
@@ -914,7 +954,7 @@ def falling_variants():
         els = []; boat_hull(els, ht, tw, th, raft); oars(els, ht, tw, th, raft)
         chest_screaming(els, "entity/chest/normal", 3.5, 3.0, 3.2, 9, 5.6, 3.6, 1.8, face_details=True)
         name = cbase + "_falling"
-        write_model(name, els, "boats", disp)
+        write_model(name, els, "boats", face_viewer(disp))
         VARIANTS[cbase] = (name, "boats")
     mt = tex("entity/minecart/minecart"); tw, th = texsize("entity/minecart/minecart")
     els = []
@@ -928,7 +968,7 @@ def falling_variants():
         for z in (2.0, 11.5):
             els.append(box([x, 0, z], [x + 2, 2.2, z + 2.5], iron))
     chest_screaming(els, "entity/chest/normal", 3.2, 3.5, 3.2, 9.6, 9.6, 4.2, 2.0)
-    write_model("chest_minecart_falling", els, "minecarts")
+    write_model("chest_minecart_falling", els, "minecarts", face_viewer(DISPLAY))
     VARIANTS["chest_minecart"] = ("chest_minecart_falling", "minecarts")
     # wide-eyed panicked axolotl
     els = []; bucket_shell(els); liquid(els, tex("block/water_still"), 8.3)
@@ -949,7 +989,7 @@ def falling_variants():
     # tiny startled open "O" mouth
     els.append(box([7.35, 9.65, 1.2], [8.65, 10.75, 1.5], dark))
     els.append(box([7.65, 9.9, 1.1], [8.35, 10.5, 1.2], tex("block/black_wool") if os.path.exists(os.path.join(VANILLA, "textures", "block", "black_wool.png")) else dark))
-    write_model("axolotl_bucket_falling", els, "buckets", scaled_display(DISPLAY, 0.92))
+    write_model("axolotl_bucket_falling", els, "buckets", face_viewer(scaled_display(DISPLAY, 0.92)))
     VARIANTS["axolotl_bucket"] = ("axolotl_bucket_falling", "buckets")
 
 def atlas_and_index():

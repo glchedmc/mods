@@ -496,6 +496,10 @@
    "model": "items3d:item/music_disc_far",
    "category": "hero"
   },
+  "music_disc_flurry": {
+   "model": "items3d:item/music_disc_flurry",
+   "category": "hero"
+  },
   "music_disc_lava_chicken": {
    "model": "items3d:item/music_disc_lava_chicken",
    "category": "hero"

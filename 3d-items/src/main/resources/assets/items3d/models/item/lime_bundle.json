@@ -1,6 +1,9 @@
 {
  "gui_light": "side",
- "textures": {},
+ "textures": {
+  "items3d:item/lime_bundle": "items3d:item/lime_bundle",
+  "particle": "items3d:item/lime_bundle"
+ },
  "elements": [
   {
    "from": [
@@ -788,8 +791,8 @@
   },
   "fixed": {
    "rotation": [
-    0,
-    0,
+    15,
+    25,
     0
    ],
    "translation": [

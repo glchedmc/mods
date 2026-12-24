@@ -1,6 +1,10 @@
 {
  "gui_light": "side",
- "textures": {},
+ "textures": {
+  "items3d:item/golden_apple": "items3d:item/golden_apple",
+  "items3d:block/oak_planks": "items3d:block/oak_planks",
+  "particle": "items3d:item/golden_apple"
+ },
  "elements": [
   {
    "from": [
@@ -168,8 +172,8 @@
   },
   "fixed": {
    "rotation": [
-    0,
-    0,
+    15,
+    25,
     0
    ],
    "translation": [

@@ -1,6 +1,11 @@
 {
  "gui_light": "side",
- "textures": {},
+ "textures": {
+  "items3d:block/iron_block": "items3d:block/iron_block",
+  "items3d:block/water_still": "items3d:block/water_still",
+  "items3d:entity/tadpole/tadpole": "items3d:entity/tadpole/tadpole",
+  "particle": "items3d:block/iron_block"
+ },
  "elements": [
   {
    "from": [
@@ -561,54 +566,54 @@
     "north": {
      "texture": "items3d:entity/tadpole/tadpole",
      "uv": [
-      5.8,
-      5.8,
-      11.0,
-      9.6
+      4.2182,
+      4.2182,
+      8.0,
+      6.9818
      ]
     },
     "south": {
      "texture": "items3d:entity/tadpole/tadpole",
      "uv": [
-      16.8,
-      5.8,
-      22.0,
-      9.6
+      12.2182,
+      4.2182,
+      16.0,
+      6.9818
      ]
     },
     "east": {
      "texture": "items3d:entity/tadpole/tadpole",
      "uv": [
-      11.0,
-      5.8,
-      16.8,
-      9.6
+      8.0,
+      4.2182,
+      12.2182,
+      6.9818
      ]
     },
     "west": {
      "texture": "items3d:entity/tadpole/tadpole",
      "uv": [
       0.0,
-      5.8,
-      5.8,
-      9.6
+      4.2182,
+      4.2182,
+      6.9818
      ]
     },
     "up": {
      "texture": "items3d:entity/tadpole/tadpole",
      "uv": [
-      5.8,
+      4.2182,
       0.0,
-      11.0,
-      5.8
+      8.0,
+      4.2182
      ]
     },
     "down": {
      "texture": "items3d:entity/tadpole/tadpole",
      "uv": [
-      11.0,
-      5.8,
-      16.2,
+      8.0,
+      4.2182,
+      11.7818,
       0.0
      ]
     }
@@ -720,8 +725,8 @@
   },
   "fixed": {
    "rotation": [
-    0,
-    0,
+    15,
+    25,
     0
    ],
    "translation": [

@@ -1,6 +1,13 @@
 {
  "gui_light": "side",
- "textures": {},
+ "textures": {
+  "items3d:entity/boat/bamboo": "items3d:entity/boat/bamboo",
+  "items3d:entity/chest/normal": "items3d:entity/chest/normal",
+  "items3d:block/black_concrete": "items3d:block/black_concrete",
+  "items3d:block/bone_block_side": "items3d:block/bone_block_side",
+  "items3d:block/red_wool": "items3d:block/red_wool",
+  "particle": "items3d:entity/boat/bamboo"
+ },
  "elements": [
   {
    "from": [
@@ -2065,8 +2072,8 @@
   },
   "fixed": {
    "rotation": [
-    0,
-    0,
+    15,
+    25,
     0
    ],
    "translation": [
@@ -2133,13 +2140,13 @@
   },
   "firstperson_righthand": {
    "rotation": [
-    0,
-    45,
+    -10,
+    135,
     0
    ],
    "translation": [
     0,
-    0,
+    1.6,
     0
    ],
    "scale": [
@@ -2150,13 +2157,13 @@
   },
   "firstperson_lefthand": {
    "rotation": [
-    0,
+    -10,
     225,
     0
    ],
    "translation": [
     0,
-    0,
+    1.6,
     0
    ],
    "scale": [

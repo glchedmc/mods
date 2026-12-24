@@ -1,6 +1,11 @@
 {
  "gui_light": "side",
- "textures": {},
+ "textures": {
+  "items3d:block/gold_block": "items3d:block/gold_block",
+  "items3d:item/totem_of_undying": "items3d:item/totem_of_undying",
+  "items3d:block/emerald_block": "items3d:block/emerald_block",
+  "particle": "items3d:block/gold_block"
+ },
  "elements": [
   {
    "from": [
@@ -319,8 +324,8 @@
   },
   "fixed": {
    "rotation": [
-    0,
-    0,
+    15,
+    25,
     0
    ],
    "translation": [

@@ -1,6 +1,9 @@
 {
  "gui_light": "side",
- "textures": {},
+ "textures": {
+  "items3d:item/echo_shard": "items3d:item/echo_shard",
+  "particle": "items3d:item/echo_shard"
+ },
  "elements": [
   {
    "from": [
@@ -992,8 +995,8 @@
   },
   "fixed": {
    "rotation": [
-    0,
-    0,
+    15,
+    25,
     0
    ],
    "translation": [

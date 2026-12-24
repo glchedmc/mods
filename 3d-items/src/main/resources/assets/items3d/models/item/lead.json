@@ -1,6 +1,9 @@
 {
  "gui_light": "side",
- "textures": {},
+ "textures": {
+  "items3d:item/lead": "items3d:item/lead",
+  "particle": "items3d:item/lead"
+ },
  "elements": [
   {
    "from": [
@@ -1060,8 +1063,8 @@
   },
   "fixed": {
    "rotation": [
-    0,
-    0,
+    15,
+    25,
     0
    ],
    "translation": [

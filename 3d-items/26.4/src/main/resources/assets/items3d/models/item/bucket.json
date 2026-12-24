@@ -1,6 +1,9 @@
 {
  "gui_light": "side",
- "textures": {},
+ "textures": {
+  "items3d:block/iron_block": "items3d:block/iron_block",
+  "particle": "items3d:block/iron_block"
+ },
  "elements": [
   {
    "from": [
@@ -552,8 +555,8 @@
   },
   "fixed": {
    "rotation": [
-    0,
-    0,
+    15,
+    25,
     0
    ],
    "translation": [

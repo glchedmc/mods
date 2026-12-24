@@ -1,6 +1,9 @@
 {
  "gui_light": "side",
- "textures": {},
+ "textures": {
+  "items3d:entity/boat/dark_oak": "items3d:entity/boat/dark_oak",
+  "particle": "items3d:entity/boat/dark_oak"
+ },
  "elements": [
   {
    "from": [
@@ -1096,8 +1099,8 @@
   },
   "fixed": {
    "rotation": [
-    0,
-    0,
+    15,
+    25,
     0
    ],
    "translation": [

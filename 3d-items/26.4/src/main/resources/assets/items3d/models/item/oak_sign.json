@@ -1,6 +1,9 @@
 {
  "gui_light": "side",
- "textures": {},
+ "textures": {
+  "items3d:item/oak_sign": "items3d:item/oak_sign",
+  "particle": "items3d:item/oak_sign"
+ },
  "elements": [
   {
    "from": [
@@ -244,8 +247,8 @@
   },
   "fixed": {
    "rotation": [
-    0,
-    0,
+    15,
+    25,
     0
    ],
    "translation": [

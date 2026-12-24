@@ -1,6 +1,9 @@
 {
  "gui_light": "side",
- "textures": {},
+ "textures": {
+  "items3d:item/spruce_hanging_sign": "items3d:item/spruce_hanging_sign",
+  "particle": "items3d:item/spruce_hanging_sign"
+ },
  "elements": [
   {
    "from": [
@@ -856,8 +859,8 @@
   },
   "fixed": {
    "rotation": [
-    0,
-    0,
+    15,
+    25,
     0
    ],
    "translation": [

@@ -1,6 +1,11 @@
 {
  "gui_light": "side",
- "textures": {},
+ "textures": {
+  "items3d:block/iron_block": "items3d:block/iron_block",
+  "items3d:block/water_still": "items3d:block/water_still",
+  "items3d:entity/axolotl/axolotl_lucy": "items3d:entity/axolotl/axolotl_lucy",
+  "particle": "items3d:block/iron_block"
+ },
  "elements": [
   {
    "from": [
@@ -992,8 +997,8 @@
   },
   "fixed": {
    "rotation": [
-    0,
-    0,
+    15,
+    25,
     0
    ],
    "translation": [
@@ -1060,13 +1065,13 @@
   },
   "firstperson_righthand": {
    "rotation": [
-    0,
-    45,
+    -10,
+    135,
     0
    ],
    "translation": [
     0,
-    0,
+    1.6,
     0
    ],
    "scale": [
@@ -1077,13 +1082,13 @@
   },
   "firstperson_lefthand": {
    "rotation": [
-    0,
+    -10,
     225,
     0
    ],
    "translation": [
     0,
-    0,
+    1.6,
     0
    ],
    "scale": [

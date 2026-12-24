@@ -1,6 +1,9 @@
 {
  "gui_light": "side",
- "textures": {},
+ "textures": {
+  "items3d:item/diamond": "items3d:item/diamond",
+  "particle": "items3d:item/diamond"
+ },
  "elements": [
   {
    "from": [
@@ -168,8 +171,8 @@
   },
   "fixed": {
    "rotation": [
-    0,
-    0,
+    15,
+    25,
     0
    ],
    "translation": [

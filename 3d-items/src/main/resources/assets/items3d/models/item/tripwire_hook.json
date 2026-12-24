@@ -1,6 +1,9 @@
 {
  "gui_light": "side",
- "textures": {},
+ "textures": {
+  "items3d:block/tripwire_hook": "items3d:block/tripwire_hook",
+  "particle": "items3d:block/tripwire_hook"
+ },
  "elements": [
   {
    "from": [
@@ -312,8 +315,8 @@
   },
   "fixed": {
    "rotation": [
-    0,
-    0,
+    15,
+    25,
     0
    ],
    "translation": [

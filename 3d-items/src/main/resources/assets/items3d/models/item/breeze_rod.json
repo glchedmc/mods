@@ -1,6 +1,9 @@
 {
  "gui_light": "side",
- "textures": {},
+ "textures": {
+  "items3d:item/breeze_rod": "items3d:item/breeze_rod",
+  "particle": "items3d:item/breeze_rod"
+ },
  "elements": [
   {
    "from": [
@@ -992,8 +995,8 @@
   },
   "fixed": {
    "rotation": [
-    0,
-    180,
+    15,
+    205,
     0
    ],
    "translation": [

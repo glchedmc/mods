@@ -1,6 +1,10 @@
 {
  "gui_light": "side",
- "textures": {},
+ "textures": {
+  "items3d:entity/boat/spruce": "items3d:entity/boat/spruce",
+  "items3d:entity/chest/normal": "items3d:entity/chest/normal",
+  "particle": "items3d:entity/boat/spruce"
+ },
  "elements": [
   {
    "from": [
@@ -1300,8 +1304,8 @@
   },
   "fixed": {
    "rotation": [
-    0,
-    0,
+    15,
+    25,
     0
    ],
    "translation": [

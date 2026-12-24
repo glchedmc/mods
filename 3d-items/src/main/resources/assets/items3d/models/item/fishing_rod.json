@@ -1,6 +1,9 @@
 {
  "gui_light": "side",
- "textures": {},
+ "textures": {
+  "items3d:item/fishing_rod": "items3d:item/fishing_rod",
+  "particle": "items3d:item/fishing_rod"
+ },
  "elements": [
   {
    "from": [
@@ -1264,8 +1267,8 @@
   },
   "fixed": {
    "rotation": [
-    0,
-    180,
+    15,
+    205,
     0
    ],
    "translation": [

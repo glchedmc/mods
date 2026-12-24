@@ -1,6 +1,9 @@
 {
  "gui_light": "side",
- "textures": {},
+ "textures": {
+  "items3d:item/goat_horn": "items3d:item/goat_horn",
+  "particle": "items3d:item/goat_horn"
+ },
  "elements": [
   {
    "from": [
@@ -856,8 +859,8 @@
   },
   "fixed": {
    "rotation": [
-    0,
-    0,
+    15,
+    25,
     0
    ],
    "translation": [

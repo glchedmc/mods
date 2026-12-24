@@ -1,6 +1,12 @@
 {
  "gui_light": "side",
- "textures": {},
+ "textures": {
+  "items3d:block/cauldron_side": "items3d:block/cauldron_side",
+  "items3d:block/cauldron_top": "items3d:block/cauldron_top",
+  "items3d:block/cauldron_bottom": "items3d:block/cauldron_bottom",
+  "items3d:block/cauldron_inner": "items3d:block/cauldron_inner",
+  "particle": "items3d:block/cauldron_side"
+ },
  "elements": [
   {
    "from": [
@@ -313,8 +319,8 @@
   },
   "fixed": {
    "rotation": [
-    0,
-    0,
+    15,
+    25,
     0
    ],
    "translation": [

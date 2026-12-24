@@ -1,6 +1,9 @@
 {
  "gui_light": "side",
- "textures": {},
+ "textures": {
+  "items3d:item/amethyst_shard": "items3d:item/amethyst_shard",
+  "particle": "items3d:item/amethyst_shard"
+ },
  "elements": [
   {
    "from": [
@@ -856,8 +859,8 @@
   },
   "fixed": {
    "rotation": [
-    0,
-    0,
+    15,
+    25,
     0
    ],
    "translation": [

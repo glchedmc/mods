@@ -1,6 +1,9 @@
 {
  "gui_light": "side",
- "textures": {},
+ "textures": {
+  "items3d:item/nether_star": "items3d:item/nether_star",
+  "particle": "items3d:item/nether_star"
+ },
  "elements": [
   {
    "from": [
@@ -1657,8 +1660,8 @@
   },
   "fixed": {
    "rotation": [
-    0,
-    0,
+    15,
+    25,
     0
    ],
    "translation": [

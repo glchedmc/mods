@@ -1,6 +1,9 @@
 {
  "gui_light": "side",
- "textures": {},
+ "textures": {
+  "items3d:item/iron_ingot": "items3d:item/iron_ingot",
+  "particle": "items3d:item/iron_ingot"
+ },
  "elements": [
   {
    "from": [
@@ -104,8 +107,8 @@
   },
   "fixed": {
    "rotation": [
-    0,
-    0,
+    15,
+    25,
     0
    ],
    "translation": [

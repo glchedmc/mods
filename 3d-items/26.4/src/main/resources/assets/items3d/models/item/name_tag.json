@@ -1,6 +1,9 @@
 {
  "gui_light": "side",
- "textures": {},
+ "textures": {
+  "items3d:item/name_tag": "items3d:item/name_tag",
+  "particle": "items3d:item/name_tag"
+ },
  "elements": [
   {
    "from": [
@@ -1128,8 +1131,8 @@
   },
   "fixed": {
    "rotation": [
-    0,
-    0,
+    15,
+    25,
     0
    ],
    "translation": [

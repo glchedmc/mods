@@ -1,6 +1,9 @@
 {
  "gui_light": "side",
- "textures": {},
+ "textures": {
+  "items3d:item/oxidized_copper_chain": "items3d:item/oxidized_copper_chain",
+  "particle": "items3d:item/oxidized_copper_chain"
+ },
  "elements": [
   {
    "from": [
@@ -1345,8 +1348,8 @@
   },
   "fixed": {
    "rotation": [
-    0,
-    0,
+    15,
+    25,
     0
    ],
    "translation": [

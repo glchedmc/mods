@@ -1,6 +1,9 @@
 {
  "gui_light": "side",
- "textures": {},
+ "textures": {
+  "items3d:item/flint_and_steel": "items3d:item/flint_and_steel",
+  "particle": "items3d:item/flint_and_steel"
+ },
  "elements": [
   {
    "from": [
@@ -1196,8 +1199,8 @@
   },
   "fixed": {
    "rotation": [
-    0,
-    0,
+    15,
+    25,
     0
    ],
    "translation": [

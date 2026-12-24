@@ -1,6 +1,9 @@
 {
  "gui_light": "side",
- "textures": {},
+ "textures": {
+  "items3d:item/egg": "items3d:item/egg",
+  "particle": "items3d:item/egg"
+ },
  "elements": [
   {
    "from": [
@@ -1055,8 +1058,8 @@
   },
   "fixed": {
    "rotation": [
-    0,
-    0,
+    15,
+    25,
     0
    ],
    "translation": [

@@ -1,6 +1,10 @@
 {
  "gui_light": "side",
- "textures": {},
+ "textures": {
+  "items3d:item/music_disc_creator": "items3d:item/music_disc_creator",
+  "items3d:block/black_concrete": "items3d:block/black_concrete",
+  "particle": "items3d:item/music_disc_creator"
+ },
  "elements": [
   {
    "from": [
@@ -284,8 +288,8 @@
   },
   "fixed": {
    "rotation": [
-    0,
-    0,
+    15,
+    25,
     0
    ],
    "translation": [

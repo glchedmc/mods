@@ -1,6 +1,9 @@
 {
  "gui_light": "side",
- "textures": {},
+ "textures": {
+  "items3d:item/cooked_beef": "items3d:item/cooked_beef",
+  "particle": "items3d:item/cooked_beef"
+ },
  "elements": [
   {
    "from": [
@@ -124,8 +127,8 @@
   },
   "fixed": {
    "rotation": [
-    0,
-    0,
+    15,
+    25,
     0
    ],
    "translation": [

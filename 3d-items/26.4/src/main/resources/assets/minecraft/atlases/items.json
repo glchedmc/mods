@@ -847,6 +847,11 @@
   },
   {
    "type": "minecraft:single",
+   "resource": "minecraft:item/music_disc_flurry",
+   "sprite": "items3d:item/music_disc_flurry"
+  },
+  {
+   "type": "minecraft:single",
    "resource": "minecraft:item/music_disc_lava_chicken",
    "sprite": "items3d:item/music_disc_lava_chicken"
   },

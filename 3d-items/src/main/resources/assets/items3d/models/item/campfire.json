@@ -1,6 +1,11 @@
 {
  "gui_light": "side",
- "textures": {},
+ "textures": {
+  "items3d:block/campfire_log": "items3d:block/campfire_log",
+  "items3d:block/campfire_log_lit": "items3d:block/campfire_log_lit",
+  "items3d:block/campfire_fire": "items3d:block/campfire_fire",
+  "particle": "items3d:block/campfire_log"
+ },
  "elements": [
   {
    "from": [
@@ -386,8 +391,8 @@
   },
   "fixed": {
    "rotation": [
-    0,
-    0,
+    15,
+    25,
     0
    ],
    "translation": [

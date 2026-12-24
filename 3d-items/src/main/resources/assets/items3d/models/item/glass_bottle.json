@@ -1,6 +1,9 @@
 {
  "gui_light": "side",
- "textures": {},
+ "textures": {
+  "items3d:block/glass": "items3d:block/glass",
+  "particle": "items3d:block/glass"
+ },
  "elements": [
   {
    "from": [
@@ -392,8 +395,8 @@
   },
   "fixed": {
    "rotation": [
-    0,
-    0,
+    15,
+    25,
     0
    ],
    "translation": [

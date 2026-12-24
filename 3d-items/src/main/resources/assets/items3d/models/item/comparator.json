@@ -1,6 +1,11 @@
 {
  "gui_light": "side",
- "textures": {},
+ "textures": {
+  "items3d:item/comparator": "items3d:item/comparator",
+  "items3d:block/smooth_stone": "items3d:block/smooth_stone",
+  "items3d:block/redstone_torch": "items3d:block/redstone_torch",
+  "particle": "items3d:item/comparator"
+ },
  "elements": [
   {
    "from": [
@@ -368,8 +373,8 @@
   },
   "fixed": {
    "rotation": [
-    0,
-    0,
+    15,
+    25,
     0
    ],
    "translation": [

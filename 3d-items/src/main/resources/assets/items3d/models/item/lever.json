@@ -1,6 +1,10 @@
 {
  "gui_light": "side",
- "textures": {},
+ "textures": {
+  "items3d:block/cobblestone": "items3d:block/cobblestone",
+  "items3d:block/lever": "items3d:block/lever",
+  "particle": "items3d:block/cobblestone"
+ },
  "elements": [
   {
    "from": [
@@ -149,8 +153,8 @@
   },
   "fixed": {
    "rotation": [
-    0,
-    0,
+    15,
+    25,
     0
    ],
    "translation": [

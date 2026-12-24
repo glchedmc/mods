@@ -1,6 +1,9 @@
 {
  "gui_light": "side",
- "textures": {},
+ "textures": {
+  "items3d:item/flower_pot": "items3d:item/flower_pot",
+  "particle": "items3d:item/flower_pot"
+ },
  "elements": [
   {
    "from": [
@@ -516,8 +519,8 @@
   },
   "fixed": {
    "rotation": [
-    0,
-    0,
+    15,
+    25,
     0
    ],
    "translation": [

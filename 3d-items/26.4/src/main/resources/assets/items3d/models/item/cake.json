@@ -1,6 +1,10 @@
 {
  "gui_light": "side",
- "textures": {},
+ "textures": {
+  "items3d:block/cake_top": "items3d:block/cake_top",
+  "items3d:block/cake_bottom": "items3d:block/cake_bottom",
+  "particle": "items3d:block/cake_top"
+ },
  "elements": [
   {
    "from": [
@@ -220,8 +224,8 @@
   },
   "fixed": {
    "rotation": [
-    0,
-    0,
+    15,
+    25,
     0
    ],
    "translation": [

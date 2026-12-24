@@ -1,6 +1,12 @@
 {
  "gui_light": "side",
- "textures": {},
+ "textures": {
+  "items3d:item/potion_overlay": "items3d:item/potion_overlay",
+  "items3d:block/glass": "items3d:block/glass",
+  "items3d:block/oak_planks": "items3d:block/oak_planks",
+  "items3d:item/dragon_breath": "items3d:item/dragon_breath",
+  "particle": "items3d:item/potion_overlay"
+ },
  "elements": [
   {
    "from": [
@@ -494,8 +500,8 @@
   },
   "fixed": {
    "rotation": [
-    0,
-    0,
+    15,
+    25,
     0
    ],
    "translation": [

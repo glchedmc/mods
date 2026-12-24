@@ -1,6 +1,9 @@
 {
  "gui_light": "side",
- "textures": {},
+ "textures": {
+  "items3d:block/soul_lantern": "items3d:block/soul_lantern",
+  "particle": "items3d:block/soul_lantern"
+ },
  "elements": [
   {
    "from": [
@@ -277,8 +280,8 @@
   },
   "fixed": {
    "rotation": [
-    0,
-    0,
+    15,
+    25,
     0
    ],
    "translation": [

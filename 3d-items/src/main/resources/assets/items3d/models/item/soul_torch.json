@@ -1,6 +1,9 @@
 {
  "gui_light": "side",
- "textures": {},
+ "textures": {
+  "items3d:block/soul_torch": "items3d:block/soul_torch",
+  "particle": "items3d:block/soul_torch"
+ },
  "elements": [
   {
    "from": [
@@ -178,8 +181,8 @@
   },
   "fixed": {
    "rotation": [
-    0,
-    180,
+    15,
+    205,
     0
    ],
    "translation": [

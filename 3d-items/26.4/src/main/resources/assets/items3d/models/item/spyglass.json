@@ -1,6 +1,11 @@
 {
  "gui_light": "side",
- "textures": {},
+ "textures": {
+  "items3d:block/copper_block": "items3d:block/copper_block",
+  "items3d:item/spyglass_model": "items3d:item/spyglass_model",
+  "items3d:block/amethyst_block": "items3d:block/amethyst_block",
+  "particle": "items3d:block/copper_block"
+ },
  "elements": [
   {
    "from": [
@@ -163,8 +168,8 @@
   },
   "fixed": {
    "rotation": [
-    0,
-    180,
+    15,
+    205,
     0
    ],
    "translation": [
