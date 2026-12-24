@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "oceanbattleship",
+	"version": "${version}",
+	"name": "Ocean Battleship",
+	"description": "Minecraft-themed Battleship inside the game: place your wooden fleet (Galleon, Caravel, Brigantine, Sloop, Oak Raft) on a 10x10 ocean grid, then sink the enemy fleet before the AI sinks yours. Easy, Medium and Hard AI, optional Salvo mode, persistent stats and custom ocean/hit/ship colors. Open with /battleship. Client-only.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"icon": "assets/oceanbattleship/icon.png",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Ocean Battleship",
+			"class": "dev.glchd.oceanbattleship.client.HubControl"
+		}
+	},
+	"entrypoints": {
+		"client": ["dev.glchd.oceanbattleship.client.OceanBattleshipClient"],
+		"modmenu": ["dev.glchd.oceanbattleship.client.ModMenuCompat"]
+	},
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "${mc}",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
