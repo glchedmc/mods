@@ -1,6 +1,9 @@
 package dev.glchd.oceanbattleship.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
+import net.minecraft.network.chat.Component;
 import dev.glchd.oceanbattleship.core.BattleshipConfig;
 import dev.glchd.oceanbattleship.core.BattleshipGame;
 import java.nio.file.Path;
@@ -83,9 +86,12 @@ public final class OceanBattleshipClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		config();
+		Online.init(BattleshipOnline.INSTANCE);
 		OPEN_KEY = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.oceanbattleship.open", InputConstants.UNKNOWN.getValue(), CATEGORY));
 
 		net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+			GameNet.tick(mc);
+			Online.tick();
 			while (OPEN_KEY.consumeClick()) {
 				if (mc.gui.screen() == null && config().enabled) {
 					mc.gui.setScreen(new BattleshipScreen(null));
@@ -96,14 +102,47 @@ public final class OceanBattleshipClient implements ClientModInitializer {
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, mc) -> saveConfig());
 		ClientLifecycleEvents.CLIENT_STOPPING.register(mc -> saveConfig());
 
+		ClientReceiveMessageEvents.ALLOW_GAME.register((message, overlay) -> overlay || GameNet.allow(message, false));
+		ClientReceiveMessageEvents.ALLOW_CHAT.register((message, signed, sender, params, time) -> GameNet.allowChat(message, sender, params));
+
 		ClientCommandRegistrationCallback.EVENT.register((dispatcher, ctx) -> dispatcher.register(
 			ClientCommands.literal("battleship")
 				.executes(c -> open(false, false))
 				.then(ClientCommands.literal("settings").executes(c -> open(true, false)))
 				.then(ClientCommands.literal("new").executes(c -> open(false, true)))
+				.then(ClientCommands.literal("online").executes(c -> openOnline()))
+				.then(ClientCommands.literal("queue").executes(c -> { Online.joinQueue(); return openOnline(); }))
+				.then(ClientCommands.literal("challenge").then(ClientCommands.argument("player", StringArgumentType.word()).executes(c -> {
+					Online.challenge(StringArgumentType.getString(c, "player"), false);
+					return openOnline();
+				})))
+				.then(ClientCommands.literal("accept").then(ClientCommands.argument("player", StringArgumentType.word()).executes(c -> {
+					Online.Invite inv = Online.incomingFrom(StringArgumentType.getString(c, "player"));
+					if (inv != null) Online.accept(inv);
+					else msg("No pending Battleship challenge from " + StringArgumentType.getString(c, "player") + ".");
+					return 1;
+				})))
+				.then(ClientCommands.literal("decline").then(ClientCommands.argument("player", StringArgumentType.word()).executes(c -> {
+					Online.Invite inv = Online.incomingFrom(StringArgumentType.getString(c, "player"));
+					if (inv != null) Online.decline(inv);
+					return 1;
+				})))
 		));
 
 		LOGGER.info("Ocean Battleship ready. /battleship to play.");
+	}
+
+	private static int openOnline() {
+		Minecraft mc = Minecraft.getInstance();
+		mc.execute(() -> mc.gui.setScreen(new BattleshipOnlineScreen(null)));
+		return 1;
+	}
+
+	public static void msg(String text) {
+		Minecraft mc = Minecraft.getInstance();
+		if (mc.player != null) {
+			mc.player.sendSystemMessage(Component.literal("[Ocean Battleship] " + text));
+		}
 	}
 
 	private static int open(boolean settings, boolean fresh) {

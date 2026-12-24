@@ -1,6 +1,9 @@
 package dev.glchd.ingamewordle.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
+import net.minecraft.network.chat.Component;
 import dev.glchd.ingamewordle.core.WordLists;
 import dev.glchd.ingamewordle.core.WordleConfig;
 import dev.glchd.ingamewordle.core.WordleGame;
@@ -117,6 +120,7 @@ public final class InGameWordleClient implements ClientModInitializer {
 	public void onInitializeClient() {
 		config();
 		wordLists();
+		Online.init(WordleOnline.INSTANCE);
 		OPEN_KEY = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.ingamewordle.open", InputConstants.UNKNOWN.getValue(), CATEGORY));
 		SETTINGS_KEY = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.ingamewordle.settings", InputConstants.UNKNOWN.getValue(), CATEGORY));
 
@@ -126,6 +130,8 @@ public final class InGameWordleClient implements ClientModInitializer {
 					mc.gui.setScreen(new WordleScreen(null, null));
 				}
 			}
+			GameNet.tick(mc);
+			Online.tick();
 			while (SETTINGS_KEY.consumeClick()) {
 				if (mc.gui.screen() == null) {
 					mc.gui.setScreen(new SettingsScreen(null));
@@ -136,6 +142,9 @@ public final class InGameWordleClient implements ClientModInitializer {
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, mc) -> saveConfig());
 		ClientLifecycleEvents.CLIENT_STOPPING.register(mc -> saveConfig());
 
+		ClientReceiveMessageEvents.ALLOW_GAME.register((message, overlay) -> overlay || GameNet.allow(message, false));
+		ClientReceiveMessageEvents.ALLOW_CHAT.register((message, signed, sender, params, time) -> GameNet.allowChat(message, sender, params));
+
 		ClientCommandRegistrationCallback.EVENT.register((dispatcher, ctx) -> dispatcher.register(
 			ClientCommands.literal("wordle")
 				.executes(c -> openGame(null))
@@ -143,6 +152,23 @@ public final class InGameWordleClient implements ClientModInitializer {
 				.then(ClientCommands.literal("daily").executes(c -> openGame(WordleMode.DAILY)))
 				.then(ClientCommands.literal("unlimited").executes(c -> openGame(WordleMode.UNLIMITED)))
 				.then(ClientCommands.literal("minecraft").executes(c -> openGame(WordleMode.MINECRAFT)))
+				.then(ClientCommands.literal("online").executes(c -> openOnline()))
+				.then(ClientCommands.literal("queue").executes(c -> { Online.joinQueue(); return openOnline(); }))
+				.then(ClientCommands.literal("challenge").then(ClientCommands.argument("player", StringArgumentType.word()).executes(c -> {
+					Online.challenge(StringArgumentType.getString(c, "player"), false);
+					return openOnline();
+				})))
+				.then(ClientCommands.literal("accept").then(ClientCommands.argument("player", StringArgumentType.word()).executes(c -> {
+					Online.Invite inv = Online.incomingFrom(StringArgumentType.getString(c, "player"));
+					if (inv != null) Online.accept(inv);
+					else msg("No pending Wordle challenge from " + StringArgumentType.getString(c, "player") + ".");
+					return 1;
+				})))
+				.then(ClientCommands.literal("decline").then(ClientCommands.argument("player", StringArgumentType.word()).executes(c -> {
+					Online.Invite inv = Online.incomingFrom(StringArgumentType.getString(c, "player"));
+					if (inv != null) Online.decline(inv);
+					return 1;
+				})))
 		));
 
 		LOGGER.info("In-Game Wordle ready ({} solutions, {} valid guesses, {} Minecraft words). /wordle to play.",
@@ -153,6 +179,19 @@ public final class InGameWordleClient implements ClientModInitializer {
 		Minecraft mc = Minecraft.getInstance();
 		mc.execute(() -> mc.gui.setScreen(new WordleScreen(null, mode)));
 		return 1;
+	}
+
+	private static int openOnline() {
+		Minecraft mc = Minecraft.getInstance();
+		mc.execute(() -> mc.gui.setScreen(new WordleOnlineScreen(null)));
+		return 1;
+	}
+
+	public static void msg(String text) {
+		Minecraft mc = Minecraft.getInstance();
+		if (mc.player != null) {
+			mc.player.sendSystemMessage(Component.literal("[In-Game Wordle] " + text));
+		}
 	}
 
 	private static int openSettings() {

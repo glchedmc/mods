@@ -1,6 +1,9 @@
 package dev.glchd.ingameuno.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
+import net.minecraft.network.chat.Component;
 import dev.glchd.ingameuno.core.UnoConfig;
 import dev.glchd.ingameuno.core.UnoGame;
 import java.nio.file.Path;
@@ -67,10 +70,13 @@ public final class InGameUnoClient implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		config();
+		Online.init(UnoOnline.INSTANCE);
 		OPEN_KEY = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.ingameuno.open", InputConstants.UNKNOWN.getValue(), CATEGORY));
 		SETTINGS_KEY = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.ingameuno.settings", InputConstants.UNKNOWN.getValue(), CATEGORY));
 
 		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+			GameNet.tick(mc);
+			Online.tick();
 			while (OPEN_KEY.consumeClick()) {
 				if (mc.gui.screen() == null && config().enabled) {
 					mc.gui.setScreen(new UnoScreen(null, false));
@@ -86,6 +92,9 @@ public final class InGameUnoClient implements ClientModInitializer {
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, mc) -> saveConfig());
 		ClientLifecycleEvents.CLIENT_STOPPING.register(mc -> saveConfig());
 
+		ClientReceiveMessageEvents.ALLOW_GAME.register((message, overlay) -> overlay || GameNet.allow(message, false));
+		ClientReceiveMessageEvents.ALLOW_CHAT.register((message, signed, sender, params, time) -> GameNet.allowChat(message, sender, params));
+
 		ClientCommandRegistrationCallback.EVENT.register((dispatcher, ctx) -> dispatcher.register(
 			ClientCommands.literal("uno")
 				.executes(c -> open(false))
@@ -95,9 +104,39 @@ public final class InGameUnoClient implements ClientModInitializer {
 					mc.execute(() -> mc.gui.setScreen(new SettingsScreen(null)));
 					return 1;
 				}))
+				.then(ClientCommands.literal("online").executes(c -> openOnline()))
+				.then(ClientCommands.literal("queue").executes(c -> { Online.joinQueue(); return openOnline(); }))
+				.then(ClientCommands.literal("challenge").then(ClientCommands.argument("player", StringArgumentType.word()).executes(c -> {
+					Online.challenge(StringArgumentType.getString(c, "player"), false);
+					return openOnline();
+				})))
+				.then(ClientCommands.literal("accept").then(ClientCommands.argument("player", StringArgumentType.word()).executes(c -> {
+					Online.Invite inv = Online.incomingFrom(StringArgumentType.getString(c, "player"));
+					if (inv != null) Online.accept(inv);
+					else msg("No pending Uno challenge from " + StringArgumentType.getString(c, "player") + ".");
+					return openOnline();
+				})))
+				.then(ClientCommands.literal("decline").then(ClientCommands.argument("player", StringArgumentType.word()).executes(c -> {
+					Online.Invite inv = Online.incomingFrom(StringArgumentType.getString(c, "player"));
+					if (inv != null) Online.decline(inv);
+					return 1;
+				})))
 		));
 
 		LOGGER.info("In-Game Uno ready. /uno to play, /uno settings for settings.");
+	}
+
+	private static int openOnline() {
+		Minecraft mc = Minecraft.getInstance();
+		mc.execute(() -> mc.gui.setScreen(new UnoOnlineScreen(null)));
+		return 1;
+	}
+
+	public static void msg(String text) {
+		Minecraft mc = Minecraft.getInstance();
+		if (mc.player != null) {
+			mc.player.sendSystemMessage(Component.literal("[In-Game Uno] " + text));
+		}
 	}
 
 	private static int open(boolean fresh) {

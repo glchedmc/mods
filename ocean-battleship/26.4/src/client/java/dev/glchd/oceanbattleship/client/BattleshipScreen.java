@@ -264,6 +264,9 @@ public final class BattleshipScreen extends Screen {
 		bw = font.width("New Match") + 10;
 		rx -= bw + 4;
 		button(g, rx, py + 5, bw, 14, "New Match", this::newMatch, false, false);
+		bw = font.width("Online 1v1") + 10;
+		rx -= bw + 4;
+		button(g, rx, py + 5, bw, 14, Online.queued ? "Queue..." : "Online 1v1", () -> Minecraft.getInstance().gui.setScreen(new BattleshipOnlineScreen(this)), false, BattleshipOnline.match != null);
 	}
 
 	private int cellSize(int availW, int availH) {

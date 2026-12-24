@@ -322,10 +322,23 @@ public final class WordleScreen extends Screen {
 		int tabH = 16;
 		int totalW = pw - 20;
 		int gap = 4;
-		int tabW = (totalW - gap * 2) / 3;
+		int tabW = (totalW - gap * 3) / 4;
 		int startX = px + 10;
 
 		WordleMode[] modes = WordleMode.values();
+		{
+			int tx = startX + 3 * (tabW + gap);
+			boolean hov = !showStatsModal && mouseX >= tx && mouseX < tx + tabW && mouseY >= tabY && mouseY < tabY + tabH;
+			Ui.rrb(g, tx, tabY, tabW, tabH, 4, hov ? 0xFF2A3A5A : 0xFF1C2638, Ui.C_ACCENT);
+			String lab = Online.queued ? "Queue..." : WordleOnline.race != null ? "Race!" : "Online Race";
+			g.text(font, lab, tx + (tabW - font.width(lab)) / 2, tabY + 4, 0xFF9CC0FF, false);
+			if (!showStatsModal) {
+				hits.add(new Hit(tx, tabY, tabW, tabH, () -> {
+					playClick(1.1f);
+					Minecraft.getInstance().gui.setScreen(new WordleOnlineScreen(this));
+				}));
+			}
+		}
 		for (int i = 0; i < modes.length; i++) {
 			WordleMode m = modes[i];
 			int tx = startX + i * (tabW + gap);

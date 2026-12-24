@@ -23,9 +23,14 @@ public final class UnoAi {
 
 	/** Take the current AI player's whole turn (including wild color choice and play-or-pass after drawing). */
 	public static void takeTurn(UnoGame g, Difficulty diff, Random rng) {
+		takeTurn(g, diff, rng, false);
+	}
+
+	/** Online host: plays the current seat even if it is seat 0 (a player who left and was replaced by AI). */
+	public static void takeTurn(UnoGame g, Difficulty diff, Random rng, boolean anySeat) {
 		if (g.isOver()) return;
 		int p = g.current();
-		if (p == UnoGame.HUMAN) return;
+		if (p == UnoGame.HUMAN && !anySeat) return;
 		if (g.phase() == UnoGame.Phase.CHOOSE_COLOR) {
 			g.chooseColor(chooseColor(g, p, diff, rng));
 			return;

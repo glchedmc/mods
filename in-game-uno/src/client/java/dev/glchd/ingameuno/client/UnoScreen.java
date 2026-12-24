@@ -268,10 +268,11 @@ public final class UnoScreen extends Screen {
 			Minecraft.getInstance().gui.setScreen(new SettingsScreen(this));
 		}, false);
 		rx = headerBtn(g, rx - 4, "New", this::newMatch, false);
-		headerBtn(g, rx - 4, "Stats", () -> {
+		rx = headerBtn(g, rx - 4, "Stats", () -> {
 			showStats = !showStats;
 			sound(Sound.CLICK);
 		}, showStats);
+		headerBtn(g, rx - 8, UnoOnline.active ? "Online..." : "Online", () -> Minecraft.getInstance().gui.setScreen(new UnoOnlineScreen(this)), UnoOnline.active);
 		g.fill(px + 8, py + 23, px + pw - 8, py + 24, 0xFF23232F);
 	}
 
@@ -310,7 +311,8 @@ public final class UnoScreen extends Screen {
 			for (int i = 0; i < shown; i++) {
 				drawBack(g, bx + i * 5, y + 4, 10, 14);
 			}
-			badge(g, bx + shown * 5 + 10, y + 5, n, p);
+			// Extra gap so the last card back never overlaps the card-count badge.
+			badge(g, bx + shown * 5 + 15, y + 5, n, p);
 		} else {
 			g.text(font, name, x + (w - font.width(name)) / 2, y + 4, act ? 0xFFFFFFFF : Ui.C_TEXT, false);
 			int shown = Math.min(n, 5);

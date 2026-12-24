@@ -202,7 +202,53 @@ public final class UnoGame {
 	}
 
 	public int next(int p) {
+		int n = p;
+		for (int i = 0; i < PLAYERS; i++) {
+			n = Math.floorMod(n + direction, PLAYERS);
+			if (seated[n]) return n;
+		}
 		return Math.floorMod(p + direction, PLAYERS);
+	}
+
+	/** Online 1v1 / 3-player tables: seats not in use are skipped by turn order. */
+	private final boolean[] seated = {true, true, true, true};
+
+	public void setSeated(int p, boolean on) {
+		seated[p] = on;
+		if (!on) hands.get(p).clear();
+	}
+
+	public boolean seated(int p) {
+		return seated[p];
+	}
+
+	/** Online clients: overwrite the visible state with the host's authoritative snapshot. */
+	public void applySnapshot(Card top, Color active, int cur, int dir, Phase ph, int pending, int winnerSeat, Card drawn) {
+		discard.clear();
+		discard.add(top);
+		activeColor = active;
+		current = cur;
+		direction = dir >= 0 ? 1 : -1;
+		phase = ph;
+		pendingDraw = pending;
+		winner = winnerSeat;
+		drawnCard = drawn;
+		revision++;
+	}
+
+	public Kind pendingKind() {
+		return pendingKind;
+	}
+
+	/** Online UNO! button for any seat (the solo version only checks seat 0). */
+	public boolean unoButtonActive(int p) {
+		if (phase == Phase.OVER || unoCalled[p]) return false;
+		int n = hands.get(p).size();
+		return n == 2 || (n == 1 && vulnerable[p]);
+	}
+
+	public void setPendingKind(Kind k) {
+		pendingKind = k;
 	}
 
 	/** True if the card may legally be played by the current player right now. */

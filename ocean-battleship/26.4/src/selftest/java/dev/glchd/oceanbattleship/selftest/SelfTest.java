@@ -26,6 +26,37 @@ public final class SelfTest {
 		}
 		salvoMode();
 		configPersistence();
+		// ---- online protocol (~marker~ hidden /msg transport)
+		check("protocol marker ~mbs1~", GameProtocol.MARK.equals("~mbs1~"));
+		String enc = GameProtocol.encode("ch", "Alex", "ab12cd", "n");
+		check("encode challenge packet", enc.equals(GameProtocol.MARK + "ch:Alex:ab12cd:n"));
+		check("whisper command format", GameProtocol.command("msg", "Steve", "qm", "Alex", "ab12cd").equals("msg Steve " + GameProtocol.MARK + "qm:Alex:ab12cd"));
+		check("marker found inside whisper line", GameProtocol.find("Steve whispers to you: " + enc) > 0);
+		check("plain chat has no marker", GameProtocol.find("hello there") < 0);
+		GameProtocol.Packet pc = GameProtocol.decodeLine("Alex whispers to you: " + enc);
+		check("decode challenge from whisper line", pc != null && pc.type().equals("ch") && pc.from().equals("Alex") && pc.game().equals("ab12cd") && pc.arg(0).equals("n"));
+		check("unknown packet type rejected", GameProtocol.decodeLine("Alex whispers to you: " + GameProtocol.MARK + "zz:Alex:ab12cd") == null);
+		check("invalid sender name rejected", GameProtocol.decodeLine(GameProtocol.MARK + "ch:bad name!:ab12cd") == null);
+		check("invalid argument rejected", GameProtocol.decodeLine(GameProtocol.MARK + "go:Alex:ab12cd:bad!arg") == null);
+		check("truncated packet rejected", GameProtocol.decodeLine(GameProtocol.MARK + "ch:Alex") == null);
+		check("server whisper prefix names sender", GameProtocol.prefixNames("Alex whispers to you: " + enc, "Alex"));
+		check("spoofed sender prefix rejected", !GameProtocol.prefixNames("Steve whispers to you: " + enc, "Alex"));
+		check("partial name prefix rejected", !GameProtocol.prefixNames("Alexandria whispers to you: " + enc, "Alex"));
+		check("game packet type rd allowed", GameProtocol.TYPES.contains("rd"));
+		check("game packet type sh allowed", GameProtocol.TYPES.contains("sh"));
+		check("game packet type rs allowed", GameProtocol.TYPES.contains("rs"));
+		check("game id format", GameProtocol.newGameId(new java.util.Random(1)).matches("[a-z0-9]{6}"));
+		check("game id deterministic per seed", GameProtocol.newGameId(new java.util.Random(7)).equals(GameProtocol.newGameId(new java.util.Random(7))));
+		// ---- matchmaking queue pairing rules
+		check("queue: smaller name offers lock", GameProtocol.onQueueHeard(true, false, "Alex", "Steve").equals("lk"));
+		check("queue: larger name waits for lock", GameProtocol.onQueueHeard(true, false, "Steve", "Alex").equals("wait"));
+		check("queue: ignore own announce", GameProtocol.onQueueHeard(true, false, "steve", "Steve").equals("no"));
+		check("queue: not queued means no pairing", GameProtocol.onQueueHeard(false, false, "Alex", "Steve").equals("no"));
+		check("queue: already pairing means no second lock", GameProtocol.onQueueHeard(true, true, "Alex", "Steve").equals("no"));
+		check("queue: name order is case-insensitive", GameProtocol.smaller("alex", "Steve") && !GameProtocol.smaller("Steve", "Alex"));
+		check("queue: queued idle player accepts lock", GameProtocol.acceptLock(true, false));
+		check("queue: unqueued player declines lock", !GameProtocol.acceptLock(false, false));
+		check("queue: busy pairing player declines lock", !GameProtocol.acceptLock(true, true));
 		System.out.println("Ocean Battleship self-test: " + passed + " passed, " + failed + " failed.");
 		if (failed > 0) System.exit(1);
 	}

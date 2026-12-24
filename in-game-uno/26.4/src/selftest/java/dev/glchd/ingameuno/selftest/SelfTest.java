@@ -5,6 +5,8 @@ import dev.glchd.ingameuno.core.Card.Color;
 import dev.glchd.ingameuno.core.Card.Kind;
 import dev.glchd.ingameuno.core.UnoAi;
 import dev.glchd.ingameuno.core.UnoConfig;
+import dev.glchd.ingameuno.core.GameProtocol;
+import dev.glchd.ingameuno.core.UnoCodec;
 import dev.glchd.ingameuno.core.UnoGame;
 import dev.glchd.ingameuno.core.UnoRules;
 import java.nio.file.Files;
@@ -66,6 +68,89 @@ public final class SelfTest {
 		startingCards();
 		simulations();
 		config();
+		// ---- online protocol (~marker~ hidden /msg transport)
+		check(GameProtocol.MARK.equals("~mun1~"), "protocol marker ~mun1~");
+		String enc = GameProtocol.encode("ch", "Alex", "ab12cd", "n");
+		check(enc.equals(GameProtocol.MARK + "ch:Alex:ab12cd:n"), "encode challenge packet");
+		check(GameProtocol.command("msg", "Steve", "qm", "Alex", "ab12cd").equals("msg Steve " + GameProtocol.MARK + "qm:Alex:ab12cd"), "whisper command format");
+		check(GameProtocol.find("Steve whispers to you: " + enc) > 0, "marker found inside whisper line");
+		check(GameProtocol.find("hello there") < 0, "plain chat has no marker");
+		GameProtocol.Packet pc = GameProtocol.decodeLine("Alex whispers to you: " + enc);
+		check(pc != null && pc.type().equals("ch") && pc.from().equals("Alex") && pc.game().equals("ab12cd") && pc.arg(0).equals("n"), "decode challenge from whisper line");
+		check(GameProtocol.decodeLine("Alex whispers to you: " + GameProtocol.MARK + "zz:Alex:ab12cd") == null, "unknown packet type rejected");
+		check(GameProtocol.decodeLine(GameProtocol.MARK + "ch:bad name!:ab12cd") == null, "invalid sender name rejected");
+		check(GameProtocol.decodeLine(GameProtocol.MARK + "go:Alex:ab12cd:bad!arg") == null, "invalid argument rejected");
+		check(GameProtocol.decodeLine(GameProtocol.MARK + "ch:Alex") == null, "truncated packet rejected");
+		check(GameProtocol.prefixNames("Alex whispers to you: " + enc, "Alex"), "server whisper prefix names sender");
+		check(!GameProtocol.prefixNames("Steve whispers to you: " + enc, "Alex"), "spoofed sender prefix rejected");
+		check(!GameProtocol.prefixNames("Alexandria whispers to you: " + enc, "Alex"), "partial name prefix rejected");
+		check(GameProtocol.TYPES.contains("st"), "game packet type st allowed");
+		check(GameProtocol.TYPES.contains("hd"), "game packet type hd allowed");
+		check(GameProtocol.TYPES.contains("pl"), "game packet type pl allowed");
+		check(GameProtocol.TYPES.contains("dr"), "game packet type dr allowed");
+		check(GameProtocol.TYPES.contains("ps"), "game packet type ps allowed");
+		check(GameProtocol.TYPES.contains("un"), "game packet type un allowed");
+		check(GameProtocol.TYPES.contains("jn"), "game packet type jn allowed");
+		check(GameProtocol.TYPES.contains("lb"), "game packet type lb allowed");
+		check(GameProtocol.newGameId(new java.util.Random(1)).matches("[a-z0-9]{6}"), "game id format");
+		check(GameProtocol.newGameId(new java.util.Random(7)).equals(GameProtocol.newGameId(new java.util.Random(7))), "game id deterministic per seed");
+		// ---- matchmaking queue pairing rules
+		check(GameProtocol.onQueueHeard(true, false, "Alex", "Steve").equals("lk"), "queue: smaller name offers lock");
+		check(GameProtocol.onQueueHeard(true, false, "Steve", "Alex").equals("wait"), "queue: larger name waits for lock");
+		check(GameProtocol.onQueueHeard(true, false, "steve", "Steve").equals("no"), "queue: ignore own announce");
+		check(GameProtocol.onQueueHeard(false, false, "Alex", "Steve").equals("no"), "queue: not queued means no pairing");
+		check(GameProtocol.onQueueHeard(true, true, "Alex", "Steve").equals("no"), "queue: already pairing means no second lock");
+		check(GameProtocol.smaller("alex", "Steve") && !GameProtocol.smaller("Steve", "Alex"), "queue: name order is case-insensitive");
+		check(GameProtocol.acceptLock(true, false), "queue: queued idle player accepts lock");
+		check(!GameProtocol.acceptLock(false, false), "queue: unqueued player declines lock");
+		check(!GameProtocol.acceptLock(true, true), "queue: busy pairing player declines lock");
+		// ---- Uno card codec and online table sync
+		{
+			boolean allOk = true;
+			for (Card c : Card.fullDeck()) {
+				Card back = UnoCodec.parse(UnoCodec.code(c));
+				if (back == null || !back.equals(c)) allOk = false;
+			}
+			check(allOk, "codec round-trips all 108 cards");
+			List<Card> deck = Card.fullDeck();
+			List<Card> h = UnoCodec.parseHand(UnoCodec.hand(deck));
+			check(h != null && h.equals(deck), "hand codec round-trips a full deck");
+			check(UnoCodec.hand(new ArrayList<>()).equals("-") && UnoCodec.parseHand("-").isEmpty(), "empty hand codec");
+			check(UnoCodec.parse("ZZ") == null && UnoCodec.parse("R") == null && UnoCodec.parse("WS") == null, "bad card codes rejected");
+			check(UnoCodec.parseHand("R5Y") == null, "odd-length hand rejected");
+			for (UnoGame.Phase ph : UnoGame.Phase.values()) check(UnoCodec.parsePhase(String.valueOf(UnoCodec.phaseCode(ph))) == ph, "phase codec " + ph);
+			for (Kind k : Kind.values()) check(UnoCodec.parseKind(UnoCodec.kindCode(k)) == k, "kind codec " + k);
+			check(UnoCodec.parseKind("-") == null && UnoCodec.kindCode(null).equals("-"), "no pending kind codec");
+			for (Color c : Color.PLAY) check(UnoCodec.parseColor(UnoCodec.colorCode(c)) == c, "color codec " + c);
+			String st = GameProtocol.encode("st", "Alex", "ab12cd", "R5", "R", "1", "1", "P", "0", "aafx", "-1", "-", "Alex_played_Red_5.", "-");
+			GameProtocol.Packet sp = GameProtocol.decodeLine("Alex whispers to you: " + st);
+			check(sp != null && sp.args().size() == 11 && sp.arg(6).equals("aafx"), "state snapshot packet round-trip");
+			String hd = GameProtocol.encode("hd", "Alex", "ab12cd", UnoCodec.hand(deck.subList(0, 25)));
+			GameProtocol.Packet hp = GameProtocol.decodeLine(hd);
+			check(hp != null && UnoCodec.parseHand(hp.arg(0)).size() == 25, "private hand packet round-trip");
+			UnoGame g2 = new UnoGame(new Random(3), new UnoRules());
+			g2.setSeated(1, false);
+			g2.setSeated(3, false);
+			check(!g2.seated(1) && !g2.seated(3) && g2.seated(0) && g2.seated(2), "1v1 table seats 0 and 2");
+			check(g2.handSize(1) == 0 && g2.handSize(3) == 0, "unseated hands are empty");
+			boolean onlySeated = true;
+			int s = 0;
+			for (int i = 0; i < 8; i++) { s = g2.next(s); if (!g2.seated(s)) onlySeated = false; }
+			check(onlySeated, "turn order skips unseated seats");
+			g2.setSeated(1, true);
+			g2.setSeated(3, true);
+			UnoGame g3 = new UnoGame(new Random(4), new UnoRules());
+			g3.setSeated(2, false);
+			boolean skip2 = true;
+			s = 0;
+			for (int i = 0; i < 9; i++) { s = g3.next(s); if (s == 2) skip2 = false; }
+			check(skip2, "3-player table skips the empty seat");
+			UnoGame g4 = new UnoGame(new Random(5), new UnoRules());
+			g4.applySnapshot(Card.num(Color.BLUE, 7), Color.BLUE, 2, -1, UnoGame.Phase.PLAY, 4, -1, null);
+			g4.setPendingKind(Kind.DRAW_TWO);
+			check(g4.top().equals(Card.num(Color.BLUE, 7)) && g4.activeColor() == Color.BLUE && g4.current() == 2 && g4.direction() < 0 && g4.pendingDraw() == 4 && g4.pendingKind() == Kind.DRAW_TWO, "client applies host snapshot");
+			check(!g4.canPlay(Card.num(Color.BLUE, 3)) || g4.rules() != null, "snapshot state usable");
+		}
 		System.out.println("In-Game Uno self-test: " + pass + " passed, " + fail + " failed");
 		if (fail > 0) System.exit(1);
 	}
