@@ -1,0 +1,161 @@
+# In-Game Trivia question bank. Format: category|difficulty|question|correct|wrong1|wrong2|wrong3|fun fact
+# Categories: MOBS, CRAFTING, BIOMES, REDSTONE, NETHER_END   Difficulty: EASY, MEDIUM, HARD
+# --- Mobs ---
+MOBS|EASY|Which mob explodes when it gets close to a player?|Creeper|Zombie|Skeleton|Spider|Creepers were created by a coding mistake when Notch mixed up a pig's dimensions.
+MOBS|EASY|What does a Creeper usually drop?|Gunpowder|String|Bone|Leather|Gunpowder is the key ingredient for TNT and firework rockets.
+MOBS|EASY|Which mob shoots arrows at players?|Skeleton|Zombie|Slime|Pig|Skeletons can pick up and wear armor and weapons they find.
+MOBS|EASY|What do Chickens lay?|Eggs|Seeds|Feathers|Wool|Thrown eggs have a small chance of hatching baby chickens.
+MOBS|EASY|Which animal can be milked with a bucket?|Cow|Sheep|Chicken|Pig|Drinking milk removes every status effect, good or bad.
+MOBS|EASY|What item is used to tame a Wolf?|Bone|Wheat|Raw Cod|Carrot|A tamed wolf wears a red collar whose color can be changed with dye.
+MOBS|EASY|Which mob teleports and turns hostile when you look at its eyes?|Enderman|Blaze|Ghast|Witch|Endermen are hurt by water and rain.
+MOBS|EASY|Which mob can be sheared for Wool?|Sheep|Cow|Llama|Horse|Sheep regrow their wool by eating grass blocks.
+MOBS|EASY|Which mob drops String?|Spider|Creeper|Zombie|Bat|String is used to craft bows, fishing rods and wool.
+MOBS|EASY|Which hostile mob splits into smaller copies when killed?|Slime|Silverfish|Zombie|Skeleton|Slimes spawn in swamp biomes and in certain slime chunks underground.
+MOBS|MEDIUM|How many Iron Blocks are needed to build an Iron Golem (not counting the pumpkin)?|4|3|5|9|The pumpkin or jack o'lantern must be placed last on top.
+MOBS|MEDIUM|What does a Pig turn into when struck by lightning?|Zombified Piglin|Zombie|Hoglin|Piglin Brute|Lightning can also turn villagers into witches and charge creepers.
+MOBS|MEDIUM|What does a Villager turn into when struck by lightning?|Witch|Zombie Villager|Evoker|Pillager|Zombie villagers can be cured with a Weakness potion and a Golden Apple.
+MOBS|MEDIUM|Which mob is immune to fall damage?|Chicken|Cow|Pig|Sheep|Chickens flap their wings to fall slowly.
+MOBS|MEDIUM|Which mob has natural armor points and is found in Savannas and Badlands?|Armadillo|Axolotl|Frog|Goat|Armadillos roll into a ball when scared and drop armadillo scutes.
+MOBS|MEDIUM|Which cave mob can be tamed and plays dead to avoid damage?|Axolotl|Glow Squid|Bat|Drowned|Axolotls give players Regeneration after helping kill a mob.
+MOBS|MEDIUM|Which mob inflicts Poison when it bites?|Cave Spider|Spider|Silverfish|Endermite|Cave spiders only appear from spawners in mineshafts.
+MOBS|MEDIUM|Which mob is summoned when a sculk shrieker is set off enough times?|Warden|Creaking|Ravager|Elder Guardian|The Warden is blind and hunts by sound and smell.
+MOBS|MEDIUM|What do Bees produce that players can collect with a bottle?|Honey|Milk|Slime|Sugar|A full beehive can be harvested with shears for honeycomb.
+MOBS|MEDIUM|Which mob gives you items it picks up if you show it a matching item?|Allay|Fox|Parrot|Dolphin|Allays duplicate when given amethyst shards while dancing to music.
+MOBS|MEDIUM|Which mob picks up and holds items in its mouth, found in taigas and snowy areas?|Fox|Wolf|Cat|Rabbit|Foxes can even pick up totems of undying and use them.
+MOBS|MEDIUM|Which villager profession uses a Lectern as its job site block?|Librarian|Farmer|Cleric|Butcher|Librarians can sell enchanted books.
+MOBS|HARD|How many hearts does the Warden have?|250|100|150|500|The Warden has 500 health points, more than any other mob.
+MOBS|HARD|What is the largest size a Slime can naturally be?|4|3|5|8|Slime sizes are 1, 2 and 4, and larger slimes split into smaller ones.
+MOBS|HARD|Up to how many Llamas can follow one lead in a caravan?|10|5|8|16|Up to 10 llamas can follow one lead in a caravan.
+MOBS|HARD|What is the chance a thrown Egg spawns a baby Chicken?|1 in 8|1 in 2|1 in 4|1 in 16|There is also a tiny chance of hatching four chicks at once.
+MOBS|MEDIUM|Which boss mob guards Ocean Monuments?|Elder Guardian|Guardian|Drowned|Wither|Elder Guardians inflict Mining Fatigue on nearby players.
+MOBS|EASY|Which mob is summoned with Soul Sand and three Wither Skeleton Skulls?|Wither|Ender Dragon|Warden|Elder Guardian|The Wither drops a Nether Star used to craft beacons.
+MOBS|MEDIUM|What do Zombies often drop when killed?|Rotten Flesh|Bone|String|Gunpowder|Rotten flesh can be eaten but often causes Hunger.
+MOBS|MEDIUM|Which undead mob commonly burns in sunlight?|Zombie|Spider|Creeper|Slime|Zombies that pick up a helmet are protected from the sun.
+MOBS|HARD|Which mob drops a Trident?|Drowned|Guardian|Elder Guardian|Squid|Drowned sometimes spawn holding tridents or nautilus shells.
+MOBS|MEDIUM|Which small gray mob hides inside infested stone blocks?|Silverfish|Endermite|Cave Spider|Bat|Silverfish can call other silverfish out of nearby infested blocks.
+# --- Crafting & Items ---
+CRAFTING|EASY|How many Wooden Planks do you get from one Log?|4|2|6|8|Planks are the starting point for most early-game crafting.
+CRAFTING|EASY|How many Planks does a Crafting Table need?|4|2|6|8|Four planks in a 2x2 grid make a crafting table.
+CRAFTING|EASY|How many Cobblestone blocks are needed to craft a Furnace?|8|6|4|9|A furnace is a ring of eight cobblestone with an empty center.
+CRAFTING|EASY|How many Planks are needed to craft a Chest?|8|6|4|9|Two chests placed side by side form a large chest.
+CRAFTING|EASY|What is placed on top of a Stick to craft a Torch?|Coal|Flint|Blaze Powder|Glowstone Dust|Torches can also be made with charcoal instead of coal.
+CRAFTING|EASY|How many Sticks does one craft of Sticks produce?|4|2|3|6|Sticks are crafted from two planks stacked vertically.
+CRAFTING|EASY|How many Iron Ingots are needed to craft a Bucket?|3|2|4|5|Buckets can hold water, lava, milk, powder snow and some mobs.
+CRAFTING|EASY|How many Diamonds are needed to craft a Diamond Pickaxe?|3|2|4|5|Diamond tools need two sticks along with their diamonds.
+CRAFTING|EASY|How many Wool blocks and Planks are needed to craft a Bed?|3 wool and 3 planks|2 wool and 4 planks|3 wool and 2 planks|4 wool and 3 planks|All three wool blocks must be the same color.
+CRAFTING|MEDIUM|How many Obsidian blocks are needed to craft an Enchanting Table?|4|2|3|5|An enchanting table also needs two diamonds and one book.
+CRAFTING|MEDIUM|What is combined with Blaze Powder to craft an Eye of Ender?|Ender Pearl|Blaze Rod|Ghast Tear|Nether Star|Eyes of Ender lead players to strongholds.
+CRAFTING|MEDIUM|How much Blaze Powder does one Blaze Rod craft into?|2|1|3|4|One blaze rod gives two blaze powder.
+CRAFTING|MEDIUM|How many Bookshelves can boost an Enchanting Table at most?|15|12|16|20|Bookshelves must be two blocks away with air between them and the table.
+CRAFTING|MEDIUM|What does a Golden Apple need around the Apple?|8 Gold Ingots|4 Gold Ingots|8 Gold Nuggets|4 Gold Blocks|The enchanted golden apple cannot be crafted in newer versions.
+CRAFTING|MEDIUM|How many Iron Ingots does an Anvil need in total?|31|27|24|36|An anvil is made from 3 iron blocks and 4 iron ingots.
+CRAFTING|MEDIUM|How many Paper and Leather are needed to craft a Book?|3 paper and 1 leather|2 paper and 1 leather|3 paper and 2 leather|4 paper and 1 leather|Books are used for bookshelves and enchanting.
+CRAFTING|MEDIUM|Which tool is best for quickly mining Stone?|Pickaxe|Axe|Shovel|Hoe|Each tool type is fastest on certain block types.
+CRAFTING|MEDIUM|Which tool is best for digging Dirt and Sand?|Shovel|Pickaxe|Axe|Hoe|Shovels can also turn grass into path blocks.
+CRAFTING|EASY|What food item is made by smelting Raw Beef?|Steak|Cooked Porkchop|Leather|Rotten Flesh|Steak restores 8 hunger points.
+CRAFTING|MEDIUM|How many Iron Ingots are needed to craft Shears?|2|1|3|4|Shears are placed diagonally in the crafting grid.
+CRAFTING|HARD|How many Shulker Shells are needed to craft a Shulker Box?|2|1|3|4|A shulker box also needs one chest and keeps its items when broken.
+CRAFTING|HARD|How many Netherite Scraps and Gold Ingots make one Netherite Ingot?|4 scraps and 4 gold|2 scraps and 2 gold|3 scraps and 3 gold|4 scraps and 2 gold|Netherite gear is upgraded from diamond gear on a smithing table.
+CRAFTING|HARD|What is needed with a Nether Star to craft a Beacon?|5 Glass, 3 Obsidian|4 Glass, 3 Obsidian|5 Glass, 4 Obsidian|8 Glass, 3 Obsidian|Beacons need a pyramid of mineral blocks underneath to work.
+CRAFTING|HARD|Which item is NOT used to craft an End Crystal?|Blaze Powder|Glass|Ghast Tear|Eye of Ender|End crystals are made from 7 glass, one eye of ender and one ghast tear.
+CRAFTING|MEDIUM|Which block is crafted from four Clay Balls?|Clay|Terracotta|Brick Block|Mud|Clay can be smelted into bricks.
+CRAFTING|EASY|What is crafted from Sugar Cane?|Paper|Stick|String|Bread|Three sugar cane in a row make three paper.
+CRAFTING|MEDIUM|How many Snowballs are needed to craft a Snow Block?|4|2|6|9|Snow blocks drop snowballs when mined without Silk Touch.
+CRAFTING|MEDIUM|Which item is used to repair Elytra in an Anvil?|Phantom Membrane|Leather|Feather|String|Elytra can also be repaired by Mending.
+CRAFTING|EASY|What do you need to craft Bread?|3 Wheat|2 Wheat|3 Seeds|2 Hay Bales|Bread restores 5 hunger points.
+CRAFTING|HARD|How many Popped Chorus Fruit and Blaze Rods are needed to craft an End Rod?|1 chorus fruit and 1 blaze rod|2 chorus fruit and 1 blaze rod|1 chorus fruit and 2 blaze rods|4 chorus fruit and 1 blaze rod|The blaze rod is placed below the popped chorus fruit.
+CRAFTING|MEDIUM|What is an Empty Map crafted from?|8 Paper and 1 Compass|8 Paper and 1 Clock|4 Paper and 1 Compass|8 Paper|Empty maps are crafted with paper and a compass.
+CRAFTING|MEDIUM|Which block turns into Cracked Stone Bricks when smelted?|Stone Bricks|Stone|Cobblestone|Mossy Stone Bricks|Cracked stone bricks can also be crafted with a stonecutter.
+# --- Biomes & Structures ---
+BIOMES|EASY|Which biome is mostly covered in Sand and has Cacti?|Desert|Savanna|Badlands|Plains|Desert temples hide TNT traps under a pressure plate.
+BIOMES|EASY|In which structure do you find the End Portal?|Stronghold|Desert Pyramid|Monument|Mineshaft|Strongholds are found by throwing Eyes of Ender.
+BIOMES|EASY|Which structure is guarded by Elder Guardians and made of Prismarine?|Ocean Monument|Ocean Ruins|Shipwreck|Buried Treasure|Ocean monuments contain gold blocks in a core room.
+BIOMES|EASY|Which biome has giant brown and red Mushroom blocks and Mycelium?|Mushroom Fields|Swamp|Jungle|Dark Forest|Hostile mobs do not naturally spawn in mushroom fields.
+BIOMES|MEDIUM|Which biome is known for terracotta in colorful bands?|Badlands|Desert|Savanna|Stony Peaks|Gold ore is more common in badlands.
+BIOMES|MEDIUM|Which structure contains a Trial Spawner and Vaults?|Trial Chambers|Ancient City|Stronghold|Woodland Mansion|Trial chambers were added in the Tricky Trials update.
+BIOMES|MEDIUM|Which deep dark structure holds the only Reinforced Deepslate?|Ancient City|Stronghold|Mineshaft|Trial Chambers|The center of an ancient city can hold a mysterious portal-like frame.
+BIOMES|MEDIUM|Which structure is home to Evokers and Vindicators?|Woodland Mansion|Pillager Outpost|Village|Igloo|Woodland mansions generate in dark forest biomes.
+BIOMES|MEDIUM|Which structure sometimes hides a secret basement with a brewing stand?|Igloo|Village|Desert Pyramid|Jungle Temple|The igloo basement has a trapped villager and zombie villager.
+BIOMES|MEDIUM|In which biome do Pandas naturally spawn?|Jungle|Savanna|Swamp|Taiga|Pandas have different personalities like lazy, playful and aggressive.
+BIOMES|MEDIUM|Which village type has houses made of Sandstone?|Desert village|Plains village|Taiga village|Snowy village|Villages come in plains, desert, savanna, taiga and snowy styles.
+BIOMES|MEDIUM|Which biome has Podzol and giant Spruce trees?|Old Growth Taiga|Birch Forest|Flower Forest|Cherry Grove|Podzol is also found in bamboo jungles.
+BIOMES|MEDIUM|Which structure contains a spawner and treasure in a mossy cobblestone room underground?|Monster Room|Mineshaft|Stronghold|Buried Treasure|Monster rooms are also called dungeons.
+BIOMES|MEDIUM|Which biome is the only place where Mooshrooms spawn naturally?|Mushroom Fields|Swamp|Meadow|Plains|Mooshrooms can be milked for stew with a bowl.
+BIOMES|HARD|Which structure can generate partially buried in sand and may have Suspicious Sand?|Desert Well|Desert Pyramid|Ocean Ruins|Trail Ruins|Suspicious sand and gravel can be brushed for archaeology loot.
+BIOMES|HARD|Which structure is found by following a map from a shipwreck or ocean ruins?|Buried Treasure|Ocean Monument|Ruined Portal|Shipwreck|Buried treasure always contains a Heart of the Sea.
+BIOMES|HARD|Which biome has pink Cherry trees and Petals on the ground?|Cherry Grove|Flower Forest|Meadow|Birch Forest|Cherry groves often generate in mountain areas.
+BIOMES|HARD|Which cave biome is filled with Dripstone blocks and Pointed Dripstone?|Dripstone Caves|Lush Caves|Deep Dark|Frozen caves|Pointed dripstone can grow into stalactites and stalagmites.
+BIOMES|HARD|Which cave biome has moss, glow berries and Axolotls?|Lush Caves|Dripstone Caves|Deep Dark|Meadow|Azalea trees on the surface hint at lush caves below.
+BIOMES|MEDIUM|Which structure is a tall tower with Pillagers and a cage?|Pillager Outpost|Woodland Mansion|Village|Ruined Portal|Outposts often have caged allays or iron golems.
+BIOMES|MEDIUM|Which biome generates Ice Spikes?|Ice Spikes|Snowy Plains|Frozen Ocean|Grove|Ice Spikes is a rare variant of the snowy plains biome.
+BIOMES|MEDIUM|What block must be placed in the End Portal frames to activate it?|Eye of Ender|Ender Pearl|End Stone|Obsidian|Each frame has a 10% chance to already contain an eye.
+BIOMES|HARD|How many End Portal frames does a complete End Portal have?|12|9|10|16|A portal has 3 frames on each side of a 3x3 opening.
+BIOMES|MEDIUM|Which structure appears in all dimensions and is made of Crying Obsidian and Obsidian?|Ruined Portal|Stronghold|Bastion|End City|Ruined portals often have a chest with useful loot nearby.
+BIOMES|EASY|Which biome is known for Swamp Huts where Witches spawn?|Swamp|Jungle|Taiga|Savanna|Swamp huts are also called witch huts.
+BIOMES|MEDIUM|Which biome has tall Bamboo and can have Pandas?|Bamboo Jungle|Jungle|Savanna|Sparse Jungle|Bamboo is one of the fastest growing plants in the game.
+BIOMES|HARD|In which biome can you find an Amethyst Geode most easily by its outer blocks?|Any Overworld biome underground|Deep Dark only|Dripstone Caves only|Lush Caves only|Geodes have smooth basalt outside and calcite inside.
+BIOMES|MEDIUM|Which Overworld structure has rails, Minecarts with Chests and Cobwebs?|Mineshaft|Stronghold|Ancient City|Trial Chambers|Mineshafts sometimes contain cave spider spawners.
+BIOMES|MEDIUM|Which structure do you find in the ocean with maps and treasure, sometimes broken in half?|Shipwreck|Ocean Ruins|Buried Treasure|Ocean Monument|Shipwrecks have supply, treasure and map chests.
+BIOMES|EASY|What can be rung in a village to warn villagers of a raid?|Village Bell|Lectern|Chest|Campfire|Villagers run to their beds when the bell rings if a raid starts.
+# --- Redstone & Mechanics ---
+REDSTONE|EASY|What is the highest Redstone signal strength?|15|8|10|16|Signal strength drops by 1 for every block of dust it travels.
+REDSTONE|EASY|Which block delays or repeats a Redstone signal?|Redstone Repeater|Redstone Comparator|Observer|Lever|Repeaters can be set to delays of 1 to 4 redstone ticks.
+REDSTONE|EASY|Which block pushes other blocks?|Piston|Observer|Dispenser|Dropper|Sticky pistons can also pull blocks back.
+REDSTONE|EASY|How many Redstone Dust does one Redstone Ore drop at least (without Fortune)?|4|1|2|3|Redstone ore drops 4 to 5 redstone dust.
+REDSTONE|MEDIUM|Which block detects block updates in front of it and emits a pulse?|Observer|Daylight Detector|Target|Comparator|Observers are often used for automatic farms.
+REDSTONE|MEDIUM|Which block compares or subtracts signal strengths?|Comparator|Repeater|Observer|Redstone Torch|Comparators can read how full containers are.
+REDSTONE|MEDIUM|How many ticks is one Redstone tick?|2 game ticks|1 game tick|4 game ticks|10 game ticks|One redstone tick is 0.1 seconds.
+REDSTONE|MEDIUM|What happens when a Redstone Torch is powered from below?|It turns off|It turns on|It explodes|Nothing|Redstone torches invert signals, which makes NOT gates.
+REDSTONE|MEDIUM|Which component stores items and shoots them out without using them?|Dropper|Dispenser|Hopper|Chest|Dispensers can use items, like shooting arrows or placing water.
+REDSTONE|MEDIUM|Which block moves items between containers?|Hopper|Dropper|Dispenser|Furnace|Hoppers can be locked by powering them with redstone.
+REDSTONE|MEDIUM|What is the maximum number of blocks a Sticky Piston can push?|12|6|8|16|Pistons cannot push obsidian or bedrock.
+REDSTONE|MEDIUM|Which block emits a signal when an entity steps on it, with different types?|Pressure Plate|Tripwire|Target|Lever|Wooden pressure plates are triggered by dropped items too.
+REDSTONE|MEDIUM|What does a Daylight Detector output at full daylight?|15|10|7|1|In inverted mode it outputs the most at night.
+REDSTONE|HARD|How many game ticks does a Redstone Repeater set to maximum delay wait?|8|4|2|10|The maximum repeater delay is 4 redstone ticks.
+REDSTONE|HARD|Which block can be launched by a TNT explosion and still explode?|TNT|Sand|Gravel|Anvil|TNT launched by explosions keeps its momentum, which is used in TNT cannons.
+REDSTONE|HARD|What is the minimum size of a Nether Portal's obsidian frame (inside opening)?|2 wide by 3 tall|3 wide by 3 tall|2 wide by 2 tall|4 wide by 5 tall|The corners of the frame are optional.
+REDSTONE|MEDIUM|Which tool harvests Redstone Ore, needing Iron or better?|Pickaxe|Axe|Shovel|Hoe|Silk Touch lets you collect the ore block itself.
+REDSTONE|MEDIUM|What powers a Redstone Lamp?|Redstone signal|Sunlight|Torches only|Water|Redstone lamps turn off shortly after the signal is removed.
+REDSTONE|MEDIUM|Which block gives off a Redstone signal when hit by an arrow or other projectile?|Target|Observer|Note Block|Jukebox|The closer the hit is to the center of the target, the stronger the signal.
+REDSTONE|EASY|Which item is used to toggle a Lever?|Right-click / use|Left-click|Sneaking|Jumping|Levers stay on until switched off.
+REDSTONE|MEDIUM|How long does a Wooden Button stay pressed?|1.5 seconds|1 second|2 seconds|0.5 seconds|Stone buttons stay pressed for 1 second.
+REDSTONE|HARD|Which of these cannot be pushed by a piston?|Obsidian|Stone|Dirt|Wool|Block entities like chests and furnaces also cannot be pushed.
+REDSTONE|MEDIUM|What does a Note Block's pitch depend on?|Right-clicking it to tune|Redstone strength|Time of day|Height|The block below a note block changes its instrument sound.
+REDSTONE|MEDIUM|Which rail speeds up or slows down Minecarts using Redstone power?|Powered Rail|Detector Rail|Activator Rail|Rail|Powered rails without power act as brakes.
+REDSTONE|HARD|Which rail ejects riders or activates TNT Minecarts when powered?|Activator Rail|Powered Rail|Detector Rail|Rail|Activator rails also shake mobs out of minecarts.
+REDSTONE|MEDIUM|Which block outputs a signal when a Minecart passes over it?|Detector Rail|Powered Rail|Activator Rail|Rail|Detector rails work like pressure plates for minecarts.
+REDSTONE|HARD|How many slots does a Hopper have?|5|3|9|27|Hoppers move one item every 8 game ticks.
+REDSTONE|MEDIUM|What does a Sculk Sensor detect?|Vibrations|Light|Redstone only|Players only by sight|Wool blocks can stop vibrations from reaching sculk sensors.
+REDSTONE|MEDIUM|Which enchantment lets tools collect blocks like glass without breaking them?|Silk Touch|Fortune|Mending|Unbreaking|Silk Touch and Fortune cannot be combined.
+REDSTONE|MEDIUM|Which enchantment repairs items using experience orbs?|Mending|Unbreaking|Efficiency|Looting|Mending uses XP that would otherwise go to your level.
+# --- Nether & End ---
+NETHER_END|EASY|Which material is used to build a Nether Portal frame?|Obsidian|Crying Obsidian|Bedrock|Blackstone|A flint and steel or fire charge lights the portal.
+NETHER_END|EASY|Which mob drops Blaze Rods?|Blaze|Ghast|Magma Cube|Wither Skeleton|Blaze rods are crafted into blaze powder for brewing and eyes of ender.
+NETHER_END|EASY|Which Nether mob shoots explosive fireballs?|Ghast|Blaze|Piglin|Hoglin|Deflecting a ghast fireball back at the ghast earns an advancement.
+NETHER_END|EASY|Which boss is fought in the End?|Ender Dragon|Wither|Warden|Elder Guardian|The dragon is healed by end crystals on the obsidian pillars.
+NETHER_END|EASY|What block is the End mostly made of?|End Stone|Obsidian|Purpur|Netherrack|End stone is blast resistant and good against ghasts.
+NETHER_END|MEDIUM|Which Nether mob trades with players for Gold Ingots?|Piglin|Piglin Brute|Hoglin|Zombified Piglin|Piglins become hostile if you open chests or mine gold near them.
+NETHER_END|MEDIUM|What keeps Piglins from attacking you in the Nether?|Wearing Gold Armor|Holding a shield|Sneaking|Wearing iron armor|A single piece of gold armor is enough.
+NETHER_END|MEDIUM|Which Nether structure contains Piglin Brutes and treasure?|Bastion Remnant|Nether Fortress|Ruined Portal|Ancient City|Bastions have types like treasure rooms and hoglin stables.
+NETHER_END|MEDIUM|Which Nether structure is where Blazes and Wither Skeletons spawn?|Nether Fortress|Bastion Remnant|Ruined Portal|Nether Fossil|Fortresses contain nether wart on soul sand.
+NETHER_END|MEDIUM|Which ore in the Nether is the source of Netherite?|Ancient Debris|Nether Gold Ore|Nether Quartz Ore|Blackstone|Ancient debris is blast resistant and floats in lava.
+NETHER_END|MEDIUM|What do End Cities often have at the top of their ships?|Elytra and a Dragon Head|Nether Star|Trident|Totem|End ships are the only place to find elytra.
+NETHER_END|MEDIUM|Which mob in End Cities drops Shulker Shells?|Shulker|Enderman|Endermite|Silverfish|Shulker bullets inflict Levitation.
+NETHER_END|MEDIUM|What is placed on the exit portal to respawn the Ender Dragon?|End Crystal|Eye of Ender|Ender Pearl|Dragon Egg|Four end crystals must be placed on the exit portal edges.
+NETHER_END|MEDIUM|What appears after the Ender Dragon is defeated for the first time?|Dragon Egg|Elytra|Nether Star|Beacon|The dragon egg can be collected by making it teleport onto a torch.
+NETHER_END|HARD|How much experience does the first Ender Dragon kill drop?|12,000|500|1,200|5,000|Later dragon kills drop 500 experience.
+NETHER_END|HARD|Which biome in the Nether has huge blue trees and Endermen?|Warped Forest|Crimson Forest|Soul Sand Valley|Basalt Deltas|Endermen spawn very often in warped forests.
+NETHER_END|HARD|Which Nether biome is full of bones and Ghasts, with Soul Sand?|Soul Sand Valley|Basalt Deltas|Crimson Forest|Warped Forest|Skeletons can spawn in soul sand valleys.
+NETHER_END|HARD|Which Nether biome has black Basalt pillars and Magma Cubes?|Basalt Deltas|Soul Sand Valley|Warped Forest|Crimson Forest|Basalt deltas are hard to navigate because of the uneven terrain.
+NETHER_END|MEDIUM|What happens if you sleep in a Bed in the Nether?|It explodes|You set your spawn|Nothing|You teleport home|Beds also explode in the End.
+NETHER_END|MEDIUM|What happens to Water placed in the Nether?|It evaporates|It freezes|It turns to lava|Nothing|Water can be placed in the Nether inside a cauldron.
+NETHER_END|MEDIUM|Which ingredient is brewed into an Awkward Potion to make a Potion of Fire Resistance?|Magma Cream|Ghast Tear|Golden Carrot|Sugar|Magma cream is crafted from a slime ball and blaze powder.
+NETHER_END|MEDIUM|Which plant grows on Soul Sand in the Nether?|Nether Wart|Chorus Plant|Crimson Roots|Weeping Vines|Nether wart is the base ingredient of awkward potions.
+NETHER_END|MEDIUM|Which fruit grows on Chorus Plants in the End?|Chorus Fruit|Glow Berries|Sweet Berries|Apple|Chorus fruit can teleport you a short distance when eaten.
+NETHER_END|HARD|Which block surrounds the End Gateway portal?|Bedrock|Obsidian|End Stone|Purpur|End gateways teleport players to the outer End islands.
+NETHER_END|MEDIUM|What is the name of the purple block used to build End Cities?|Purpur Block|End Stone Bricks|Prismarine|Quartz|Purpur blocks are crafted from popped chorus fruit.
+NETHER_END|MEDIUM|Which Nether mob looks like a large pig and attacks players?|Hoglin|Piglin|Zoglin|Piglin Brute|Hoglins drop porkchops and leather.
+NETHER_END|HARD|What does a Hoglin turn into in the Overworld?|Zoglin|Zombified Piglin|Pig|Zombie|Hoglins zombify after 300 ticks outside the Nether.
+NETHER_END|MEDIUM|Which item do Wither Skeletons rarely drop?|Wither Skeleton Skull|Wither Rose|Nether Star|Bone|Three wither skeleton skulls are needed to summon the Wither.
+NETHER_END|HARD|How many Obsidian blocks are needed at minimum for a Nether Portal frame including corners?|14|10|12|18|Without corners, only 10 obsidian are needed.
+NETHER_END|MEDIUM|Which Nether mob can be saddled and steered across lava with a Warped Fungus on a Stick?|Strider|Hoglin|Piglin|Magma Cube|Striders walk on lava and shiver outside of it.

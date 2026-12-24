@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "ingametrivia",
+	"version": "${version}",
+	"name": "In-Game Trivia",
+	"description": "TV-quiz style trivia inside Minecraft: 154 verified questions across Mobs, Crafting & Items, Biomes & Structures, Redstone & Mechanics and Nether & End, speed-bonus scoring, streak multipliers, 50/50 and Skip lifelines, Quick 10, Endless Streak, Category Practice and online 1v1 battles with Join Queue matchmaking. Open with /trivia. Client-only.",
+	"authors": [
+		"GLCHD",
+		"Grok"
+	],
+	"license": "MIT",
+	"icon": "assets/ingametrivia/icon.png",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "In-Game Trivia",
+			"class": "dev.glchd.ingametrivia.client.HubControl"
+		}
+	},
+	"entrypoints": {
+		"client": [
+			"dev.glchd.ingametrivia.client.InGameTriviaClient"
+		],
+		"modmenu": [
+			"dev.glchd.ingametrivia.client.ModMenuCompat"
+		]
+	},
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "${mc}",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
