@@ -553,67 +553,67 @@
   },
   {
    "from": [
-    6.36,
-    7.9,
-    4.1
+    6.6,
+    7.8,
+    4.4
    ],
    "to": [
-    8.44,
-    14.26,
-    11.9
+    8.8,
+    12.0,
+    11.6
    ],
    "faces": {
     "north": {
      "texture": "items3d:entity/fish/cod",
      "uv": [
-      3.9,
-      3.9,
-      4.94,
-      7.08
+      3.5,
+      3.5,
+      4.5,
+      5.5
      ]
     },
     "south": {
      "texture": "items3d:entity/fish/cod",
      "uv": [
-      8.84,
-      3.9,
-      9.88,
-      7.08
+      8.0,
+      3.5,
+      9.0,
+      5.5
      ]
     },
     "east": {
      "texture": "items3d:entity/fish/cod",
      "uv": [
-      4.94,
-      3.9,
-      8.84,
-      7.08
+      4.5,
+      3.5,
+      8.0,
+      5.5
      ]
     },
     "west": {
      "texture": "items3d:entity/fish/cod",
      "uv": [
       0.0,
-      3.9,
-      3.9,
-      7.08
+      3.5,
+      3.5,
+      5.5
      ]
     },
     "up": {
      "texture": "items3d:entity/fish/cod",
      "uv": [
-      3.9,
+      3.5,
       0.0,
-      4.94,
-      3.9
+      4.5,
+      3.5
      ]
     },
     "down": {
      "texture": "items3d:entity/fish/cod",
      "uv": [
-      4.94,
-      3.9,
-      5.98,
+      4.5,
+      3.5,
+      5.5,
       0.0
      ]
     }
@@ -630,68 +630,68 @@
   },
   {
    "from": [
-    7.15,
-    9.5,
-    11.7
+    7.35,
+    8.6,
+    11.4
    ],
    "to": [
-    7.65,
-    13.3,
-    14.3
+    8.05,
+    11.6,
+    13.8
    ],
    "faces": {
     "north": {
      "texture": "items3d:entity/fish/cod",
      "uv": [
-      0,
-      0,
-      4,
-      4
+      3.5,
+      1.5,
+      9.0,
+      5.5
      ]
     },
     "south": {
      "texture": "items3d:entity/fish/cod",
      "uv": [
-      0,
-      0,
-      4,
-      4
+      3.5,
+      1.5,
+      9.0,
+      5.5
      ]
     },
     "east": {
      "texture": "items3d:entity/fish/cod",
      "uv": [
-      0,
-      0,
-      4,
-      4
+      3.5,
+      1.5,
+      9.0,
+      5.5
      ]
     },
     "west": {
      "texture": "items3d:entity/fish/cod",
      "uv": [
-      0,
-      0,
-      4,
-      4
+      3.5,
+      1.5,
+      9.0,
+      5.5
      ]
     },
     "up": {
      "texture": "items3d:entity/fish/cod",
      "uv": [
-      0,
-      0,
-      4,
-      4
+      3.5,
+      1.5,
+      9.0,
+      5.5
      ]
     },
     "down": {
      "texture": "items3d:entity/fish/cod",
      "uv": [
-      0,
-      0,
-      4,
-      4
+      3.5,
+      1.5,
+      9.0,
+      5.5
      ]
     }
    },
@@ -753,9 +753,9 @@
     0
    ],
    "scale": [
-    0.5,
-    0.5,
-    0.5
+    0.55,
+    0.55,
+    0.55
    ]
   },
   "head": {
@@ -817,13 +817,13 @@
    ],
    "translation": [
     0,
-    0,
-    0
+    1.5,
+    -1.0
    ],
    "scale": [
-    0.4,
-    0.4,
-    0.4
+    0.36,
+    0.36,
+    0.36
    ]
   },
   "firstperson_lefthand": {
@@ -834,13 +834,13 @@
    ],
    "translation": [
     0,
-    0,
-    0
+    1.5,
+    -1.0
    ],
    "scale": [
-    0.4,
-    0.4,
-    0.4
+    0.36,
+    0.36,
+    0.36
    ]
   }
  }

@@ -2,251 +2,686 @@
  "gui_light": "side",
  "textures": {
   "items3d:item/music_disc_cat": "items3d:item/music_disc_cat",
-  "items3d:block/black_concrete": "items3d:block/black_concrete",
   "particle": "items3d:item/music_disc_cat"
  },
  "elements": [
   {
    "from": [
-    1.0,
-    6.6,
-    3.0
+    5.0,
+    12.0,
+    6.9
    ],
    "to": [
-    15.0,
-    9.4,
-    13.0
+    10.0,
+    13.0,
+    9.1
    ],
    "faces": {
     "north": {
-     "texture": "items3d:item/music_disc_cat"
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      10.0,
+      3.0,
+      5.0,
+      4.0
+     ]
     },
     "south": {
-     "texture": "items3d:item/music_disc_cat"
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      5.0,
+      3.0,
+      10.0,
+      4.0
+     ]
     },
-    "up": {
-     "texture": "items3d:item/music_disc_cat"
-    },
-    "down": {
-     "texture": "items3d:item/music_disc_cat"
-    }
-   }
-  },
-  {
-   "from": [
-    3.0,
-    6.6,
-    1.0
-   ],
-   "to": [
-    13.0,
-    9.4,
-    15.0
-   ],
-   "faces": {
     "east": {
-     "texture": "items3d:item/music_disc_cat"
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      9.0,
+      3.0,
+      10.0,
+      4.0
+     ]
     },
     "west": {
-     "texture": "items3d:item/music_disc_cat"
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      5.0,
+      3.0,
+      6.0,
+      4.0
+     ]
     },
     "up": {
-     "texture": "items3d:item/music_disc_cat"
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      5.0,
+      3.0,
+      10.0,
+      4.0
+     ]
     },
     "down": {
-     "texture": "items3d:item/music_disc_cat"
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      5.0,
+      3.0,
+      10.0,
+      4.0
+     ]
     }
    }
   },
   {
    "from": [
     2.0,
-    6.6,
-    2.0
+    11.0,
+    6.9
+   ],
+   "to": [
+    13.0,
+    12.0,
+    9.1
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      13.0,
+      4.0,
+      2.0,
+      5.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      2.0,
+      4.0,
+      13.0,
+      5.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      12.0,
+      4.0,
+      13.0,
+      5.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      2.0,
+      4.0,
+      3.0,
+      5.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      2.0,
+      4.0,
+      13.0,
+      5.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      2.0,
+      4.0,
+      13.0,
+      5.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    1.0,
+    10.0,
+    6.9
    ],
    "to": [
     14.0,
-    9.4,
-    14.0
+    11.0,
+    9.1
    ],
    "faces": {
     "north": {
-     "texture": "items3d:item/music_disc_cat"
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      14.0,
+      5.0,
+      1.0,
+      6.0
+     ]
     },
     "south": {
-     "texture": "items3d:item/music_disc_cat"
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      1.0,
+      5.0,
+      14.0,
+      6.0
+     ]
     },
     "east": {
-     "texture": "items3d:item/music_disc_cat"
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      13.0,
+      5.0,
+      14.0,
+      6.0
+     ]
     },
     "west": {
-     "texture": "items3d:item/music_disc_cat"
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      1.0,
+      5.0,
+      2.0,
+      6.0
+     ]
     },
     "up": {
-     "texture": "items3d:item/music_disc_cat"
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      1.0,
+      5.0,
+      14.0,
+      6.0
+     ]
     },
     "down": {
-     "texture": "items3d:item/music_disc_cat"
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      1.0,
+      5.0,
+      14.0,
+      6.0
+     ]
     }
    }
   },
   {
    "from": [
-    1.6,
-    6.3,
-    3.4
+    0.0,
+    9.0,
+    6.9
    ],
    "to": [
-    14.4,
-    6.6,
-    12.6
+    15.0,
+    10.0,
+    9.1
    ],
    "faces": {
     "north": {
-     "texture": "items3d:item/music_disc_cat"
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      15.0,
+      6.0,
+      0.0,
+      7.0
+     ]
     },
     "south": {
-     "texture": "items3d:item/music_disc_cat"
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      0.0,
+      6.0,
+      15.0,
+      7.0
+     ]
     },
     "east": {
-     "texture": "items3d:item/music_disc_cat"
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      14.0,
+      6.0,
+      15.0,
+      7.0
+     ]
     },
     "west": {
-     "texture": "items3d:item/music_disc_cat"
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      0.0,
+      6.0,
+      1.0,
+      7.0
+     ]
     },
     "up": {
-     "texture": "items3d:item/music_disc_cat"
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      0.0,
+      6.0,
+      15.0,
+      7.0
+     ]
     },
     "down": {
-     "texture": "items3d:item/music_disc_cat"
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      0.0,
+      6.0,
+      15.0,
+      7.0
+     ]
     }
    }
   },
   {
    "from": [
-    3.4,
-    6.3,
-    1.6
+    0.0,
+    8.0,
+    6.9
    ],
    "to": [
-    12.6,
-    6.6,
-    14.4
+    15.0,
+    9.0,
+    9.1
    ],
    "faces": {
     "north": {
-     "texture": "items3d:item/music_disc_cat"
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      15.0,
+      7.0,
+      0.0,
+      8.0
+     ]
     },
     "south": {
-     "texture": "items3d:item/music_disc_cat"
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      0.0,
+      7.0,
+      15.0,
+      8.0
+     ]
     },
     "east": {
-     "texture": "items3d:item/music_disc_cat"
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      14.0,
+      7.0,
+      15.0,
+      8.0
+     ]
     },
     "west": {
-     "texture": "items3d:item/music_disc_cat"
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      0.0,
+      7.0,
+      1.0,
+      8.0
+     ]
     },
     "up": {
-     "texture": "items3d:item/music_disc_cat"
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      0.0,
+      7.0,
+      15.0,
+      8.0
+     ]
     },
     "down": {
-     "texture": "items3d:item/music_disc_cat"
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      0.0,
+      7.0,
+      15.0,
+      8.0
+     ]
     }
    }
   },
   {
    "from": [
-    1.6,
-    9.4,
-    3.4
+    0.0,
+    7.0,
+    6.9
    ],
    "to": [
-    14.4,
-    9.7,
-    12.6
+    15.0,
+    8.0,
+    9.1
    ],
    "faces": {
     "north": {
-     "texture": "items3d:item/music_disc_cat"
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      15.0,
+      8.0,
+      0.0,
+      9.0
+     ]
     },
     "south": {
-     "texture": "items3d:item/music_disc_cat"
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      0.0,
+      8.0,
+      15.0,
+      9.0
+     ]
     },
     "east": {
-     "texture": "items3d:item/music_disc_cat"
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      14.0,
+      8.0,
+      15.0,
+      9.0
+     ]
     },
     "west": {
-     "texture": "items3d:item/music_disc_cat"
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      0.0,
+      8.0,
+      1.0,
+      9.0
+     ]
     },
     "up": {
-     "texture": "items3d:item/music_disc_cat"
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      0.0,
+      8.0,
+      15.0,
+      9.0
+     ]
     },
     "down": {
-     "texture": "items3d:item/music_disc_cat"
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      0.0,
+      8.0,
+      15.0,
+      9.0
+     ]
     }
    }
   },
   {
    "from": [
-    3.4,
-    9.4,
-    1.6
+    0.0,
+    6.0,
+    6.9
    ],
    "to": [
-    12.6,
-    9.7,
-    14.4
+    15.0,
+    7.0,
+    9.1
    ],
    "faces": {
     "north": {
-     "texture": "items3d:item/music_disc_cat"
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      15.0,
+      9.0,
+      0.0,
+      10.0
+     ]
     },
     "south": {
-     "texture": "items3d:item/music_disc_cat"
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      0.0,
+      9.0,
+      15.0,
+      10.0
+     ]
     },
     "east": {
-     "texture": "items3d:item/music_disc_cat"
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      14.0,
+      9.0,
+      15.0,
+      10.0
+     ]
     },
     "west": {
-     "texture": "items3d:item/music_disc_cat"
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      0.0,
+      9.0,
+      1.0,
+      10.0
+     ]
     },
     "up": {
-     "texture": "items3d:item/music_disc_cat"
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      0.0,
+      9.0,
+      15.0,
+      10.0
+     ]
     },
     "down": {
-     "texture": "items3d:item/music_disc_cat"
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      0.0,
+      9.0,
+      15.0,
+      10.0
+     ]
     }
    }
   },
   {
    "from": [
-    7.3,
-    6.2,
-    7.3
+    1.0,
+    5.0,
+    6.9
    ],
    "to": [
-    8.7,
-    9.8,
-    8.7
+    14.0,
+    6.0,
+    9.1
    ],
    "faces": {
     "north": {
-     "texture": "items3d:block/black_concrete"
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      14.0,
+      10.0,
+      1.0,
+      11.0
+     ]
     },
     "south": {
-     "texture": "items3d:block/black_concrete"
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      1.0,
+      10.0,
+      14.0,
+      11.0
+     ]
     },
     "east": {
-     "texture": "items3d:block/black_concrete"
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      13.0,
+      10.0,
+      14.0,
+      11.0
+     ]
     },
     "west": {
-     "texture": "items3d:block/black_concrete"
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      1.0,
+      10.0,
+      2.0,
+      11.0
+     ]
     },
     "up": {
-     "texture": "items3d:block/black_concrete"
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      1.0,
+      10.0,
+      14.0,
+      11.0
+     ]
     },
     "down": {
-     "texture": "items3d:block/black_concrete"
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      1.0,
+      10.0,
+      14.0,
+      11.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2.0,
+    4.0,
+    6.9
+   ],
+   "to": [
+    13.0,
+    5.0,
+    9.1
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      13.0,
+      11.0,
+      2.0,
+      12.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      2.0,
+      11.0,
+      13.0,
+      12.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      12.0,
+      11.0,
+      13.0,
+      12.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      2.0,
+      11.0,
+      3.0,
+      12.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      2.0,
+      11.0,
+      13.0,
+      12.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      2.0,
+      11.0,
+      13.0,
+      12.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    5.0,
+    3.0,
+    6.9
+   ],
+   "to": [
+    10.0,
+    4.0,
+    9.1
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      10.0,
+      12.0,
+      5.0,
+      13.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      5.0,
+      12.0,
+      10.0,
+      13.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      9.0,
+      12.0,
+      10.0,
+      13.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      5.0,
+      12.0,
+      6.0,
+      13.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      5.0,
+      12.0,
+      10.0,
+      13.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/music_disc_cat",
+     "uv": [
+      5.0,
+      12.0,
+      10.0,
+      13.0
+     ]
     }
    }
   }
@@ -298,9 +733,9 @@
     0
    ],
    "scale": [
-    0.5,
-    0.5,
-    0.5
+    0.55,
+    0.55,
+    0.55
    ]
   },
   "head": {
@@ -362,13 +797,13 @@
    ],
    "translation": [
     0,
-    0,
-    0
+    1.5,
+    -1.0
    ],
    "scale": [
-    0.4,
-    0.4,
-    0.4
+    0.36,
+    0.36,
+    0.36
    ]
   },
   "firstperson_lefthand": {
@@ -379,13 +814,13 @@
    ],
    "translation": [
     0,
-    0,
-    0
+    1.5,
+    -1.0
    ],
    "scale": [
-    0.4,
-    0.4,
-    0.4
+    0.36,
+    0.36,
+    0.36
    ]
   }
  }

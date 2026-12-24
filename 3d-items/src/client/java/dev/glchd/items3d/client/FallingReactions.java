@@ -6,7 +6,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.item.ItemStack;
 
-/** Tracks whether the local player is falling and plays the comical chest scream (client-side only). */
+/** Tracks whether the local player is falling and plays the custom meme chest scream (client-side only). */
 public final class FallingReactions {
 	private FallingReactions() {}
 
@@ -33,9 +33,8 @@ public final class FallingReactions {
 		boolean scream = TRACKER.tick(raw, holdingChest, cfg.enabled && cfg.customModels && cfg.fallingReactions(), cfg.chestScreamSound());
 		if (scream) {
 			try {
-				Ver.ui(Ver.sfx("block.chest.open"), 1.9f, 0.55f);
-				Ver.ui(Ver.sfx("entity.ghast.scream"), 1.7f, 0.35f);
-				Ver.ui(Ver.sfx("entity.fox.screech"), 1.5f, 0.3f);
+				Ver.ui(Ver.modSfx("items3d", "chest_fall_scream"), 1.0f, 0.95f);
+				Ver.ui(Ver.sfx("block.chest.open"), 1.85f, 0.35f);
 			} catch (Throwable t) {
 				// sound is optional
 			}

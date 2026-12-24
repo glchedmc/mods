@@ -1,0 +1,8 @@
+{
+  "chest_fall_scream": {
+    "subtitle": "subtitles.items3d.chest_fall_scream",
+    "sounds": [
+      "items3d:chest_fall_scream"
+    ]
+  }
+}

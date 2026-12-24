@@ -2,135 +2,958 @@
  "gui_light": "side",
  "textures": {
   "items3d:item/golden_apple": "items3d:item/golden_apple",
-  "items3d:block/oak_planks": "items3d:block/oak_planks",
   "particle": "items3d:item/golden_apple"
  },
  "elements": [
   {
    "from": [
-    3.5,
-    1,
-    4.5
+    9.0,
+    14.0,
+    6.1
    ],
    "to": [
-    12.5,
-    12,
-    11.5
+    10.0,
+    15.0,
+    9.9
    ],
    "faces": {
     "north": {
-     "texture": "items3d:item/golden_apple"
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      10.0,
+      1.0,
+      9.0,
+      2.0
+     ]
     },
     "south": {
-     "texture": "items3d:item/golden_apple"
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      9.0,
+      1.0,
+      10.0,
+      2.0
+     ]
     },
     "east": {
-     "texture": "items3d:item/golden_apple"
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      9.0,
+      1.0,
+      10.0,
+      2.0
+     ]
     },
     "west": {
-     "texture": "items3d:item/golden_apple"
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      9.0,
+      1.0,
+      10.0,
+      2.0
+     ]
     },
     "up": {
-     "texture": "items3d:item/golden_apple"
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      9.0,
+      1.0,
+      10.0,
+      2.0
+     ]
     },
     "down": {
-     "texture": "items3d:item/golden_apple"
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      9.0,
+      1.0,
+      10.0,
+      2.0
+     ]
     }
    }
   },
   {
    "from": [
-    2.5,
-    2.5,
-    4.5
+    8.0,
+    13.0,
+    6.1
    ],
    "to": [
-    13.5,
-    10.5,
-    11.5
+    10.0,
+    14.0,
+    9.9
    ],
    "faces": {
     "north": {
-     "texture": "items3d:item/golden_apple"
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      10.0,
+      2.0,
+      8.0,
+      3.0
+     ]
     },
     "south": {
-     "texture": "items3d:item/golden_apple"
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      8.0,
+      2.0,
+      10.0,
+      3.0
+     ]
     },
     "east": {
-     "texture": "items3d:item/golden_apple"
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      9.0,
+      2.0,
+      10.0,
+      3.0
+     ]
     },
     "west": {
-     "texture": "items3d:item/golden_apple"
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      8.0,
+      2.0,
+      9.0,
+      3.0
+     ]
     },
     "up": {
-     "texture": "items3d:item/golden_apple"
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      8.0,
+      2.0,
+      10.0,
+      3.0
+     ]
     },
     "down": {
-     "texture": "items3d:item/golden_apple"
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      8.0,
+      2.0,
+      10.0,
+      3.0
+     ]
     }
    }
   },
   {
    "from": [
-    3.5,
-    2.5,
-    3.5
+    8.0,
+    12.0,
+    6.1
    ],
    "to": [
-    12.5,
-    10.5,
-    12.5
+    9.0,
+    13.0,
+    9.9
    ],
    "faces": {
     "north": {
-     "texture": "items3d:item/golden_apple"
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      9.0,
+      3.0,
+      8.0,
+      4.0
+     ]
     },
     "south": {
-     "texture": "items3d:item/golden_apple"
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      8.0,
+      3.0,
+      9.0,
+      4.0
+     ]
     },
     "east": {
-     "texture": "items3d:item/golden_apple"
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      8.0,
+      3.0,
+      9.0,
+      4.0
+     ]
     },
     "west": {
-     "texture": "items3d:item/golden_apple"
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      8.0,
+      3.0,
+      9.0,
+      4.0
+     ]
     },
     "up": {
-     "texture": "items3d:item/golden_apple"
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      8.0,
+      3.0,
+      9.0,
+      4.0
+     ]
     },
     "down": {
-     "texture": "items3d:item/golden_apple"
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      8.0,
+      3.0,
+      9.0,
+      4.0
+     ]
     }
    }
   },
   {
    "from": [
-    7.4,
-    12,
-    7.4
+    5.0,
+    11.0,
+    6.1
    ],
    "to": [
-    8.6,
-    15,
-    8.6
+    11.0,
+    12.0,
+    9.9
    ],
    "faces": {
     "north": {
-     "texture": "items3d:block/oak_planks"
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      11.0,
+      4.0,
+      5.0,
+      5.0
+     ]
     },
     "south": {
-     "texture": "items3d:block/oak_planks"
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      5.0,
+      4.0,
+      11.0,
+      5.0
+     ]
     },
     "east": {
-     "texture": "items3d:block/oak_planks"
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      10.0,
+      4.0,
+      11.0,
+      5.0
+     ]
     },
     "west": {
-     "texture": "items3d:block/oak_planks"
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      5.0,
+      4.0,
+      6.0,
+      5.0
+     ]
     },
     "up": {
-     "texture": "items3d:block/oak_planks"
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      5.0,
+      4.0,
+      11.0,
+      5.0
+     ]
     },
     "down": {
-     "texture": "items3d:block/oak_planks"
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      5.0,
+      4.0,
+      11.0,
+      5.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    3.0,
+    10.0,
+    6.1
+   ],
+   "to": [
+    13.0,
+    11.0,
+    9.9
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      13.0,
+      5.0,
+      3.0,
+      6.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      3.0,
+      5.0,
+      13.0,
+      6.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      12.0,
+      5.0,
+      13.0,
+      6.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      3.0,
+      5.0,
+      4.0,
+      6.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      3.0,
+      5.0,
+      13.0,
+      6.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      3.0,
+      5.0,
+      13.0,
+      6.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2.0,
+    9.0,
+    6.1
+   ],
+   "to": [
+    14.0,
+    10.0,
+    9.9
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      14.0,
+      6.0,
+      2.0,
+      7.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      2.0,
+      6.0,
+      14.0,
+      7.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      13.0,
+      6.0,
+      14.0,
+      7.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      2.0,
+      6.0,
+      3.0,
+      7.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      2.0,
+      6.0,
+      14.0,
+      7.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      2.0,
+      6.0,
+      14.0,
+      7.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2.0,
+    8.0,
+    6.1
+   ],
+   "to": [
+    14.0,
+    9.0,
+    9.9
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      14.0,
+      7.0,
+      2.0,
+      8.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      2.0,
+      7.0,
+      14.0,
+      8.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      13.0,
+      7.0,
+      14.0,
+      8.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      2.0,
+      7.0,
+      3.0,
+      8.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      2.0,
+      7.0,
+      14.0,
+      8.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      2.0,
+      7.0,
+      14.0,
+      8.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2.0,
+    7.0,
+    6.1
+   ],
+   "to": [
+    14.0,
+    8.0,
+    9.9
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      14.0,
+      8.0,
+      2.0,
+      9.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      2.0,
+      8.0,
+      14.0,
+      9.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      13.0,
+      8.0,
+      14.0,
+      9.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      2.0,
+      8.0,
+      3.0,
+      9.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      2.0,
+      8.0,
+      14.0,
+      9.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      2.0,
+      8.0,
+      14.0,
+      9.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2.0,
+    6.0,
+    6.1
+   ],
+   "to": [
+    14.0,
+    7.0,
+    9.9
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      14.0,
+      9.0,
+      2.0,
+      10.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      2.0,
+      9.0,
+      14.0,
+      10.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      13.0,
+      9.0,
+      14.0,
+      10.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      2.0,
+      9.0,
+      3.0,
+      10.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      2.0,
+      9.0,
+      14.0,
+      10.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      2.0,
+      9.0,
+      14.0,
+      10.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2.0,
+    5.0,
+    6.1
+   ],
+   "to": [
+    14.0,
+    6.0,
+    9.9
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      14.0,
+      10.0,
+      2.0,
+      11.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      2.0,
+      10.0,
+      14.0,
+      11.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      13.0,
+      10.0,
+      14.0,
+      11.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      2.0,
+      10.0,
+      3.0,
+      11.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      2.0,
+      10.0,
+      14.0,
+      11.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      2.0,
+      10.0,
+      14.0,
+      11.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    3.0,
+    4.0,
+    6.1
+   ],
+   "to": [
+    13.0,
+    5.0,
+    9.9
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      13.0,
+      11.0,
+      3.0,
+      12.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      3.0,
+      11.0,
+      13.0,
+      12.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      12.0,
+      11.0,
+      13.0,
+      12.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      3.0,
+      11.0,
+      4.0,
+      12.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      3.0,
+      11.0,
+      13.0,
+      12.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      3.0,
+      11.0,
+      13.0,
+      12.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    3.0,
+    3.0,
+    6.1
+   ],
+   "to": [
+    13.0,
+    4.0,
+    9.9
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      13.0,
+      12.0,
+      3.0,
+      13.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      3.0,
+      12.0,
+      13.0,
+      13.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      12.0,
+      12.0,
+      13.0,
+      13.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      3.0,
+      12.0,
+      4.0,
+      13.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      3.0,
+      12.0,
+      13.0,
+      13.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      3.0,
+      12.0,
+      13.0,
+      13.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    4.0,
+    2.0,
+    6.1
+   ],
+   "to": [
+    12.0,
+    3.0,
+    9.9
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      12.0,
+      13.0,
+      4.0,
+      14.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      4.0,
+      13.0,
+      12.0,
+      14.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      11.0,
+      13.0,
+      12.0,
+      14.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      4.0,
+      13.0,
+      5.0,
+      14.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      4.0,
+      13.0,
+      12.0,
+      14.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      4.0,
+      13.0,
+      12.0,
+      14.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    5.0,
+    1.0,
+    6.1
+   ],
+   "to": [
+    11.0,
+    2.0,
+    9.9
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      11.0,
+      14.0,
+      5.0,
+      15.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      5.0,
+      14.0,
+      11.0,
+      15.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      10.0,
+      14.0,
+      11.0,
+      15.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      5.0,
+      14.0,
+      6.0,
+      15.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      5.0,
+      14.0,
+      11.0,
+      15.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/golden_apple",
+     "uv": [
+      5.0,
+      14.0,
+      11.0,
+      15.0
+     ]
     }
    }
   }
@@ -182,9 +1005,9 @@
     0
    ],
    "scale": [
-    0.5,
-    0.5,
-    0.5
+    0.55,
+    0.55,
+    0.55
    ]
   },
   "head": {
@@ -246,13 +1069,13 @@
    ],
    "translation": [
     0,
-    0,
-    0
+    1.5,
+    -1.0
    ],
    "scale": [
-    0.4,
-    0.4,
-    0.4
+    0.36,
+    0.36,
+    0.36
    ]
   },
   "firstperson_lefthand": {
@@ -263,13 +1086,13 @@
    ],
    "translation": [
     0,
-    0,
-    0
+    1.5,
+    -1.0
    ],
    "scale": [
-    0.4,
-    0.4,
-    0.4
+    0.36,
+    0.36,
+    0.36
    ]
   }
  }

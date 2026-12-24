@@ -559,61 +559,61 @@
    ],
    "to": [
     10.6,
-    12.0,
-    10.0
+    11.8,
+    9.8
    ],
    "faces": {
     "north": {
      "texture": "items3d:entity/tadpole/tadpole",
      "uv": [
-      4.2182,
-      4.2182,
-      8.0,
-      6.9818
+      3.0,
+      3.0,
+      6.0,
+      5.0
      ]
     },
     "south": {
      "texture": "items3d:entity/tadpole/tadpole",
      "uv": [
-      12.2182,
-      4.2182,
-      16.0,
-      6.9818
+      9.0,
+      3.0,
+      12.0,
+      5.0
      ]
     },
     "east": {
      "texture": "items3d:entity/tadpole/tadpole",
      "uv": [
-      8.0,
-      4.2182,
-      12.2182,
-      6.9818
+      6.0,
+      3.0,
+      9.0,
+      5.0
      ]
     },
     "west": {
      "texture": "items3d:entity/tadpole/tadpole",
      "uv": [
       0.0,
-      4.2182,
-      4.2182,
-      6.9818
+      3.0,
+      3.0,
+      5.0
      ]
     },
     "up": {
      "texture": "items3d:entity/tadpole/tadpole",
      "uv": [
-      4.2182,
+      3.0,
       0.0,
-      8.0,
-      4.2182
+      6.0,
+      3.0
      ]
     },
     "down": {
      "texture": "items3d:entity/tadpole/tadpole",
      "uv": [
-      8.0,
-      4.2182,
-      11.7818,
+      6.0,
+      3.0,
+      9.0,
       0.0
      ]
     }
@@ -621,68 +621,68 @@
   },
   {
    "from": [
-    7.8,
-    9.2,
-    10.0
+    7.7,
+    9.0,
+    9.8
    ],
    "to": [
-    8.2,
-    11.4,
-    14.5
+    8.3,
+    11.2,
+    14.2
    ],
    "faces": {
     "north": {
      "texture": "items3d:entity/tadpole/tadpole",
      "uv": [
-      0,
-      0,
-      8,
-      8
+      3.0,
+      0.0,
+      9.0,
+      5.0
      ]
     },
     "south": {
      "texture": "items3d:entity/tadpole/tadpole",
      "uv": [
-      0,
-      0,
-      8,
-      8
+      3.0,
+      0.0,
+      9.0,
+      5.0
      ]
     },
     "east": {
      "texture": "items3d:entity/tadpole/tadpole",
      "uv": [
-      0,
-      0,
-      8,
-      8
+      3.0,
+      0.0,
+      9.0,
+      5.0
      ]
     },
     "west": {
      "texture": "items3d:entity/tadpole/tadpole",
      "uv": [
-      0,
-      0,
-      8,
-      8
+      3.0,
+      0.0,
+      9.0,
+      5.0
      ]
     },
     "up": {
      "texture": "items3d:entity/tadpole/tadpole",
      "uv": [
-      0,
-      0,
-      8,
-      8
+      3.0,
+      0.0,
+      9.0,
+      5.0
      ]
     },
     "down": {
      "texture": "items3d:entity/tadpole/tadpole",
      "uv": [
-      0,
-      0,
-      8,
-      8
+      3.0,
+      0.0,
+      9.0,
+      5.0
      ]
     }
    }
@@ -735,9 +735,9 @@
     0
    ],
    "scale": [
-    0.5,
-    0.5,
-    0.5
+    0.55,
+    0.55,
+    0.55
    ]
   },
   "head": {
@@ -799,13 +799,13 @@
    ],
    "translation": [
     0,
-    0,
-    0
+    1.5,
+    -1.0
    ],
    "scale": [
-    0.4,
-    0.4,
-    0.4
+    0.36,
+    0.36,
+    0.36
    ]
   },
   "firstperson_lefthand": {
@@ -816,13 +816,13 @@
    ],
    "translation": [
     0,
-    0,
-    0
+    1.5,
+    -1.0
    ],
    "scale": [
-    0.4,
-    0.4,
-    0.4
+    0.36,
+    0.36,
+    0.36
    ]
   }
  }

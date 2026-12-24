@@ -1,4 +1,5 @@
 {
-	"key.category.items3d.main": "3D Items",
-	"key.items3d.settings": "3D Items Settings"
+  "key.category.items3d.main": "3D Items",
+  "key.items3d.settings": "3D Items Settings",
+  "subtitles.items3d.chest_fall_scream": "Chest screams in panic"
 }

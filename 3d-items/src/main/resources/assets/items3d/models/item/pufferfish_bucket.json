@@ -553,67 +553,67 @@
   },
   {
    "from": [
-    4.475,
-    7.9,
-    5.075
+    4.9,
+    7.8,
+    5.2
    ],
    "to": [
-    10.325,
-    15.95,
-    10.925
+    10.5,
+    13.4,
+    10.8
    ],
    "faces": {
     "north": {
      "texture": "items3d:entity/fish/pufferfish",
      "uv": [
-      2.925,
-      2.925,
-      5.85,
-      6.95
+      4.0,
+      4.0,
+      8.0,
+      8.0
      ]
     },
     "south": {
      "texture": "items3d:entity/fish/pufferfish",
      "uv": [
-      8.775,
-      2.925,
-      11.7,
-      6.95
+      12.0,
+      4.0,
+      16.0,
+      8.0
      ]
     },
     "east": {
      "texture": "items3d:entity/fish/pufferfish",
      "uv": [
-      5.85,
-      2.925,
-      8.775,
-      6.95
+      8.0,
+      4.0,
+      12.0,
+      8.0
      ]
     },
     "west": {
      "texture": "items3d:entity/fish/pufferfish",
      "uv": [
       0.0,
-      2.925,
-      2.925,
-      6.95
+      4.0,
+      4.0,
+      8.0
      ]
     },
     "up": {
      "texture": "items3d:entity/fish/pufferfish",
      "uv": [
-      2.925,
+      4.0,
       0.0,
-      5.85,
-      2.925
+      8.0,
+      4.0
      ]
     },
     "down": {
      "texture": "items3d:entity/fish/pufferfish",
      "uv": [
-      5.85,
-      2.925,
-      8.775,
+      8.0,
+      4.0,
+      12.0,
       0.0
      ]
     }
@@ -630,299 +630,68 @@
   },
   {
    "from": [
-    7.15,
-    9.5,
-    10.725
+    7.35,
+    8.6,
+    10.6
    ],
    "to": [
-    7.65,
-    13.3,
-    13.325
+    8.05,
+    13.0,
+    13.0
    ],
    "faces": {
     "north": {
      "texture": "items3d:entity/fish/pufferfish",
      "uv": [
-      0,
-      0,
-      4,
-      4
+      4.0,
+      0.0,
+      12.0,
+      8.0
      ]
     },
     "south": {
      "texture": "items3d:entity/fish/pufferfish",
      "uv": [
-      0,
-      0,
-      4,
-      4
+      4.0,
+      0.0,
+      12.0,
+      8.0
      ]
     },
     "east": {
      "texture": "items3d:entity/fish/pufferfish",
      "uv": [
-      0,
-      0,
-      4,
-      4
+      4.0,
+      0.0,
+      12.0,
+      8.0
      ]
     },
     "west": {
      "texture": "items3d:entity/fish/pufferfish",
      "uv": [
-      0,
-      0,
-      4,
-      4
+      4.0,
+      0.0,
+      12.0,
+      8.0
      ]
     },
     "up": {
      "texture": "items3d:entity/fish/pufferfish",
      "uv": [
-      0,
-      0,
-      4,
-      4
+      4.0,
+      0.0,
+      12.0,
+      8.0
      ]
     },
     "down": {
      "texture": "items3d:entity/fish/pufferfish",
      "uv": [
-      0,
-      0,
-      4,
-      4
-     ]
-    }
-   },
-   "rotation": {
-    "origin": [
-     8,
-     9.5,
-     8
-    ],
-    "axis": "z",
-    "angle": 22.5
-   }
-  },
-  {
-   "from": [
-    3.775,
-    10.1,
-    6.575
-   ],
-   "to": [
-    4.475,
-    11.3,
-    7.775
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:entity/fish/pufferfish",
-     "uv": [
-      0,
-      0,
-      2,
-      2
-     ]
-    },
-    "south": {
-     "texture": "items3d:entity/fish/pufferfish",
-     "uv": [
-      0,
-      0,
-      2,
-      2
-     ]
-    },
-    "east": {
-     "texture": "items3d:entity/fish/pufferfish",
-     "uv": [
-      0,
-      0,
-      2,
-      2
-     ]
-    },
-    "west": {
-     "texture": "items3d:entity/fish/pufferfish",
-     "uv": [
-      0,
-      0,
-      2,
-      2
-     ]
-    },
-    "up": {
-     "texture": "items3d:entity/fish/pufferfish",
-     "uv": [
-      0,
-      0,
-      2,
-      2
-     ]
-    },
-    "down": {
-     "texture": "items3d:entity/fish/pufferfish",
-     "uv": [
-      0,
-      0,
-      2,
-      2
-     ]
-    }
-   },
-   "rotation": {
-    "origin": [
-     8,
-     9.5,
-     8
-    ],
-    "axis": "z",
-    "angle": 22.5
-   }
-  },
-  {
-   "from": [
-    10.325,
-    10.1,
-    6.575
-   ],
-   "to": [
-    11.025,
-    11.3,
-    7.775
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:entity/fish/pufferfish",
-     "uv": [
-      0,
-      0,
-      2,
-      2
-     ]
-    },
-    "south": {
-     "texture": "items3d:entity/fish/pufferfish",
-     "uv": [
-      0,
-      0,
-      2,
-      2
-     ]
-    },
-    "east": {
-     "texture": "items3d:entity/fish/pufferfish",
-     "uv": [
-      0,
-      0,
-      2,
-      2
-     ]
-    },
-    "west": {
-     "texture": "items3d:entity/fish/pufferfish",
-     "uv": [
-      0,
-      0,
-      2,
-      2
-     ]
-    },
-    "up": {
-     "texture": "items3d:entity/fish/pufferfish",
-     "uv": [
-      0,
-      0,
-      2,
-      2
-     ]
-    },
-    "down": {
-     "texture": "items3d:entity/fish/pufferfish",
-     "uv": [
-      0,
-      0,
-      2,
-      2
-     ]
-    }
-   },
-   "rotation": {
-    "origin": [
-     8,
-     9.5,
-     8
-    ],
-    "axis": "z",
-    "angle": 22.5
-   }
-  },
-  {
-   "from": [
-    5.675,
-    15.95,
-    6.575
-   ],
-   "to": [
-    6.875,
-    16.75,
-    7.775
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:entity/fish/pufferfish",
-     "uv": [
-      0,
-      0,
-      2,
-      2
-     ]
-    },
-    "south": {
-     "texture": "items3d:entity/fish/pufferfish",
-     "uv": [
-      0,
-      0,
-      2,
-      2
-     ]
-    },
-    "east": {
-     "texture": "items3d:entity/fish/pufferfish",
-     "uv": [
-      0,
-      0,
-      2,
-      2
-     ]
-    },
-    "west": {
-     "texture": "items3d:entity/fish/pufferfish",
-     "uv": [
-      0,
-      0,
-      2,
-      2
-     ]
-    },
-    "up": {
-     "texture": "items3d:entity/fish/pufferfish",
-     "uv": [
-      0,
-      0,
-      2,
-      2
-     ]
-    },
-    "down": {
-     "texture": "items3d:entity/fish/pufferfish",
-     "uv": [
-      0,
-      0,
-      2,
-      2
+      4.0,
+      0.0,
+      12.0,
+      8.0
      ]
     }
    },
@@ -984,9 +753,9 @@
     0
    ],
    "scale": [
-    0.5,
-    0.5,
-    0.5
+    0.55,
+    0.55,
+    0.55
    ]
   },
   "head": {
@@ -1048,13 +817,13 @@
    ],
    "translation": [
     0,
-    0,
-    0
+    1.5,
+    -1.0
    ],
    "scale": [
-    0.4,
-    0.4,
-    0.4
+    0.36,
+    0.36,
+    0.36
    ]
   },
   "firstperson_lefthand": {
@@ -1065,13 +834,13 @@
    ],
    "translation": [
     0,
-    0,
-    0
+    1.5,
+    -1.0
    ],
    "scale": [
-    0.4,
-    0.4,
-    0.4
+    0.36,
+    0.36,
+    0.36
    ]
   }
  }

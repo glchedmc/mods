@@ -17,6 +17,24 @@
     11
    ],
    "faces": {
+    "down": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      0,
+      9,
+      6,
+      15
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      0,
+      9,
+      6,
+      15
+     ]
+    },
     "north": {
      "texture": "items3d:block/lantern",
      "uv": [
@@ -35,15 +53,6 @@
       9
      ]
     },
-    "east": {
-     "texture": "items3d:block/lantern",
-     "uv": [
-      0,
-      2,
-      6,
-      9
-     ]
-    },
     "west": {
      "texture": "items3d:block/lantern",
      "uv": [
@@ -53,22 +62,13 @@
       9
      ]
     },
-    "up": {
+    "east": {
      "texture": "items3d:block/lantern",
      "uv": [
       0,
-      9,
+      2,
       6,
-      15
-     ]
-    },
-    "down": {
-     "texture": "items3d:block/lantern",
-     "uv": [
-      0,
-      9,
-      6,
-      15
+      9
      ]
     }
    },
@@ -86,42 +86,6 @@
     10
    ],
    "faces": {
-    "north": {
-     "texture": "items3d:block/lantern",
-     "uv": [
-      1,
-      0,
-      5,
-      2
-     ]
-    },
-    "south": {
-     "texture": "items3d:block/lantern",
-     "uv": [
-      1,
-      0,
-      5,
-      2
-     ]
-    },
-    "east": {
-     "texture": "items3d:block/lantern",
-     "uv": [
-      1,
-      0,
-      5,
-      2
-     ]
-    },
-    "west": {
-     "texture": "items3d:block/lantern",
-     "uv": [
-      1,
-      0,
-      5,
-      2
-     ]
-    },
     "up": {
      "texture": "items3d:block/lantern",
      "uv": [
@@ -131,52 +95,110 @@
       14
      ]
     },
-    "down": {
-     "texture": "items3d:block/lantern"
+    "north": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      1,
+      0,
+      5,
+      2
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      1,
+      0,
+      5,
+      2
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      1,
+      0,
+      5,
+      2
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      1,
+      0,
+      5,
+      2
+     ]
     }
-   }
+   },
+   "light_emission": 15
   },
   {
    "from": [
     6.5,
-    9,
-    8
+    10.0,
+    7.725
    ],
    "to": [
-    9.5,
-    11,
-    8
+    7.5,
+    11.0,
+    8.275
    ],
    "faces": {
     "north": {
      "texture": "items3d:block/lantern",
      "uv": [
-      14,
-      1,
-      11,
-      3
+      13.0,
+      1.0,
+      14.0,
+      2.0
      ]
     },
     "south": {
      "texture": "items3d:block/lantern",
      "uv": [
-      11,
-      1,
-      14,
-      3
+      13.0,
+      1.0,
+      14.0,
+      2.0
      ]
     },
     "east": {
-     "texture": "items3d:block/lantern"
+     "texture": "items3d:block/lantern",
+     "uv": [
+      13.0,
+      1.0,
+      14.0,
+      2.0
+     ]
     },
     "west": {
-     "texture": "items3d:block/lantern"
+     "texture": "items3d:block/lantern",
+     "uv": [
+      13.0,
+      1.0,
+      14.0,
+      2.0
+     ]
     },
     "up": {
-     "texture": "items3d:block/lantern"
+     "texture": "items3d:block/lantern",
+     "uv": [
+      13.0,
+      1.0,
+      14.0,
+      2.0
+     ]
     },
     "down": {
-     "texture": "items3d:block/lantern"
+     "texture": "items3d:block/lantern",
+     "uv": [
+      13.0,
+      1.0,
+      14.0,
+      2.0
+     ]
     }
    },
    "rotation": {
@@ -187,49 +209,542 @@
     ],
     "axis": "y",
     "angle": 45
-   }
+   },
+   "light_emission": 15
   },
   {
    "from": [
-    8,
-    9,
+    7.5,
+    10.0,
+    7.725
+   ],
+   "to": [
+    8.5,
+    11.0,
+    8.275
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      12.0,
+      1.0,
+      13.0,
+      2.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      12.0,
+      1.0,
+      13.0,
+      2.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      12.0,
+      1.0,
+      13.0,
+      2.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      12.0,
+      1.0,
+      13.0,
+      2.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      12.0,
+      1.0,
+      13.0,
+      2.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      12.0,
+      1.0,
+      13.0,
+      2.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   },
+   "light_emission": 15
+  },
+  {
+   "from": [
+    8.5,
+    10.0,
+    7.725
+   ],
+   "to": [
+    9.5,
+    11.0,
+    8.275
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      11.0,
+      1.0,
+      12.0,
+      2.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      11.0,
+      1.0,
+      12.0,
+      2.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      11.0,
+      1.0,
+      12.0,
+      2.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      11.0,
+      1.0,
+      12.0,
+      2.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      11.0,
+      1.0,
+      12.0,
+      2.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      11.0,
+      1.0,
+      12.0,
+      2.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   },
+   "light_emission": 15
+  },
+  {
+   "from": [
+    6.5,
+    9.0,
+    7.725
+   ],
+   "to": [
+    7.5,
+    10.0,
+    8.275
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      13.0,
+      2.0,
+      14.0,
+      3.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      13.0,
+      2.0,
+      14.0,
+      3.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      13.0,
+      2.0,
+      14.0,
+      3.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      13.0,
+      2.0,
+      14.0,
+      3.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      13.0,
+      2.0,
+      14.0,
+      3.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      13.0,
+      2.0,
+      14.0,
+      3.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   },
+   "light_emission": 15
+  },
+  {
+   "from": [
+    8.5,
+    9.0,
+    7.725
+   ],
+   "to": [
+    9.5,
+    10.0,
+    8.275
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      11.0,
+      2.0,
+      12.0,
+      3.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      11.0,
+      2.0,
+      12.0,
+      3.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      11.0,
+      2.0,
+      12.0,
+      3.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      11.0,
+      2.0,
+      12.0,
+      3.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      11.0,
+      2.0,
+      12.0,
+      3.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      11.0,
+      2.0,
+      12.0,
+      3.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   },
+   "light_emission": 15
+  },
+  {
+   "from": [
+    7.725,
+    10.0,
     6.5
    ],
    "to": [
-    8,
-    11,
+    8.275,
+    11.0,
+    7.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      13.0,
+      10.0,
+      14.0,
+      11.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      13.0,
+      10.0,
+      14.0,
+      11.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      13.0,
+      10.0,
+      14.0,
+      11.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      13.0,
+      10.0,
+      14.0,
+      11.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      13.0,
+      10.0,
+      14.0,
+      11.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      13.0,
+      10.0,
+      14.0,
+      11.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   },
+   "light_emission": 15
+  },
+  {
+   "from": [
+    7.725,
+    10.0,
+    7.5
+   ],
+   "to": [
+    8.275,
+    11.0,
+    8.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      12.0,
+      10.0,
+      13.0,
+      11.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      12.0,
+      10.0,
+      13.0,
+      11.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      12.0,
+      10.0,
+      13.0,
+      11.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      12.0,
+      10.0,
+      13.0,
+      11.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      12.0,
+      10.0,
+      13.0,
+      11.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      12.0,
+      10.0,
+      13.0,
+      11.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   },
+   "light_emission": 15
+  },
+  {
+   "from": [
+    7.725,
+    10.0,
+    8.5
+   ],
+   "to": [
+    8.275,
+    11.0,
     9.5
    ],
    "faces": {
     "north": {
-     "texture": "items3d:block/lantern"
+     "texture": "items3d:block/lantern",
+     "uv": [
+      11.0,
+      10.0,
+      12.0,
+      11.0
+     ]
     },
     "south": {
-     "texture": "items3d:block/lantern"
+     "texture": "items3d:block/lantern",
+     "uv": [
+      11.0,
+      10.0,
+      12.0,
+      11.0
+     ]
     },
     "east": {
      "texture": "items3d:block/lantern",
      "uv": [
-      11,
-      10,
-      14,
-      12
+      11.0,
+      10.0,
+      12.0,
+      11.0
      ]
     },
     "west": {
      "texture": "items3d:block/lantern",
      "uv": [
-      14,
-      10,
-      11,
-      12
+      11.0,
+      10.0,
+      12.0,
+      11.0
      ]
     },
     "up": {
-     "texture": "items3d:block/lantern"
+     "texture": "items3d:block/lantern",
+     "uv": [
+      11.0,
+      10.0,
+      12.0,
+      11.0
+     ]
     },
     "down": {
-     "texture": "items3d:block/lantern"
+     "texture": "items3d:block/lantern",
+     "uv": [
+      11.0,
+      10.0,
+      12.0,
+      11.0
+     ]
     }
    },
    "rotation": {
@@ -240,7 +755,164 @@
     ],
     "axis": "y",
     "angle": 45
-   }
+   },
+   "light_emission": 15
+  },
+  {
+   "from": [
+    7.725,
+    9.0,
+    6.5
+   ],
+   "to": [
+    8.275,
+    10.0,
+    7.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      13.0,
+      11.0,
+      14.0,
+      12.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      13.0,
+      11.0,
+      14.0,
+      12.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      13.0,
+      11.0,
+      14.0,
+      12.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      13.0,
+      11.0,
+      14.0,
+      12.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      13.0,
+      11.0,
+      14.0,
+      12.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      13.0,
+      11.0,
+      14.0,
+      12.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   },
+   "light_emission": 15
+  },
+  {
+   "from": [
+    7.725,
+    9.0,
+    8.5
+   ],
+   "to": [
+    8.275,
+    10.0,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      11.0,
+      11.0,
+      12.0,
+      12.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      11.0,
+      11.0,
+      12.0,
+      12.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      11.0,
+      11.0,
+      12.0,
+      12.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      11.0,
+      11.0,
+      12.0,
+      12.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      11.0,
+      11.0,
+      12.0,
+      12.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/lantern",
+     "uv": [
+      11.0,
+      11.0,
+      12.0,
+      12.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   },
+   "light_emission": 15
   }
  ],
  "display": {
@@ -290,9 +962,9 @@
     0
    ],
    "scale": [
-    0.5,
-    0.5,
-    0.5
+    0.55,
+    0.55,
+    0.55
    ]
   },
   "head": {
@@ -354,13 +1026,13 @@
    ],
    "translation": [
     0,
-    0,
-    0
+    1.5,
+    -1.0
    ],
    "scale": [
-    0.4,
-    0.4,
-    0.4
+    0.36,
+    0.36,
+    0.36
    ]
   },
   "firstperson_lefthand": {
@@ -371,13 +1043,13 @@
    ],
    "translation": [
     0,
-    0,
-    0
+    1.5,
+    -1.0
    ],
    "scale": [
-    0.4,
-    0.4,
-    0.4
+    0.36,
+    0.36,
+    0.36
    ]
   }
  }

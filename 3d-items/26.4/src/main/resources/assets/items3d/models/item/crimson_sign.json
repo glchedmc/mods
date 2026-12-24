@@ -8,22 +8,22 @@
   {
    "from": [
     2.0,
-    5.0,
-    7.2
+    13.0,
+    6.7
    ],
    "to": [
     15.0,
     14.0,
-    8.8
+    9.3
    ],
    "faces": {
     "north": {
      "texture": "items3d:item/crimson_sign",
      "uv": [
-      2.0,
-      2.0,
       15.0,
-      11.0
+      2.0,
+      2.0,
+      3.0
      ]
     },
     "south": {
@@ -32,15 +32,15 @@
       2.0,
       2.0,
       15.0,
-      11.0
+      3.0
      ]
     },
     "east": {
      "texture": "items3d:item/crimson_sign",
      "uv": [
+      14.0,
       2.0,
-      2.0,
-      3.0,
+      15.0,
       3.0
      ]
     },
@@ -58,7 +58,7 @@
      "uv": [
       2.0,
       2.0,
-      3.0,
+      15.0,
       3.0
      ]
     },
@@ -67,7 +67,7 @@
      "uv": [
       2.0,
       2.0,
-      3.0,
+      15.0,
       3.0
      ]
     }
@@ -75,23 +75,567 @@
   },
   {
    "from": [
+    2.0,
+    12.0,
+    6.7
+   ],
+   "to": [
+    15.0,
+    13.0,
+    9.3
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      15.0,
+      3.0,
+      2.0,
+      4.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      2.0,
+      3.0,
+      15.0,
+      4.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      14.0,
+      3.0,
+      15.0,
+      4.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      2.0,
+      3.0,
+      3.0,
+      4.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      2.0,
+      3.0,
+      15.0,
+      4.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      2.0,
+      3.0,
+      15.0,
+      4.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2.0,
+    11.0,
+    6.7
+   ],
+   "to": [
+    15.0,
+    12.0,
+    9.3
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      15.0,
+      4.0,
+      2.0,
+      5.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      2.0,
+      4.0,
+      15.0,
+      5.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      14.0,
+      4.0,
+      15.0,
+      5.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      2.0,
+      4.0,
+      3.0,
+      5.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      2.0,
+      4.0,
+      15.0,
+      5.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      2.0,
+      4.0,
+      15.0,
+      5.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2.0,
+    10.0,
+    6.7
+   ],
+   "to": [
+    15.0,
+    11.0,
+    9.3
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      15.0,
+      5.0,
+      2.0,
+      6.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      2.0,
+      5.0,
+      15.0,
+      6.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      14.0,
+      5.0,
+      15.0,
+      6.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      2.0,
+      5.0,
+      3.0,
+      6.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      2.0,
+      5.0,
+      15.0,
+      6.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      2.0,
+      5.0,
+      15.0,
+      6.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2.0,
+    9.0,
+    6.7
+   ],
+   "to": [
+    15.0,
+    10.0,
+    9.3
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      15.0,
+      6.0,
+      2.0,
+      7.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      2.0,
+      6.0,
+      15.0,
+      7.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      14.0,
+      6.0,
+      15.0,
+      7.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      2.0,
+      6.0,
+      3.0,
+      7.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      2.0,
+      6.0,
+      15.0,
+      7.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      2.0,
+      6.0,
+      15.0,
+      7.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2.0,
+    8.0,
+    6.7
+   ],
+   "to": [
+    15.0,
+    9.0,
+    9.3
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      15.0,
+      7.0,
+      2.0,
+      8.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      2.0,
+      7.0,
+      15.0,
+      8.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      14.0,
+      7.0,
+      15.0,
+      8.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      2.0,
+      7.0,
+      3.0,
+      8.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      2.0,
+      7.0,
+      15.0,
+      8.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      2.0,
+      7.0,
+      15.0,
+      8.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2.0,
     7.0,
-    0.0,
-    7.2
+    6.7
+   ],
+   "to": [
+    15.0,
+    8.0,
+    9.3
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      15.0,
+      8.0,
+      2.0,
+      9.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      2.0,
+      8.0,
+      15.0,
+      9.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      14.0,
+      8.0,
+      15.0,
+      9.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      2.0,
+      8.0,
+      3.0,
+      9.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      2.0,
+      8.0,
+      15.0,
+      9.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      2.0,
+      8.0,
+      15.0,
+      9.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2.0,
+    6.0,
+    6.7
+   ],
+   "to": [
+    15.0,
+    7.0,
+    9.3
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      15.0,
+      9.0,
+      2.0,
+      10.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      2.0,
+      9.0,
+      15.0,
+      10.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      14.0,
+      9.0,
+      15.0,
+      10.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      2.0,
+      9.0,
+      3.0,
+      10.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      2.0,
+      9.0,
+      15.0,
+      10.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      2.0,
+      9.0,
+      15.0,
+      10.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2.0,
+    5.0,
+    6.7
+   ],
+   "to": [
+    15.0,
+    6.0,
+    9.3
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      15.0,
+      10.0,
+      2.0,
+      11.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      2.0,
+      10.0,
+      15.0,
+      11.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      14.0,
+      10.0,
+      15.0,
+      11.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      2.0,
+      10.0,
+      3.0,
+      11.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      2.0,
+      10.0,
+      15.0,
+      11.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      2.0,
+      10.0,
+      15.0,
+      11.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    7.0,
+    4.0,
+    6.7
    ],
    "to": [
     10.0,
     5.0,
-    8.8
+    9.3
    ],
    "faces": {
     "north": {
      "texture": "items3d:item/crimson_sign",
      "uv": [
-      7.0,
-      11.0,
       10.0,
-      16.0
+      11.0,
+      7.0,
+      12.0
      ]
     },
     "south": {
@@ -100,15 +644,15 @@
       7.0,
       11.0,
       10.0,
-      16.0
+      12.0
      ]
     },
     "east": {
      "texture": "items3d:item/crimson_sign",
      "uv": [
-      7.0,
+      9.0,
       11.0,
-      8.0,
+      10.0,
       12.0
      ]
     },
@@ -126,7 +670,7 @@
      "uv": [
       7.0,
       11.0,
-      8.0,
+      10.0,
       12.0
      ]
     },
@@ -135,7 +679,7 @@
      "uv": [
       7.0,
       11.0,
-      8.0,
+      10.0,
       12.0
      ]
     }
@@ -144,67 +688,271 @@
   {
    "from": [
     7.0,
-    0.0,
-    7.2
+    3.0,
+    6.7
    ],
    "to": [
-    9.0,
-    6.0,
-    8.8
+    10.0,
+    4.0,
+    9.3
    ],
    "faces": {
     "north": {
      "texture": "items3d:item/crimson_sign",
      "uv": [
-      6,
-      10,
-      10,
-      16
+      10.0,
+      12.0,
+      7.0,
+      13.0
      ]
     },
     "south": {
      "texture": "items3d:item/crimson_sign",
      "uv": [
-      6,
-      10,
-      10,
-      16
+      7.0,
+      12.0,
+      10.0,
+      13.0
      ]
     },
     "east": {
      "texture": "items3d:item/crimson_sign",
      "uv": [
-      6,
-      10,
-      10,
-      16
+      9.0,
+      12.0,
+      10.0,
+      13.0
      ]
     },
     "west": {
      "texture": "items3d:item/crimson_sign",
      "uv": [
-      6,
-      10,
-      10,
-      16
+      7.0,
+      12.0,
+      8.0,
+      13.0
      ]
     },
     "up": {
      "texture": "items3d:item/crimson_sign",
      "uv": [
-      6,
-      10,
-      10,
-      16
+      7.0,
+      12.0,
+      10.0,
+      13.0
      ]
     },
     "down": {
      "texture": "items3d:item/crimson_sign",
      "uv": [
-      6,
-      10,
-      10,
-      16
+      7.0,
+      12.0,
+      10.0,
+      13.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    7.0,
+    2.0,
+    6.7
+   ],
+   "to": [
+    10.0,
+    3.0,
+    9.3
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      10.0,
+      13.0,
+      7.0,
+      14.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      7.0,
+      13.0,
+      10.0,
+      14.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      9.0,
+      13.0,
+      10.0,
+      14.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      7.0,
+      13.0,
+      8.0,
+      14.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      7.0,
+      13.0,
+      10.0,
+      14.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      7.0,
+      13.0,
+      10.0,
+      14.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    7.0,
+    1.0,
+    6.7
+   ],
+   "to": [
+    10.0,
+    2.0,
+    9.3
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      10.0,
+      14.0,
+      7.0,
+      15.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      7.0,
+      14.0,
+      10.0,
+      15.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      9.0,
+      14.0,
+      10.0,
+      15.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      7.0,
+      14.0,
+      8.0,
+      15.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      7.0,
+      14.0,
+      10.0,
+      15.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      7.0,
+      14.0,
+      10.0,
+      15.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    7.0,
+    0.0,
+    6.7
+   ],
+   "to": [
+    10.0,
+    1.0,
+    9.3
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      10.0,
+      15.0,
+      7.0,
+      16.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      7.0,
+      15.0,
+      10.0,
+      16.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      9.0,
+      15.0,
+      10.0,
+      16.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      7.0,
+      15.0,
+      8.0,
+      16.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      7.0,
+      15.0,
+      10.0,
+      16.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/crimson_sign",
+     "uv": [
+      7.0,
+      15.0,
+      10.0,
+      16.0
      ]
     }
    }
@@ -257,9 +1005,9 @@
     0
    ],
    "scale": [
-    0.5,
-    0.5,
-    0.5
+    0.55,
+    0.55,
+    0.55
    ]
   },
   "head": {
@@ -321,13 +1069,13 @@
    ],
    "translation": [
     0,
-    0,
-    0
+    1.5,
+    -1.0
    ],
    "scale": [
-    0.4,
-    0.4,
-    0.4
+    0.36,
+    0.36,
+    0.36
    ]
   },
   "firstperson_lefthand": {
@@ -338,13 +1086,13 @@
    ],
    "translation": [
     0,
-    0,
-    0
+    1.5,
+    -1.0
    ],
    "scale": [
-    0.4,
-    0.4,
-    0.4
+    0.36,
+    0.36,
+    0.36
    ]
   }
  }

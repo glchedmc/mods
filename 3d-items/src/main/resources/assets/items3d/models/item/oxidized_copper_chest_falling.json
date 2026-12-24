@@ -3,7 +3,7 @@
  "textures": {
   "items3d:entity/chest/copper_oxidized": "items3d:entity/chest/copper_oxidized",
   "items3d:block/black_concrete": "items3d:block/black_concrete",
-  "items3d:block/bone_block_side": "items3d:block/bone_block_side",
+  "items3d:block/white_concrete": "items3d:block/white_concrete",
   "items3d:block/red_wool": "items3d:block/red_wool",
   "particle": "items3d:entity/chest/copper_oxidized"
  },
@@ -11,12 +11,12 @@
   {
    "from": [
     1.0,
-    1.0,
+    0.5,
     1.0
    ],
    "to": [
     15.0,
-    2.12,
+    1.62,
     15.0
    ],
    "faces": {
@@ -26,7 +26,7 @@
       3.5,
       8.25,
       7.0,
-      8.53
+      10.75
      ]
     },
     "south": {
@@ -35,7 +35,7 @@
       10.5,
       8.25,
       14.0,
-      8.53
+      10.75
      ]
     },
     "east": {
@@ -44,7 +44,7 @@
       7.0,
       8.25,
       10.5,
-      8.53
+      10.75
      ]
     },
     "west": {
@@ -53,7 +53,7 @@
       0.0,
       8.25,
       3.5,
-      8.53
+      10.75
      ]
     },
     "up": {
@@ -79,12 +79,12 @@
   {
    "from": [
     1,
-    2.12,
+    1.62,
     1
    ],
    "to": [
     15,
-    10,
+    8.7,
     2.12
    ],
    "faces": {
@@ -147,12 +147,12 @@
   {
    "from": [
     1,
-    2.12,
+    1.62,
     13.88
    ],
    "to": [
     15,
-    10,
+    8.7,
     15
    ],
    "faces": {
@@ -215,12 +215,12 @@
   {
    "from": [
     1,
-    2.12,
+    1.62,
     2.12
    ],
    "to": [
     2.12,
-    10,
+    8.7,
     13.88
    ],
    "faces": {
@@ -283,12 +283,12 @@
   {
    "from": [
     13.88,
-    2.12,
+    1.62,
     2.12
    ],
    "to": [
     15,
-    10,
+    8.7,
     13.88
    ],
    "faces": {
@@ -351,12 +351,12 @@
   {
    "from": [
     2.008,
-    2.12,
+    1.62,
     2.008
    ],
    "to": [
     13.992,
-    7.75,
+    6.65,
     13.992
    ],
    "faces": {
@@ -382,75 +382,75 @@
   },
   {
    "from": [
-    1.0,
-    10.0,
-    10.5
+    1,
+    8.7,
+    11.4
    ],
    "to": [
-    15.0,
-    22.88,
-    15.0
+    15,
+    20.6,
+    15
    ],
    "faces": {
     "north": {
      "texture": "items3d:entity/chest/copper_oxidized",
      "uv": [
-      1.125,
-      1.125,
-      4.625,
-      4.345
-     ]
-    },
-    "south": {
-     "texture": "items3d:entity/chest/copper_oxidized",
-     "uv": [
-      5.75,
-      1.125,
-      9.25,
-      4.345
-     ]
-    },
-    "east": {
-     "texture": "items3d:entity/chest/copper_oxidized",
-     "uv": [
-      4.625,
-      1.125,
-      5.75,
-      4.345
-     ]
-    },
-    "west": {
-     "texture": "items3d:entity/chest/copper_oxidized",
-     "uv": [
+      3.5,
       0.0,
-      1.125,
-      1.125,
-      4.345
+      7.0,
+      3.5
      ]
     },
-    "up": {
+    "south": {
      "texture": "items3d:entity/chest/copper_oxidized",
      "uv": [
-      1.125,
+      3.5,
       0.0,
-      4.625,
-      1.125
+      7.0,
+      3.5
+     ]
+    },
+    "east": {
+     "texture": "items3d:entity/chest/copper_oxidized",
+     "uv": [
+      3.5,
+      3.5,
+      7.0,
+      4.75
+     ]
+    },
+    "west": {
+     "texture": "items3d:entity/chest/copper_oxidized",
+     "uv": [
+      3.5,
+      3.5,
+      7.0,
+      4.75
+     ]
+    },
+    "up": {
+     "texture": "items3d:entity/chest/copper_oxidized",
+     "uv": [
+      3.5,
+      3.5,
+      7.0,
+      4.75
      ]
     },
     "down": {
      "texture": "items3d:entity/chest/copper_oxidized",
      "uv": [
-      4.625,
-      1.125,
-      8.125,
-      0.0
+      3.5,
+      3.5,
+      7.0,
+      4.75
      ]
     }
    },
    "rotation": {
     "origin": [
      8.0,
-     10,
+     8.7,
      15
     ],
     "axis": "x",
@@ -459,71 +459,71 @@
   },
   {
    "from": [
-    2.7815,
-    9.9,
-    0.85
+    2.8256,
+    8.7,
+    1.15
    ],
    "to": [
-    4.3985,
-    12.52,
-    1.896
+    4.3544,
+    10.212,
+    2.064
    ],
    "faces": {
     "north": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "south": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "east": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "west": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "up": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "down": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     }
    }
   },
   {
    "from": [
-    3.3695,
-    20.18,
-    10.4
+    2.8256,
+    18.9368,
+    10.9
    ],
    "to": [
-    4.9865,
-    22.88,
-    11.1
+    4.3544,
+    20.5,
+    11.4
    ],
    "faces": {
     "north": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "south": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "east": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "west": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "up": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "down": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     }
    },
    "rotation": {
     "origin": [
      8.0,
-     10,
+     8.7,
      15
     ],
     "axis": "x",
@@ -532,71 +532,71 @@
   },
   {
    "from": [
-    5.7215,
-    9.9,
-    0.85
+    5.7656,
+    8.7,
+    1.15
    ],
    "to": [
-    7.3385,
-    12.52,
-    1.896
+    7.2944,
+    10.212,
+    2.064
    ],
    "faces": {
     "north": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "south": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "east": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "west": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "up": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "down": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     }
    }
   },
   {
    "from": [
-    6.3095,
-    20.18,
-    10.4
+    5.7656,
+    18.9368,
+    10.9
    ],
    "to": [
-    7.9265,
-    22.88,
-    11.1
+    7.2944,
+    20.5,
+    11.4
    ],
    "faces": {
     "north": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "south": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "east": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "west": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "up": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "down": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     }
    },
    "rotation": {
     "origin": [
      8.0,
-     10,
+     8.7,
      15
     ],
     "axis": "x",
@@ -605,71 +605,71 @@
   },
   {
    "from": [
-    8.6615,
-    9.9,
-    0.85
+    8.7056,
+    8.7,
+    1.15
    ],
    "to": [
-    10.2785,
-    12.52,
-    1.896
+    10.2344,
+    10.212,
+    2.064
    ],
    "faces": {
     "north": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "south": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "east": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "west": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "up": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "down": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     }
    }
   },
   {
    "from": [
-    9.2495,
-    20.18,
-    10.4
+    8.7056,
+    18.9368,
+    10.9
    ],
    "to": [
-    10.8665,
-    22.88,
-    11.1
+    10.2344,
+    20.5,
+    11.4
    ],
    "faces": {
     "north": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "south": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "east": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "west": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "up": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "down": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     }
    },
    "rotation": {
     "origin": [
      8.0,
-     10,
+     8.7,
      15
     ],
     "axis": "x",
@@ -678,87 +678,119 @@
   },
   {
    "from": [
-    11.6015,
-    9.9,
-    0.85
+    11.6456,
+    8.7,
+    1.15
    ],
    "to": [
-    13.2185,
-    12.52,
-    1.896
+    13.1744,
+    10.212,
+    2.064
    ],
    "faces": {
     "north": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "south": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "east": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "west": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "up": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "down": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     }
    }
   },
   {
    "from": [
-    12.1895,
-    20.18,
-    10.4
+    11.6456,
+    18.9368,
+    10.9
    ],
    "to": [
-    13.8065,
-    22.88,
-    11.1
+    13.1744,
+    20.5,
+    11.4
    ],
    "faces": {
     "north": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "south": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "east": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "west": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "up": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "down": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     }
    },
    "rotation": {
     "origin": [
      8.0,
-     10,
+     8.7,
      15
     ],
     "axis": "x",
     "angle": 15
+   }
+  },
+  {
+   "from": [
+    6.32,
+    7.47,
+    0.1
+   ],
+   "to": [
+    9.68,
+    8.95,
+    2.12
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/red_wool"
+    },
+    "south": {
+     "texture": "items3d:block/red_wool"
+    },
+    "east": {
+     "texture": "items3d:block/red_wool"
+    },
+    "west": {
+     "texture": "items3d:block/red_wool"
+    },
+    "up": {
+     "texture": "items3d:block/red_wool"
+    },
+    "down": {
+     "texture": "items3d:block/red_wool"
+    }
    }
   },
   {
    "from": [
     7.0,
-    5.05,
-    0.3
+    6.36,
+    0.45
    ],
    "to": [
     9.0,
-    9.55,
-    1
+    8.65,
+    1.0
    ],
    "faces": {
     "north": {
@@ -819,142 +851,137 @@
   },
   {
    "from": [
-    7.1,
-    5.5,
-    -0.9
+    3.45,
+    13.698,
+    10.95
    ],
    "to": [
-    8.9,
-    7.75,
-    0.4
+    6.11,
+    16.554,
+    11.4
    ],
    "faces": {
     "north": {
-     "texture": "items3d:block/red_wool"
+     "texture": "items3d:block/white_concrete"
     },
     "south": {
-     "texture": "items3d:block/red_wool"
+     "texture": "items3d:block/white_concrete"
     },
     "east": {
-     "texture": "items3d:block/red_wool"
+     "texture": "items3d:block/white_concrete"
     },
     "west": {
-     "texture": "items3d:block/red_wool"
+     "texture": "items3d:block/white_concrete"
     },
     "up": {
-     "texture": "items3d:block/red_wool"
+     "texture": "items3d:block/white_concrete"
     },
     "down": {
-     "texture": "items3d:block/red_wool"
+     "texture": "items3d:block/white_concrete"
     }
+   },
+   "rotation": {
+    "origin": [
+     8.0,
+     8.7,
+     15
+    ],
+    "axis": "x",
+    "angle": 15
    }
   },
   {
    "from": [
-    2.96,
-    3.7,
-    0.65
+    4.2214,
+    14.5674,
+    10.75
    ],
    "to": [
-    5.76,
-    6.5,
-    1
+    5.3386,
+    15.6846,
+    10.95
    ],
    "faces": {
     "north": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/black_concrete"
     },
     "south": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/black_concrete"
     },
     "east": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/black_concrete"
     },
     "west": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/black_concrete"
     },
     "up": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/black_concrete"
     },
     "down": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/black_concrete"
     }
+   },
+   "rotation": {
+    "origin": [
+     8.0,
+     8.7,
+     15
+    ],
+    "axis": "x",
+    "angle": 15
    }
   },
   {
    "from": [
-    3.8,
-    4.54,
-    0.5
+    9.89,
+    13.698,
+    10.95
    ],
    "to": [
-    4.92,
-    5.66,
-    0.65
+    12.55,
+    16.554,
+    11.4
    ],
    "faces": {
     "north": {
-     "texture": "items3d:block/black_concrete"
+     "texture": "items3d:block/white_concrete"
     },
     "south": {
-     "texture": "items3d:block/black_concrete"
+     "texture": "items3d:block/white_concrete"
     },
     "east": {
-     "texture": "items3d:block/black_concrete"
+     "texture": "items3d:block/white_concrete"
     },
     "west": {
-     "texture": "items3d:block/black_concrete"
+     "texture": "items3d:block/white_concrete"
     },
     "up": {
-     "texture": "items3d:block/black_concrete"
+     "texture": "items3d:block/white_concrete"
     },
     "down": {
-     "texture": "items3d:block/black_concrete"
+     "texture": "items3d:block/white_concrete"
     }
+   },
+   "rotation": {
+    "origin": [
+     8.0,
+     8.7,
+     15
+    ],
+    "axis": "x",
+    "angle": 15
    }
   },
   {
    "from": [
-    10.24,
-    3.7,
-    0.65
+    10.6614,
+    14.5674,
+    10.75
    ],
    "to": [
-    13.04,
-    6.5,
-    1
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:block/bone_block_side"
-    },
-    "south": {
-     "texture": "items3d:block/bone_block_side"
-    },
-    "east": {
-     "texture": "items3d:block/bone_block_side"
-    },
-    "west": {
-     "texture": "items3d:block/bone_block_side"
-    },
-    "up": {
-     "texture": "items3d:block/bone_block_side"
-    },
-    "down": {
-     "texture": "items3d:block/bone_block_side"
-    }
-   }
-  },
-  {
-   "from": [
-    11.08,
-    4.54,
-    0.5
-   ],
-   "to": [
-    12.2,
-    5.66,
-    0.65
+    11.7786,
+    15.6846,
+    10.95
    ],
    "faces": {
     "north": {
@@ -975,6 +1002,15 @@
     "down": {
      "texture": "items3d:block/black_concrete"
     }
+   },
+   "rotation": {
+    "origin": [
+     8.0,
+     8.7,
+     15
+    ],
+    "axis": "x",
+    "angle": 15
    }
   }
  ],
@@ -1025,9 +1061,9 @@
     0
    ],
    "scale": [
-    0.5,
-    0.5,
-    0.5
+    0.55,
+    0.55,
+    0.55
    ]
   },
   "head": {
@@ -1083,36 +1119,36 @@
   },
   "firstperson_righthand": {
    "rotation": [
-    -10,
-    135,
+    -8,
+    148,
     0
    ],
    "translation": [
     0,
-    1.6,
-    0
+    2.2,
+    -1.6
    ],
    "scale": [
-    0.4,
-    0.4,
-    0.4
+    0.31,
+    0.31,
+    0.31
    ]
   },
   "firstperson_lefthand": {
    "rotation": [
-    -10,
-    225,
+    -8,
+    212,
     0
    ],
    "translation": [
     0,
-    1.6,
-    0
+    2.2,
+    -1.6
    ],
    "scale": [
-    0.4,
-    0.4,
-    0.4
+    0.31,
+    0.31,
+    0.31
    ]
   }
  }

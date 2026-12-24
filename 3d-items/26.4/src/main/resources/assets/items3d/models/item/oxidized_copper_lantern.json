@@ -1,0 +1,1056 @@
+{
+ "gui_light": "side",
+ "textures": {
+  "items3d:block/oxidized_copper_lantern": "items3d:block/oxidized_copper_lantern",
+  "particle": "items3d:block/oxidized_copper_lantern"
+ },
+ "elements": [
+  {
+   "from": [
+    5,
+    0,
+    5
+   ],
+   "to": [
+    11,
+    7,
+    11
+   ],
+   "faces": {
+    "down": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      0,
+      9,
+      6,
+      15
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      0,
+      9,
+      6,
+      15
+     ]
+    },
+    "north": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      0,
+      2,
+      6,
+      9
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      0,
+      2,
+      6,
+      9
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      0,
+      2,
+      6,
+      9
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      0,
+      2,
+      6,
+      9
+     ]
+    }
+   },
+   "light_emission": 15
+  },
+  {
+   "from": [
+    6,
+    7,
+    6
+   ],
+   "to": [
+    10,
+    9,
+    10
+   ],
+   "faces": {
+    "up": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      1,
+      10,
+      5,
+      14
+     ]
+    },
+    "north": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      1,
+      0,
+      5,
+      2
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      1,
+      0,
+      5,
+      2
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      1,
+      0,
+      5,
+      2
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      1,
+      0,
+      5,
+      2
+     ]
+    }
+   },
+   "light_emission": 15
+  },
+  {
+   "from": [
+    6.5,
+    10.0,
+    7.725
+   ],
+   "to": [
+    7.5,
+    11.0,
+    8.275
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      13.0,
+      1.0,
+      14.0,
+      2.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      13.0,
+      1.0,
+      14.0,
+      2.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      13.0,
+      1.0,
+      14.0,
+      2.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      13.0,
+      1.0,
+      14.0,
+      2.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      13.0,
+      1.0,
+      14.0,
+      2.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      13.0,
+      1.0,
+      14.0,
+      2.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   },
+   "light_emission": 15
+  },
+  {
+   "from": [
+    7.5,
+    10.0,
+    7.725
+   ],
+   "to": [
+    8.5,
+    11.0,
+    8.275
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      12.0,
+      1.0,
+      13.0,
+      2.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      12.0,
+      1.0,
+      13.0,
+      2.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      12.0,
+      1.0,
+      13.0,
+      2.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      12.0,
+      1.0,
+      13.0,
+      2.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      12.0,
+      1.0,
+      13.0,
+      2.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      12.0,
+      1.0,
+      13.0,
+      2.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   },
+   "light_emission": 15
+  },
+  {
+   "from": [
+    8.5,
+    10.0,
+    7.725
+   ],
+   "to": [
+    9.5,
+    11.0,
+    8.275
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      11.0,
+      1.0,
+      12.0,
+      2.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      11.0,
+      1.0,
+      12.0,
+      2.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      11.0,
+      1.0,
+      12.0,
+      2.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      11.0,
+      1.0,
+      12.0,
+      2.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      11.0,
+      1.0,
+      12.0,
+      2.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      11.0,
+      1.0,
+      12.0,
+      2.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   },
+   "light_emission": 15
+  },
+  {
+   "from": [
+    6.5,
+    9.0,
+    7.725
+   ],
+   "to": [
+    7.5,
+    10.0,
+    8.275
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      13.0,
+      2.0,
+      14.0,
+      3.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      13.0,
+      2.0,
+      14.0,
+      3.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      13.0,
+      2.0,
+      14.0,
+      3.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      13.0,
+      2.0,
+      14.0,
+      3.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      13.0,
+      2.0,
+      14.0,
+      3.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      13.0,
+      2.0,
+      14.0,
+      3.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   },
+   "light_emission": 15
+  },
+  {
+   "from": [
+    8.5,
+    9.0,
+    7.725
+   ],
+   "to": [
+    9.5,
+    10.0,
+    8.275
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      11.0,
+      2.0,
+      12.0,
+      3.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      11.0,
+      2.0,
+      12.0,
+      3.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      11.0,
+      2.0,
+      12.0,
+      3.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      11.0,
+      2.0,
+      12.0,
+      3.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      11.0,
+      2.0,
+      12.0,
+      3.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      11.0,
+      2.0,
+      12.0,
+      3.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   },
+   "light_emission": 15
+  },
+  {
+   "from": [
+    7.725,
+    10.0,
+    6.5
+   ],
+   "to": [
+    8.275,
+    11.0,
+    7.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      13.0,
+      10.0,
+      14.0,
+      11.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      13.0,
+      10.0,
+      14.0,
+      11.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      13.0,
+      10.0,
+      14.0,
+      11.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      13.0,
+      10.0,
+      14.0,
+      11.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      13.0,
+      10.0,
+      14.0,
+      11.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      13.0,
+      10.0,
+      14.0,
+      11.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   },
+   "light_emission": 15
+  },
+  {
+   "from": [
+    7.725,
+    10.0,
+    7.5
+   ],
+   "to": [
+    8.275,
+    11.0,
+    8.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      12.0,
+      10.0,
+      13.0,
+      11.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      12.0,
+      10.0,
+      13.0,
+      11.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      12.0,
+      10.0,
+      13.0,
+      11.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      12.0,
+      10.0,
+      13.0,
+      11.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      12.0,
+      10.0,
+      13.0,
+      11.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      12.0,
+      10.0,
+      13.0,
+      11.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   },
+   "light_emission": 15
+  },
+  {
+   "from": [
+    7.725,
+    10.0,
+    8.5
+   ],
+   "to": [
+    8.275,
+    11.0,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      11.0,
+      10.0,
+      12.0,
+      11.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      11.0,
+      10.0,
+      12.0,
+      11.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      11.0,
+      10.0,
+      12.0,
+      11.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      11.0,
+      10.0,
+      12.0,
+      11.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      11.0,
+      10.0,
+      12.0,
+      11.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      11.0,
+      10.0,
+      12.0,
+      11.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   },
+   "light_emission": 15
+  },
+  {
+   "from": [
+    7.725,
+    9.0,
+    6.5
+   ],
+   "to": [
+    8.275,
+    10.0,
+    7.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      13.0,
+      11.0,
+      14.0,
+      12.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      13.0,
+      11.0,
+      14.0,
+      12.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      13.0,
+      11.0,
+      14.0,
+      12.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      13.0,
+      11.0,
+      14.0,
+      12.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      13.0,
+      11.0,
+      14.0,
+      12.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      13.0,
+      11.0,
+      14.0,
+      12.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   },
+   "light_emission": 15
+  },
+  {
+   "from": [
+    7.725,
+    9.0,
+    8.5
+   ],
+   "to": [
+    8.275,
+    10.0,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      11.0,
+      11.0,
+      12.0,
+      12.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      11.0,
+      11.0,
+      12.0,
+      12.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      11.0,
+      11.0,
+      12.0,
+      12.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      11.0,
+      11.0,
+      12.0,
+      12.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      11.0,
+      11.0,
+      12.0,
+      12.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/oxidized_copper_lantern",
+     "uv": [
+      11.0,
+      11.0,
+      12.0,
+      12.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   },
+   "light_emission": 15
+  }
+ ],
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.625,
+    0.625,
+    0.625
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    3,
+    0
+   ],
+   "scale": [
+    0.3,
+    0.3,
+    0.3
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    15,
+    25,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.55,
+    0.55,
+    0.55
+   ]
+  },
+  "head": {
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    2.5,
+    0
+   ],
+   "scale": [
+    0.375,
+    0.375,
+    0.375
+   ]
+  },
+  "thirdperson_lefthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    2.5,
+    0
+   ],
+   "scale": [
+    0.375,
+    0.375,
+    0.375
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    1.5,
+    -1.0
+   ],
+   "scale": [
+    0.36,
+    0.36,
+    0.36
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    0,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    1.5,
+    -1.0
+   ],
+   "scale": [
+    0.36,
+    0.36,
+    0.36
+   ]
+  }
+ }
+}

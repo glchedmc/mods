@@ -566,55 +566,55 @@
     "north": {
      "texture": "items3d:entity/sulfur_cube/sulfur_cube_outer_small",
      "uv": [
-      1.6,
-      1.6,
-      3.2,
-      3.2
+      2.5,
+      2.25,
+      7.5,
+      2.75
      ]
     },
     "south": {
      "texture": "items3d:entity/sulfur_cube/sulfur_cube_outer_small",
      "uv": [
-      4.8,
-      1.6,
-      6.4,
-      3.2
+      2.5,
+      2.25,
+      7.5,
+      2.75
      ]
     },
     "east": {
      "texture": "items3d:entity/sulfur_cube/sulfur_cube_outer_small",
      "uv": [
-      3.2,
-      1.6,
-      4.8,
-      3.2
+      2.5,
+      2.25,
+      7.5,
+      2.75
      ]
     },
     "west": {
      "texture": "items3d:entity/sulfur_cube/sulfur_cube_outer_small",
      "uv": [
-      0.0,
-      1.6,
-      1.6,
-      3.2
+      2.5,
+      2.25,
+      7.5,
+      2.75
      ]
     },
     "up": {
      "texture": "items3d:entity/sulfur_cube/sulfur_cube_outer_small",
      "uv": [
-      1.6,
-      0.0,
-      3.2,
-      1.6
+      2.5,
+      2.25,
+      7.5,
+      2.75
      ]
     },
     "down": {
      "texture": "items3d:entity/sulfur_cube/sulfur_cube_outer_small",
      "uv": [
-      3.2,
-      1.6,
-      4.8,
-      0.0
+      2.5,
+      2.25,
+      7.5,
+      2.75
      ]
     }
    }
@@ -667,9 +667,9 @@
     0
    ],
    "scale": [
-    0.46,
-    0.46,
-    0.46
+    0.506,
+    0.506,
+    0.506
    ]
   },
   "head": {
@@ -731,13 +731,13 @@
    ],
    "translation": [
     0,
-    0,
-    0
+    1.5,
+    -1.0
    ],
    "scale": [
-    0.368,
-    0.368,
-    0.368
+    0.3312,
+    0.3312,
+    0.3312
    ]
   },
   "firstperson_lefthand": {
@@ -748,13 +748,13 @@
    ],
    "translation": [
     0,
-    0,
-    0
+    1.5,
+    -1.0
    ],
    "scale": [
-    0.368,
-    0.368,
-    0.368
+    0.3312,
+    0.3312,
+    0.3312
    ]
   }
  }

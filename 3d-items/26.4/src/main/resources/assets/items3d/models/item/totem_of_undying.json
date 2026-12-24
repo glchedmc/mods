@@ -1,288 +1,1027 @@
 {
  "gui_light": "side",
  "textures": {
-  "items3d:block/gold_block": "items3d:block/gold_block",
   "items3d:item/totem_of_undying": "items3d:item/totem_of_undying",
-  "items3d:block/emerald_block": "items3d:block/emerald_block",
-  "particle": "items3d:block/gold_block"
+  "particle": "items3d:item/totem_of_undying"
  },
  "elements": [
   {
    "from": [
-    5.5,
-    0,
-    6
+    5.0,
+    14.0,
+    6.2
    ],
    "to": [
-    10.5,
-    7,
-    10
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:block/gold_block"
-    },
-    "south": {
-     "texture": "items3d:block/gold_block"
-    },
-    "east": {
-     "texture": "items3d:block/gold_block"
-    },
-    "west": {
-     "texture": "items3d:block/gold_block"
-    },
-    "up": {
-     "texture": "items3d:block/gold_block"
-    },
-    "down": {
-     "texture": "items3d:block/gold_block"
-    }
-   }
-  },
-  {
-   "from": [
-    5,
-    7,
-    5.5
-   ],
-   "to": [
-    11,
-    12.5,
-    10.5
+    11.0,
+    15.0,
+    9.8
    ],
    "faces": {
     "north": {
      "texture": "items3d:item/totem_of_undying",
      "uv": [
-      4,
-      3,
-      12,
-      9
+      11.0,
+      1.0,
+      5.0,
+      2.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      5.0,
+      1.0,
+      11.0,
+      2.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      10.0,
+      1.0,
+      11.0,
+      2.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      5.0,
+      1.0,
+      6.0,
+      2.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      5.0,
+      1.0,
+      11.0,
+      2.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      5.0,
+      1.0,
+      11.0,
+      2.0
      ]
     }
    }
   },
   {
    "from": [
-    1.5,
-    5.5,
-    7
+    4.0,
+    13.0,
+    6.2
    ],
    "to": [
-    5.5,
-    10,
-    9
+    12.0,
+    14.0,
+    9.8
    ],
    "faces": {
     "north": {
-     "texture": "items3d:block/gold_block"
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      12.0,
+      2.0,
+      4.0,
+      3.0
+     ]
     },
     "south": {
-     "texture": "items3d:block/gold_block"
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      4.0,
+      2.0,
+      12.0,
+      3.0
+     ]
     },
     "east": {
-     "texture": "items3d:block/gold_block"
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      11.0,
+      2.0,
+      12.0,
+      3.0
+     ]
     },
     "west": {
-     "texture": "items3d:block/gold_block"
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      4.0,
+      2.0,
+      5.0,
+      3.0
+     ]
     },
     "up": {
-     "texture": "items3d:block/gold_block"
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      4.0,
+      2.0,
+      12.0,
+      3.0
+     ]
     },
     "down": {
-     "texture": "items3d:block/gold_block"
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      4.0,
+      2.0,
+      12.0,
+      3.0
+     ]
     }
    }
   },
   {
    "from": [
-    10.5,
-    5.5,
-    7
+    4.0,
+    12.0,
+    6.2
    ],
    "to": [
-    14.5,
-    10,
-    9
+    12.0,
+    13.0,
+    9.8
    ],
    "faces": {
     "north": {
-     "texture": "items3d:block/gold_block"
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      12.0,
+      3.0,
+      4.0,
+      4.0
+     ]
     },
     "south": {
-     "texture": "items3d:block/gold_block"
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      4.0,
+      3.0,
+      12.0,
+      4.0
+     ]
     },
     "east": {
-     "texture": "items3d:block/gold_block"
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      11.0,
+      3.0,
+      12.0,
+      4.0
+     ]
     },
     "west": {
-     "texture": "items3d:block/gold_block"
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      4.0,
+      3.0,
+      5.0,
+      4.0
+     ]
     },
     "up": {
-     "texture": "items3d:block/gold_block"
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      4.0,
+      3.0,
+      12.0,
+      4.0
+     ]
     },
     "down": {
-     "texture": "items3d:block/gold_block"
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      4.0,
+      3.0,
+      12.0,
+      4.0
+     ]
     }
    }
   },
   {
    "from": [
-    0.5,
-    8.5,
-    7.2
+    4.0,
+    11.0,
+    6.2
    ],
    "to": [
-    1.5,
-    11.5,
-    8.8
+    12.0,
+    12.0,
+    9.8
    ],
    "faces": {
     "north": {
-     "texture": "items3d:block/gold_block"
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      12.0,
+      4.0,
+      4.0,
+      5.0
+     ]
     },
     "south": {
-     "texture": "items3d:block/gold_block"
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      4.0,
+      4.0,
+      12.0,
+      5.0
+     ]
     },
     "east": {
-     "texture": "items3d:block/gold_block"
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      11.0,
+      4.0,
+      12.0,
+      5.0
+     ]
     },
     "west": {
-     "texture": "items3d:block/gold_block"
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      4.0,
+      4.0,
+      5.0,
+      5.0
+     ]
     },
     "up": {
-     "texture": "items3d:block/gold_block"
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      4.0,
+      4.0,
+      12.0,
+      5.0
+     ]
     },
     "down": {
-     "texture": "items3d:block/gold_block"
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      4.0,
+      4.0,
+      12.0,
+      5.0
+     ]
     }
    }
   },
   {
    "from": [
-    14.5,
-    8.5,
-    7.2
+    4.0,
+    10.0,
+    6.2
    ],
    "to": [
-    15.5,
-    11.5,
-    8.8
+    12.0,
+    11.0,
+    9.8
    ],
    "faces": {
     "north": {
-     "texture": "items3d:block/gold_block"
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      12.0,
+      5.0,
+      4.0,
+      6.0
+     ]
     },
     "south": {
-     "texture": "items3d:block/gold_block"
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      4.0,
+      5.0,
+      12.0,
+      6.0
+     ]
     },
     "east": {
-     "texture": "items3d:block/gold_block"
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      11.0,
+      5.0,
+      12.0,
+      6.0
+     ]
     },
     "west": {
-     "texture": "items3d:block/gold_block"
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      4.0,
+      5.0,
+      5.0,
+      6.0
+     ]
     },
     "up": {
-     "texture": "items3d:block/gold_block"
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      4.0,
+      5.0,
+      12.0,
+      6.0
+     ]
     },
     "down": {
-     "texture": "items3d:block/gold_block"
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      4.0,
+      5.0,
+      12.0,
+      6.0
+     ]
     }
    }
   },
   {
    "from": [
-    6.6,
-    4.5,
-    5.6
+    4.0,
+    9.0,
+    6.2
    ],
    "to": [
-    9.4,
-    6.3,
-    6
+    12.0,
+    10.0,
+    9.8
    ],
    "faces": {
     "north": {
-     "texture": "items3d:block/emerald_block"
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      12.0,
+      6.0,
+      4.0,
+      7.0
+     ]
     },
     "south": {
-     "texture": "items3d:block/emerald_block"
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      4.0,
+      6.0,
+      12.0,
+      7.0
+     ]
     },
     "east": {
-     "texture": "items3d:block/emerald_block"
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      11.0,
+      6.0,
+      12.0,
+      7.0
+     ]
     },
     "west": {
-     "texture": "items3d:block/emerald_block"
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      4.0,
+      6.0,
+      5.0,
+      7.0
+     ]
     },
     "up": {
-     "texture": "items3d:block/emerald_block"
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      4.0,
+      6.0,
+      12.0,
+      7.0
+     ]
     },
     "down": {
-     "texture": "items3d:block/emerald_block"
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      4.0,
+      6.0,
+      12.0,
+      7.0
+     ]
     }
    }
   },
   {
    "from": [
-    3.5,
-    0,
-    6.5
+    4.0,
+    8.0,
+    6.2
    ],
    "to": [
-    5.5,
-    4.5,
-    9.5
+    12.0,
+    9.0,
+    9.8
    ],
    "faces": {
     "north": {
-     "texture": "items3d:block/gold_block"
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      12.0,
+      7.0,
+      4.0,
+      8.0
+     ]
     },
     "south": {
-     "texture": "items3d:block/gold_block"
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      4.0,
+      7.0,
+      12.0,
+      8.0
+     ]
     },
     "east": {
-     "texture": "items3d:block/gold_block"
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      11.0,
+      7.0,
+      12.0,
+      8.0
+     ]
     },
     "west": {
-     "texture": "items3d:block/gold_block"
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      4.0,
+      7.0,
+      5.0,
+      8.0
+     ]
     },
     "up": {
-     "texture": "items3d:block/gold_block"
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      4.0,
+      7.0,
+      12.0,
+      8.0
+     ]
     },
     "down": {
-     "texture": "items3d:block/gold_block"
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      4.0,
+      7.0,
+      12.0,
+      8.0
+     ]
     }
    }
   },
   {
    "from": [
-    10.5,
-    0,
-    6.5
+    1.0,
+    7.0,
+    6.2
    ],
    "to": [
-    12.5,
-    4.5,
-    9.5
+    15.0,
+    8.0,
+    9.8
    ],
    "faces": {
     "north": {
-     "texture": "items3d:block/gold_block"
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      15.0,
+      8.0,
+      1.0,
+      9.0
+     ]
     },
     "south": {
-     "texture": "items3d:block/gold_block"
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      1.0,
+      8.0,
+      15.0,
+      9.0
+     ]
     },
     "east": {
-     "texture": "items3d:block/gold_block"
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      14.0,
+      8.0,
+      15.0,
+      9.0
+     ]
     },
     "west": {
-     "texture": "items3d:block/gold_block"
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      1.0,
+      8.0,
+      2.0,
+      9.0
+     ]
     },
     "up": {
-     "texture": "items3d:block/gold_block"
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      1.0,
+      8.0,
+      15.0,
+      9.0
+     ]
     },
     "down": {
-     "texture": "items3d:block/gold_block"
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      1.0,
+      8.0,
+      15.0,
+      9.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    1.0,
+    6.0,
+    6.2
+   ],
+   "to": [
+    15.0,
+    7.0,
+    9.8
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      15.0,
+      9.0,
+      1.0,
+      10.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      1.0,
+      9.0,
+      15.0,
+      10.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      14.0,
+      9.0,
+      15.0,
+      10.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      1.0,
+      9.0,
+      2.0,
+      10.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      1.0,
+      9.0,
+      15.0,
+      10.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      1.0,
+      9.0,
+      15.0,
+      10.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2.0,
+    5.0,
+    6.2
+   ],
+   "to": [
+    14.0,
+    6.0,
+    9.8
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      14.0,
+      10.0,
+      2.0,
+      11.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      2.0,
+      10.0,
+      14.0,
+      11.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      13.0,
+      10.0,
+      14.0,
+      11.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      2.0,
+      10.0,
+      3.0,
+      11.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      2.0,
+      10.0,
+      14.0,
+      11.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      2.0,
+      10.0,
+      14.0,
+      11.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    4.0,
+    4.0,
+    6.2
+   ],
+   "to": [
+    12.0,
+    5.0,
+    9.8
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      12.0,
+      11.0,
+      4.0,
+      12.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      4.0,
+      11.0,
+      12.0,
+      12.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      11.0,
+      11.0,
+      12.0,
+      12.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      4.0,
+      11.0,
+      5.0,
+      12.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      4.0,
+      11.0,
+      12.0,
+      12.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      4.0,
+      11.0,
+      12.0,
+      12.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    4.0,
+    3.0,
+    6.2
+   ],
+   "to": [
+    12.0,
+    4.0,
+    9.8
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      12.0,
+      12.0,
+      4.0,
+      13.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      4.0,
+      12.0,
+      12.0,
+      13.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      11.0,
+      12.0,
+      12.0,
+      13.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      4.0,
+      12.0,
+      5.0,
+      13.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      4.0,
+      12.0,
+      12.0,
+      13.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      4.0,
+      12.0,
+      12.0,
+      13.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    5.0,
+    2.0,
+    6.2
+   ],
+   "to": [
+    11.0,
+    3.0,
+    9.8
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      11.0,
+      13.0,
+      5.0,
+      14.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      5.0,
+      13.0,
+      11.0,
+      14.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      10.0,
+      13.0,
+      11.0,
+      14.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      5.0,
+      13.0,
+      6.0,
+      14.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      5.0,
+      13.0,
+      11.0,
+      14.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      5.0,
+      13.0,
+      11.0,
+      14.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    5.0,
+    1.0,
+    6.2
+   ],
+   "to": [
+    11.0,
+    2.0,
+    9.8
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      11.0,
+      14.0,
+      5.0,
+      15.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      5.0,
+      14.0,
+      11.0,
+      15.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      10.0,
+      14.0,
+      11.0,
+      15.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      5.0,
+      14.0,
+      6.0,
+      15.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      5.0,
+      14.0,
+      11.0,
+      15.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      5.0,
+      14.0,
+      11.0,
+      15.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    6.0,
+    0.0,
+    6.2
+   ],
+   "to": [
+    10.0,
+    1.0,
+    9.8
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      10.0,
+      15.0,
+      6.0,
+      16.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      6.0,
+      15.0,
+      10.0,
+      16.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      9.0,
+      15.0,
+      10.0,
+      16.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      6.0,
+      15.0,
+      7.0,
+      16.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      6.0,
+      15.0,
+      10.0,
+      16.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/totem_of_undying",
+     "uv": [
+      6.0,
+      15.0,
+      10.0,
+      16.0
+     ]
     }
    }
   }
@@ -334,9 +1073,9 @@
     0
    ],
    "scale": [
-    0.5,
-    0.5,
-    0.5
+    0.55,
+    0.55,
+    0.55
    ]
   },
   "head": {
@@ -398,13 +1137,13 @@
    ],
    "translation": [
     0,
-    0,
-    0
+    1.5,
+    -1.0
    ],
    "scale": [
-    0.4,
-    0.4,
-    0.4
+    0.36,
+    0.36,
+    0.36
    ]
   },
   "firstperson_lefthand": {
@@ -415,13 +1154,13 @@
    ],
    "translation": [
     0,
-    0,
-    0
+    1.5,
+    -1.0
    ],
    "scale": [
-    0.4,
-    0.4,
-    0.4
+    0.36,
+    0.36,
+    0.36
    ]
   }
  }

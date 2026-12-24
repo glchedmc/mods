@@ -8,22 +8,22 @@
   {
    "from": [
     2.0,
-    5.0,
-    6.5
+    12.0,
+    6.4
    ],
    "to": [
     7.0,
     13.0,
-    9.5
+    9.6
    ],
    "faces": {
     "north": {
      "texture": "items3d:item/goat_horn",
      "uv": [
-      2.0,
-      3.0,
       7.0,
-      11.0
+      3.0,
+      2.0,
+      4.0
      ]
     },
     "south": {
@@ -32,15 +32,15 @@
       2.0,
       3.0,
       7.0,
-      11.0
+      4.0
      ]
     },
     "east": {
      "texture": "items3d:item/goat_horn",
      "uv": [
-      2.0,
+      6.0,
       3.0,
-      3.0,
+      7.0,
       4.0
      ]
     },
@@ -58,7 +58,7 @@
      "uv": [
       2.0,
       3.0,
-      3.0,
+      7.0,
       4.0
      ]
     },
@@ -67,7 +67,7 @@
      "uv": [
       2.0,
       3.0,
-      3.0,
+      7.0,
       4.0
      ]
     }
@@ -76,99 +76,31 @@
   {
    "from": [
     1.0,
-    7.0,
-    6.5
-   ],
-   "to": [
-    2.0,
-    12.0,
-    9.5
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:item/goat_horn",
-     "uv": [
-      1.0,
-      4.0,
-      2.0,
-      9.0
-     ]
-    },
-    "south": {
-     "texture": "items3d:item/goat_horn",
-     "uv": [
-      1.0,
-      4.0,
-      2.0,
-      9.0
-     ]
-    },
-    "east": {
-     "texture": "items3d:item/goat_horn",
-     "uv": [
-      1.0,
-      4.0,
-      2.0,
-      5.0
-     ]
-    },
-    "west": {
-     "texture": "items3d:item/goat_horn",
-     "uv": [
-      1.0,
-      4.0,
-      2.0,
-      5.0
-     ]
-    },
-    "up": {
-     "texture": "items3d:item/goat_horn",
-     "uv": [
-      1.0,
-      4.0,
-      2.0,
-      5.0
-     ]
-    },
-    "down": {
-     "texture": "items3d:item/goat_horn",
-     "uv": [
-      1.0,
-      4.0,
-      2.0,
-      5.0
-     ]
-    }
-   }
-  },
-  {
-   "from": [
-    7.0,
-    1.0,
-    6.5
+    11.0,
+    6.4
    ],
    "to": [
     8.0,
     12.0,
-    9.5
+    9.6
    ],
    "faces": {
     "north": {
      "texture": "items3d:item/goat_horn",
      "uv": [
-      7.0,
-      4.0,
       8.0,
-      15.0
+      4.0,
+      1.0,
+      5.0
      ]
     },
     "south": {
      "texture": "items3d:item/goat_horn",
      "uv": [
-      7.0,
+      1.0,
       4.0,
       8.0,
-      15.0
+      5.0
      ]
     },
     "east": {
@@ -183,16 +115,16 @@
     "west": {
      "texture": "items3d:item/goat_horn",
      "uv": [
-      7.0,
+      1.0,
       4.0,
-      8.0,
+      2.0,
       5.0
      ]
     },
     "up": {
      "texture": "items3d:item/goat_horn",
      "uv": [
-      7.0,
+      1.0,
       4.0,
       8.0,
       5.0
@@ -201,7 +133,7 @@
     "down": {
      "texture": "items3d:item/goat_horn",
      "uv": [
-      7.0,
+      1.0,
       4.0,
       8.0,
       5.0
@@ -211,58 +143,330 @@
   },
   {
    "from": [
+    1.0,
+    10.0,
+    6.4
+   ],
+   "to": [
+    8.0,
+    11.0,
+    9.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/goat_horn",
+     "uv": [
+      8.0,
+      5.0,
+      1.0,
+      6.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/goat_horn",
+     "uv": [
+      1.0,
+      5.0,
+      8.0,
+      6.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/goat_horn",
+     "uv": [
+      7.0,
+      5.0,
+      8.0,
+      6.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/goat_horn",
+     "uv": [
+      1.0,
+      5.0,
+      2.0,
+      6.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/goat_horn",
+     "uv": [
+      1.0,
+      5.0,
+      8.0,
+      6.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/goat_horn",
+     "uv": [
+      1.0,
+      5.0,
+      8.0,
+      6.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    1.0,
+    9.0,
+    6.4
+   ],
+   "to": [
+    8.0,
+    10.0,
+    9.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/goat_horn",
+     "uv": [
+      8.0,
+      6.0,
+      1.0,
+      7.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/goat_horn",
+     "uv": [
+      1.0,
+      6.0,
+      8.0,
+      7.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/goat_horn",
+     "uv": [
+      7.0,
+      6.0,
+      8.0,
+      7.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/goat_horn",
+     "uv": [
+      1.0,
+      6.0,
+      2.0,
+      7.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/goat_horn",
+     "uv": [
+      1.0,
+      6.0,
+      8.0,
+      7.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/goat_horn",
+     "uv": [
+      1.0,
+      6.0,
+      8.0,
+      7.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    1.0,
+    8.0,
+    6.4
+   ],
+   "to": [
+    8.0,
+    9.0,
+    9.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/goat_horn",
+     "uv": [
+      8.0,
+      7.0,
+      1.0,
+      8.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/goat_horn",
+     "uv": [
+      1.0,
+      7.0,
+      8.0,
+      8.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/goat_horn",
+     "uv": [
+      7.0,
+      7.0,
+      8.0,
+      8.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/goat_horn",
+     "uv": [
+      1.0,
+      7.0,
+      2.0,
+      8.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/goat_horn",
+     "uv": [
+      1.0,
+      7.0,
+      8.0,
+      8.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/goat_horn",
+     "uv": [
+      1.0,
+      7.0,
+      8.0,
+      8.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    1.0,
+    7.0,
+    6.4
+   ],
+   "to": [
+    8.0,
+    8.0,
+    9.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/goat_horn",
+     "uv": [
+      8.0,
+      8.0,
+      1.0,
+      9.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/goat_horn",
+     "uv": [
+      1.0,
+      8.0,
+      8.0,
+      9.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/goat_horn",
+     "uv": [
+      7.0,
+      8.0,
+      8.0,
+      9.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/goat_horn",
+     "uv": [
+      1.0,
+      8.0,
+      2.0,
+      9.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/goat_horn",
+     "uv": [
+      1.0,
+      8.0,
+      8.0,
+      9.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/goat_horn",
+     "uv": [
+      1.0,
+      8.0,
+      8.0,
+      9.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
     13.0,
-    4.0,
-    6.5
+    7.0,
+    6.4
    ],
    "to": [
     15.0,
     8.0,
-    9.5
+    9.6
    ],
    "faces": {
     "north": {
+     "texture": "items3d:item/goat_horn",
+     "uv": [
+      15.0,
+      8.0,
+      13.0,
+      9.0
+     ]
+    },
+    "south": {
      "texture": "items3d:item/goat_horn",
      "uv": [
       13.0,
       8.0,
       15.0,
-      12.0
+      9.0
      ]
     },
-    "south": {
+    "east": {
+     "texture": "items3d:item/goat_horn",
+     "uv": [
+      14.0,
+      8.0,
+      15.0,
+      9.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/goat_horn",
+     "uv": [
+      13.0,
+      8.0,
+      14.0,
+      9.0
+     ]
+    },
+    "up": {
      "texture": "items3d:item/goat_horn",
      "uv": [
       13.0,
       8.0,
       15.0,
-      12.0
-     ]
-    },
-    "east": {
-     "texture": "items3d:item/goat_horn",
-     "uv": [
-      13.0,
-      8.0,
-      14.0,
-      9.0
-     ]
-    },
-    "west": {
-     "texture": "items3d:item/goat_horn",
-     "uv": [
-      13.0,
-      8.0,
-      14.0,
-      9.0
-     ]
-    },
-    "up": {
-     "texture": "items3d:item/goat_horn",
-     "uv": [
-      13.0,
-      8.0,
-      14.0,
       9.0
      ]
     },
@@ -271,7 +475,7 @@
      "uv": [
       13.0,
       8.0,
-      14.0,
+      15.0,
       9.0
      ]
     }
@@ -279,32 +483,32 @@
   },
   {
    "from": [
-    8.0,
-    1.0,
-    6.5
+    2.0,
+    6.0,
+    6.4
    ],
    "to": [
     9.0,
     7.0,
-    9.5
+    9.6
    ],
    "faces": {
     "north": {
      "texture": "items3d:item/goat_horn",
      "uv": [
-      8.0,
       9.0,
       9.0,
-      15.0
+      2.0,
+      10.0
      ]
     },
     "south": {
      "texture": "items3d:item/goat_horn",
      "uv": [
-      8.0,
+      2.0,
       9.0,
       9.0,
-      15.0
+      10.0
      ]
     },
     "east": {
@@ -319,16 +523,16 @@
     "west": {
      "texture": "items3d:item/goat_horn",
      "uv": [
-      8.0,
+      2.0,
       9.0,
-      9.0,
+      3.0,
       10.0
      ]
     },
     "up": {
      "texture": "items3d:item/goat_horn",
      "uv": [
-      8.0,
+      2.0,
       9.0,
       9.0,
       10.0
@@ -337,7 +541,7 @@
     "down": {
      "texture": "items3d:item/goat_horn",
      "uv": [
-      8.0,
+      2.0,
       9.0,
       9.0,
       10.0
@@ -347,301 +551,233 @@
   },
   {
    "from": [
-    12.0,
-    2.0,
-    6.5
-   ],
-   "to": [
-    13.0,
-    7.0,
-    9.5
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:item/goat_horn",
-     "uv": [
-      12.0,
-      9.0,
-      13.0,
-      14.0
-     ]
-    },
-    "south": {
-     "texture": "items3d:item/goat_horn",
-     "uv": [
-      12.0,
-      9.0,
-      13.0,
-      14.0
-     ]
-    },
-    "east": {
-     "texture": "items3d:item/goat_horn",
-     "uv": [
-      12.0,
-      9.0,
-      13.0,
-      10.0
-     ]
-    },
-    "west": {
-     "texture": "items3d:item/goat_horn",
-     "uv": [
-      12.0,
-      9.0,
-      13.0,
-      10.0
-     ]
-    },
-    "up": {
-     "texture": "items3d:item/goat_horn",
-     "uv": [
-      12.0,
-      9.0,
-      13.0,
-      10.0
-     ]
-    },
-    "down": {
-     "texture": "items3d:item/goat_horn",
-     "uv": [
-      12.0,
-      9.0,
-      13.0,
-      10.0
-     ]
-    }
-   }
-  },
-  {
-   "from": [
-    9.0,
-    2.0,
-    6.5
-   ],
-   "to": [
     12.0,
     6.0,
-    9.5
+    6.4
+   ],
+   "to": [
+    15.0,
+    7.0,
+    9.6
    ],
    "faces": {
     "north": {
      "texture": "items3d:item/goat_horn",
      "uv": [
+      15.0,
       9.0,
-      10.0,
       12.0,
-      14.0
+      10.0
      ]
     },
     "south": {
      "texture": "items3d:item/goat_horn",
      "uv": [
-      9.0,
-      10.0,
       12.0,
-      14.0
+      9.0,
+      15.0,
+      10.0
      ]
     },
     "east": {
      "texture": "items3d:item/goat_horn",
      "uv": [
+      14.0,
       9.0,
-      10.0,
-      10.0,
-      11.0
+      15.0,
+      10.0
      ]
     },
     "west": {
      "texture": "items3d:item/goat_horn",
      "uv": [
+      12.0,
       9.0,
-      10.0,
-      10.0,
-      11.0
+      13.0,
+      10.0
      ]
     },
     "up": {
      "texture": "items3d:item/goat_horn",
      "uv": [
+      12.0,
       9.0,
-      10.0,
-      10.0,
-      11.0
+      15.0,
+      10.0
      ]
     },
     "down": {
      "texture": "items3d:item/goat_horn",
      "uv": [
+      12.0,
       9.0,
-      10.0,
-      10.0,
-      11.0
+      15.0,
+      10.0
      ]
     }
    }
   },
   {
    "from": [
-    3.0,
-    4.0,
-    6.5
-   ],
-   "to": [
-    7.0,
+    2.0,
     5.0,
-    9.5
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:item/goat_horn",
-     "uv": [
-      3.0,
-      11.0,
-      7.0,
-      12.0
-     ]
-    },
-    "south": {
-     "texture": "items3d:item/goat_horn",
-     "uv": [
-      3.0,
-      11.0,
-      7.0,
-      12.0
-     ]
-    },
-    "east": {
-     "texture": "items3d:item/goat_horn",
-     "uv": [
-      3.0,
-      11.0,
-      4.0,
-      12.0
-     ]
-    },
-    "west": {
-     "texture": "items3d:item/goat_horn",
-     "uv": [
-      3.0,
-      11.0,
-      4.0,
-      12.0
-     ]
-    },
-    "up": {
-     "texture": "items3d:item/goat_horn",
-     "uv": [
-      3.0,
-      11.0,
-      4.0,
-      12.0
-     ]
-    },
-    "down": {
-     "texture": "items3d:item/goat_horn",
-     "uv": [
-      3.0,
-      11.0,
-      4.0,
-      12.0
-     ]
-    }
-   }
-  },
-  {
-   "from": [
-    4.0,
-    3.0,
-    6.5
+    6.4
    ],
    "to": [
-    7.0,
-    4.0,
-    9.5
+    15.0,
+    6.0,
+    9.6
    ],
    "faces": {
     "north": {
      "texture": "items3d:item/goat_horn",
      "uv": [
-      4.0,
-      12.0,
-      7.0,
-      13.0
+      15.0,
+      10.0,
+      2.0,
+      11.0
      ]
     },
     "south": {
      "texture": "items3d:item/goat_horn",
      "uv": [
-      4.0,
-      12.0,
-      7.0,
-      13.0
+      2.0,
+      10.0,
+      15.0,
+      11.0
      ]
     },
     "east": {
      "texture": "items3d:item/goat_horn",
      "uv": [
-      4.0,
-      12.0,
-      5.0,
-      13.0
+      14.0,
+      10.0,
+      15.0,
+      11.0
      ]
     },
     "west": {
      "texture": "items3d:item/goat_horn",
      "uv": [
-      4.0,
-      12.0,
-      5.0,
-      13.0
+      2.0,
+      10.0,
+      3.0,
+      11.0
      ]
     },
     "up": {
      "texture": "items3d:item/goat_horn",
      "uv": [
-      4.0,
-      12.0,
-      5.0,
-      13.0
+      2.0,
+      10.0,
+      15.0,
+      11.0
      ]
     },
     "down": {
      "texture": "items3d:item/goat_horn",
      "uv": [
-      4.0,
-      12.0,
-      5.0,
-      13.0
+      2.0,
+      10.0,
+      15.0,
+      11.0
      ]
     }
    }
   },
   {
    "from": [
-    13.0,
     3.0,
-    6.5
+    4.0,
+    6.4
+   ],
+   "to": [
+    15.0,
+    5.0,
+    9.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/goat_horn",
+     "uv": [
+      15.0,
+      11.0,
+      3.0,
+      12.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/goat_horn",
+     "uv": [
+      3.0,
+      11.0,
+      15.0,
+      12.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/goat_horn",
+     "uv": [
+      14.0,
+      11.0,
+      15.0,
+      12.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/goat_horn",
+     "uv": [
+      3.0,
+      11.0,
+      4.0,
+      12.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/goat_horn",
+     "uv": [
+      3.0,
+      11.0,
+      15.0,
+      12.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/goat_horn",
+     "uv": [
+      3.0,
+      11.0,
+      15.0,
+      12.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    4.0,
+    3.0,
+    6.4
    ],
    "to": [
     14.0,
     4.0,
-    9.5
+    9.6
    ],
    "faces": {
     "north": {
      "texture": "items3d:item/goat_horn",
      "uv": [
-      13.0,
-      12.0,
       14.0,
+      12.0,
+      4.0,
       13.0
      ]
     },
     "south": {
      "texture": "items3d:item/goat_horn",
      "uv": [
-      13.0,
+      4.0,
       12.0,
       14.0,
       13.0
@@ -659,16 +795,16 @@
     "west": {
      "texture": "items3d:item/goat_horn",
      "uv": [
-      13.0,
+      4.0,
       12.0,
-      14.0,
+      5.0,
       13.0
      ]
     },
     "up": {
      "texture": "items3d:item/goat_horn",
      "uv": [
-      13.0,
+      4.0,
       12.0,
       14.0,
       13.0
@@ -677,7 +813,7 @@
     "down": {
      "texture": "items3d:item/goat_horn",
      "uv": [
-      13.0,
+      4.0,
       12.0,
       14.0,
       13.0
@@ -689,20 +825,20 @@
    "from": [
     5.0,
     2.0,
-    6.5
+    6.4
    ],
    "to": [
-    7.0,
+    13.0,
     3.0,
-    9.5
+    9.6
    ],
    "faces": {
     "north": {
      "texture": "items3d:item/goat_horn",
      "uv": [
-      5.0,
       13.0,
-      7.0,
+      13.0,
+      5.0,
       14.0
      ]
     },
@@ -711,16 +847,16 @@
      "uv": [
       5.0,
       13.0,
-      7.0,
+      13.0,
       14.0
      ]
     },
     "east": {
      "texture": "items3d:item/goat_horn",
      "uv": [
-      5.0,
+      12.0,
       13.0,
-      6.0,
+      13.0,
       14.0
      ]
     },
@@ -738,7 +874,7 @@
      "uv": [
       5.0,
       13.0,
-      6.0,
+      13.0,
       14.0
      ]
     },
@@ -747,7 +883,7 @@
      "uv": [
       5.0,
       13.0,
-      6.0,
+      13.0,
       14.0
      ]
     }
@@ -755,29 +891,29 @@
   },
   {
    "from": [
-    9.0,
+    7.0,
     1.0,
-    6.5
+    6.4
    ],
    "to": [
     11.0,
     2.0,
-    9.5
+    9.6
    ],
    "faces": {
     "north": {
      "texture": "items3d:item/goat_horn",
      "uv": [
-      9.0,
-      14.0,
       11.0,
+      14.0,
+      7.0,
       15.0
      ]
     },
     "south": {
      "texture": "items3d:item/goat_horn",
      "uv": [
-      9.0,
+      7.0,
       14.0,
       11.0,
       15.0
@@ -786,36 +922,36 @@
     "east": {
      "texture": "items3d:item/goat_horn",
      "uv": [
-      9.0,
-      14.0,
       10.0,
+      14.0,
+      11.0,
       15.0
      ]
     },
     "west": {
      "texture": "items3d:item/goat_horn",
      "uv": [
-      9.0,
+      7.0,
       14.0,
-      10.0,
+      8.0,
       15.0
      ]
     },
     "up": {
      "texture": "items3d:item/goat_horn",
      "uv": [
-      9.0,
+      7.0,
       14.0,
-      10.0,
+      11.0,
       15.0
      ]
     },
     "down": {
      "texture": "items3d:item/goat_horn",
      "uv": [
-      9.0,
+      7.0,
       14.0,
-      10.0,
+      11.0,
       15.0
      ]
     }
@@ -869,9 +1005,9 @@
     0
    ],
    "scale": [
-    0.5,
-    0.5,
-    0.5
+    0.55,
+    0.55,
+    0.55
    ]
   },
   "head": {
@@ -933,13 +1069,13 @@
    ],
    "translation": [
     0,
-    0,
-    0
+    1.5,
+    -1.0
    ],
    "scale": [
-    0.4,
-    0.4,
-    0.4
+    0.36,
+    0.36,
+    0.36
    ]
   },
   "firstperson_lefthand": {
@@ -950,13 +1086,13 @@
    ],
    "translation": [
     0,
-    0,
-    0
+    1.5,
+    -1.0
    ],
    "scale": [
-    0.4,
-    0.4,
-    0.4
+    0.36,
+    0.36,
+    0.36
    ]
   }
  }

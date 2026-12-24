@@ -8,22 +8,22 @@
   {
    "from": [
     6.0,
-    2.0,
-    6.0
+    13.0,
+    6.1
    ],
    "to": [
     10.0,
     14.0,
-    10.0
+    9.9
    ],
    "faces": {
     "north": {
      "texture": "items3d:item/snowball",
      "uv": [
-      6.0,
-      2.0,
       10.0,
-      14.0
+      2.0,
+      6.0,
+      3.0
      ]
     },
     "south": {
@@ -32,15 +32,15 @@
       6.0,
       2.0,
       10.0,
-      14.0
+      3.0
      ]
     },
     "east": {
      "texture": "items3d:item/snowball",
      "uv": [
-      6.0,
+      9.0,
       2.0,
-      7.0,
+      10.0,
       3.0
      ]
     },
@@ -58,7 +58,7 @@
      "uv": [
       6.0,
       2.0,
-      7.0,
+      10.0,
       3.0
      ]
     },
@@ -67,7 +67,7 @@
      "uv": [
       6.0,
       2.0,
-      7.0,
+      10.0,
       3.0
      ]
     }
@@ -76,22 +76,22 @@
   {
    "from": [
     4.0,
-    3.0,
-    6.0
+    12.0,
+    6.1
    ],
    "to": [
-    6.0,
+    12.0,
     13.0,
-    10.0
+    9.9
    ],
    "faces": {
     "north": {
      "texture": "items3d:item/snowball",
      "uv": [
-      4.0,
+      12.0,
       3.0,
-      6.0,
-      13.0
+      4.0,
+      4.0
      ]
     },
     "south": {
@@ -99,16 +99,16 @@
      "uv": [
       4.0,
       3.0,
-      6.0,
-      13.0
+      12.0,
+      4.0
      ]
     },
     "east": {
      "texture": "items3d:item/snowball",
      "uv": [
-      4.0,
+      11.0,
       3.0,
-      5.0,
+      12.0,
       4.0
      ]
     },
@@ -126,7 +126,7 @@
      "uv": [
       4.0,
       3.0,
-      5.0,
+      12.0,
       4.0
      ]
     },
@@ -135,7 +135,7 @@
      "uv": [
       4.0,
       3.0,
-      5.0,
+      12.0,
       4.0
      ]
     }
@@ -143,204 +143,136 @@
   },
   {
    "from": [
+    3.0,
+    11.0,
+    6.1
+   ],
+   "to": [
+    13.0,
+    12.0,
+    9.9
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/snowball",
+     "uv": [
+      13.0,
+      4.0,
+      3.0,
+      5.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/snowball",
+     "uv": [
+      3.0,
+      4.0,
+      13.0,
+      5.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/snowball",
+     "uv": [
+      12.0,
+      4.0,
+      13.0,
+      5.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/snowball",
+     "uv": [
+      3.0,
+      4.0,
+      4.0,
+      5.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/snowball",
+     "uv": [
+      3.0,
+      4.0,
+      13.0,
+      5.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/snowball",
+     "uv": [
+      3.0,
+      4.0,
+      13.0,
+      5.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    3.0,
     10.0,
-    3.0,
-    6.0
-   ],
-   "to": [
-    12.0,
-    13.0,
-    10.0
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:item/snowball",
-     "uv": [
-      10.0,
-      3.0,
-      12.0,
-      13.0
-     ]
-    },
-    "south": {
-     "texture": "items3d:item/snowball",
-     "uv": [
-      10.0,
-      3.0,
-      12.0,
-      13.0
-     ]
-    },
-    "east": {
-     "texture": "items3d:item/snowball",
-     "uv": [
-      10.0,
-      3.0,
-      11.0,
-      4.0
-     ]
-    },
-    "west": {
-     "texture": "items3d:item/snowball",
-     "uv": [
-      10.0,
-      3.0,
-      11.0,
-      4.0
-     ]
-    },
-    "up": {
-     "texture": "items3d:item/snowball",
-     "uv": [
-      10.0,
-      3.0,
-      11.0,
-      4.0
-     ]
-    },
-    "down": {
-     "texture": "items3d:item/snowball",
-     "uv": [
-      10.0,
-      3.0,
-      11.0,
-      4.0
-     ]
-    }
-   }
-  },
-  {
-   "from": [
-    3.0,
-    4.0,
-    6.0
-   ],
-   "to": [
-    4.0,
-    12.0,
-    10.0
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:item/snowball",
-     "uv": [
-      3.0,
-      4.0,
-      4.0,
-      12.0
-     ]
-    },
-    "south": {
-     "texture": "items3d:item/snowball",
-     "uv": [
-      3.0,
-      4.0,
-      4.0,
-      12.0
-     ]
-    },
-    "east": {
-     "texture": "items3d:item/snowball",
-     "uv": [
-      3.0,
-      4.0,
-      4.0,
-      5.0
-     ]
-    },
-    "west": {
-     "texture": "items3d:item/snowball",
-     "uv": [
-      3.0,
-      4.0,
-      4.0,
-      5.0
-     ]
-    },
-    "up": {
-     "texture": "items3d:item/snowball",
-     "uv": [
-      3.0,
-      4.0,
-      4.0,
-      5.0
-     ]
-    },
-    "down": {
-     "texture": "items3d:item/snowball",
-     "uv": [
-      3.0,
-      4.0,
-      4.0,
-      5.0
-     ]
-    }
-   }
-  },
-  {
-   "from": [
-    12.0,
-    4.0,
-    6.0
+    6.1
    ],
    "to": [
     13.0,
-    12.0,
-    10.0
+    11.0,
+    9.9
    ],
    "faces": {
     "north": {
      "texture": "items3d:item/snowball",
      "uv": [
-      12.0,
-      4.0,
       13.0,
-      12.0
+      5.0,
+      3.0,
+      6.0
      ]
     },
     "south": {
      "texture": "items3d:item/snowball",
      "uv": [
-      12.0,
-      4.0,
+      3.0,
+      5.0,
       13.0,
-      12.0
+      6.0
      ]
     },
     "east": {
      "texture": "items3d:item/snowball",
      "uv": [
       12.0,
-      4.0,
+      5.0,
       13.0,
-      5.0
+      6.0
      ]
     },
     "west": {
      "texture": "items3d:item/snowball",
      "uv": [
-      12.0,
+      3.0,
+      5.0,
       4.0,
-      13.0,
-      5.0
+      6.0
      ]
     },
     "up": {
      "texture": "items3d:item/snowball",
      "uv": [
-      12.0,
-      4.0,
+      3.0,
+      5.0,
       13.0,
-      5.0
+      6.0
      ]
     },
     "down": {
      "texture": "items3d:item/snowball",
      "uv": [
-      12.0,
-      4.0,
+      3.0,
+      5.0,
       13.0,
-      5.0
+      6.0
      ]
     }
    }
@@ -348,22 +280,22 @@
   {
    "from": [
     2.0,
-    6.0,
-    6.0
+    9.0,
+    6.1
    ],
    "to": [
-    3.0,
+    14.0,
     10.0,
-    10.0
+    9.9
    ],
    "faces": {
     "north": {
      "texture": "items3d:item/snowball",
      "uv": [
-      2.0,
+      14.0,
       6.0,
-      3.0,
-      10.0
+      2.0,
+      7.0
      ]
     },
     "south": {
@@ -371,16 +303,16 @@
      "uv": [
       2.0,
       6.0,
-      3.0,
-      10.0
+      14.0,
+      7.0
      ]
     },
     "east": {
      "texture": "items3d:item/snowball",
      "uv": [
-      2.0,
+      13.0,
       6.0,
-      3.0,
+      14.0,
       7.0
      ]
     },
@@ -398,7 +330,7 @@
      "uv": [
       2.0,
       6.0,
-      3.0,
+      14.0,
       7.0
      ]
     },
@@ -407,7 +339,7 @@
      "uv": [
       2.0,
       6.0,
-      3.0,
+      14.0,
       7.0
      ]
     }
@@ -415,30 +347,166 @@
   },
   {
    "from": [
-    13.0,
-    6.0,
-    6.0
+    2.0,
+    8.0,
+    6.1
    ],
    "to": [
     14.0,
-    10.0,
-    10.0
+    9.0,
+    9.9
    ],
    "faces": {
     "north": {
      "texture": "items3d:item/snowball",
      "uv": [
-      13.0,
-      6.0,
       14.0,
+      7.0,
+      2.0,
+      8.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/snowball",
+     "uv": [
+      2.0,
+      7.0,
+      14.0,
+      8.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/snowball",
+     "uv": [
+      13.0,
+      7.0,
+      14.0,
+      8.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/snowball",
+     "uv": [
+      2.0,
+      7.0,
+      3.0,
+      8.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/snowball",
+     "uv": [
+      2.0,
+      7.0,
+      14.0,
+      8.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/snowball",
+     "uv": [
+      2.0,
+      7.0,
+      14.0,
+      8.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2.0,
+    7.0,
+    6.1
+   ],
+   "to": [
+    14.0,
+    8.0,
+    9.9
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/snowball",
+     "uv": [
+      14.0,
+      8.0,
+      2.0,
+      9.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/snowball",
+     "uv": [
+      2.0,
+      8.0,
+      14.0,
+      9.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/snowball",
+     "uv": [
+      13.0,
+      8.0,
+      14.0,
+      9.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/snowball",
+     "uv": [
+      2.0,
+      8.0,
+      3.0,
+      9.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/snowball",
+     "uv": [
+      2.0,
+      8.0,
+      14.0,
+      9.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/snowball",
+     "uv": [
+      2.0,
+      8.0,
+      14.0,
+      9.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2.0,
+    6.0,
+    6.1
+   ],
+   "to": [
+    14.0,
+    7.0,
+    9.9
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/snowball",
+     "uv": [
+      14.0,
+      9.0,
+      2.0,
       10.0
      ]
     },
     "south": {
      "texture": "items3d:item/snowball",
      "uv": [
-      13.0,
-      6.0,
+      2.0,
+      9.0,
       14.0,
       10.0
      ]
@@ -447,36 +515,240 @@
      "texture": "items3d:item/snowball",
      "uv": [
       13.0,
-      6.0,
+      9.0,
       14.0,
-      7.0
+      10.0
      ]
     },
     "west": {
      "texture": "items3d:item/snowball",
      "uv": [
-      13.0,
-      6.0,
-      14.0,
-      7.0
+      2.0,
+      9.0,
+      3.0,
+      10.0
      ]
     },
     "up": {
      "texture": "items3d:item/snowball",
      "uv": [
-      13.0,
-      6.0,
+      2.0,
+      9.0,
       14.0,
-      7.0
+      10.0
      ]
     },
     "down": {
      "texture": "items3d:item/snowball",
      "uv": [
-      13.0,
-      6.0,
+      2.0,
+      9.0,
       14.0,
-      7.0
+      10.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    3.0,
+    5.0,
+    6.1
+   ],
+   "to": [
+    13.0,
+    6.0,
+    9.9
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/snowball",
+     "uv": [
+      13.0,
+      10.0,
+      3.0,
+      11.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/snowball",
+     "uv": [
+      3.0,
+      10.0,
+      13.0,
+      11.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/snowball",
+     "uv": [
+      12.0,
+      10.0,
+      13.0,
+      11.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/snowball",
+     "uv": [
+      3.0,
+      10.0,
+      4.0,
+      11.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/snowball",
+     "uv": [
+      3.0,
+      10.0,
+      13.0,
+      11.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/snowball",
+     "uv": [
+      3.0,
+      10.0,
+      13.0,
+      11.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    3.0,
+    4.0,
+    6.1
+   ],
+   "to": [
+    13.0,
+    5.0,
+    9.9
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/snowball",
+     "uv": [
+      13.0,
+      11.0,
+      3.0,
+      12.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/snowball",
+     "uv": [
+      3.0,
+      11.0,
+      13.0,
+      12.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/snowball",
+     "uv": [
+      12.0,
+      11.0,
+      13.0,
+      12.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/snowball",
+     "uv": [
+      3.0,
+      11.0,
+      4.0,
+      12.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/snowball",
+     "uv": [
+      3.0,
+      11.0,
+      13.0,
+      12.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/snowball",
+     "uv": [
+      3.0,
+      11.0,
+      13.0,
+      12.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    4.0,
+    3.0,
+    6.1
+   ],
+   "to": [
+    12.0,
+    4.0,
+    9.9
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/snowball",
+     "uv": [
+      12.0,
+      12.0,
+      4.0,
+      13.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/snowball",
+     "uv": [
+      4.0,
+      12.0,
+      12.0,
+      13.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/snowball",
+     "uv": [
+      11.0,
+      12.0,
+      12.0,
+      13.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/snowball",
+     "uv": [
+      4.0,
+      12.0,
+      5.0,
+      13.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/snowball",
+     "uv": [
+      4.0,
+      12.0,
+      12.0,
+      13.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/snowball",
+     "uv": [
+      4.0,
+      12.0,
+      12.0,
+      13.0
      ]
     }
    }
@@ -485,20 +757,20 @@
    "from": [
     6.0,
     2.0,
-    6.56
+    6.1
    ],
    "to": [
     10.0,
-    14.0,
-    9.44
+    3.0,
+    9.9
    ],
    "faces": {
     "north": {
      "texture": "items3d:item/snowball",
      "uv": [
-      6.0,
-      2.0,
       10.0,
+      13.0,
+      6.0,
       14.0
      ]
     },
@@ -506,7 +778,7 @@
      "texture": "items3d:item/snowball",
      "uv": [
       6.0,
-      2.0,
+      13.0,
       10.0,
       14.0
      ]
@@ -514,510 +786,39 @@
     "east": {
      "texture": "items3d:item/snowball",
      "uv": [
+      9.0,
+      13.0,
+      10.0,
+      14.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/snowball",
+     "uv": [
       6.0,
-      2.0,
+      13.0,
       7.0,
-      3.0
-     ]
-    },
-    "west": {
-     "texture": "items3d:item/snowball",
-     "uv": [
-      6.0,
-      2.0,
-      7.0,
-      3.0
+      14.0
      ]
     },
     "up": {
      "texture": "items3d:item/snowball",
      "uv": [
       6.0,
-      2.0,
-      7.0,
-      3.0
-     ]
-    },
-    "down": {
-     "texture": "items3d:item/snowball",
-     "uv": [
-      6.0,
-      2.0,
-      7.0,
-      3.0
-     ]
-    }
-   },
-   "rotation": {
-    "origin": [
-     8,
-     8,
-     8
-    ],
-    "axis": "y",
-    "angle": 45
-   }
-  },
-  {
-   "from": [
-    4.0,
-    3.0,
-    6.56
-   ],
-   "to": [
-    6.0,
-    13.0,
-    9.44
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:item/snowball",
-     "uv": [
-      4.0,
-      3.0,
-      6.0,
-      13.0
-     ]
-    },
-    "south": {
-     "texture": "items3d:item/snowball",
-     "uv": [
-      4.0,
-      3.0,
-      6.0,
-      13.0
-     ]
-    },
-    "east": {
-     "texture": "items3d:item/snowball",
-     "uv": [
-      4.0,
-      3.0,
-      5.0,
-      4.0
-     ]
-    },
-    "west": {
-     "texture": "items3d:item/snowball",
-     "uv": [
-      4.0,
-      3.0,
-      5.0,
-      4.0
-     ]
-    },
-    "up": {
-     "texture": "items3d:item/snowball",
-     "uv": [
-      4.0,
-      3.0,
-      5.0,
-      4.0
-     ]
-    },
-    "down": {
-     "texture": "items3d:item/snowball",
-     "uv": [
-      4.0,
-      3.0,
-      5.0,
-      4.0
-     ]
-    }
-   },
-   "rotation": {
-    "origin": [
-     8,
-     8,
-     8
-    ],
-    "axis": "y",
-    "angle": 45
-   }
-  },
-  {
-   "from": [
-    10.0,
-    3.0,
-    6.56
-   ],
-   "to": [
-    12.0,
-    13.0,
-    9.44
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:item/snowball",
-     "uv": [
+      13.0,
       10.0,
-      3.0,
-      12.0,
-      13.0
-     ]
-    },
-    "south": {
-     "texture": "items3d:item/snowball",
-     "uv": [
-      10.0,
-      3.0,
-      12.0,
-      13.0
-     ]
-    },
-    "east": {
-     "texture": "items3d:item/snowball",
-     "uv": [
-      10.0,
-      3.0,
-      11.0,
-      4.0
-     ]
-    },
-    "west": {
-     "texture": "items3d:item/snowball",
-     "uv": [
-      10.0,
-      3.0,
-      11.0,
-      4.0
-     ]
-    },
-    "up": {
-     "texture": "items3d:item/snowball",
-     "uv": [
-      10.0,
-      3.0,
-      11.0,
-      4.0
+      14.0
      ]
     },
     "down": {
      "texture": "items3d:item/snowball",
      "uv": [
+      6.0,
+      13.0,
       10.0,
-      3.0,
-      11.0,
-      4.0
+      14.0
      ]
     }
-   },
-   "rotation": {
-    "origin": [
-     8,
-     8,
-     8
-    ],
-    "axis": "y",
-    "angle": 45
-   }
-  },
-  {
-   "from": [
-    3.0,
-    4.0,
-    6.56
-   ],
-   "to": [
-    4.0,
-    12.0,
-    9.44
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:item/snowball",
-     "uv": [
-      3.0,
-      4.0,
-      4.0,
-      12.0
-     ]
-    },
-    "south": {
-     "texture": "items3d:item/snowball",
-     "uv": [
-      3.0,
-      4.0,
-      4.0,
-      12.0
-     ]
-    },
-    "east": {
-     "texture": "items3d:item/snowball",
-     "uv": [
-      3.0,
-      4.0,
-      4.0,
-      5.0
-     ]
-    },
-    "west": {
-     "texture": "items3d:item/snowball",
-     "uv": [
-      3.0,
-      4.0,
-      4.0,
-      5.0
-     ]
-    },
-    "up": {
-     "texture": "items3d:item/snowball",
-     "uv": [
-      3.0,
-      4.0,
-      4.0,
-      5.0
-     ]
-    },
-    "down": {
-     "texture": "items3d:item/snowball",
-     "uv": [
-      3.0,
-      4.0,
-      4.0,
-      5.0
-     ]
-    }
-   },
-   "rotation": {
-    "origin": [
-     8,
-     8,
-     8
-    ],
-    "axis": "y",
-    "angle": 45
-   }
-  },
-  {
-   "from": [
-    12.0,
-    4.0,
-    6.56
-   ],
-   "to": [
-    13.0,
-    12.0,
-    9.44
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:item/snowball",
-     "uv": [
-      12.0,
-      4.0,
-      13.0,
-      12.0
-     ]
-    },
-    "south": {
-     "texture": "items3d:item/snowball",
-     "uv": [
-      12.0,
-      4.0,
-      13.0,
-      12.0
-     ]
-    },
-    "east": {
-     "texture": "items3d:item/snowball",
-     "uv": [
-      12.0,
-      4.0,
-      13.0,
-      5.0
-     ]
-    },
-    "west": {
-     "texture": "items3d:item/snowball",
-     "uv": [
-      12.0,
-      4.0,
-      13.0,
-      5.0
-     ]
-    },
-    "up": {
-     "texture": "items3d:item/snowball",
-     "uv": [
-      12.0,
-      4.0,
-      13.0,
-      5.0
-     ]
-    },
-    "down": {
-     "texture": "items3d:item/snowball",
-     "uv": [
-      12.0,
-      4.0,
-      13.0,
-      5.0
-     ]
-    }
-   },
-   "rotation": {
-    "origin": [
-     8,
-     8,
-     8
-    ],
-    "axis": "y",
-    "angle": 45
-   }
-  },
-  {
-   "from": [
-    2.0,
-    6.0,
-    6.56
-   ],
-   "to": [
-    3.0,
-    10.0,
-    9.44
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:item/snowball",
-     "uv": [
-      2.0,
-      6.0,
-      3.0,
-      10.0
-     ]
-    },
-    "south": {
-     "texture": "items3d:item/snowball",
-     "uv": [
-      2.0,
-      6.0,
-      3.0,
-      10.0
-     ]
-    },
-    "east": {
-     "texture": "items3d:item/snowball",
-     "uv": [
-      2.0,
-      6.0,
-      3.0,
-      7.0
-     ]
-    },
-    "west": {
-     "texture": "items3d:item/snowball",
-     "uv": [
-      2.0,
-      6.0,
-      3.0,
-      7.0
-     ]
-    },
-    "up": {
-     "texture": "items3d:item/snowball",
-     "uv": [
-      2.0,
-      6.0,
-      3.0,
-      7.0
-     ]
-    },
-    "down": {
-     "texture": "items3d:item/snowball",
-     "uv": [
-      2.0,
-      6.0,
-      3.0,
-      7.0
-     ]
-    }
-   },
-   "rotation": {
-    "origin": [
-     8,
-     8,
-     8
-    ],
-    "axis": "y",
-    "angle": 45
-   }
-  },
-  {
-   "from": [
-    13.0,
-    6.0,
-    6.56
-   ],
-   "to": [
-    14.0,
-    10.0,
-    9.44
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:item/snowball",
-     "uv": [
-      13.0,
-      6.0,
-      14.0,
-      10.0
-     ]
-    },
-    "south": {
-     "texture": "items3d:item/snowball",
-     "uv": [
-      13.0,
-      6.0,
-      14.0,
-      10.0
-     ]
-    },
-    "east": {
-     "texture": "items3d:item/snowball",
-     "uv": [
-      13.0,
-      6.0,
-      14.0,
-      7.0
-     ]
-    },
-    "west": {
-     "texture": "items3d:item/snowball",
-     "uv": [
-      13.0,
-      6.0,
-      14.0,
-      7.0
-     ]
-    },
-    "up": {
-     "texture": "items3d:item/snowball",
-     "uv": [
-      13.0,
-      6.0,
-      14.0,
-      7.0
-     ]
-    },
-    "down": {
-     "texture": "items3d:item/snowball",
-     "uv": [
-      13.0,
-      6.0,
-      14.0,
-      7.0
-     ]
-    }
-   },
-   "rotation": {
-    "origin": [
-     8,
-     8,
-     8
-    ],
-    "axis": "y",
-    "angle": 45
    }
   }
  ],
@@ -1068,9 +869,9 @@
     0
    ],
    "scale": [
-    0.5,
-    0.5,
-    0.5
+    0.55,
+    0.55,
+    0.55
    ]
   },
   "head": {
@@ -1132,13 +933,13 @@
    ],
    "translation": [
     0,
-    0,
-    0
+    1.5,
+    -1.0
    ],
    "scale": [
-    0.4,
-    0.4,
-    0.4
+    0.36,
+    0.36,
+    0.36
    ]
   },
   "firstperson_lefthand": {
@@ -1149,13 +950,13 @@
    ],
    "translation": [
     0,
-    0,
-    0
+    1.5,
+    -1.0
    ],
    "scale": [
-    0.4,
-    0.4,
-    0.4
+    0.36,
+    0.36,
+    0.36
    ]
   }
  }

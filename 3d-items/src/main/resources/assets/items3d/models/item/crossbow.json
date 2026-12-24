@@ -8,22 +8,22 @@
   {
    "from": [
     12.0,
-    12.0,
-    6.5
+    15.0,
+    6.4
    ],
    "to": [
     13.0,
     16.0,
-    9.5
+    9.6
    ],
    "faces": {
     "north": {
      "texture": "items3d:item/crossbow_standby",
      "uv": [
-      12.0,
-      0.0,
       13.0,
-      4.0
+      0.0,
+      12.0,
+      1.0
      ]
     },
     "south": {
@@ -32,7 +32,7 @@
       12.0,
       0.0,
       13.0,
-      4.0
+      1.0
      ]
     },
     "east": {
@@ -76,99 +76,31 @@
   {
    "from": [
     8.0,
-    13.0,
-    6.5
-   ],
-   "to": [
-    12.0,
-    15.0,
-    9.5
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      8.0,
-      1.0,
-      12.0,
-      3.0
-     ]
-    },
-    "south": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      8.0,
-      1.0,
-      12.0,
-      3.0
-     ]
-    },
-    "east": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      8.0,
-      1.0,
-      9.0,
-      2.0
-     ]
-    },
-    "west": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      8.0,
-      1.0,
-      9.0,
-      2.0
-     ]
-    },
-    "up": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      8.0,
-      1.0,
-      9.0,
-      2.0
-     ]
-    },
-    "down": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      8.0,
-      1.0,
-      9.0,
-      2.0
-     ]
-    }
-   }
-  },
-  {
-   "from": [
-    13.0,
-    13.0,
-    6.5
+    14.0,
+    6.4
    ],
    "to": [
     14.0,
     15.0,
-    9.5
+    9.6
    ],
    "faces": {
     "north": {
      "texture": "items3d:item/crossbow_standby",
      "uv": [
-      13.0,
-      1.0,
       14.0,
-      3.0
+      1.0,
+      8.0,
+      2.0
      ]
     },
     "south": {
      "texture": "items3d:item/crossbow_standby",
      "uv": [
-      13.0,
+      8.0,
       1.0,
       14.0,
-      3.0
+      2.0
      ]
     },
     "east": {
@@ -183,16 +115,16 @@
     "west": {
      "texture": "items3d:item/crossbow_standby",
      "uv": [
-      13.0,
+      8.0,
       1.0,
-      14.0,
+      9.0,
       2.0
      ]
     },
     "up": {
      "texture": "items3d:item/crossbow_standby",
      "uv": [
-      13.0,
+      8.0,
       1.0,
       14.0,
       2.0
@@ -201,7 +133,7 @@
     "down": {
      "texture": "items3d:item/crossbow_standby",
      "uv": [
-      13.0,
+      8.0,
       1.0,
       14.0,
       2.0
@@ -213,20 +145,20 @@
    "from": [
     3.0,
     13.0,
-    6.5
+    6.4
    ],
    "to": [
     5.0,
     14.0,
-    9.5
+    9.6
    ],
    "faces": {
     "north": {
      "texture": "items3d:item/crossbow_standby",
      "uv": [
-      3.0,
-      2.0,
       5.0,
+      2.0,
+      3.0,
       3.0
      ]
     },
@@ -242,9 +174,9 @@
     "east": {
      "texture": "items3d:item/crossbow_standby",
      "uv": [
-      3.0,
-      2.0,
       4.0,
+      2.0,
+      5.0,
       3.0
      ]
     },
@@ -262,7 +194,7 @@
      "uv": [
       3.0,
       2.0,
-      4.0,
+      5.0,
       3.0
      ]
     },
@@ -271,7 +203,7 @@
      "uv": [
       3.0,
       2.0,
-      4.0,
+      5.0,
       3.0
      ]
     }
@@ -280,22 +212,22 @@
   {
    "from": [
     6.0,
-    6.0,
-    6.5
+    13.0,
+    6.4
    ],
    "to": [
-    8.0,
     14.0,
-    9.5
+    14.0,
+    9.6
    ],
    "faces": {
     "north": {
      "texture": "items3d:item/crossbow_standby",
      "uv": [
-      6.0,
+      14.0,
       2.0,
-      8.0,
-      10.0
+      6.0,
+      3.0
      ]
     },
     "south": {
@@ -303,16 +235,16 @@
      "uv": [
       6.0,
       2.0,
-      8.0,
-      10.0
+      14.0,
+      3.0
      ]
     },
     "east": {
      "texture": "items3d:item/crossbow_standby",
      "uv": [
-      6.0,
+      13.0,
       2.0,
-      7.0,
+      14.0,
       3.0
      ]
     },
@@ -330,7 +262,7 @@
      "uv": [
       6.0,
       2.0,
-      7.0,
+      14.0,
       3.0
      ]
     },
@@ -339,7 +271,7 @@
      "uv": [
       6.0,
       2.0,
-      7.0,
+      14.0,
       3.0
      ]
     }
@@ -348,22 +280,22 @@
   {
    "from": [
     2.0,
-    11.0,
-    6.5
+    12.0,
+    6.4
    ],
    "to": [
     3.0,
     13.0,
-    9.5
+    9.6
    ],
    "faces": {
     "north": {
      "texture": "items3d:item/crossbow_standby",
      "uv": [
+      3.0,
+      3.0,
       2.0,
-      3.0,
-      3.0,
-      5.0
+      4.0
      ]
     },
     "south": {
@@ -372,7 +304,7 @@
       2.0,
       3.0,
       3.0,
-      5.0
+      4.0
      ]
     },
     "east": {
@@ -409,6 +341,686 @@
       3.0,
       3.0,
       4.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    5.0,
+    12.0,
+    6.4
+   ],
+   "to": [
+    11.0,
+    13.0,
+    9.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      11.0,
+      3.0,
+      5.0,
+      4.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      5.0,
+      3.0,
+      11.0,
+      4.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      10.0,
+      3.0,
+      11.0,
+      4.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      5.0,
+      3.0,
+      6.0,
+      4.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      5.0,
+      3.0,
+      11.0,
+      4.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      5.0,
+      3.0,
+      11.0,
+      4.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    12.0,
+    12.0,
+    6.4
+   ],
+   "to": [
+    13.0,
+    13.0,
+    9.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      13.0,
+      3.0,
+      12.0,
+      4.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      12.0,
+      3.0,
+      13.0,
+      4.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      12.0,
+      3.0,
+      13.0,
+      4.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      12.0,
+      3.0,
+      13.0,
+      4.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      12.0,
+      3.0,
+      13.0,
+      4.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      12.0,
+      3.0,
+      13.0,
+      4.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2.0,
+    11.0,
+    6.4
+   ],
+   "to": [
+    3.0,
+    12.0,
+    9.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      3.0,
+      4.0,
+      2.0,
+      5.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      2.0,
+      4.0,
+      3.0,
+      5.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      2.0,
+      4.0,
+      3.0,
+      5.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      2.0,
+      4.0,
+      3.0,
+      5.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      2.0,
+      4.0,
+      3.0,
+      5.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      2.0,
+      4.0,
+      3.0,
+      5.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    4.0,
+    11.0,
+    6.4
+   ],
+   "to": [
+    8.0,
+    12.0,
+    9.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      8.0,
+      4.0,
+      4.0,
+      5.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      4.0,
+      4.0,
+      8.0,
+      5.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      7.0,
+      4.0,
+      8.0,
+      5.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      4.0,
+      4.0,
+      5.0,
+      5.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      4.0,
+      4.0,
+      8.0,
+      5.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      4.0,
+      4.0,
+      8.0,
+      5.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    11.0,
+    11.0,
+    6.4
+   ],
+   "to": [
+    12.0,
+    12.0,
+    9.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      12.0,
+      4.0,
+      11.0,
+      5.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      11.0,
+      4.0,
+      12.0,
+      5.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      11.0,
+      4.0,
+      12.0,
+      5.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      11.0,
+      4.0,
+      12.0,
+      5.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      11.0,
+      4.0,
+      12.0,
+      5.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      11.0,
+      4.0,
+      12.0,
+      5.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    3.0,
+    10.0,
+    6.4
+   ],
+   "to": [
+    9.0,
+    11.0,
+    9.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      9.0,
+      5.0,
+      3.0,
+      6.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      3.0,
+      5.0,
+      9.0,
+      6.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      8.0,
+      5.0,
+      9.0,
+      6.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      3.0,
+      5.0,
+      4.0,
+      6.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      3.0,
+      5.0,
+      9.0,
+      6.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      3.0,
+      5.0,
+      9.0,
+      6.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    10.0,
+    10.0,
+    6.4
+   ],
+   "to": [
+    11.0,
+    11.0,
+    9.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      11.0,
+      5.0,
+      10.0,
+      6.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      10.0,
+      5.0,
+      11.0,
+      6.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      10.0,
+      5.0,
+      11.0,
+      6.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      10.0,
+      5.0,
+      11.0,
+      6.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      10.0,
+      5.0,
+      11.0,
+      6.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      10.0,
+      5.0,
+      11.0,
+      6.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2.0,
+    9.0,
+    6.4
+   ],
+   "to": [
+    10.0,
+    10.0,
+    9.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      10.0,
+      6.0,
+      2.0,
+      7.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      2.0,
+      6.0,
+      10.0,
+      7.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      9.0,
+      6.0,
+      10.0,
+      7.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      2.0,
+      6.0,
+      3.0,
+      7.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      2.0,
+      6.0,
+      10.0,
+      7.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      2.0,
+      6.0,
+      10.0,
+      7.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2.0,
+    8.0,
+    6.4
+   ],
+   "to": [
+    11.0,
+    9.0,
+    9.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      11.0,
+      7.0,
+      2.0,
+      8.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      2.0,
+      7.0,
+      11.0,
+      8.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      10.0,
+      7.0,
+      11.0,
+      8.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      2.0,
+      7.0,
+      3.0,
+      8.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      2.0,
+      7.0,
+      11.0,
+      8.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      2.0,
+      7.0,
+      11.0,
+      8.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    1.0,
+    7.0,
+    6.4
+   ],
+   "to": [
+    4.0,
+    8.0,
+    9.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      4.0,
+      8.0,
+      1.0,
+      9.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      1.0,
+      8.0,
+      4.0,
+      9.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      3.0,
+      8.0,
+      4.0,
+      9.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      1.0,
+      8.0,
+      2.0,
+      9.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      1.0,
+      8.0,
+      4.0,
+      9.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      1.0,
+      8.0,
+      4.0,
+      9.0
      ]
     }
    }
@@ -417,20 +1029,20 @@
    "from": [
     5.0,
     7.0,
-    6.5
+    6.4
    ],
    "to": [
-    6.0,
-    13.0,
-    9.5
+    12.0,
+    8.0,
+    9.6
    ],
    "faces": {
     "north": {
      "texture": "items3d:item/crossbow_standby",
      "uv": [
+      12.0,
+      8.0,
       5.0,
-      3.0,
-      6.0,
       9.0
      ]
     },
@@ -438,279 +1050,75 @@
      "texture": "items3d:item/crossbow_standby",
      "uv": [
       5.0,
-      3.0,
-      6.0,
+      8.0,
+      12.0,
       9.0
      ]
     },
     "east": {
      "texture": "items3d:item/crossbow_standby",
      "uv": [
-      5.0,
-      3.0,
-      6.0,
-      4.0
+      11.0,
+      8.0,
+      12.0,
+      9.0
      ]
     },
     "west": {
      "texture": "items3d:item/crossbow_standby",
      "uv": [
       5.0,
-      3.0,
+      8.0,
       6.0,
-      4.0
+      9.0
      ]
     },
     "up": {
      "texture": "items3d:item/crossbow_standby",
      "uv": [
       5.0,
-      3.0,
-      6.0,
-      4.0
+      8.0,
+      12.0,
+      9.0
      ]
     },
     "down": {
      "texture": "items3d:item/crossbow_standby",
      "uv": [
       5.0,
-      3.0,
-      6.0,
-      4.0
+      8.0,
+      12.0,
+      9.0
      ]
     }
    }
   },
   {
    "from": [
-    8.0,
-    12.0,
-    6.5
-   ],
-   "to": [
-    11.0,
-    13.0,
-    9.5
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      8.0,
-      3.0,
-      11.0,
-      4.0
-     ]
-    },
-    "south": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      8.0,
-      3.0,
-      11.0,
-      4.0
-     ]
-    },
-    "east": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      8.0,
-      3.0,
-      9.0,
-      4.0
-     ]
-    },
-    "west": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      8.0,
-      3.0,
-      9.0,
-      4.0
-     ]
-    },
-    "up": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      8.0,
-      3.0,
-      9.0,
-      4.0
-     ]
-    },
-    "down": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      8.0,
-      3.0,
-      9.0,
-      4.0
-     ]
-    }
-   }
-  },
-  {
-   "from": [
-    4.0,
-    8.0,
-    6.5
-   ],
-   "to": [
-    5.0,
-    12.0,
-    9.5
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      4.0,
-      4.0,
-      5.0,
-      8.0
-     ]
-    },
-    "south": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      4.0,
-      4.0,
-      5.0,
-      8.0
-     ]
-    },
-    "east": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      4.0,
-      4.0,
-      5.0,
-      5.0
-     ]
-    },
-    "west": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      4.0,
-      4.0,
-      5.0,
-      5.0
-     ]
-    },
-    "up": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      4.0,
-      4.0,
-      5.0,
-      5.0
-     ]
-    },
-    "down": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      4.0,
-      4.0,
-      5.0,
-      5.0
-     ]
-    }
-   }
-  },
-  {
-   "from": [
-    11.0,
-    11.0,
-    6.5
-   ],
-   "to": [
-    12.0,
-    12.0,
-    9.5
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      11.0,
-      4.0,
-      12.0,
-      5.0
-     ]
-    },
-    "south": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      11.0,
-      4.0,
-      12.0,
-      5.0
-     ]
-    },
-    "east": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      11.0,
-      4.0,
-      12.0,
-      5.0
-     ]
-    },
-    "west": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      11.0,
-      4.0,
-      12.0,
-      5.0
-     ]
-    },
-    "up": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      11.0,
-      4.0,
-      12.0,
-      5.0
-     ]
-    },
-    "down": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      11.0,
-      4.0,
-      12.0,
-      5.0
-     ]
-    }
-   }
-  },
-  {
-   "from": [
-    3.0,
+    1.0,
     6.0,
-    6.5
+    6.4
    ],
    "to": [
     4.0,
-    11.0,
-    9.5
+    7.0,
+    9.6
    ],
    "faces": {
     "north": {
      "texture": "items3d:item/crossbow_standby",
      "uv": [
-      3.0,
-      5.0,
       4.0,
+      9.0,
+      1.0,
       10.0
      ]
     },
     "south": {
      "texture": "items3d:item/crossbow_standby",
      "uv": [
-      3.0,
-      5.0,
+      1.0,
+      9.0,
       4.0,
       10.0
      ]
@@ -719,544 +1127,68 @@
      "texture": "items3d:item/crossbow_standby",
      "uv": [
       3.0,
-      5.0,
+      9.0,
       4.0,
-      6.0
+      10.0
      ]
     },
     "west": {
      "texture": "items3d:item/crossbow_standby",
      "uv": [
-      3.0,
-      5.0,
+      1.0,
+      9.0,
+      2.0,
+      10.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      1.0,
+      9.0,
       4.0,
-      6.0
+      10.0
      ]
     },
-    "up": {
+    "down": {
      "texture": "items3d:item/crossbow_standby",
      "uv": [
-      3.0,
-      5.0,
+      1.0,
+      9.0,
       4.0,
-      6.0
-     ]
-    },
-    "down": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      3.0,
-      5.0,
-      4.0,
-      6.0
+      10.0
      ]
     }
    }
   },
   {
    "from": [
-    8.0,
-    4.0,
-    6.5
-   ],
-   "to": [
-    9.0,
-    11.0,
-    9.5
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      8.0,
-      5.0,
-      9.0,
-      12.0
-     ]
-    },
-    "south": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      8.0,
-      5.0,
-      9.0,
-      12.0
-     ]
-    },
-    "east": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      8.0,
-      5.0,
-      9.0,
-      6.0
-     ]
-    },
-    "west": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      8.0,
-      5.0,
-      9.0,
-      6.0
-     ]
-    },
-    "up": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      8.0,
-      5.0,
-      9.0,
-      6.0
-     ]
-    },
-    "down": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      8.0,
-      5.0,
-      9.0,
-      6.0
-     ]
-    }
-   }
-  },
-  {
-   "from": [
-    10.0,
-    10.0,
-    6.5
-   ],
-   "to": [
-    11.0,
-    11.0,
-    9.5
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      10.0,
-      5.0,
-      11.0,
-      6.0
-     ]
-    },
-    "south": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      10.0,
-      5.0,
-      11.0,
-      6.0
-     ]
-    },
-    "east": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      10.0,
-      5.0,
-      11.0,
-      6.0
-     ]
-    },
-    "west": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      10.0,
-      5.0,
-      11.0,
-      6.0
-     ]
-    },
-    "up": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      10.0,
-      5.0,
-      11.0,
-      6.0
-     ]
-    },
-    "down": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      10.0,
-      5.0,
-      11.0,
-      6.0
-     ]
-    }
-   }
-  },
-  {
-   "from": [
-    2.0,
-    2.0,
-    6.5
-   ],
-   "to": [
-    3.0,
-    10.0,
-    9.5
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      2.0,
-      6.0,
-      3.0,
-      14.0
-     ]
-    },
-    "south": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      2.0,
-      6.0,
-      3.0,
-      14.0
-     ]
-    },
-    "east": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      2.0,
-      6.0,
-      3.0,
-      7.0
-     ]
-    },
-    "west": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      2.0,
-      6.0,
-      3.0,
-      7.0
-     ]
-    },
-    "up": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      2.0,
-      6.0,
-      3.0,
-      7.0
-     ]
-    },
-    "down": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      2.0,
-      6.0,
-      3.0,
-      7.0
-     ]
-    }
-   }
-  },
-  {
-   "from": [
-    9.0,
-    3.0,
-    6.5
-   ],
-   "to": [
-    10.0,
-    10.0,
-    9.5
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      9.0,
-      6.0,
-      10.0,
-      13.0
-     ]
-    },
-    "south": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      9.0,
-      6.0,
-      10.0,
-      13.0
-     ]
-    },
-    "east": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      9.0,
-      6.0,
-      10.0,
-      7.0
-     ]
-    },
-    "west": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      9.0,
-      6.0,
-      10.0,
-      7.0
-     ]
-    },
-    "up": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      9.0,
-      6.0,
-      10.0,
-      7.0
-     ]
-    },
-    "down": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      9.0,
-      6.0,
-      10.0,
-      7.0
-     ]
-    }
-   }
-  },
-  {
-   "from": [
-    10.0,
-    3.0,
-    6.5
-   ],
-   "to": [
-    11.0,
-    9.0,
-    9.5
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      10.0,
-      7.0,
-      11.0,
-      13.0
-     ]
-    },
-    "south": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      10.0,
-      7.0,
-      11.0,
-      13.0
-     ]
-    },
-    "east": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      10.0,
-      7.0,
-      11.0,
-      8.0
-     ]
-    },
-    "west": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      10.0,
-      7.0,
-      11.0,
-      8.0
-     ]
-    },
-    "up": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      10.0,
-      7.0,
-      11.0,
-      8.0
-     ]
-    },
-    "down": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      10.0,
-      7.0,
-      11.0,
-      8.0
-     ]
-    }
-   }
-  },
-  {
-   "from": [
-    1.0,
-    2.0,
-    6.5
-   ],
-   "to": [
-    2.0,
-    8.0,
-    9.5
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      1.0,
-      8.0,
-      2.0,
-      14.0
-     ]
-    },
-    "south": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      1.0,
-      8.0,
-      2.0,
-      14.0
-     ]
-    },
-    "east": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      1.0,
-      8.0,
-      2.0,
-      9.0
-     ]
-    },
-    "west": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      1.0,
-      8.0,
-      2.0,
-      9.0
-     ]
-    },
-    "up": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      1.0,
-      8.0,
-      2.0,
-      9.0
-     ]
-    },
-    "down": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      1.0,
-      8.0,
-      2.0,
-      9.0
-     ]
-    }
-   }
-  },
-  {
-   "from": [
-    11.0,
-    2.0,
-    6.5
-   ],
-   "to": [
-    12.0,
-    8.0,
-    9.5
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      11.0,
-      8.0,
-      12.0,
-      14.0
-     ]
-    },
-    "south": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      11.0,
-      8.0,
-      12.0,
-      14.0
-     ]
-    },
-    "east": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      11.0,
-      8.0,
-      12.0,
-      9.0
-     ]
-    },
-    "west": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      11.0,
-      8.0,
-      12.0,
-      9.0
-     ]
-    },
-    "up": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      11.0,
-      8.0,
-      12.0,
-      9.0
-     ]
-    },
-    "down": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      11.0,
-      8.0,
-      12.0,
-      9.0
-     ]
-    }
-   }
-  },
-  {
-   "from": [
-    12.0,
-    1.0,
-    6.5
+    6.0,
+    6.0,
+    6.4
    ],
    "to": [
     13.0,
     7.0,
-    9.5
+    9.6
    ],
    "faces": {
     "north": {
      "texture": "items3d:item/crossbow_standby",
      "uv": [
-      12.0,
-      9.0,
       13.0,
-      15.0
+      9.0,
+      6.0,
+      10.0
      ]
     },
     "south": {
      "texture": "items3d:item/crossbow_standby",
      "uv": [
-      12.0,
+      6.0,
       9.0,
       13.0,
-      15.0
+      10.0
      ]
     },
     "east": {
@@ -1271,16 +1203,16 @@
     "west": {
      "texture": "items3d:item/crossbow_standby",
      "uv": [
-      12.0,
+      6.0,
       9.0,
-      13.0,
+      7.0,
       10.0
      ]
     },
     "up": {
      "texture": "items3d:item/crossbow_standby",
      "uv": [
-      12.0,
+      6.0,
       9.0,
       13.0,
       10.0
@@ -1289,7 +1221,7 @@
     "down": {
      "texture": "items3d:item/crossbow_standby",
      "uv": [
-      12.0,
+      6.0,
       9.0,
       13.0,
       10.0
@@ -1299,22 +1231,90 @@
   },
   {
    "from": [
+    1.0,
     5.0,
-    5.0,
-    6.5
+    6.4
    ],
    "to": [
+    3.0,
     6.0,
-    6.0,
-    9.5
+    9.6
    ],
    "faces": {
     "north": {
      "texture": "items3d:item/crossbow_standby",
      "uv": [
-      5.0,
+      3.0,
       10.0,
+      1.0,
+      11.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      1.0,
+      10.0,
+      3.0,
+      11.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      2.0,
+      10.0,
+      3.0,
+      11.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      1.0,
+      10.0,
+      2.0,
+      11.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      1.0,
+      10.0,
+      3.0,
+      11.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      1.0,
+      10.0,
+      3.0,
+      11.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    5.0,
+    5.0,
+    6.4
+   ],
+   "to": [
+    6.0,
+    6.0,
+    9.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
       6.0,
+      10.0,
+      5.0,
       11.0
      ]
     },
@@ -1369,166 +1369,234 @@
    "from": [
     7.0,
     5.0,
-    6.5
+    6.4
    ],
    "to": [
-    8.0,
-    6.0,
-    9.5
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      7.0,
-      10.0,
-      8.0,
-      11.0
-     ]
-    },
-    "south": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      7.0,
-      10.0,
-      8.0,
-      11.0
-     ]
-    },
-    "east": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      7.0,
-      10.0,
-      8.0,
-      11.0
-     ]
-    },
-    "west": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      7.0,
-      10.0,
-      8.0,
-      11.0
-     ]
-    },
-    "up": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      7.0,
-      10.0,
-      8.0,
-      11.0
-     ]
-    },
-    "down": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      7.0,
-      10.0,
-      8.0,
-      11.0
-     ]
-    }
-   }
-  },
-  {
-   "from": [
-    4.0,
-    4.0,
-    6.5
-   ],
-   "to": [
-    5.0,
-    5.0,
-    9.5
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      4.0,
-      11.0,
-      5.0,
-      12.0
-     ]
-    },
-    "south": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      4.0,
-      11.0,
-      5.0,
-      12.0
-     ]
-    },
-    "east": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      4.0,
-      11.0,
-      5.0,
-      12.0
-     ]
-    },
-    "west": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      4.0,
-      11.0,
-      5.0,
-      12.0
-     ]
-    },
-    "up": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      4.0,
-      11.0,
-      5.0,
-      12.0
-     ]
-    },
-    "down": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      4.0,
-      11.0,
-      5.0,
-      12.0
-     ]
-    }
-   }
-  },
-  {
-   "from": [
     13.0,
-    0.0,
-    6.5
+    6.0,
+    9.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      13.0,
+      10.0,
+      7.0,
+      11.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      7.0,
+      10.0,
+      13.0,
+      11.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      12.0,
+      10.0,
+      13.0,
+      11.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      7.0,
+      10.0,
+      8.0,
+      11.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      7.0,
+      10.0,
+      13.0,
+      11.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      7.0,
+      10.0,
+      13.0,
+      11.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    1.0,
+    4.0,
+    6.4
+   ],
+   "to": [
+    3.0,
+    5.0,
+    9.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      3.0,
+      11.0,
+      1.0,
+      12.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      1.0,
+      11.0,
+      3.0,
+      12.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      2.0,
+      11.0,
+      3.0,
+      12.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      1.0,
+      11.0,
+      2.0,
+      12.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      1.0,
+      11.0,
+      3.0,
+      12.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      1.0,
+      11.0,
+      3.0,
+      12.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    4.0,
+    4.0,
+    6.4
+   ],
+   "to": [
+    5.0,
+    5.0,
+    9.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      5.0,
+      11.0,
+      4.0,
+      12.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      4.0,
+      11.0,
+      5.0,
+      12.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      4.0,
+      11.0,
+      5.0,
+      12.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      4.0,
+      11.0,
+      5.0,
+      12.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      4.0,
+      11.0,
+      5.0,
+      12.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      4.0,
+      11.0,
+      5.0,
+      12.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    8.0,
+    4.0,
+    6.4
    ],
    "to": [
     14.0,
     5.0,
-    9.5
+    9.6
    ],
    "faces": {
     "north": {
      "texture": "items3d:item/crossbow_standby",
      "uv": [
-      13.0,
-      11.0,
       14.0,
-      16.0
+      11.0,
+      8.0,
+      12.0
      ]
     },
     "south": {
      "texture": "items3d:item/crossbow_standby",
      "uv": [
-      13.0,
+      8.0,
       11.0,
       14.0,
-      16.0
+      12.0
      ]
     },
     "east": {
@@ -1543,16 +1611,16 @@
     "west": {
      "texture": "items3d:item/crossbow_standby",
      "uv": [
-      13.0,
+      8.0,
       11.0,
-      14.0,
+      9.0,
       12.0
      ]
     },
     "up": {
      "texture": "items3d:item/crossbow_standby",
      "uv": [
-      13.0,
+      8.0,
       11.0,
       14.0,
       12.0
@@ -1561,7 +1629,7 @@
     "down": {
      "texture": "items3d:item/crossbow_standby",
      "uv": [
-      13.0,
+      8.0,
       11.0,
       14.0,
       12.0
@@ -1573,95 +1641,27 @@
    "from": [
     0.0,
     3.0,
-    6.5
+    6.4
    ],
    "to": [
-    1.0,
     4.0,
-    9.5
+    4.0,
+    9.6
    ],
    "faces": {
     "north": {
      "texture": "items3d:item/crossbow_standby",
      "uv": [
-      0.0,
-      12.0,
-      1.0,
-      13.0
-     ]
-    },
-    "south": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      0.0,
-      12.0,
-      1.0,
-      13.0
-     ]
-    },
-    "east": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      0.0,
-      12.0,
-      1.0,
-      13.0
-     ]
-    },
-    "west": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      0.0,
-      12.0,
-      1.0,
-      13.0
-     ]
-    },
-    "up": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      0.0,
-      12.0,
-      1.0,
-      13.0
-     ]
-    },
-    "down": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      0.0,
-      12.0,
-      1.0,
-      13.0
-     ]
-    }
-   }
-  },
-  {
-   "from": [
-    3.0,
-    3.0,
-    6.5
-   ],
-   "to": [
-    4.0,
-    4.0,
-    9.5
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:item/crossbow_standby",
-     "uv": [
-      3.0,
-      12.0,
       4.0,
+      12.0,
+      0.0,
       13.0
      ]
     },
     "south": {
      "texture": "items3d:item/crossbow_standby",
      "uv": [
-      3.0,
+      0.0,
       12.0,
       4.0,
       13.0
@@ -1679,16 +1679,16 @@
     "west": {
      "texture": "items3d:item/crossbow_standby",
      "uv": [
-      3.0,
+      0.0,
       12.0,
-      4.0,
+      1.0,
       13.0
      ]
     },
     "up": {
      "texture": "items3d:item/crossbow_standby",
      "uv": [
-      3.0,
+      0.0,
       12.0,
       4.0,
       13.0
@@ -1697,7 +1697,7 @@
     "down": {
      "texture": "items3d:item/crossbow_standby",
      "uv": [
-      3.0,
+      0.0,
       12.0,
       4.0,
       13.0
@@ -1707,32 +1707,32 @@
   },
   {
    "from": [
-    14.0,
-    0.0,
-    6.5
+    9.0,
+    3.0,
+    6.4
    ],
    "to": [
     15.0,
     4.0,
-    9.5
+    9.6
    ],
    "faces": {
     "north": {
      "texture": "items3d:item/crossbow_standby",
      "uv": [
-      14.0,
-      12.0,
       15.0,
-      16.0
+      12.0,
+      9.0,
+      13.0
      ]
     },
     "south": {
      "texture": "items3d:item/crossbow_standby",
      "uv": [
-      14.0,
+      9.0,
       12.0,
       15.0,
-      16.0
+      13.0
      ]
     },
     "east": {
@@ -1747,16 +1747,16 @@
     "west": {
      "texture": "items3d:item/crossbow_standby",
      "uv": [
-      14.0,
+      9.0,
       12.0,
-      15.0,
+      10.0,
       13.0
      ]
     },
     "up": {
      "texture": "items3d:item/crossbow_standby",
      "uv": [
-      14.0,
+      9.0,
       12.0,
       15.0,
       13.0
@@ -1765,7 +1765,7 @@
     "down": {
      "texture": "items3d:item/crossbow_standby",
      "uv": [
-      14.0,
+      9.0,
       12.0,
       15.0,
       13.0
@@ -1775,30 +1775,166 @@
   },
   {
    "from": [
-    15.0,
     1.0,
-    6.5
+    2.0,
+    6.4
+   ],
+   "to": [
+    3.0,
+    3.0,
+    9.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      3.0,
+      13.0,
+      1.0,
+      14.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      1.0,
+      13.0,
+      3.0,
+      14.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      2.0,
+      13.0,
+      3.0,
+      14.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      1.0,
+      13.0,
+      2.0,
+      14.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      1.0,
+      13.0,
+      3.0,
+      14.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      1.0,
+      13.0,
+      3.0,
+      14.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    11.0,
+    2.0,
+    6.4
    ],
    "to": [
     16.0,
     3.0,
-    9.5
+    9.6
    ],
    "faces": {
     "north": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      16.0,
+      13.0,
+      11.0,
+      14.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      11.0,
+      13.0,
+      16.0,
+      14.0
+     ]
+    },
+    "east": {
      "texture": "items3d:item/crossbow_standby",
      "uv": [
       15.0,
       13.0,
       16.0,
+      14.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      11.0,
+      13.0,
+      12.0,
+      14.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      11.0,
+      13.0,
+      16.0,
+      14.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      11.0,
+      13.0,
+      16.0,
+      14.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    12.0,
+    1.0,
+    6.4
+   ],
+   "to": [
+    16.0,
+    2.0,
+    9.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      16.0,
+      14.0,
+      12.0,
       15.0
      ]
     },
     "south": {
      "texture": "items3d:item/crossbow_standby",
      "uv": [
-      15.0,
-      13.0,
+      12.0,
+      14.0,
       16.0,
       15.0
      ]
@@ -1807,36 +1943,104 @@
      "texture": "items3d:item/crossbow_standby",
      "uv": [
       15.0,
-      13.0,
-      16,
-      14.0
+      14.0,
+      16.0,
+      15.0
      ]
     },
     "west": {
      "texture": "items3d:item/crossbow_standby",
      "uv": [
-      15.0,
+      12.0,
+      14.0,
       13.0,
-      16,
-      14.0
+      15.0
      ]
     },
     "up": {
      "texture": "items3d:item/crossbow_standby",
      "uv": [
-      15.0,
-      13.0,
-      16,
-      14.0
+      12.0,
+      14.0,
+      16.0,
+      15.0
      ]
     },
     "down": {
      "texture": "items3d:item/crossbow_standby",
      "uv": [
+      12.0,
+      14.0,
+      16.0,
+      15.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    13.0,
+    0.0,
+    6.4
+   ],
+   "to": [
+    15.0,
+    1.0,
+    9.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      15.0,
       15.0,
       13.0,
-      16,
-      14.0
+      16.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      13.0,
+      15.0,
+      15.0,
+      16.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      14.0,
+      15.0,
+      15.0,
+      16.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      13.0,
+      15.0,
+      14.0,
+      16.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      13.0,
+      15.0,
+      15.0,
+      16.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/crossbow_standby",
+     "uv": [
+      13.0,
+      15.0,
+      15.0,
+      16.0
      ]
     }
    }
@@ -1855,9 +2059,9 @@
     0
    ],
    "scale": [
-    0.625,
-    0.625,
-    0.625
+    0.6,
+    0.6,
+    0.6
    ]
   },
   "ground": {
@@ -1880,7 +2084,7 @@
   "fixed": {
    "rotation": [
     15,
-    25,
+    205,
     0
    ],
    "translation": [
@@ -1889,9 +2093,9 @@
     0
    ],
    "scale": [
-    0.5,
-    0.5,
-    0.5
+    0.6,
+    0.6,
+    0.6
    ]
   },
   "head": {
@@ -1902,7 +2106,7 @@
    ],
    "translation": [
     0,
-    0,
+    8,
     0
    ],
    "scale": [
@@ -1913,70 +2117,70 @@
   },
   "thirdperson_righthand": {
    "rotation": [
-    75,
-    45,
-    0
+    0,
+    -90,
+    55
    ],
    "translation": [
     0,
-    2.5,
-    0
+    4.0,
+    0.5
    ],
    "scale": [
-    0.375,
-    0.375,
-    0.375
+    0.85,
+    0.85,
+    0.85
    ]
   },
   "thirdperson_lefthand": {
    "rotation": [
-    75,
-    45,
-    0
+    0,
+    90,
+    -55
    ],
    "translation": [
     0,
-    2.5,
-    0
+    4.0,
+    0.5
    ],
    "scale": [
-    0.375,
-    0.375,
-    0.375
+    0.85,
+    0.85,
+    0.85
    ]
   },
   "firstperson_righthand": {
    "rotation": [
     0,
-    45,
-    0
+    -90,
+    25
    ],
    "translation": [
-    0,
-    0,
-    0
+    1.13,
+    3.2,
+    0.5
    ],
    "scale": [
-    0.4,
-    0.4,
-    0.4
+    0.62,
+    0.62,
+    0.62
    ]
   },
   "firstperson_lefthand": {
    "rotation": [
     0,
-    225,
-    0
+    90,
+    -25
    ],
    "translation": [
-    0,
-    0,
-    0
+    1.13,
+    3.2,
+    0.5
    ],
    "scale": [
-    0.4,
-    0.4,
-    0.4
+    0.62,
+    0.62,
+    0.62
    ]
   }
  }

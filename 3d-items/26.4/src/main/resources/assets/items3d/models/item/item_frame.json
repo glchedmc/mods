@@ -1,210 +1,275 @@
 {
  "gui_light": "side",
  "textures": {
-  "items3d:item/item_frame": "items3d:item/item_frame",
-  "particle": "items3d:item/item_frame"
+  "items3d:block/item_frame": "items3d:block/item_frame",
+  "items3d:block/birch_planks": "items3d:block/birch_planks",
+  "particle": "items3d:block/item_frame"
  },
  "elements": [
   {
    "from": [
-    7.0,
-    1.0,
-    7.2
+    3,
+    3,
+    15.5
    ],
    "to": [
-    9.0,
-    14.0,
-    8.8
+    13,
+    13,
+    16
    ],
    "faces": {
     "north": {
-     "texture": "items3d:item/item_frame",
+     "texture": "items3d:block/item_frame",
      "uv": [
-      7.0,
-      2.0,
-      9.0,
-      15.0
+      3,
+      3,
+      13,
+      13
      ]
     },
     "south": {
-     "texture": "items3d:item/item_frame",
+     "texture": "items3d:block/item_frame",
      "uv": [
-      7.0,
-      2.0,
-      9.0,
-      15.0
-     ]
-    },
-    "east": {
-     "texture": "items3d:item/item_frame",
-     "uv": [
-      7.0,
-      2.0,
-      8.0,
-      3.0
-     ]
-    },
-    "west": {
-     "texture": "items3d:item/item_frame",
-     "uv": [
-      7.0,
-      2.0,
-      8.0,
-      3.0
-     ]
-    },
-    "up": {
-     "texture": "items3d:item/item_frame",
-     "uv": [
-      7.0,
-      2.0,
-      8.0,
-      3.0
-     ]
-    },
-    "down": {
-     "texture": "items3d:item/item_frame",
-     "uv": [
-      7.0,
-      2.0,
-      8.0,
-      3.0
+      3,
+      3,
+      13,
+      13
      ]
     }
    }
   },
   {
    "from": [
-    1.0,
-    1.0,
-    7.2
+    2,
+    2,
+    15
    ],
    "to": [
-    7.0,
-    13.0,
-    8.8
+    14,
+    3,
+    16
    ],
    "faces": {
-    "north": {
-     "texture": "items3d:item/item_frame",
+    "down": {
+     "texture": "items3d:block/birch_planks",
      "uv": [
-      1.0,
-      3.0,
-      7.0,
-      15.0
-     ]
-    },
-    "south": {
-     "texture": "items3d:item/item_frame",
-     "uv": [
-      1.0,
-      3.0,
-      7.0,
-      15.0
-     ]
-    },
-    "east": {
-     "texture": "items3d:item/item_frame",
-     "uv": [
-      1.0,
-      3.0,
-      2.0,
-      4.0
-     ]
-    },
-    "west": {
-     "texture": "items3d:item/item_frame",
-     "uv": [
-      1.0,
-      3.0,
-      2.0,
-      4.0
+      2,
+      0,
+      14,
+      1
      ]
     },
     "up": {
-     "texture": "items3d:item/item_frame",
+     "texture": "items3d:block/birch_planks",
      "uv": [
-      1.0,
-      3.0,
-      2.0,
-      4.0
+      2,
+      15,
+      14,
+      16
      ]
     },
-    "down": {
-     "texture": "items3d:item/item_frame",
+    "north": {
+     "texture": "items3d:block/birch_planks",
      "uv": [
-      1.0,
-      3.0,
-      2.0,
-      4.0
+      2,
+      13,
+      14,
+      14
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/birch_planks",
+     "uv": [
+      2,
+      13,
+      14,
+      14
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/birch_planks",
+     "uv": [
+      15,
+      13,
+      16,
+      14
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/birch_planks",
+     "uv": [
+      0,
+      13,
+      1,
+      14
      ]
     }
    }
   },
   {
    "from": [
-    9.0,
-    1.0,
-    7.2
+    2,
+    13,
+    15
    ],
    "to": [
-    15.0,
-    13.0,
-    8.8
+    14,
+    14,
+    16
    ],
    "faces": {
-    "north": {
-     "texture": "items3d:item/item_frame",
+    "down": {
+     "texture": "items3d:block/birch_planks",
      "uv": [
-      9.0,
-      3.0,
-      15.0,
-      15.0
-     ]
-    },
-    "south": {
-     "texture": "items3d:item/item_frame",
-     "uv": [
-      9.0,
-      3.0,
-      15.0,
-      15.0
-     ]
-    },
-    "east": {
-     "texture": "items3d:item/item_frame",
-     "uv": [
-      9.0,
-      3.0,
-      10.0,
-      4.0
-     ]
-    },
-    "west": {
-     "texture": "items3d:item/item_frame",
-     "uv": [
-      9.0,
-      3.0,
-      10.0,
-      4.0
+      2,
+      0,
+      14,
+      1
      ]
     },
     "up": {
-     "texture": "items3d:item/item_frame",
+     "texture": "items3d:block/birch_planks",
      "uv": [
-      9.0,
-      3.0,
-      10.0,
-      4.0
+      2,
+      15,
+      14,
+      16
      ]
     },
-    "down": {
-     "texture": "items3d:item/item_frame",
+    "north": {
+     "texture": "items3d:block/birch_planks",
      "uv": [
-      9.0,
-      3.0,
-      10.0,
-      4.0
+      2,
+      2,
+      14,
+      3
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/birch_planks",
+     "uv": [
+      2,
+      2,
+      14,
+      3
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/birch_planks",
+     "uv": [
+      15,
+      2,
+      16,
+      3
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/birch_planks",
+     "uv": [
+      0,
+      2,
+      1,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2,
+    3,
+    15
+   ],
+   "to": [
+    3,
+    13,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/birch_planks",
+     "uv": [
+      13,
+      3,
+      14,
+      13
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/birch_planks",
+     "uv": [
+      2,
+      3,
+      3,
+      13
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/birch_planks",
+     "uv": [
+      15,
+      3,
+      16,
+      13
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/birch_planks",
+     "uv": [
+      0,
+      3,
+      1,
+      13
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    13,
+    3,
+    15
+   ],
+   "to": [
+    14,
+    13,
+    16
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/birch_planks",
+     "uv": [
+      2,
+      3,
+      3,
+      13
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/birch_planks",
+     "uv": [
+      13,
+      3,
+      14,
+      13
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/birch_planks",
+     "uv": [
+      15,
+      3,
+      16,
+      13
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/birch_planks",
+     "uv": [
+      0,
+      3,
+      1,
+      13
      ]
     }
    }
@@ -257,9 +322,9 @@
     0
    ],
    "scale": [
-    0.5,
-    0.5,
-    0.5
+    0.55,
+    0.55,
+    0.55
    ]
   },
   "head": {
@@ -321,13 +386,13 @@
    ],
    "translation": [
     0,
-    0,
-    0
+    1.5,
+    -1.0
    ],
    "scale": [
-    0.4,
-    0.4,
-    0.4
+    0.36,
+    0.36,
+    0.36
    ]
   },
   "firstperson_lefthand": {
@@ -338,13 +403,13 @@
    ],
    "translation": [
     0,
-    0,
-    0
+    1.5,
+    -1.0
    ],
    "scale": [
-    0.4,
-    0.4,
-    0.4
+    0.36,
+    0.36,
+    0.36
    ]
   }
  }

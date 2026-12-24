@@ -1,0 +1,216 @@
+{
+ "gui_light": "side",
+ "textures": {
+  "items3d:block/copper_torch": "items3d:block/copper_torch",
+  "particle": "items3d:block/copper_torch"
+ },
+ "elements": [
+  {
+   "from": [
+    7,
+    0,
+    7
+   ],
+   "to": [
+    9,
+    10,
+    9
+   ],
+   "faces": {
+    "down": {
+     "texture": "items3d:block/copper_torch",
+     "uv": [
+      7,
+      13,
+      9,
+      15
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/copper_torch",
+     "uv": [
+      7,
+      6,
+      9,
+      8
+     ]
+    },
+    "north": {
+     "texture": "items3d:block/copper_torch",
+     "uv": [
+      7,
+      6,
+      9,
+      16
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/copper_torch",
+     "uv": [
+      7,
+      6,
+      9,
+      16
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/copper_torch",
+     "uv": [
+      7,
+      6,
+      9,
+      16
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/copper_torch",
+     "uv": [
+      7,
+      6,
+      9,
+      16
+     ]
+    }
+   },
+   "light_emission": 14
+  }
+ ],
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.625,
+    0.625,
+    0.625
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    3,
+    0
+   ],
+   "scale": [
+    0.3,
+    0.3,
+    0.3
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    15,
+    25,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.55,
+    0.55,
+    0.55
+   ]
+  },
+  "head": {
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    2.5,
+    0
+   ],
+   "scale": [
+    0.375,
+    0.375,
+    0.375
+   ]
+  },
+  "thirdperson_lefthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    2.5,
+    0
+   ],
+   "scale": [
+    0.375,
+    0.375,
+    0.375
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    1.5,
+    -1.0
+   ],
+   "scale": [
+    0.36,
+    0.36,
+    0.36
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    0,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    1.5,
+    -1.0
+   ],
+   "scale": [
+    0.36,
+    0.36,
+    0.36
+   ]
+  }
+ }
+}

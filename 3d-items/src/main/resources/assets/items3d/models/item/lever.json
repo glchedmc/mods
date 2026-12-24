@@ -1,118 +1,688 @@
 {
  "gui_light": "side",
  "textures": {
-  "items3d:block/cobblestone": "items3d:block/cobblestone",
   "items3d:block/lever": "items3d:block/lever",
-  "particle": "items3d:block/cobblestone"
+  "particle": "items3d:block/lever"
  },
  "elements": [
   {
    "from": [
-    3,
-    0,
-    4
+    7.0,
+    9.0,
+    6.6
    ],
    "to": [
-    13,
-    3,
-    12
+    9.0,
+    10.0,
+    9.4
    ],
    "faces": {
     "north": {
-     "texture": "items3d:block/cobblestone"
+     "texture": "items3d:block/lever",
+     "uv": [
+      9.0,
+      6.0,
+      7.0,
+      7.0
+     ]
     },
     "south": {
-     "texture": "items3d:block/cobblestone"
+     "texture": "items3d:block/lever",
+     "uv": [
+      7.0,
+      6.0,
+      9.0,
+      7.0
+     ]
     },
     "east": {
-     "texture": "items3d:block/cobblestone"
+     "texture": "items3d:block/lever",
+     "uv": [
+      8.0,
+      6.0,
+      9.0,
+      7.0
+     ]
     },
     "west": {
-     "texture": "items3d:block/cobblestone"
+     "texture": "items3d:block/lever",
+     "uv": [
+      7.0,
+      6.0,
+      8.0,
+      7.0
+     ]
     },
     "up": {
-     "texture": "items3d:block/cobblestone"
+     "texture": "items3d:block/lever",
+     "uv": [
+      7.0,
+      6.0,
+      9.0,
+      7.0
+     ]
     },
     "down": {
-     "texture": "items3d:block/cobblestone"
+     "texture": "items3d:block/lever",
+     "uv": [
+      7.0,
+      6.0,
+      9.0,
+      7.0
+     ]
     }
    }
   },
   {
    "from": [
     7.0,
-    3,
-    7.0
+    8.0,
+    6.6
    ],
    "to": [
     9.0,
-    15.0,
-    9.0
+    9.0,
+    9.4
    ],
    "faces": {
     "north": {
      "texture": "items3d:block/lever",
      "uv": [
-      7,
-      0,
-      9,
-      12
+      9.0,
+      7.0,
+      7.0,
+      8.0
      ]
     },
     "south": {
      "texture": "items3d:block/lever",
      "uv": [
-      7,
-      0,
-      9,
-      12
+      7.0,
+      7.0,
+      9.0,
+      8.0
      ]
     },
     "east": {
      "texture": "items3d:block/lever",
      "uv": [
-      7,
-      0,
-      9,
-      12
+      8.0,
+      7.0,
+      9.0,
+      8.0
      ]
     },
     "west": {
      "texture": "items3d:block/lever",
      "uv": [
-      7,
-      0,
-      9,
-      12
+      7.0,
+      7.0,
+      8.0,
+      8.0
      ]
     },
     "up": {
      "texture": "items3d:block/lever",
      "uv": [
-      7,
-      0,
-      9,
-      12
+      7.0,
+      7.0,
+      9.0,
+      8.0
      ]
     },
     "down": {
      "texture": "items3d:block/lever",
      "uv": [
-      7,
-      0,
-      9,
-      12
+      7.0,
+      7.0,
+      9.0,
+      8.0
      ]
     }
-   },
-   "rotation": {
-    "origin": [
-     8,
-     3,
-     8
-    ],
-    "axis": "x",
-    "angle": -22.5
+   }
+  },
+  {
+   "from": [
+    7.0,
+    7.0,
+    6.6
+   ],
+   "to": [
+    9.0,
+    8.0,
+    9.4
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/lever",
+     "uv": [
+      9.0,
+      8.0,
+      7.0,
+      9.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/lever",
+     "uv": [
+      7.0,
+      8.0,
+      9.0,
+      9.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/lever",
+     "uv": [
+      8.0,
+      8.0,
+      9.0,
+      9.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/lever",
+     "uv": [
+      7.0,
+      8.0,
+      8.0,
+      9.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/lever",
+     "uv": [
+      7.0,
+      8.0,
+      9.0,
+      9.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/lever",
+     "uv": [
+      7.0,
+      8.0,
+      9.0,
+      9.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    7.0,
+    6.0,
+    6.6
+   ],
+   "to": [
+    9.0,
+    7.0,
+    9.4
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/lever",
+     "uv": [
+      9.0,
+      9.0,
+      7.0,
+      10.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/lever",
+     "uv": [
+      7.0,
+      9.0,
+      9.0,
+      10.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/lever",
+     "uv": [
+      8.0,
+      9.0,
+      9.0,
+      10.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/lever",
+     "uv": [
+      7.0,
+      9.0,
+      8.0,
+      10.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/lever",
+     "uv": [
+      7.0,
+      9.0,
+      9.0,
+      10.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/lever",
+     "uv": [
+      7.0,
+      9.0,
+      9.0,
+      10.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    7.0,
+    5.0,
+    6.6
+   ],
+   "to": [
+    9.0,
+    6.0,
+    9.4
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/lever",
+     "uv": [
+      9.0,
+      10.0,
+      7.0,
+      11.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/lever",
+     "uv": [
+      7.0,
+      10.0,
+      9.0,
+      11.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/lever",
+     "uv": [
+      8.0,
+      10.0,
+      9.0,
+      11.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/lever",
+     "uv": [
+      7.0,
+      10.0,
+      8.0,
+      11.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/lever",
+     "uv": [
+      7.0,
+      10.0,
+      9.0,
+      11.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/lever",
+     "uv": [
+      7.0,
+      10.0,
+      9.0,
+      11.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    7.0,
+    4.0,
+    6.6
+   ],
+   "to": [
+    9.0,
+    5.0,
+    9.4
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/lever",
+     "uv": [
+      9.0,
+      11.0,
+      7.0,
+      12.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/lever",
+     "uv": [
+      7.0,
+      11.0,
+      9.0,
+      12.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/lever",
+     "uv": [
+      8.0,
+      11.0,
+      9.0,
+      12.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/lever",
+     "uv": [
+      7.0,
+      11.0,
+      8.0,
+      12.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/lever",
+     "uv": [
+      7.0,
+      11.0,
+      9.0,
+      12.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/lever",
+     "uv": [
+      7.0,
+      11.0,
+      9.0,
+      12.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    7.0,
+    3.0,
+    6.6
+   ],
+   "to": [
+    9.0,
+    4.0,
+    9.4
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/lever",
+     "uv": [
+      9.0,
+      12.0,
+      7.0,
+      13.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/lever",
+     "uv": [
+      7.0,
+      12.0,
+      9.0,
+      13.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/lever",
+     "uv": [
+      8.0,
+      12.0,
+      9.0,
+      13.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/lever",
+     "uv": [
+      7.0,
+      12.0,
+      8.0,
+      13.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/lever",
+     "uv": [
+      7.0,
+      12.0,
+      9.0,
+      13.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/lever",
+     "uv": [
+      7.0,
+      12.0,
+      9.0,
+      13.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    7.0,
+    2.0,
+    6.6
+   ],
+   "to": [
+    9.0,
+    3.0,
+    9.4
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/lever",
+     "uv": [
+      9.0,
+      13.0,
+      7.0,
+      14.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/lever",
+     "uv": [
+      7.0,
+      13.0,
+      9.0,
+      14.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/lever",
+     "uv": [
+      8.0,
+      13.0,
+      9.0,
+      14.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/lever",
+     "uv": [
+      7.0,
+      13.0,
+      8.0,
+      14.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/lever",
+     "uv": [
+      7.0,
+      13.0,
+      9.0,
+      14.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/lever",
+     "uv": [
+      7.0,
+      13.0,
+      9.0,
+      14.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    7.0,
+    1.0,
+    6.6
+   ],
+   "to": [
+    9.0,
+    2.0,
+    9.4
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/lever",
+     "uv": [
+      9.0,
+      14.0,
+      7.0,
+      15.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/lever",
+     "uv": [
+      7.0,
+      14.0,
+      9.0,
+      15.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/lever",
+     "uv": [
+      8.0,
+      14.0,
+      9.0,
+      15.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/lever",
+     "uv": [
+      7.0,
+      14.0,
+      8.0,
+      15.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/lever",
+     "uv": [
+      7.0,
+      14.0,
+      9.0,
+      15.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/lever",
+     "uv": [
+      7.0,
+      14.0,
+      9.0,
+      15.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    7.0,
+    0.0,
+    6.6
+   ],
+   "to": [
+    9.0,
+    1.0,
+    9.4
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/lever",
+     "uv": [
+      9.0,
+      15.0,
+      7.0,
+      16.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/lever",
+     "uv": [
+      7.0,
+      15.0,
+      9.0,
+      16.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/lever",
+     "uv": [
+      8.0,
+      15.0,
+      9.0,
+      16.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/lever",
+     "uv": [
+      7.0,
+      15.0,
+      8.0,
+      16.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/lever",
+     "uv": [
+      7.0,
+      15.0,
+      9.0,
+      16.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/lever",
+     "uv": [
+      7.0,
+      15.0,
+      9.0,
+      16.0
+     ]
+    }
    }
   }
  ],
@@ -163,9 +733,9 @@
     0
    ],
    "scale": [
-    0.5,
-    0.5,
-    0.5
+    0.55,
+    0.55,
+    0.55
    ]
   },
   "head": {
@@ -227,13 +797,13 @@
    ],
    "translation": [
     0,
-    0,
-    0
+    1.5,
+    -1.0
    ],
    "scale": [
-    0.4,
-    0.4,
-    0.4
+    0.36,
+    0.36,
+    0.36
    ]
   },
   "firstperson_lefthand": {
@@ -244,13 +814,13 @@
    ],
    "translation": [
     0,
-    0,
-    0
+    1.5,
+    -1.0
    ],
    "scale": [
-    0.4,
-    0.4,
-    0.4
+    0.36,
+    0.36,
+    0.36
    ]
   }
  }

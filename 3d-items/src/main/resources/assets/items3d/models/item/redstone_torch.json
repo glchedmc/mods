@@ -7,50 +7,23 @@
  "elements": [
   {
    "from": [
-    6.5,
+    7,
     0,
-    6.5
+    7
    ],
    "to": [
-    9.5,
-    13,
-    9.5
+    9,
+    10,
+    9
    ],
    "faces": {
-    "north": {
+    "down": {
      "texture": "items3d:block/redstone_torch",
      "uv": [
       7,
-      3,
+      13,
       9,
-      16
-     ]
-    },
-    "south": {
-     "texture": "items3d:block/redstone_torch",
-     "uv": [
-      7,
-      3,
-      9,
-      16
-     ]
-    },
-    "east": {
-     "texture": "items3d:block/redstone_torch",
-     "uv": [
-      7,
-      3,
-      9,
-      16
-     ]
-    },
-    "west": {
-     "texture": "items3d:block/redstone_torch",
-     "uv": [
-      7,
-      3,
-      9,
-      16
+      15
      ]
     },
     "up": {
@@ -62,86 +35,44 @@
       8
      ]
     },
-    "down": {
-     "texture": "items3d:block/redstone_torch",
-     "uv": [
-      7,
-      13,
-      9,
-      15
-     ]
-    }
-   },
-   "light_emission": 7
-  },
-  {
-   "from": [
-    6.2,
-    12.6,
-    6.2
-   ],
-   "to": [
-    9.8,
-    15.4,
-    9.8
-   ],
-   "faces": {
     "north": {
      "texture": "items3d:block/redstone_torch",
      "uv": [
-      5,
-      3,
-      11,
-      7
-     ]
-    },
-    "south": {
-     "texture": "items3d:block/redstone_torch",
-     "uv": [
-      5,
-      3,
-      11,
-      7
+      7,
+      6,
+      9,
+      16
      ]
     },
     "east": {
      "texture": "items3d:block/redstone_torch",
      "uv": [
-      5,
-      3,
-      11,
-      7
+      7,
+      6,
+      9,
+      16
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/redstone_torch",
+     "uv": [
+      7,
+      6,
+      9,
+      16
      ]
     },
     "west": {
      "texture": "items3d:block/redstone_torch",
      "uv": [
-      5,
-      3,
-      11,
-      7
-     ]
-    },
-    "up": {
-     "texture": "items3d:block/redstone_torch",
-     "uv": [
-      5,
-      3,
-      11,
-      7
-     ]
-    },
-    "down": {
-     "texture": "items3d:block/redstone_torch",
-     "uv": [
-      5,
-      3,
-      11,
-      7
+      7,
+      6,
+      9,
+      16
      ]
     }
    },
-   "light_emission": 7
+   "light_emission": 14
   }
  ],
  "display": {
@@ -157,9 +88,9 @@
     0
    ],
    "scale": [
-    0.6,
-    0.6,
-    0.6
+    0.625,
+    0.625,
+    0.625
    ]
   },
   "ground": {
@@ -182,7 +113,7 @@
   "fixed": {
    "rotation": [
     15,
-    205,
+    25,
     0
    ],
    "translation": [
@@ -191,9 +122,9 @@
     0
    ],
    "scale": [
-    0.6,
-    0.6,
-    0.6
+    0.55,
+    0.55,
+    0.55
    ]
   },
   "head": {
@@ -204,7 +135,7 @@
    ],
    "translation": [
     0,
-    8,
+    0,
     0
    ],
    "scale": [
@@ -215,70 +146,70 @@
   },
   "thirdperson_righthand": {
    "rotation": [
-    0,
-    -90,
-    55
+    75,
+    45,
+    0
    ],
    "translation": [
     0,
-    4.0,
-    0.5
+    2.5,
+    0
    ],
    "scale": [
-    0.85,
-    0.85,
-    0.85
+    0.375,
+    0.375,
+    0.375
    ]
   },
   "thirdperson_lefthand": {
    "rotation": [
-    0,
-    90,
-    -55
+    75,
+    45,
+    0
    ],
    "translation": [
     0,
-    4.0,
-    0.5
+    2.5,
+    0
    ],
    "scale": [
-    0.85,
-    0.85,
-    0.85
+    0.375,
+    0.375,
+    0.375
    ]
   },
   "firstperson_righthand": {
    "rotation": [
     0,
-    -90,
-    25
+    45,
+    0
    ],
    "translation": [
-    1.13,
-    3.2,
-    1.13
+    0,
+    1.5,
+    -1.0
    ],
    "scale": [
-    0.68,
-    0.68,
-    0.68
+    0.36,
+    0.36,
+    0.36
    ]
   },
   "firstperson_lefthand": {
    "rotation": [
     0,
-    90,
-    -25
+    225,
+    0
    ],
    "translation": [
-    1.13,
-    3.2,
-    1.13
+    0,
+    1.5,
+    -1.0
    ],
    "scale": [
-    0.68,
-    0.68,
-    0.68
+    0.36,
+    0.36,
+    0.36
    ]
   }
  }

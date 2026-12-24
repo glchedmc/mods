@@ -1,41 +1,41 @@
 {
  "gui_light": "side",
  "textures": {
-  "items3d:item/dragon_breath": "items3d:item/dragon_breath",
+  "items3d:block/magenta_concrete": "items3d:block/magenta_concrete",
   "items3d:block/glass": "items3d:block/glass",
   "items3d:block/oak_planks": "items3d:block/oak_planks",
-  "particle": "items3d:item/dragon_breath"
+  "particle": "items3d:block/magenta_concrete"
  },
  "elements": [
   {
    "from": [
-    5,
-    1,
-    5
+    5.0,
+    1.0,
+    5.0
    ],
    "to": [
-    11,
-    6.2,
-    11
+    11.0,
+    6.4,
+    11.0
    ],
    "faces": {
     "north": {
-     "texture": "items3d:item/dragon_breath"
+     "texture": "items3d:block/magenta_concrete"
     },
     "south": {
-     "texture": "items3d:item/dragon_breath"
+     "texture": "items3d:block/magenta_concrete"
     },
     "east": {
-     "texture": "items3d:item/dragon_breath"
+     "texture": "items3d:block/magenta_concrete"
     },
     "west": {
-     "texture": "items3d:item/dragon_breath"
+     "texture": "items3d:block/magenta_concrete"
     },
     "up": {
-     "texture": "items3d:item/dragon_breath"
+     "texture": "items3d:block/magenta_concrete"
     },
     "down": {
-     "texture": "items3d:item/dragon_breath"
+     "texture": "items3d:block/magenta_concrete"
     }
    },
    "light_emission": 6
@@ -472,9 +472,9 @@
     0
    ],
    "scale": [
-    0.475,
-    0.475,
-    0.475
+    0.5225,
+    0.5225,
+    0.5225
    ]
   },
   "head": {
@@ -536,13 +536,13 @@
    ],
    "translation": [
     0,
-    0,
-    0
+    1.5,
+    -1.0
    ],
    "scale": [
-    0.38,
-    0.38,
-    0.38
+    0.342,
+    0.342,
+    0.342
    ]
   },
   "firstperson_lefthand": {
@@ -553,13 +553,13 @@
    ],
    "translation": [
     0,
-    0,
-    0
+    1.5,
+    -1.0
    ],
    "scale": [
-    0.38,
-    0.38,
-    0.38
+    0.342,
+    0.342,
+    0.342
    ]
   }
  }

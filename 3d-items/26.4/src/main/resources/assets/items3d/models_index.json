@@ -84,12 +84,20 @@
    "model": "items3d:item/black_bundle",
    "category": "hero"
   },
+  "black_candle": {
+   "model": "items3d:item/black_candle",
+   "category": "hero"
+  },
   "blaze_rod": {
    "model": "items3d:item/blaze_rod",
    "category": "hero"
   },
   "blue_bundle": {
    "model": "items3d:item/blue_bundle",
+   "category": "hero"
+  },
+  "blue_candle": {
+   "model": "items3d:item/blue_candle",
    "category": "hero"
   },
   "blue_egg": {
@@ -124,6 +132,10 @@
    "model": "items3d:item/brown_bundle",
    "category": "hero"
   },
+  "brown_candle": {
+   "model": "items3d:item/brown_candle",
+   "category": "hero"
+  },
   "brown_egg": {
    "model": "items3d:item/brown_egg",
    "category": "hero"
@@ -148,6 +160,10 @@
    "model": "items3d:item/campfire",
    "category": "hero"
   },
+  "candle": {
+   "model": "items3d:item/candle",
+   "category": "hero"
+  },
   "cauldron": {
    "model": "items3d:item/cauldron",
    "category": "hero"
@@ -170,6 +186,10 @@
   },
   "cherry_sign": {
    "model": "items3d:item/cherry_sign",
+   "category": "hero"
+  },
+  "chest": {
+   "model": "items3d:item/chest",
    "category": "hero"
   },
   "chest_minecart": {
@@ -200,6 +220,22 @@
    "model": "items3d:item/copper_chain",
    "category": "hero"
   },
+  "copper_chest": {
+   "model": "items3d:item/copper_chest",
+   "category": "hero"
+  },
+  "copper_door": {
+   "model": "items3d:item/copper_door",
+   "category": "hero"
+  },
+  "copper_lantern": {
+   "model": "items3d:item/copper_lantern",
+   "category": "hero"
+  },
+  "copper_torch": {
+   "model": "items3d:item/copper_torch",
+   "category": "hero"
+  },
   "crimson_door": {
    "model": "items3d:item/crimson_door",
    "category": "hero"
@@ -218,6 +254,10 @@
   },
   "cyan_bundle": {
    "model": "items3d:item/cyan_bundle",
+   "category": "hero"
+  },
+  "cyan_candle": {
+   "model": "items3d:item/cyan_candle",
    "category": "hero"
   },
   "dark_oak_boat": {
@@ -272,6 +312,10 @@
    "model": "items3d:item/enchanted_golden_apple",
    "category": "hero"
   },
+  "ender_chest": {
+   "model": "items3d:item/ender_chest",
+   "category": "hero"
+  },
   "ender_eye": {
    "model": "items3d:item/ender_eye",
    "category": "hero"
@@ -286,6 +330,18 @@
   },
   "exposed_copper_chain": {
    "model": "items3d:item/exposed_copper_chain",
+   "category": "hero"
+  },
+  "exposed_copper_chest": {
+   "model": "items3d:item/exposed_copper_chest",
+   "category": "hero"
+  },
+  "exposed_copper_door": {
+   "model": "items3d:item/exposed_copper_door",
+   "category": "hero"
+  },
+  "exposed_copper_lantern": {
+   "model": "items3d:item/exposed_copper_lantern",
    "category": "hero"
   },
   "fire_charge": {
@@ -336,8 +392,16 @@
    "model": "items3d:item/gray_bundle",
    "category": "hero"
   },
+  "gray_candle": {
+   "model": "items3d:item/gray_candle",
+   "category": "hero"
+  },
   "green_bundle": {
    "model": "items3d:item/green_bundle",
+   "category": "hero"
+  },
+  "green_candle": {
+   "model": "items3d:item/green_candle",
    "category": "hero"
   },
   "heart_of_the_sea": {
@@ -358,6 +422,10 @@
   },
   "iron_chain": {
    "model": "items3d:item/iron_chain",
+   "category": "hero"
+  },
+  "iron_door": {
+   "model": "items3d:item/iron_door",
    "category": "hero"
   },
   "iron_ingot": {
@@ -408,12 +476,24 @@
    "model": "items3d:item/light_blue_bundle",
    "category": "hero"
   },
+  "light_blue_candle": {
+   "model": "items3d:item/light_blue_candle",
+   "category": "hero"
+  },
   "light_gray_bundle": {
    "model": "items3d:item/light_gray_bundle",
    "category": "hero"
   },
+  "light_gray_candle": {
+   "model": "items3d:item/light_gray_candle",
+   "category": "hero"
+  },
   "lime_bundle": {
    "model": "items3d:item/lime_bundle",
+   "category": "hero"
+  },
+  "lime_candle": {
+   "model": "items3d:item/lime_candle",
    "category": "hero"
   },
   "lingering_potion": {
@@ -426,6 +506,14 @@
   },
   "magenta_bundle": {
    "model": "items3d:item/magenta_bundle",
+   "category": "hero"
+  },
+  "magenta_candle": {
+   "model": "items3d:item/magenta_candle",
+   "category": "hero"
+  },
+  "magma_cream": {
+   "model": "items3d:item/magma_cream",
    "category": "hero"
   },
   "mangrove_boat": {
@@ -456,60 +544,8 @@
    "model": "items3d:item/minecart",
    "category": "minecarts"
   },
-  "music_disc_11": {
-   "model": "items3d:item/music_disc_11",
-   "category": "hero"
-  },
-  "music_disc_13": {
-   "model": "items3d:item/music_disc_13",
-   "category": "hero"
-  },
-  "music_disc_5": {
-   "model": "items3d:item/music_disc_5",
-   "category": "hero"
-  },
-  "music_disc_blocks": {
-   "model": "items3d:item/music_disc_blocks",
-   "category": "hero"
-  },
-  "music_disc_bounce": {
-   "model": "items3d:item/music_disc_bounce",
-   "category": "hero"
-  },
   "music_disc_cat": {
    "model": "items3d:item/music_disc_cat",
-   "category": "hero"
-  },
-  "music_disc_chirp": {
-   "model": "items3d:item/music_disc_chirp",
-   "category": "hero"
-  },
-  "music_disc_creator": {
-   "model": "items3d:item/music_disc_creator",
-   "category": "hero"
-  },
-  "music_disc_creator_music_box": {
-   "model": "items3d:item/music_disc_creator_music_box",
-   "category": "hero"
-  },
-  "music_disc_far": {
-   "model": "items3d:item/music_disc_far",
-   "category": "hero"
-  },
-  "music_disc_flurry": {
-   "model": "items3d:item/music_disc_flurry",
-   "category": "hero"
-  },
-  "music_disc_lava_chicken": {
-   "model": "items3d:item/music_disc_lava_chicken",
-   "category": "hero"
-  },
-  "music_disc_mall": {
-   "model": "items3d:item/music_disc_mall",
-   "category": "hero"
-  },
-  "music_disc_mellohi": {
-   "model": "items3d:item/music_disc_mellohi",
    "category": "hero"
   },
   "music_disc_otherside": {
@@ -520,36 +556,12 @@
    "model": "items3d:item/music_disc_pigstep",
    "category": "hero"
   },
-  "music_disc_precipice": {
-   "model": "items3d:item/music_disc_precipice",
-   "category": "hero"
-  },
-  "music_disc_relic": {
-   "model": "items3d:item/music_disc_relic",
-   "category": "hero"
-  },
-  "music_disc_stal": {
-   "model": "items3d:item/music_disc_stal",
-   "category": "hero"
-  },
-  "music_disc_strad": {
-   "model": "items3d:item/music_disc_strad",
-   "category": "hero"
-  },
-  "music_disc_tears": {
-   "model": "items3d:item/music_disc_tears",
-   "category": "hero"
-  },
-  "music_disc_wait": {
-   "model": "items3d:item/music_disc_wait",
-   "category": "hero"
-  },
-  "music_disc_ward": {
-   "model": "items3d:item/music_disc_ward",
-   "category": "hero"
-  },
   "name_tag": {
    "model": "items3d:item/name_tag",
+   "category": "hero"
+  },
+  "nautilus_shell": {
+   "model": "items3d:item/nautilus_shell",
    "category": "hero"
   },
   "nether_star": {
@@ -588,8 +600,24 @@
    "model": "items3d:item/orange_bundle",
    "category": "hero"
   },
+  "orange_candle": {
+   "model": "items3d:item/orange_candle",
+   "category": "hero"
+  },
   "oxidized_copper_chain": {
    "model": "items3d:item/oxidized_copper_chain",
+   "category": "hero"
+  },
+  "oxidized_copper_chest": {
+   "model": "items3d:item/oxidized_copper_chest",
+   "category": "hero"
+  },
+  "oxidized_copper_door": {
+   "model": "items3d:item/oxidized_copper_door",
+   "category": "hero"
+  },
+  "oxidized_copper_lantern": {
+   "model": "items3d:item/oxidized_copper_lantern",
    "category": "hero"
   },
   "painting": {
@@ -618,6 +646,10 @@
   },
   "pink_bundle": {
    "model": "items3d:item/pink_bundle",
+   "category": "hero"
+  },
+  "pink_candle": {
+   "model": "items3d:item/pink_candle",
    "category": "hero"
   },
   "poplar_boat": {
@@ -656,12 +688,20 @@
    "model": "items3d:item/purple_bundle",
    "category": "hero"
   },
+  "purple_candle": {
+   "model": "items3d:item/purple_candle",
+   "category": "hero"
+  },
   "recovery_compass": {
    "model": "items3d:item/recovery_compass",
    "category": "hero"
   },
   "red_bundle": {
    "model": "items3d:item/red_bundle",
+   "category": "hero"
+  },
+  "red_candle": {
+   "model": "items3d:item/red_candle",
    "category": "hero"
   },
   "redstone_torch": {
@@ -682,6 +722,10 @@
   },
   "shears": {
    "model": "items3d:item/shears",
+   "category": "hero"
+  },
+  "slime_ball": {
+   "model": "items3d:item/slime_ball",
    "category": "hero"
   },
   "snowball": {
@@ -752,6 +796,10 @@
    "model": "items3d:item/totem_of_undying",
    "category": "hero"
   },
+  "trapped_chest": {
+   "model": "items3d:item/trapped_chest",
+   "category": "hero"
+  },
   "trident": {
    "model": "items3d:item/trident",
    "category": "hero"
@@ -763,10 +811,6 @@
   "tropical_fish_bucket": {
    "model": "items3d:item/tropical_fish_bucket",
    "category": "buckets"
-  },
-  "turtle_egg": {
-   "model": "items3d:item/turtle_egg",
-   "category": "hero"
   },
   "warped_door": {
    "model": "items3d:item/warped_door",
@@ -788,24 +832,72 @@
    "model": "items3d:item/waxed_copper_chain",
    "category": "hero"
   },
+  "waxed_copper_chest": {
+   "model": "items3d:item/waxed_copper_chest",
+   "category": "hero"
+  },
+  "waxed_copper_lantern": {
+   "model": "items3d:item/waxed_copper_lantern",
+   "category": "hero"
+  },
   "waxed_exposed_copper_chain": {
    "model": "items3d:item/waxed_exposed_copper_chain",
+   "category": "hero"
+  },
+  "waxed_exposed_copper_chest": {
+   "model": "items3d:item/waxed_exposed_copper_chest",
+   "category": "hero"
+  },
+  "waxed_exposed_copper_lantern": {
+   "model": "items3d:item/waxed_exposed_copper_lantern",
    "category": "hero"
   },
   "waxed_oxidized_copper_chain": {
    "model": "items3d:item/waxed_oxidized_copper_chain",
    "category": "hero"
   },
+  "waxed_oxidized_copper_chest": {
+   "model": "items3d:item/waxed_oxidized_copper_chest",
+   "category": "hero"
+  },
+  "waxed_oxidized_copper_lantern": {
+   "model": "items3d:item/waxed_oxidized_copper_lantern",
+   "category": "hero"
+  },
   "waxed_weathered_copper_chain": {
    "model": "items3d:item/waxed_weathered_copper_chain",
+   "category": "hero"
+  },
+  "waxed_weathered_copper_chest": {
+   "model": "items3d:item/waxed_weathered_copper_chest",
+   "category": "hero"
+  },
+  "waxed_weathered_copper_lantern": {
+   "model": "items3d:item/waxed_weathered_copper_lantern",
    "category": "hero"
   },
   "weathered_copper_chain": {
    "model": "items3d:item/weathered_copper_chain",
    "category": "hero"
   },
+  "weathered_copper_chest": {
+   "model": "items3d:item/weathered_copper_chest",
+   "category": "hero"
+  },
+  "weathered_copper_door": {
+   "model": "items3d:item/weathered_copper_door",
+   "category": "hero"
+  },
+  "weathered_copper_lantern": {
+   "model": "items3d:item/weathered_copper_lantern",
+   "category": "hero"
+  },
   "white_bundle": {
    "model": "items3d:item/white_bundle",
+   "category": "hero"
+  },
+  "white_candle": {
+   "model": "items3d:item/white_candle",
    "category": "hero"
   },
   "wind_charge": {
@@ -818,6 +910,10 @@
   },
   "yellow_bundle": {
    "model": "items3d:item/yellow_bundle",
+   "category": "hero"
+  },
+  "yellow_candle": {
+   "model": "items3d:item/yellow_candle",
    "category": "hero"
   }
  },

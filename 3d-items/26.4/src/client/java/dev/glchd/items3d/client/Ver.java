@@ -13,6 +13,10 @@ final class Ver {
 		return SoundEvent.createVariableRangeEvent(net.minecraft.resources.Identifier.withDefaultNamespace(id));
 	}
 
+	static SoundEvent modSfx(String namespace, String path) {
+		return SoundEvent.createVariableRangeEvent(net.minecraft.resources.Identifier.fromNamespaceAndPath(namespace, path));
+	}
+
 	static void ui(SoundEvent sound, float pitch, float volume) {
 		Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(net.minecraft.core.Holder.direct(sound), pitch, volume));
 	}

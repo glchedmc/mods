@@ -1,10 +1,10 @@
 {
  "gui_light": "side",
  "textures": {
-  "items3d:block/hopper_top": "items3d:block/hopper_top",
-  "items3d:block/hopper_outside": "items3d:block/hopper_outside",
   "items3d:block/hopper_inside": "items3d:block/hopper_inside",
-  "particle": "items3d:block/hopper_top"
+  "items3d:block/hopper_outside": "items3d:block/hopper_outside",
+  "items3d:block/hopper_top": "items3d:block/hopper_top",
+  "particle": "items3d:block/hopper_inside"
  },
  "elements": [
   {
@@ -19,23 +19,59 @@
     16
    ],
    "faces": {
-    "north": {
-     "texture": "items3d:block/hopper_top"
-    },
-    "south": {
-     "texture": "items3d:block/hopper_top"
-    },
-    "east": {
-     "texture": "items3d:block/hopper_top"
-    },
-    "west": {
-     "texture": "items3d:block/hopper_top"
+    "down": {
+     "texture": "items3d:block/hopper_inside",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
     },
     "up": {
-     "texture": "items3d:block/hopper_top"
+     "texture": "items3d:block/hopper_inside",
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ]
     },
-    "down": {
-     "texture": "items3d:block/hopper_top"
+    "north": {
+     "texture": "items3d:block/hopper_outside",
+     "uv": [
+      0,
+      5,
+      16,
+      6
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/hopper_outside",
+     "uv": [
+      0,
+      5,
+      16,
+      6
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/hopper_outside",
+     "uv": [
+      0,
+      5,
+      16,
+      6
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/hopper_outside",
+     "uv": [
+      0,
+      5,
+      16,
+      6
+     ]
     }
    }
   },
@@ -51,23 +87,50 @@
     16
    ],
    "faces": {
+    "up": {
+     "texture": "items3d:block/hopper_top",
+     "uv": [
+      0,
+      0,
+      2,
+      16
+     ]
+    },
     "north": {
-     "texture": "items3d:block/hopper_outside"
+     "texture": "items3d:block/hopper_outside",
+     "uv": [
+      0,
+      0,
+      2,
+      5
+     ]
     },
     "south": {
-     "texture": "items3d:block/hopper_outside"
-    },
-    "east": {
-     "texture": "items3d:block/hopper_outside"
+     "texture": "items3d:block/hopper_outside",
+     "uv": [
+      0,
+      0,
+      2,
+      5
+     ]
     },
     "west": {
-     "texture": "items3d:block/hopper_outside"
+     "texture": "items3d:block/hopper_outside",
+     "uv": [
+      0,
+      0,
+      16,
+      5
+     ]
     },
-    "up": {
-     "texture": "items3d:block/hopper_top"
-    },
-    "down": {
-     "texture": "items3d:block/hopper_outside"
+    "east": {
+     "texture": "items3d:block/hopper_outside",
+     "uv": [
+      0,
+      0,
+      16,
+      5
+     ]
     }
    }
   },
@@ -83,23 +146,50 @@
     16
    ],
    "faces": {
+    "up": {
+     "texture": "items3d:block/hopper_top",
+     "uv": [
+      14,
+      0,
+      16,
+      16
+     ]
+    },
     "north": {
-     "texture": "items3d:block/hopper_outside"
+     "texture": "items3d:block/hopper_outside",
+     "uv": [
+      14,
+      0,
+      16,
+      5
+     ]
     },
     "south": {
-     "texture": "items3d:block/hopper_outside"
-    },
-    "east": {
-     "texture": "items3d:block/hopper_outside"
+     "texture": "items3d:block/hopper_outside",
+     "uv": [
+      14,
+      0,
+      16,
+      5
+     ]
     },
     "west": {
-     "texture": "items3d:block/hopper_outside"
+     "texture": "items3d:block/hopper_outside",
+     "uv": [
+      0,
+      0,
+      16,
+      5
+     ]
     },
-    "up": {
-     "texture": "items3d:block/hopper_top"
-    },
-    "down": {
-     "texture": "items3d:block/hopper_outside"
+    "east": {
+     "texture": "items3d:block/hopper_outside",
+     "uv": [
+      0,
+      0,
+      16,
+      5
+     ]
     }
    }
   },
@@ -115,23 +205,32 @@
     2
    ],
    "faces": {
+    "up": {
+     "texture": "items3d:block/hopper_top",
+     "uv": [
+      2,
+      0,
+      14,
+      2
+     ]
+    },
     "north": {
-     "texture": "items3d:block/hopper_outside"
+     "texture": "items3d:block/hopper_outside",
+     "uv": [
+      2,
+      0,
+      14,
+      5
+     ]
     },
     "south": {
-     "texture": "items3d:block/hopper_outside"
-    },
-    "east": {
-     "texture": "items3d:block/hopper_outside"
-    },
-    "west": {
-     "texture": "items3d:block/hopper_outside"
-    },
-    "up": {
-     "texture": "items3d:block/hopper_top"
-    },
-    "down": {
-     "texture": "items3d:block/hopper_outside"
+     "texture": "items3d:block/hopper_outside",
+     "uv": [
+      2,
+      0,
+      14,
+      5
+     ]
     }
    }
   },
@@ -147,55 +246,32 @@
     16
    ],
    "faces": {
+    "up": {
+     "texture": "items3d:block/hopper_top",
+     "uv": [
+      2,
+      14,
+      14,
+      16
+     ]
+    },
     "north": {
-     "texture": "items3d:block/hopper_outside"
+     "texture": "items3d:block/hopper_outside",
+     "uv": [
+      2,
+      0,
+      14,
+      5
+     ]
     },
     "south": {
-     "texture": "items3d:block/hopper_outside"
-    },
-    "east": {
-     "texture": "items3d:block/hopper_outside"
-    },
-    "west": {
-     "texture": "items3d:block/hopper_outside"
-    },
-    "up": {
-     "texture": "items3d:block/hopper_top"
-    },
-    "down": {
-     "texture": "items3d:block/hopper_outside"
-    }
-   }
-  },
-  {
-   "from": [
-    2,
-    11,
-    2
-   ],
-   "to": [
-    14,
-    12,
-    14
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:block/hopper_inside"
-    },
-    "south": {
-     "texture": "items3d:block/hopper_inside"
-    },
-    "east": {
-     "texture": "items3d:block/hopper_inside"
-    },
-    "west": {
-     "texture": "items3d:block/hopper_inside"
-    },
-    "up": {
-     "texture": "items3d:block/hopper_inside"
-    },
-    "down": {
-     "texture": "items3d:block/hopper_inside"
+     "texture": "items3d:block/hopper_outside",
+     "uv": [
+      2,
+      0,
+      14,
+      5
+     ]
     }
    }
   },
@@ -211,23 +287,50 @@
     12
    ],
    "faces": {
+    "down": {
+     "texture": "items3d:block/hopper_inside",
+     "uv": [
+      4,
+      4,
+      12,
+      12
+     ]
+    },
     "north": {
-     "texture": "items3d:block/hopper_outside"
+     "texture": "items3d:block/hopper_outside",
+     "uv": [
+      4,
+      6,
+      12,
+      12
+     ]
     },
     "south": {
-     "texture": "items3d:block/hopper_outside"
-    },
-    "east": {
-     "texture": "items3d:block/hopper_outside"
+     "texture": "items3d:block/hopper_outside",
+     "uv": [
+      4,
+      6,
+      12,
+      12
+     ]
     },
     "west": {
-     "texture": "items3d:block/hopper_outside"
+     "texture": "items3d:block/hopper_outside",
+     "uv": [
+      4,
+      6,
+      12,
+      12
+     ]
     },
-    "up": {
-     "texture": "items3d:block/hopper_outside"
-    },
-    "down": {
-     "texture": "items3d:block/hopper_outside"
+    "east": {
+     "texture": "items3d:block/hopper_outside",
+     "uv": [
+      4,
+      6,
+      12,
+      12
+     ]
     }
    }
   },
@@ -243,23 +346,50 @@
     10
    ],
    "faces": {
+    "down": {
+     "texture": "items3d:block/hopper_inside",
+     "uv": [
+      6,
+      6,
+      10,
+      10
+     ]
+    },
     "north": {
-     "texture": "items3d:block/hopper_outside"
+     "texture": "items3d:block/hopper_outside",
+     "uv": [
+      6,
+      12,
+      10,
+      16
+     ]
     },
     "south": {
-     "texture": "items3d:block/hopper_outside"
-    },
-    "east": {
-     "texture": "items3d:block/hopper_outside"
+     "texture": "items3d:block/hopper_outside",
+     "uv": [
+      6,
+      12,
+      10,
+      16
+     ]
     },
     "west": {
-     "texture": "items3d:block/hopper_outside"
+     "texture": "items3d:block/hopper_outside",
+     "uv": [
+      6,
+      12,
+      10,
+      16
+     ]
     },
-    "up": {
-     "texture": "items3d:block/hopper_outside"
-    },
-    "down": {
-     "texture": "items3d:block/hopper_outside"
+    "east": {
+     "texture": "items3d:block/hopper_outside",
+     "uv": [
+      6,
+      12,
+      10,
+      16
+     ]
     }
    }
   }
@@ -311,9 +441,9 @@
     0
    ],
    "scale": [
-    0.5,
-    0.5,
-    0.5
+    0.55,
+    0.55,
+    0.55
    ]
   },
   "head": {
@@ -375,13 +505,13 @@
    ],
    "translation": [
     0,
-    0,
-    0
+    1.5,
+    -1.0
    ],
    "scale": [
-    0.4,
-    0.4,
-    0.4
+    0.36,
+    0.36,
+    0.36
    ]
   },
   "firstperson_lefthand": {
@@ -392,13 +522,13 @@
    ],
    "translation": [
     0,
-    0,
-    0
+    1.5,
+    -1.0
    ],
    "scale": [
-    0.4,
-    0.4,
-    0.4
+    0.36,
+    0.36,
+    0.36
    ]
   }
  }

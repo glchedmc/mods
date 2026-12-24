@@ -2,8 +2,13 @@
  "sources": [
   {
    "type": "minecraft:single",
-   "resource": "minecraft:block/amethyst_block",
-   "sprite": "items3d:block/amethyst_block"
+   "resource": "minecraft:block/birch_planks",
+   "sprite": "items3d:block/birch_planks"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/black_candle",
+   "sprite": "items3d:block/black_candle"
   },
   {
    "type": "minecraft:single",
@@ -12,13 +17,8 @@
   },
   {
    "type": "minecraft:single",
-   "resource": "minecraft:block/black_wool",
-   "sprite": "items3d:block/black_wool"
-  },
-  {
-   "type": "minecraft:single",
-   "resource": "minecraft:block/bone_block_side",
-   "sprite": "items3d:block/bone_block_side"
+   "resource": "minecraft:block/blue_candle",
+   "sprite": "items3d:block/blue_candle"
   },
   {
    "type": "minecraft:single",
@@ -29,6 +29,11 @@
    "type": "minecraft:single",
    "resource": "minecraft:block/brewing_stand_base",
    "sprite": "items3d:block/brewing_stand_base"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/brown_candle",
+   "sprite": "items3d:block/brown_candle"
   },
   {
    "type": "minecraft:single",
@@ -62,6 +67,11 @@
   },
   {
    "type": "minecraft:single",
+   "resource": "minecraft:block/candle",
+   "sprite": "items3d:block/candle"
+  },
+  {
+   "type": "minecraft:single",
    "resource": "minecraft:block/cauldron_bottom",
    "sprite": "items3d:block/cauldron_bottom"
   },
@@ -82,13 +92,33 @@
   },
   {
    "type": "minecraft:single",
-   "resource": "minecraft:block/cobblestone",
-   "sprite": "items3d:block/cobblestone"
+   "resource": "minecraft:block/comparator",
+   "sprite": "items3d:block/comparator"
   },
   {
    "type": "minecraft:single",
-   "resource": "minecraft:block/copper_block",
-   "sprite": "items3d:block/copper_block"
+   "resource": "minecraft:block/copper_chain",
+   "sprite": "items3d:block/copper_chain"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/copper_lantern",
+   "sprite": "items3d:block/copper_lantern"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/copper_torch",
+   "sprite": "items3d:block/copper_torch"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/cyan_candle",
+   "sprite": "items3d:block/cyan_candle"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/cyan_concrete",
+   "sprite": "items3d:block/cyan_concrete"
   },
   {
    "type": "minecraft:single",
@@ -97,8 +127,28 @@
   },
   {
    "type": "minecraft:single",
-   "resource": "minecraft:block/emerald_block",
-   "sprite": "items3d:block/emerald_block"
+   "resource": "minecraft:block/dark_prismarine",
+   "sprite": "items3d:block/dark_prismarine"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/dirt",
+   "sprite": "items3d:block/dirt"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/exposed_copper_chain",
+   "sprite": "items3d:block/exposed_copper_chain"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/exposed_copper_lantern",
+   "sprite": "items3d:block/exposed_copper_lantern"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/flower_pot",
+   "sprite": "items3d:block/flower_pot"
   },
   {
    "type": "minecraft:single",
@@ -122,8 +172,23 @@
   },
   {
    "type": "minecraft:single",
-   "resource": "minecraft:block/gold_block",
-   "sprite": "items3d:block/gold_block"
+   "resource": "minecraft:block/glow_item_frame",
+   "sprite": "items3d:block/glow_item_frame"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/gray_candle",
+   "sprite": "items3d:block/gray_candle"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/gray_concrete",
+   "sprite": "items3d:block/gray_concrete"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/green_candle",
+   "sprite": "items3d:block/green_candle"
   },
   {
    "type": "minecraft:single",
@@ -157,6 +222,16 @@
   },
   {
    "type": "minecraft:single",
+   "resource": "minecraft:block/iron_chain",
+   "sprite": "items3d:block/iron_chain"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/item_frame",
+   "sprite": "items3d:block/item_frame"
+  },
+  {
+   "type": "minecraft:single",
    "resource": "minecraft:block/lantern",
    "sprite": "items3d:block/lantern"
   },
@@ -172,13 +247,88 @@
   },
   {
    "type": "minecraft:single",
+   "resource": "minecraft:block/light_blue_candle",
+   "sprite": "items3d:block/light_blue_candle"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/light_blue_concrete",
+   "sprite": "items3d:block/light_blue_concrete"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/light_gray_candle",
+   "sprite": "items3d:block/light_gray_candle"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/lime_candle",
+   "sprite": "items3d:block/lime_candle"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/lime_concrete",
+   "sprite": "items3d:block/lime_concrete"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/magenta_candle",
+   "sprite": "items3d:block/magenta_candle"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/magenta_concrete",
+   "sprite": "items3d:block/magenta_concrete"
+  },
+  {
+   "type": "minecraft:single",
    "resource": "minecraft:block/oak_planks",
    "sprite": "items3d:block/oak_planks"
   },
   {
    "type": "minecraft:single",
+   "resource": "minecraft:block/orange_candle",
+   "sprite": "items3d:block/orange_candle"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/oxidized_copper_chain",
+   "sprite": "items3d:block/oxidized_copper_chain"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/oxidized_copper_lantern",
+   "sprite": "items3d:block/oxidized_copper_lantern"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/pink_candle",
+   "sprite": "items3d:block/pink_candle"
+  },
+  {
+   "type": "minecraft:single",
    "resource": "minecraft:block/powder_snow",
    "sprite": "items3d:block/powder_snow"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/prismarine_bricks",
+   "sprite": "items3d:block/prismarine_bricks"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/purple_candle",
+   "sprite": "items3d:block/purple_candle"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/purple_concrete",
+   "sprite": "items3d:block/purple_concrete"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/red_candle",
+   "sprite": "items3d:block/red_candle"
   },
   {
    "type": "minecraft:single",
@@ -189,6 +339,16 @@
    "type": "minecraft:single",
    "resource": "minecraft:block/redstone_torch",
    "sprite": "items3d:block/redstone_torch"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/redstone_torch_off",
+   "sprite": "items3d:block/redstone_torch_off"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/repeater",
+   "sprite": "items3d:block/repeater"
   },
   {
    "type": "minecraft:single",
@@ -214,6 +374,11 @@
    "type": "minecraft:single",
    "resource": "minecraft:block/soul_torch",
    "sprite": "items3d:block/soul_torch"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/stone",
+   "sprite": "items3d:block/stone"
   },
   {
    "type": "minecraft:single",
@@ -252,6 +417,21 @@
   },
   {
    "type": "minecraft:single",
+   "resource": "minecraft:block/weathered_copper_chain",
+   "sprite": "items3d:block/weathered_copper_chain"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/weathered_copper_lantern",
+   "sprite": "items3d:block/weathered_copper_lantern"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/white_candle",
+   "sprite": "items3d:block/white_candle"
+  },
+  {
+   "type": "minecraft:single",
    "resource": "minecraft:block/white_concrete",
    "sprite": "items3d:block/white_concrete"
   },
@@ -259,6 +439,11 @@
    "type": "minecraft:single",
    "resource": "minecraft:block/white_wool",
    "sprite": "items3d:block/white_wool"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:block/yellow_candle",
+   "sprite": "items3d:block/yellow_candle"
   },
   {
    "type": "minecraft:single",
@@ -394,11 +579,6 @@
    "type": "minecraft:single",
    "resource": "minecraft:entity/tadpole/tadpole",
    "sprite": "items3d:entity/tadpole/tadpole"
-  },
-  {
-   "type": "minecraft:single",
-   "resource": "minecraft:entity/trident/trident",
-   "sprite": "items3d:entity/trident/trident"
   },
   {
    "type": "minecraft:single",
@@ -547,11 +727,6 @@
   },
   {
    "type": "minecraft:single",
-   "resource": "minecraft:item/comparator",
-   "sprite": "items3d:item/comparator"
-  },
-  {
-   "type": "minecraft:single",
    "resource": "minecraft:item/compass_16",
    "sprite": "items3d:item/compass_16"
   },
@@ -562,8 +737,8 @@
   },
   {
    "type": "minecraft:single",
-   "resource": "minecraft:item/copper_chain",
-   "sprite": "items3d:item/copper_chain"
+   "resource": "minecraft:item/copper_door",
+   "sprite": "items3d:item/copper_door"
   },
   {
    "type": "minecraft:single",
@@ -612,11 +787,6 @@
   },
   {
    "type": "minecraft:single",
-   "resource": "minecraft:item/dragon_breath",
-   "sprite": "items3d:item/dragon_breath"
-  },
-  {
-   "type": "minecraft:single",
    "resource": "minecraft:item/echo_shard",
    "sprite": "items3d:item/echo_shard"
   },
@@ -652,13 +822,8 @@
   },
   {
    "type": "minecraft:single",
-   "resource": "minecraft:item/experience_bottle",
-   "sprite": "items3d:item/experience_bottle"
-  },
-  {
-   "type": "minecraft:single",
-   "resource": "minecraft:item/exposed_copper_chain",
-   "sprite": "items3d:item/exposed_copper_chain"
+   "resource": "minecraft:item/exposed_copper_door",
+   "sprite": "items3d:item/exposed_copper_door"
   },
   {
    "type": "minecraft:single",
@@ -679,16 +844,6 @@
    "type": "minecraft:single",
    "resource": "minecraft:item/flint_and_steel",
    "sprite": "items3d:item/flint_and_steel"
-  },
-  {
-   "type": "minecraft:single",
-   "resource": "minecraft:item/flower_pot",
-   "sprite": "items3d:item/flower_pot"
-  },
-  {
-   "type": "minecraft:single",
-   "resource": "minecraft:item/glow_item_frame",
-   "sprite": "items3d:item/glow_item_frame"
   },
   {
    "type": "minecraft:single",
@@ -717,28 +872,18 @@
   },
   {
    "type": "minecraft:single",
-   "resource": "minecraft:item/gunpowder",
-   "sprite": "items3d:item/gunpowder"
-  },
-  {
-   "type": "minecraft:single",
    "resource": "minecraft:item/heart_of_the_sea",
    "sprite": "items3d:item/heart_of_the_sea"
   },
   {
    "type": "minecraft:single",
-   "resource": "minecraft:item/iron_chain",
-   "sprite": "items3d:item/iron_chain"
+   "resource": "minecraft:item/iron_door",
+   "sprite": "items3d:item/iron_door"
   },
   {
    "type": "minecraft:single",
    "resource": "minecraft:item/iron_ingot",
    "sprite": "items3d:item/iron_ingot"
-  },
-  {
-   "type": "minecraft:single",
-   "resource": "minecraft:item/item_frame",
-   "sprite": "items3d:item/item_frame"
   },
   {
    "type": "minecraft:single",
@@ -782,6 +927,11 @@
   },
   {
    "type": "minecraft:single",
+   "resource": "minecraft:item/magma_cream",
+   "sprite": "items3d:item/magma_cream"
+  },
+  {
+   "type": "minecraft:single",
    "resource": "minecraft:item/mangrove_door",
    "sprite": "items3d:item/mangrove_door"
   },
@@ -797,73 +947,8 @@
   },
   {
    "type": "minecraft:single",
-   "resource": "minecraft:item/music_disc_11",
-   "sprite": "items3d:item/music_disc_11"
-  },
-  {
-   "type": "minecraft:single",
-   "resource": "minecraft:item/music_disc_13",
-   "sprite": "items3d:item/music_disc_13"
-  },
-  {
-   "type": "minecraft:single",
-   "resource": "minecraft:item/music_disc_5",
-   "sprite": "items3d:item/music_disc_5"
-  },
-  {
-   "type": "minecraft:single",
-   "resource": "minecraft:item/music_disc_blocks",
-   "sprite": "items3d:item/music_disc_blocks"
-  },
-  {
-   "type": "minecraft:single",
-   "resource": "minecraft:item/music_disc_bounce",
-   "sprite": "items3d:item/music_disc_bounce"
-  },
-  {
-   "type": "minecraft:single",
    "resource": "minecraft:item/music_disc_cat",
    "sprite": "items3d:item/music_disc_cat"
-  },
-  {
-   "type": "minecraft:single",
-   "resource": "minecraft:item/music_disc_chirp",
-   "sprite": "items3d:item/music_disc_chirp"
-  },
-  {
-   "type": "minecraft:single",
-   "resource": "minecraft:item/music_disc_creator",
-   "sprite": "items3d:item/music_disc_creator"
-  },
-  {
-   "type": "minecraft:single",
-   "resource": "minecraft:item/music_disc_creator_music_box",
-   "sprite": "items3d:item/music_disc_creator_music_box"
-  },
-  {
-   "type": "minecraft:single",
-   "resource": "minecraft:item/music_disc_far",
-   "sprite": "items3d:item/music_disc_far"
-  },
-  {
-   "type": "minecraft:single",
-   "resource": "minecraft:item/music_disc_flurry",
-   "sprite": "items3d:item/music_disc_flurry"
-  },
-  {
-   "type": "minecraft:single",
-   "resource": "minecraft:item/music_disc_lava_chicken",
-   "sprite": "items3d:item/music_disc_lava_chicken"
-  },
-  {
-   "type": "minecraft:single",
-   "resource": "minecraft:item/music_disc_mall",
-   "sprite": "items3d:item/music_disc_mall"
-  },
-  {
-   "type": "minecraft:single",
-   "resource": "minecraft:item/music_disc_mellohi",
-   "sprite": "items3d:item/music_disc_mellohi"
   },
   {
    "type": "minecraft:single",
@@ -877,43 +962,13 @@
   },
   {
    "type": "minecraft:single",
-   "resource": "minecraft:item/music_disc_precipice",
-   "sprite": "items3d:item/music_disc_precipice"
-  },
-  {
-   "type": "minecraft:single",
-   "resource": "minecraft:item/music_disc_relic",
-   "sprite": "items3d:item/music_disc_relic"
-  },
-  {
-   "type": "minecraft:single",
-   "resource": "minecraft:item/music_disc_stal",
-   "sprite": "items3d:item/music_disc_stal"
-  },
-  {
-   "type": "minecraft:single",
-   "resource": "minecraft:item/music_disc_strad",
-   "sprite": "items3d:item/music_disc_strad"
-  },
-  {
-   "type": "minecraft:single",
-   "resource": "minecraft:item/music_disc_tears",
-   "sprite": "items3d:item/music_disc_tears"
-  },
-  {
-   "type": "minecraft:single",
-   "resource": "minecraft:item/music_disc_wait",
-   "sprite": "items3d:item/music_disc_wait"
-  },
-  {
-   "type": "minecraft:single",
-   "resource": "minecraft:item/music_disc_ward",
-   "sprite": "items3d:item/music_disc_ward"
-  },
-  {
-   "type": "minecraft:single",
    "resource": "minecraft:item/name_tag",
    "sprite": "items3d:item/name_tag"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:item/nautilus_shell",
+   "sprite": "items3d:item/nautilus_shell"
   },
   {
    "type": "minecraft:single",
@@ -942,18 +997,13 @@
   },
   {
    "type": "minecraft:single",
-   "resource": "minecraft:item/ominous_bottle",
-   "sprite": "items3d:item/ominous_bottle"
-  },
-  {
-   "type": "minecraft:single",
    "resource": "minecraft:item/orange_bundle",
    "sprite": "items3d:item/orange_bundle"
   },
   {
    "type": "minecraft:single",
-   "resource": "minecraft:item/oxidized_copper_chain",
-   "sprite": "items3d:item/oxidized_copper_chain"
+   "resource": "minecraft:item/oxidized_copper_door",
+   "sprite": "items3d:item/oxidized_copper_door"
   },
   {
    "type": "minecraft:single",
@@ -977,11 +1027,6 @@
   },
   {
    "type": "minecraft:single",
-   "resource": "minecraft:item/paper",
-   "sprite": "items3d:item/paper"
-  },
-  {
-   "type": "minecraft:single",
    "resource": "minecraft:item/pink_bundle",
    "sprite": "items3d:item/pink_bundle"
   },
@@ -1002,11 +1047,6 @@
   },
   {
    "type": "minecraft:single",
-   "resource": "minecraft:item/potion_overlay",
-   "sprite": "items3d:item/potion_overlay"
-  },
-  {
-   "type": "minecraft:single",
    "resource": "minecraft:item/purple_bundle",
    "sprite": "items3d:item/purple_bundle"
   },
@@ -1022,11 +1062,6 @@
   },
   {
    "type": "minecraft:single",
-   "resource": "minecraft:item/repeater",
-   "sprite": "items3d:item/repeater"
-  },
-  {
-   "type": "minecraft:single",
    "resource": "minecraft:item/saddle",
    "sprite": "items3d:item/saddle"
   },
@@ -1034,6 +1069,11 @@
    "type": "minecraft:single",
    "resource": "minecraft:item/shears",
    "sprite": "items3d:item/shears"
+  },
+  {
+   "type": "minecraft:single",
+   "resource": "minecraft:item/slime_ball",
+   "sprite": "items3d:item/slime_ball"
   },
   {
    "type": "minecraft:single",
@@ -1067,16 +1107,6 @@
   },
   {
    "type": "minecraft:single",
-   "resource": "minecraft:item/trident",
-   "sprite": "items3d:item/trident"
-  },
-  {
-   "type": "minecraft:single",
-   "resource": "minecraft:item/turtle_egg",
-   "sprite": "items3d:item/turtle_egg"
-  },
-  {
-   "type": "minecraft:single",
    "resource": "minecraft:item/warped_door",
    "sprite": "items3d:item/warped_door"
   },
@@ -1092,8 +1122,8 @@
   },
   {
    "type": "minecraft:single",
-   "resource": "minecraft:item/weathered_copper_chain",
-   "sprite": "items3d:item/weathered_copper_chain"
+   "resource": "minecraft:item/weathered_copper_door",
+   "sprite": "items3d:item/weathered_copper_door"
   },
   {
    "type": "minecraft:single",

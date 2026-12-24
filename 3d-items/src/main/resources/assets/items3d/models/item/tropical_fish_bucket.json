@@ -553,67 +553,67 @@
   },
   {
    "from": [
-    6.75,
-    7.9,
-    4.425
+    6.7,
+    7.8,
+    4.6
    ],
    "to": [
-    8.05,
-    14.78,
-    11.575
+    8.7,
+    12.2,
+    11.4
    ],
    "faces": {
     "north": {
      "texture": "items3d:entity/fish/tropical_a",
      "uv": [
-      3.575,
-      3.575,
-      4.225,
-      7.015
+      3.0,
+      3.0,
+      4.0,
+      4.5
      ]
     },
     "south": {
      "texture": "items3d:entity/fish/tropical_a",
      "uv": [
-      7.8,
-      3.575,
-      8.45,
-      7.015
+      7.0,
+      3.0,
+      8.0,
+      4.5
      ]
     },
     "east": {
      "texture": "items3d:entity/fish/tropical_a",
      "uv": [
-      4.225,
-      3.575,
-      7.8,
-      7.015
+      4.0,
+      3.0,
+      7.0,
+      4.5
      ]
     },
     "west": {
      "texture": "items3d:entity/fish/tropical_a",
      "uv": [
       0.0,
-      3.575,
-      3.575,
-      7.015
+      3.0,
+      3.0,
+      4.5
      ]
     },
     "up": {
      "texture": "items3d:entity/fish/tropical_a",
      "uv": [
-      3.575,
+      3.0,
       0.0,
-      4.225,
-      3.575
+      4.0,
+      3.0
      ]
     },
     "down": {
      "texture": "items3d:entity/fish/tropical_a",
      "uv": [
-      4.225,
-      3.575,
-      4.875,
+      4.0,
+      3.0,
+      5.0,
       0.0
      ]
     }
@@ -630,68 +630,68 @@
   },
   {
    "from": [
-    7.15,
-    9.5,
-    11.375
+    7.35,
+    8.6,
+    11.2
    ],
    "to": [
-    7.65,
-    13.3,
-    13.975
+    8.05,
+    11.8,
+    13.6
    ],
    "faces": {
     "north": {
      "texture": "items3d:entity/fish/tropical_a",
      "uv": [
-      0,
-      0,
-      4,
-      4
+      0.0,
+      3.0,
+      8.0,
+      4.5
      ]
     },
     "south": {
      "texture": "items3d:entity/fish/tropical_a",
      "uv": [
-      0,
-      0,
-      4,
-      4
+      0.0,
+      3.0,
+      8.0,
+      4.5
      ]
     },
     "east": {
      "texture": "items3d:entity/fish/tropical_a",
      "uv": [
-      0,
-      0,
-      4,
-      4
+      0.0,
+      3.0,
+      8.0,
+      4.5
      ]
     },
     "west": {
      "texture": "items3d:entity/fish/tropical_a",
      "uv": [
-      0,
-      0,
-      4,
-      4
+      0.0,
+      3.0,
+      8.0,
+      4.5
      ]
     },
     "up": {
      "texture": "items3d:entity/fish/tropical_a",
      "uv": [
-      0,
-      0,
-      4,
-      4
+      0.0,
+      3.0,
+      8.0,
+      4.5
      ]
     },
     "down": {
      "texture": "items3d:entity/fish/tropical_a",
      "uv": [
-      0,
-      0,
-      4,
-      4
+      0.0,
+      3.0,
+      8.0,
+      4.5
      ]
     }
    },
@@ -753,9 +753,9 @@
     0
    ],
    "scale": [
-    0.5,
-    0.5,
-    0.5
+    0.55,
+    0.55,
+    0.55
    ]
   },
   "head": {
@@ -817,13 +817,13 @@
    ],
    "translation": [
     0,
-    0,
-    0
+    1.5,
+    -1.0
    ],
    "scale": [
-    0.4,
-    0.4,
-    0.4
+    0.36,
+    0.36,
+    0.36
    ]
   },
   "firstperson_lefthand": {
@@ -834,13 +834,13 @@
    ],
    "translation": [
     0,
-    0,
-    0
+    1.5,
+    -1.0
    ],
    "scale": [
-    0.4,
-    0.4,
-    0.4
+    0.36,
+    0.36,
+    0.36
    ]
   }
  }

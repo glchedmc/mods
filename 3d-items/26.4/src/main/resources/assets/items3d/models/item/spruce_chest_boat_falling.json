@@ -4,7 +4,7 @@
   "items3d:entity/boat/spruce": "items3d:entity/boat/spruce",
   "items3d:entity/chest/normal": "items3d:entity/chest/normal",
   "items3d:block/black_concrete": "items3d:block/black_concrete",
-  "items3d:block/bone_block_side": "items3d:block/bone_block_side",
+  "items3d:block/white_concrete": "items3d:block/white_concrete",
   "items3d:block/red_wool": "items3d:block/red_wool",
   "particle": "items3d:entity/boat/spruce"
  },
@@ -17,62 +17,62 @@
    ],
    "to": [
     15.0,
-    3.0,
+    2.8,
     14.0
    ],
    "faces": {
     "north": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      1.5,
-      3.0,
-      3.25,
-      3.5
+      0.5,
+      1.0,
+      4.5,
+      4.5
      ]
     },
     "south": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      4.75,
-      3.0,
-      6.5,
-      3.5
+      0.5,
+      1.0,
+      4.5,
+      4.5
      ]
     },
     "east": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      3.25,
-      3.0,
-      4.75,
-      3.5
+      0.5,
+      1.0,
+      4.5,
+      4.5
      ]
     },
     "west": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      0.0,
-      3.0,
-      1.5,
-      3.5
+      0.5,
+      1.0,
+      4.5,
+      4.5
      ]
     },
     "up": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      1.5,
-      0.0,
-      3.25,
-      3.0
+      0.5,
+      1.0,
+      4.5,
+      4.5
      ]
     },
     "down": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      3.25,
-      3.0,
-      5.0,
-      0.0
+      0.5,
+      1.0,
+      4.5,
+      4.5
      ]
     }
    }
@@ -80,135 +80,135 @@
   {
    "from": [
     1.0,
-    3.0,
+    2.8,
     2.0
    ],
    "to": [
-    2.5,
-    6.5,
+    2.4,
+    6.4,
     14.0
    ],
    "faces": {
     "north": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      1.5,
-      13.75,
-      1.6875,
-      14.625
+      0.5,
+      6.0,
+      4.0,
+      7.5
      ]
     },
     "south": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      3.1875,
-      13.75,
-      3.375,
-      14.625
+      0.5,
+      6.0,
+      4.0,
+      7.5
      ]
     },
     "east": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      1.6875,
-      13.75,
-      3.1875,
-      14.625
+      0.5,
+      6.0,
+      4.0,
+      7.5
      ]
     },
     "west": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      0.0,
-      13.75,
-      1.5,
-      14.625
+      0.5,
+      6.0,
+      4.0,
+      7.5
      ]
     },
     "up": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      1.5,
-      10.75,
-      1.6875,
-      13.75
+      0.5,
+      6.0,
+      4.0,
+      7.5
      ]
     },
     "down": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      1.6875,
-      13.75,
-      1.875,
-      10.75
+      0.5,
+      6.0,
+      4.0,
+      7.5
      ]
     }
    }
   },
   {
    "from": [
-    13.5,
-    3.0,
+    13.6,
+    2.8,
     2.0
    ],
    "to": [
     15.0,
-    6.5,
+    6.4,
     14.0
    ],
    "faces": {
     "north": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      1.5,
-      11.75,
-      1.6875,
-      12.625
+      0.5,
+      6.0,
+      4.0,
+      7.5
      ]
     },
     "south": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      3.1875,
-      11.75,
-      3.375,
-      12.625
+      0.5,
+      6.0,
+      4.0,
+      7.5
      ]
     },
     "east": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      1.6875,
-      11.75,
-      3.1875,
-      12.625
+      0.5,
+      6.0,
+      4.0,
+      7.5
      ]
     },
     "west": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      0.0,
-      11.75,
-      1.5,
-      12.625
+      0.5,
+      6.0,
+      4.0,
+      7.5
      ]
     },
     "up": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      1.5,
-      8.75,
-      1.6875,
-      11.75
+      0.5,
+      6.0,
+      4.0,
+      7.5
      ]
     },
     "down": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      1.6875,
-      11.75,
-      1.875,
-      8.75
+      0.5,
+      6.0,
+      4.0,
+      7.5
      ]
     }
    }
@@ -216,284 +216,352 @@
   {
    "from": [
     1.0,
-    3.0,
-    13.0
+    2.8,
+    12.8
    ],
    "to": [
     15.0,
-    6.5,
-    14.5
+    6.4,
+    14.2
    ],
    "faces": {
     "north": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      0.1875,
-      5.125,
-      1.9375,
-      6.0
+      0.5,
+      6.0,
+      4.0,
+      7.5
      ]
     },
     "south": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      2.125,
-      5.125,
-      3.875,
-      6.0
+      0.5,
+      6.0,
+      4.0,
+      7.5
      ]
     },
     "east": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      1.9375,
-      5.125,
-      2.125,
-      6.0
+      0.5,
+      6.0,
+      4.0,
+      7.5
      ]
     },
     "west": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      0.0,
-      5.125,
-      0.1875,
-      6.0
+      0.5,
+      6.0,
+      4.0,
+      7.5
      ]
     },
     "up": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      0.1875,
-      4.75,
-      1.9375,
-      5.125
+      0.5,
+      6.0,
+      4.0,
+      7.5
      ]
     },
     "down": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      1.9375,
-      5.125,
-      3.6875,
-      4.75
+      0.5,
+      6.0,
+      4.0,
+      7.5
      ]
     }
    }
   },
   {
    "from": [
-    2.5,
-    3.0,
-    1.5
+    2.0,
+    2.8,
+    1.6
    ],
    "to": [
-    13.5,
-    6.5,
+    14.0,
+    6.4,
     3.0
    ],
    "faces": {
     "north": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      0.1875,
-      7.125,
-      1.5625,
-      8.0
+      0.5,
+      6.0,
+      4.0,
+      7.5
      ]
     },
     "south": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      1.75,
-      7.125,
-      3.125,
-      8.0
+      0.5,
+      6.0,
+      4.0,
+      7.5
      ]
     },
     "east": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      1.5625,
-      7.125,
-      1.75,
-      8.0
+      0.5,
+      6.0,
+      4.0,
+      7.5
      ]
     },
     "west": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      0.0,
-      7.125,
-      0.1875,
-      8.0
+      0.5,
+      6.0,
+      4.0,
+      7.5
      ]
     },
     "up": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      0.1875,
-      6.75,
-      1.5625,
-      7.125
+      0.5,
+      6.0,
+      4.0,
+      7.5
      ]
     },
     "down": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      1.5625,
-      7.125,
-      2.9375,
-      6.75
+      0.5,
+      6.0,
+      4.0,
+      7.5
      ]
     }
    }
   },
   {
    "from": [
-    5.5,
-    3.0,
-    0.5
+    5.0,
+    2.8,
+    0.6
    ],
    "to": [
-    10.5,
-    7.5,
-    2.0
+    11.0,
+    7.0,
+    1.8
    ],
    "faces": {
     "north": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      0.1875,
-      7.125,
-      0.8125,
-      8.25
+      0.5,
+      6.0,
+      4.0,
+      7.5
      ]
     },
     "south": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      1.0,
-      7.125,
-      1.625,
-      8.25
+      0.5,
+      6.0,
+      4.0,
+      7.5
      ]
     },
     "east": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      0.8125,
-      7.125,
-      1.0,
-      8.25
+      0.5,
+      6.0,
+      4.0,
+      7.5
      ]
     },
     "west": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      0.0,
-      7.125,
-      0.1875,
-      8.25
+      0.5,
+      6.0,
+      4.0,
+      7.5
      ]
     },
     "up": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      0.1875,
-      6.75,
-      0.8125,
-      7.125
+      0.5,
+      6.0,
+      4.0,
+      7.5
      ]
     },
     "down": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      0.8125,
-      7.125,
-      1.4375,
-      6.75
+      0.5,
+      6.0,
+      4.0,
+      7.5
      ]
     }
    }
   },
   {
    "from": [
+    2.4,
+    2.8,
+    9.4
+   ],
+   "to": [
+    13.6,
+    4.0,
+    11.4
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:entity/boat/spruce",
+     "uv": [
+      0.5,
+      1.5,
+      2.5,
+      2.5
+     ]
+    },
+    "south": {
+     "texture": "items3d:entity/boat/spruce",
+     "uv": [
+      0.5,
+      1.5,
+      2.5,
+      2.5
+     ]
+    },
+    "east": {
+     "texture": "items3d:entity/boat/spruce",
+     "uv": [
+      0.5,
+      1.5,
+      2.5,
+      2.5
+     ]
+    },
+    "west": {
+     "texture": "items3d:entity/boat/spruce",
+     "uv": [
+      0.5,
+      1.5,
+      2.5,
+      2.5
+     ]
+    },
+    "up": {
+     "texture": "items3d:entity/boat/spruce",
+     "uv": [
+      0.5,
+      1.5,
+      2.5,
+      2.5
+     ]
+    },
+    "down": {
+     "texture": "items3d:entity/boat/spruce",
+     "uv": [
+      0.5,
+      1.5,
+      2.5,
+      2.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    0.8,
+    6.4,
+    1.8
+   ],
+   "to": [
     2.5,
-    3,
-    9.2
+    7.0,
+    14.2
    ],
-   "to": [
+   "faces": {
+    "north": {
+     "texture": "items3d:entity/boat/spruce",
+     "uv": [
+      0.5,
+      1.5,
+      2.5,
+      2.5
+     ]
+    },
+    "south": {
+     "texture": "items3d:entity/boat/spruce",
+     "uv": [
+      0.5,
+      1.5,
+      2.5,
+      2.5
+     ]
+    },
+    "east": {
+     "texture": "items3d:entity/boat/spruce",
+     "uv": [
+      0.5,
+      1.5,
+      2.5,
+      2.5
+     ]
+    },
+    "west": {
+     "texture": "items3d:entity/boat/spruce",
+     "uv": [
+      0.5,
+      1.5,
+      2.5,
+      2.5
+     ]
+    },
+    "up": {
+     "texture": "items3d:entity/boat/spruce",
+     "uv": [
+      0.5,
+      1.5,
+      2.5,
+      2.5
+     ]
+    },
+    "down": {
+     "texture": "items3d:entity/boat/spruce",
+     "uv": [
+      0.5,
+      1.5,
+      2.5,
+      2.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
     13.5,
-    4.2,
-    11.2
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:entity/boat/spruce",
-     "uv": [
-      1,
-      1,
-      6,
-      2
-     ]
-    },
-    "south": {
-     "texture": "items3d:entity/boat/spruce",
-     "uv": [
-      1,
-      1,
-      6,
-      2
-     ]
-    },
-    "east": {
-     "texture": "items3d:entity/boat/spruce",
-     "uv": [
-      1,
-      1,
-      6,
-      2
-     ]
-    },
-    "west": {
-     "texture": "items3d:entity/boat/spruce",
-     "uv": [
-      1,
-      1,
-      6,
-      2
-     ]
-    },
-    "up": {
-     "texture": "items3d:entity/boat/spruce",
-     "uv": [
-      1,
-      1,
-      6,
-      2
-     ]
-    },
-    "down": {
-     "texture": "items3d:entity/boat/spruce",
-     "uv": [
-      1,
-      1,
-      6,
-      2
-     ]
-    }
-   }
-  },
-  {
-   "from": [
-    0.8,
-    6.5,
+    6.4,
     1.8
    ],
    "to": [
-    2.6,
-    7.1,
+    15.2,
+    7.0,
     14.2
    ],
    "faces": {
@@ -501,122 +569,54 @@
      "texture": "items3d:entity/boat/spruce",
      "uv": [
       0.5,
-      0.5,
-      3,
-      1.5
+      1.5,
+      2.5,
+      2.5
      ]
     },
     "south": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
       0.5,
-      0.5,
-      3,
-      1.5
+      1.5,
+      2.5,
+      2.5
      ]
     },
     "east": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
       0.5,
-      0.5,
-      3,
-      1.5
+      1.5,
+      2.5,
+      2.5
      ]
     },
     "west": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
       0.5,
-      0.5,
-      3,
-      1.5
+      1.5,
+      2.5,
+      2.5
      ]
     },
     "up": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
       0.5,
-      0.5,
-      3,
-      1.5
+      1.5,
+      2.5,
+      2.5
      ]
     },
     "down": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
       0.5,
-      0.5,
-      3,
-      1.5
-     ]
-    }
-   }
-  },
-  {
-   "from": [
-    13.4,
-    6.5,
-    1.8
-   ],
-   "to": [
-    15.2,
-    7.1,
-    14.2
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:entity/boat/spruce",
-     "uv": [
-      0.5,
-      0.5,
-      3,
-      1.5
-     ]
-    },
-    "south": {
-     "texture": "items3d:entity/boat/spruce",
-     "uv": [
-      0.5,
-      0.5,
-      3,
-      1.5
-     ]
-    },
-    "east": {
-     "texture": "items3d:entity/boat/spruce",
-     "uv": [
-      0.5,
-      0.5,
-      3,
-      1.5
-     ]
-    },
-    "west": {
-     "texture": "items3d:entity/boat/spruce",
-     "uv": [
-      0.5,
-      0.5,
-      3,
-      1.5
-     ]
-    },
-    "up": {
-     "texture": "items3d:entity/boat/spruce",
-     "uv": [
-      0.5,
-      0.5,
-      3,
-      1.5
-     ]
-    },
-    "down": {
-     "texture": "items3d:entity/boat/spruce",
-     "uv": [
-      0.5,
-      0.5,
-      3,
-      1.5
+      1.5,
+      2.5,
+      2.5
      ]
     }
    }
@@ -624,287 +624,210 @@
   {
    "from": [
     0.8,
-    6.5,
-    13.0
-   ],
-   "to": [
-    15.2,
-    7.1,
-    14.7
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:entity/boat/spruce",
-     "uv": [
-      0.5,
-      0.5,
-      3,
-      1.5
-     ]
-    },
-    "south": {
-     "texture": "items3d:entity/boat/spruce",
-     "uv": [
-      0.5,
-      0.5,
-      3,
-      1.5
-     ]
-    },
-    "east": {
-     "texture": "items3d:entity/boat/spruce",
-     "uv": [
-      0.5,
-      0.5,
-      3,
-      1.5
-     ]
-    },
-    "west": {
-     "texture": "items3d:entity/boat/spruce",
-     "uv": [
-      0.5,
-      0.5,
-      3,
-      1.5
-     ]
-    },
-    "up": {
-     "texture": "items3d:entity/boat/spruce",
-     "uv": [
-      0.5,
-      0.5,
-      3,
-      1.5
-     ]
-    },
-    "down": {
-     "texture": "items3d:entity/boat/spruce",
-     "uv": [
-      0.5,
-      0.5,
-      3,
-      1.5
-     ]
-    }
-   }
-  },
-  {
-   "from": [
-    2.6,
-    6.5,
-    1.3
-   ],
-   "to": [
-    13.4,
-    7.1,
-    3.1
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:entity/boat/spruce",
-     "uv": [
-      0.5,
-      0.5,
-      3,
-      1.5
-     ]
-    },
-    "south": {
-     "texture": "items3d:entity/boat/spruce",
-     "uv": [
-      0.5,
-      0.5,
-      3,
-      1.5
-     ]
-    },
-    "east": {
-     "texture": "items3d:entity/boat/spruce",
-     "uv": [
-      0.5,
-      0.5,
-      3,
-      1.5
-     ]
-    },
-    "west": {
-     "texture": "items3d:entity/boat/spruce",
-     "uv": [
-      0.5,
-      0.5,
-      3,
-      1.5
-     ]
-    },
-    "up": {
-     "texture": "items3d:entity/boat/spruce",
-     "uv": [
-      0.5,
-      0.5,
-      3,
-      1.5
-     ]
-    },
-    "down": {
-     "texture": "items3d:entity/boat/spruce",
-     "uv": [
-      0.5,
-      0.5,
-      3,
-      1.5
-     ]
-    }
-   }
-  },
-  {
-   "from": [
-    14.6,
-    6.6,
-    4.5
-   ],
-   "to": [
-    15.8,
-    7.8,
-    13.5
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:entity/boat/spruce",
-     "uv": [
-      8.875,
-      2.25,
-      9.025,
-      2.55
-     ]
-    },
-    "south": {
-     "texture": "items3d:entity/boat/spruce",
-     "uv": [
-      10.15,
-      2.25,
-      10.3,
-      2.55
-     ]
-    },
-    "east": {
-     "texture": "items3d:entity/boat/spruce",
-     "uv": [
-      9.025,
-      2.25,
-      10.15,
-      2.55
-     ]
-    },
-    "west": {
-     "texture": "items3d:entity/boat/spruce",
-     "uv": [
-      7.75,
-      2.25,
-      8.875,
-      2.55
-     ]
-    },
-    "up": {
-     "texture": "items3d:entity/boat/spruce",
-     "uv": [
-      8.875,
-      0.0,
-      9.025,
-      2.25
-     ]
-    },
-    "down": {
-     "texture": "items3d:entity/boat/spruce",
-     "uv": [
-      9.025,
-      2.25,
-      9.175,
-      0.0
-     ]
-    }
-   },
-   "rotation": {
-    "origin": [
-     15.2,
-     7.2,
-     9
-    ],
-    "axis": "y",
-    "angle": -22.5
-   }
-  },
-  {
-   "from": [
-    15.6,
-    5.2,
+    6.4,
     12.8
    ],
    "to": [
-    16.6,
-    9.2,
-    16.8
+    15.2,
+    7.0,
+    14.4
    ],
    "faces": {
     "north": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      8.25,
+      0.5,
+      1.5,
+      2.5,
+      2.5
+     ]
+    },
+    "south": {
+     "texture": "items3d:entity/boat/spruce",
+     "uv": [
+      0.5,
+      1.5,
+      2.5,
+      2.5
+     ]
+    },
+    "east": {
+     "texture": "items3d:entity/boat/spruce",
+     "uv": [
+      0.5,
+      1.5,
+      2.5,
+      2.5
+     ]
+    },
+    "west": {
+     "texture": "items3d:entity/boat/spruce",
+     "uv": [
+      0.5,
+      1.5,
+      2.5,
+      2.5
+     ]
+    },
+    "up": {
+     "texture": "items3d:entity/boat/spruce",
+     "uv": [
+      0.5,
+      1.5,
+      2.5,
+      2.5
+     ]
+    },
+    "down": {
+     "texture": "items3d:entity/boat/spruce",
+     "uv": [
+      0.5,
+      1.5,
+      2.5,
+      2.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2.0,
+    6.4,
+    1.4
+   ],
+   "to": [
+    14.0,
+    7.0,
+    3.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:entity/boat/spruce",
+     "uv": [
+      0.5,
+      1.5,
+      2.5,
+      2.5
+     ]
+    },
+    "south": {
+     "texture": "items3d:entity/boat/spruce",
+     "uv": [
+      0.5,
+      1.5,
+      2.5,
+      2.5
+     ]
+    },
+    "east": {
+     "texture": "items3d:entity/boat/spruce",
+     "uv": [
+      0.5,
+      1.5,
+      2.5,
+      2.5
+     ]
+    },
+    "west": {
+     "texture": "items3d:entity/boat/spruce",
+     "uv": [
+      0.5,
+      1.5,
+      2.5,
+      2.5
+     ]
+    },
+    "up": {
+     "texture": "items3d:entity/boat/spruce",
+     "uv": [
+      0.5,
+      1.5,
+      2.5,
+      2.5
+     ]
+    },
+    "down": {
+     "texture": "items3d:entity/boat/spruce",
+     "uv": [
+      0.5,
+      1.5,
+      2.5,
+      2.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    14.5,
+    6.6,
+    4.5
+   ],
+   "to": [
+    15.6,
+    7.7,
+    13.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:entity/boat/spruce",
+     "uv": [
+      0.5,
       2.0,
-      8.375,
+      2.5,
       3.0
      ]
     },
     "south": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      8.875,
+      0.5,
       2.0,
-      9.0,
+      2.5,
       3.0
      ]
     },
     "east": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      8.375,
+      0.5,
       2.0,
-      8.875,
+      2.5,
       3.0
      ]
     },
     "west": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      7.75,
+      0.5,
       2.0,
-      8.25,
+      2.5,
       3.0
      ]
     },
     "up": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      8.25,
-      1.0,
-      8.375,
-      2.0
+      0.5,
+      2.0,
+      2.5,
+      3.0
      ]
     },
     "down": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      8.375,
+      0.5,
       2.0,
-      8.5,
-      1.0
+      2.5,
+      3.0
      ]
     }
    },
    "rotation": {
     "origin": [
-     15.2,
-     7.2,
+     15.0,
+     7.1,
      9
     ],
     "axis": "y",
@@ -913,75 +836,152 @@
   },
   {
    "from": [
-    0.2,
+    15.2,
+    5.4,
+    12.6
+   ],
+   "to": [
+    16.0,
+    8.8,
+    16.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:entity/boat/spruce",
+     "uv": [
+      0.5,
+      2.0,
+      2.5,
+      3.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:entity/boat/spruce",
+     "uv": [
+      0.5,
+      2.0,
+      2.5,
+      3.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:entity/boat/spruce",
+     "uv": [
+      0.5,
+      2.0,
+      2.5,
+      3.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:entity/boat/spruce",
+     "uv": [
+      0.5,
+      2.0,
+      2.5,
+      3.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:entity/boat/spruce",
+     "uv": [
+      0.5,
+      2.0,
+      2.5,
+      3.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:entity/boat/spruce",
+     "uv": [
+      0.5,
+      2.0,
+      2.5,
+      3.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     15.0,
+     7.1,
+     9
+    ],
+    "axis": "y",
+    "angle": -22.5
+   }
+  },
+  {
+   "from": [
+    0.4,
     6.6,
     4.5
    ],
    "to": [
-    1.4,
-    7.8,
+    1.5,
+    7.7,
     13.5
    ],
    "faces": {
     "north": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      8.875,
-      2.25,
-      9.025,
-      2.55
+      0.5,
+      2.0,
+      2.5,
+      3.0
      ]
     },
     "south": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      10.15,
-      2.25,
-      10.3,
-      2.55
+      0.5,
+      2.0,
+      2.5,
+      3.0
      ]
     },
     "east": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      9.025,
-      2.25,
-      10.15,
-      2.55
+      0.5,
+      2.0,
+      2.5,
+      3.0
      ]
     },
     "west": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      7.75,
-      2.25,
-      8.875,
-      2.55
+      0.5,
+      2.0,
+      2.5,
+      3.0
      ]
     },
     "up": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      8.875,
-      0.0,
-      9.025,
-      2.25
+      0.5,
+      2.0,
+      2.5,
+      3.0
      ]
     },
     "down": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      9.025,
-      2.25,
-      9.175,
-      0.0
+      0.5,
+      2.0,
+      2.5,
+      3.0
      ]
     }
    },
    "rotation": {
     "origin": [
-     0.8,
-     7.2,
+     1.0,
+     7.1,
      9
     ],
     "axis": "y",
@@ -990,75 +990,75 @@
   },
   {
    "from": [
-    -0.6,
-    5.2,
-    12.8
+    0.0,
+    5.4,
+    12.6
    ],
    "to": [
-    0.4,
-    9.2,
-    16.8
+    0.8,
+    8.8,
+    16.0
    ],
    "faces": {
     "north": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      8.25,
+      0.5,
       2.0,
-      8.375,
+      2.5,
       3.0
      ]
     },
     "south": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      8.875,
+      0.5,
       2.0,
-      9.0,
+      2.5,
       3.0
      ]
     },
     "east": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      8.375,
+      0.5,
       2.0,
-      8.875,
+      2.5,
       3.0
      ]
     },
     "west": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      7.75,
+      0.5,
       2.0,
-      8.25,
+      2.5,
       3.0
      ]
     },
     "up": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      8.25,
-      1.0,
-      8.375,
-      2.0
+      0.5,
+      2.0,
+      2.5,
+      3.0
      ]
     },
     "down": {
      "texture": "items3d:entity/boat/spruce",
      "uv": [
-      8.375,
+      0.5,
       2.0,
-      8.5,
-      1.0
+      2.5,
+      3.0
      ]
     }
    },
    "rotation": {
     "origin": [
-     0.8,
-     7.2,
+     1.0,
+     7.1,
      9
     ],
     "axis": "y",
@@ -1068,66 +1068,66 @@
   {
    "from": [
     3.5,
-    3.0,
+    2.8,
     3.2
    ],
    "to": [
     12.5,
-    3.72,
-    8.8
+    3.52,
+    9.2
    ],
    "faces": {
     "north": {
      "texture": "items3d:entity/chest/normal",
      "uv": [
-      1.4,
-      6.15,
-      3.65,
-      6.33
+      3.5,
+      8.25,
+      7.0,
+      10.75
      ]
     },
     "south": {
      "texture": "items3d:entity/chest/normal",
      "uv": [
-      5.05,
-      6.15,
-      7.3,
-      6.33
+      10.5,
+      8.25,
+      14.0,
+      10.75
      ]
     },
     "east": {
      "texture": "items3d:entity/chest/normal",
      "uv": [
-      3.65,
-      6.15,
-      5.05,
-      6.33
+      7.0,
+      8.25,
+      10.5,
+      10.75
      ]
     },
     "west": {
      "texture": "items3d:entity/chest/normal",
      "uv": [
       0.0,
-      6.15,
-      1.4,
-      6.33
+      8.25,
+      3.5,
+      10.75
      ]
     },
     "up": {
      "texture": "items3d:entity/chest/normal",
      "uv": [
-      1.4,
+      3.5,
       4.75,
-      3.65,
-      6.15
+      7.0,
+      8.25
      ]
     },
     "down": {
      "texture": "items3d:entity/chest/normal",
      "uv": [
-      3.65,
-      6.15,
-      5.9,
+      7.0,
+      8.25,
+      10.5,
       4.75
      ]
     }
@@ -1136,12 +1136,12 @@
   {
    "from": [
     3.5,
-    3.72,
+    3.52,
     3.2
    ],
    "to": [
     12.5,
-    6.6,
+    6.2,
     3.92
    ],
    "faces": {
@@ -1204,13 +1204,13 @@
   {
    "from": [
     3.5,
-    3.72,
-    8.08
+    3.52,
+    8.48
    ],
    "to": [
     12.5,
-    6.6,
-    8.8
+    6.2,
+    9.2
    ],
    "faces": {
     "north": {
@@ -1272,13 +1272,13 @@
   {
    "from": [
     3.5,
-    3.72,
+    3.52,
     3.92
    ],
    "to": [
     4.22,
-    6.6,
-    8.08
+    6.2,
+    8.48
    ],
    "faces": {
     "north": {
@@ -1340,13 +1340,13 @@
   {
    "from": [
     11.78,
-    3.72,
+    3.52,
     3.92
    ],
    "to": [
     12.5,
-    6.6,
-    8.08
+    6.2,
+    8.48
    ],
    "faces": {
     "north": {
@@ -1408,13 +1408,13 @@
   {
    "from": [
     4.148,
-    3.72,
+    3.52,
     3.848
    ],
    "to": [
     11.852,
-    5.7,
-    8.152
+    5.35,
+    8.552
    ],
    "faces": {
     "north": {
@@ -1440,75 +1440,75 @@
   {
    "from": [
     3.5,
-    6.6,
-    7.0
+    6.2,
+    7.4
    ],
    "to": [
     12.5,
-    11.752,
-    8.8
+    11.3,
+    9.2
    ],
    "faces": {
     "north": {
      "texture": "items3d:entity/chest/normal",
      "uv": [
-      0.45,
-      0.45,
-      2.7,
-      1.738
-     ]
-    },
-    "south": {
-     "texture": "items3d:entity/chest/normal",
-     "uv": [
-      3.15,
-      0.45,
-      5.4,
-      1.738
-     ]
-    },
-    "east": {
-     "texture": "items3d:entity/chest/normal",
-     "uv": [
-      2.7,
-      0.45,
-      3.15,
-      1.738
-     ]
-    },
-    "west": {
-     "texture": "items3d:entity/chest/normal",
-     "uv": [
+      3.5,
       0.0,
-      0.45,
-      0.45,
-      1.738
+      7.0,
+      3.5
      ]
     },
-    "up": {
+    "south": {
      "texture": "items3d:entity/chest/normal",
      "uv": [
-      0.45,
+      3.5,
       0.0,
-      2.7,
-      0.45
+      7.0,
+      3.5
+     ]
+    },
+    "east": {
+     "texture": "items3d:entity/chest/normal",
+     "uv": [
+      3.5,
+      3.5,
+      7.0,
+      4.75
+     ]
+    },
+    "west": {
+     "texture": "items3d:entity/chest/normal",
+     "uv": [
+      3.5,
+      3.5,
+      7.0,
+      4.75
+     ]
+    },
+    "up": {
+     "texture": "items3d:entity/chest/normal",
+     "uv": [
+      3.5,
+      3.5,
+      7.0,
+      4.75
      ]
     },
     "down": {
      "texture": "items3d:entity/chest/normal",
      "uv": [
-      2.7,
-      0.45,
-      4.95,
-      0.0
+      3.5,
+      3.5,
+      7.0,
+      4.75
      ]
     }
    },
    "rotation": {
     "origin": [
      8.0,
-     6.6,
-     8.8
+     6.199999999999999,
+     9.2
     ],
     "axis": "x",
     "angle": 15
@@ -1516,72 +1516,72 @@
   },
   {
    "from": [
-    4.6452,
-    6.5,
-    3.05
+    4.6736,
+    6.2,
+    3.35
    ],
    "to": [
-    5.6848,
-    7.608,
-    3.776
+    5.6564,
+    7.0,
+    3.884
    ],
    "faces": {
     "north": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "south": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "east": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "west": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "up": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "down": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     }
    }
   },
   {
    "from": [
-    5.0232,
-    10.672,
+    4.6736,
+    10.42,
     6.9
    ],
    "to": [
-    6.0628,
-    11.752,
-    7.6
+    5.6564,
+    11.2,
+    7.4
    ],
    "faces": {
     "north": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "south": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "east": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "west": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "up": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "down": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     }
    },
    "rotation": {
     "origin": [
      8.0,
-     6.6,
-     8.8
+     6.199999999999999,
+     9.2
     ],
     "axis": "x",
     "angle": 15
@@ -1589,72 +1589,72 @@
   },
   {
    "from": [
-    6.5352,
-    6.5,
-    3.05
+    6.5636,
+    6.2,
+    3.35
    ],
    "to": [
-    7.5747,
-    7.608,
-    3.776
+    7.5464,
+    7.0,
+    3.884
    ],
    "faces": {
     "north": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "south": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "east": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "west": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "up": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "down": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     }
    }
   },
   {
    "from": [
-    6.9132,
-    10.672,
+    6.5636,
+    10.42,
     6.9
    ],
    "to": [
-    7.9527,
-    11.752,
-    7.6
+    7.5464,
+    11.2,
+    7.4
    ],
    "faces": {
     "north": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "south": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "east": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "west": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "up": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "down": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     }
    },
    "rotation": {
     "origin": [
      8.0,
-     6.6,
-     8.8
+     6.199999999999999,
+     9.2
     ],
     "axis": "x",
     "angle": 15
@@ -1662,72 +1662,72 @@
   },
   {
    "from": [
-    8.4253,
-    6.5,
-    3.05
+    8.4536,
+    6.2,
+    3.35
    ],
    "to": [
-    9.4648,
-    7.608,
-    3.776
+    9.4364,
+    7.0,
+    3.884
    ],
    "faces": {
     "north": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "south": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "east": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "west": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "up": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "down": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     }
    }
   },
   {
    "from": [
-    8.8033,
-    10.672,
+    8.4536,
+    10.42,
     6.9
    ],
    "to": [
-    9.8428,
-    11.752,
-    7.6
+    9.4364,
+    11.2,
+    7.4
    ],
    "faces": {
     "north": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "south": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "east": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "west": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "up": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "down": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     }
    },
    "rotation": {
     "origin": [
      8.0,
-     6.6,
-     8.8
+     6.199999999999999,
+     9.2
     ],
     "axis": "x",
     "angle": 15
@@ -1735,86 +1735,118 @@
   },
   {
    "from": [
-    10.3153,
-    6.5,
-    3.05
+    10.3436,
+    6.2,
+    3.35
    ],
    "to": [
-    11.3548,
-    7.608,
-    3.776
+    11.3264,
+    7.0,
+    3.884
    ],
    "faces": {
     "north": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "south": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "east": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "west": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "up": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "down": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     }
    }
   },
   {
    "from": [
-    10.6933,
-    10.672,
+    10.3436,
+    10.42,
     6.9
    ],
    "to": [
-    11.7328,
-    11.752,
-    7.6
+    11.3264,
+    11.2,
+    7.4
    ],
    "faces": {
     "north": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "south": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "east": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "west": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "up": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     },
     "down": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/white_concrete"
     }
    },
    "rotation": {
     "origin": [
      8.0,
-     6.6,
-     8.8
+     6.199999999999999,
+     9.2
     ],
     "axis": "x",
     "angle": 15
+   }
+  },
+  {
+   "from": [
+    6.92,
+    5.69,
+    2.3
+   ],
+   "to": [
+    9.08,
+    6.45,
+    3.92
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/red_wool"
+    },
+    "south": {
+     "texture": "items3d:block/red_wool"
+    },
+    "east": {
+     "texture": "items3d:block/red_wool"
+    },
+    "west": {
+     "texture": "items3d:block/red_wool"
+    },
+    "up": {
+     "texture": "items3d:block/red_wool"
+    },
+    "down": {
+     "texture": "items3d:block/red_wool"
+    }
    }
   },
   {
    "from": [
     7.3571,
-    4.62,
-    2.5
+    5.03,
+    2.65
    ],
    "to": [
     8.6429,
-    6.42,
+    6.15,
     3.2
    ],
    "faces": {
@@ -1876,142 +1908,137 @@
   },
   {
    "from": [
-    7.4214,
-    4.8,
-    1.3
+    5.075,
+    8.342,
+    6.95
    ],
    "to": [
-    8.5786,
-    5.7,
-    2.6
+    6.785,
+    9.566,
+    7.4
    ],
    "faces": {
     "north": {
-     "texture": "items3d:block/red_wool"
+     "texture": "items3d:block/white_concrete"
     },
     "south": {
-     "texture": "items3d:block/red_wool"
+     "texture": "items3d:block/white_concrete"
     },
     "east": {
-     "texture": "items3d:block/red_wool"
+     "texture": "items3d:block/white_concrete"
     },
     "west": {
-     "texture": "items3d:block/red_wool"
+     "texture": "items3d:block/white_concrete"
     },
     "up": {
-     "texture": "items3d:block/red_wool"
+     "texture": "items3d:block/white_concrete"
     },
     "down": {
-     "texture": "items3d:block/red_wool"
+     "texture": "items3d:block/white_concrete"
     }
+   },
+   "rotation": {
+    "origin": [
+     8.0,
+     6.199999999999999,
+     9.2
+    ],
+    "axis": "x",
+    "angle": 15
    }
   },
   {
    "from": [
-    4.76,
-    4.08,
-    2.85
+    5.5709,
+    8.5949,
+    6.75
    ],
    "to": [
-    6.56,
-    5.88,
-    3.2
+    6.2891,
+    9.3131,
+    6.95
    ],
    "faces": {
     "north": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/black_concrete"
     },
     "south": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/black_concrete"
     },
     "east": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/black_concrete"
     },
     "west": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/black_concrete"
     },
     "up": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/black_concrete"
     },
     "down": {
-     "texture": "items3d:block/bone_block_side"
+     "texture": "items3d:block/black_concrete"
     }
+   },
+   "rotation": {
+    "origin": [
+     8.0,
+     6.199999999999999,
+     9.2
+    ],
+    "axis": "x",
+    "angle": 15
    }
   },
   {
    "from": [
-    5.3,
-    4.62,
-    2.7
+    9.215,
+    8.342,
+    6.95
    ],
    "to": [
-    6.02,
-    5.34,
-    2.85
+    10.925,
+    9.566,
+    7.4
    ],
    "faces": {
     "north": {
-     "texture": "items3d:block/black_concrete"
+     "texture": "items3d:block/white_concrete"
     },
     "south": {
-     "texture": "items3d:block/black_concrete"
+     "texture": "items3d:block/white_concrete"
     },
     "east": {
-     "texture": "items3d:block/black_concrete"
+     "texture": "items3d:block/white_concrete"
     },
     "west": {
-     "texture": "items3d:block/black_concrete"
+     "texture": "items3d:block/white_concrete"
     },
     "up": {
-     "texture": "items3d:block/black_concrete"
+     "texture": "items3d:block/white_concrete"
     },
     "down": {
-     "texture": "items3d:block/black_concrete"
+     "texture": "items3d:block/white_concrete"
     }
+   },
+   "rotation": {
+    "origin": [
+     8.0,
+     6.199999999999999,
+     9.2
+    ],
+    "axis": "x",
+    "angle": 15
    }
   },
   {
    "from": [
-    9.44,
-    4.08,
-    2.85
+    9.7109,
+    8.5949,
+    6.75
    ],
    "to": [
-    11.24,
-    5.88,
-    3.2
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:block/bone_block_side"
-    },
-    "south": {
-     "texture": "items3d:block/bone_block_side"
-    },
-    "east": {
-     "texture": "items3d:block/bone_block_side"
-    },
-    "west": {
-     "texture": "items3d:block/bone_block_side"
-    },
-    "up": {
-     "texture": "items3d:block/bone_block_side"
-    },
-    "down": {
-     "texture": "items3d:block/bone_block_side"
-    }
-   }
-  },
-  {
-   "from": [
-    9.98,
-    4.62,
-    2.7
-   ],
-   "to": [
-    10.7,
-    5.34,
-    2.85
+    10.4291,
+    9.3131,
+    6.95
    ],
    "faces": {
     "north": {
@@ -2032,6 +2059,15 @@
     "down": {
      "texture": "items3d:block/black_concrete"
     }
+   },
+   "rotation": {
+    "origin": [
+     8.0,
+     6.199999999999999,
+     9.2
+    ],
+    "axis": "x",
+    "angle": 15
    }
   }
  ],
@@ -2048,9 +2084,9 @@
     0
    ],
    "scale": [
-    0.5938,
-    0.5938,
-    0.5938
+    0.625,
+    0.625,
+    0.625
    ]
   },
   "ground": {
@@ -2065,9 +2101,9 @@
     0
    ],
    "scale": [
-    0.285,
-    0.285,
-    0.285
+    0.3,
+    0.3,
+    0.3
    ]
   },
   "fixed": {
@@ -2082,9 +2118,9 @@
     0
    ],
    "scale": [
-    0.475,
-    0.475,
-    0.475
+    0.55,
+    0.55,
+    0.55
    ]
   },
   "head": {
@@ -2099,9 +2135,9 @@
     0
    ],
    "scale": [
-    0.95,
-    0.95,
-    0.95
+    1,
+    1,
+    1
    ]
   },
   "thirdperson_righthand": {
@@ -2116,9 +2152,9 @@
     0
    ],
    "scale": [
-    0.3562,
-    0.3562,
-    0.3562
+    0.375,
+    0.375,
+    0.375
    ]
   },
   "thirdperson_lefthand": {
@@ -2133,43 +2169,43 @@
     0
    ],
    "scale": [
-    0.3562,
-    0.3562,
-    0.3562
+    0.375,
+    0.375,
+    0.375
    ]
   },
   "firstperson_righthand": {
    "rotation": [
-    -10,
-    135,
+    -8,
+    148,
     0
    ],
    "translation": [
     0,
-    1.6,
-    0
+    2.6,
+    -1.5
    ],
    "scale": [
-    0.38,
-    0.38,
-    0.38
+    0.33,
+    0.33,
+    0.33
    ]
   },
   "firstperson_lefthand": {
    "rotation": [
-    -10,
-    225,
+    -8,
+    212,
     0
    ],
    "translation": [
     0,
-    1.6,
-    0
+    2.6,
+    -1.5
    ],
    "scale": [
-    0.38,
-    0.38,
-    0.38
+    0.33,
+    0.33,
+    0.33
    ]
   }
  }

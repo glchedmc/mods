@@ -1,685 +1,73 @@
 {
  "gui_light": "side",
  "textures": {
-  "items3d:item/copper_chain": "items3d:item/copper_chain",
-  "particle": "items3d:item/copper_chain"
+  "items3d:block/copper_chain": "items3d:block/copper_chain",
+  "particle": "items3d:block/copper_chain"
  },
  "elements": [
   {
    "from": [
-    6.0,
-    13.0,
-    7.0
-   ],
-   "to": [
-    7.0,
-    15.0,
-    9.0
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      6.0,
-      1.0,
-      7.0,
-      3.0
-     ]
-    },
-    "south": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      6.0,
-      1.0,
-      7.0,
-      3.0
-     ]
-    },
-    "east": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      6.0,
-      1.0,
-      7.0,
-      2.0
-     ]
-    },
-    "west": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      6.0,
-      1.0,
-      7.0,
-      2.0
-     ]
-    },
-    "up": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      6.0,
-      1.0,
-      7.0,
-      2.0
-     ]
-    },
-    "down": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      6.0,
-      1.0,
-      7.0,
-      2.0
-     ]
-    }
-   }
-  },
-  {
-   "from": [
-    8.0,
-    13.0,
-    7.0
-   ],
-   "to": [
-    9.0,
-    15.0,
-    9.0
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      8.0,
-      1.0,
-      9.0,
-      3.0
-     ]
-    },
-    "south": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      8.0,
-      1.0,
-      9.0,
-      3.0
-     ]
-    },
-    "east": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      8.0,
-      1.0,
-      9.0,
-      2.0
-     ]
-    },
-    "west": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      8.0,
-      1.0,
-      9.0,
-      2.0
-     ]
-    },
-    "up": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      8.0,
-      1.0,
-      9.0,
-      2.0
-     ]
-    },
-    "down": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      8.0,
-      1.0,
-      9.0,
-      2.0
-     ]
-    }
-   }
-  },
-  {
-   "from": [
-    7.0,
-    11.0,
-    7.0
-   ],
-   "to": [
-    8.0,
+    6.5,
     14.0,
-    9.0
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      7.0,
-      2.0,
-      8.0,
-      5.0
-     ]
-    },
-    "south": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      7.0,
-      2.0,
-      8.0,
-      5.0
-     ]
-    },
-    "east": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      7.0,
-      2.0,
-      8.0,
-      3.0
-     ]
-    },
-    "west": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      7.0,
-      2.0,
-      8.0,
-      3.0
-     ]
-    },
-    "up": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      7.0,
-      2.0,
-      8.0,
-      3.0
-     ]
-    },
-    "down": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      7.0,
-      2.0,
-      8.0,
-      3.0
-     ]
-    }
-   }
-  },
-  {
-   "from": [
-    6.0,
-    8.0,
-    7.0
+    7.725
    ],
    "to": [
-    7.0,
-    12.0,
-    9.0
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      6.0,
-      4.0,
-      7.0,
-      8.0
-     ]
-    },
-    "south": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      6.0,
-      4.0,
-      7.0,
-      8.0
-     ]
-    },
-    "east": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      6.0,
-      4.0,
-      7.0,
-      5.0
-     ]
-    },
-    "west": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      6.0,
-      4.0,
-      7.0,
-      5.0
-     ]
-    },
-    "up": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      6.0,
-      4.0,
-      7.0,
-      5.0
-     ]
-    },
-    "down": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      6.0,
-      4.0,
-      7.0,
-      5.0
-     ]
-    }
-   }
-  },
-  {
-   "from": [
-    8.0,
-    8.0,
-    7.0
-   ],
-   "to": [
-    9.0,
-    12.0,
-    9.0
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      8.0,
-      4.0,
-      9.0,
-      8.0
-     ]
-    },
-    "south": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      8.0,
-      4.0,
-      9.0,
-      8.0
-     ]
-    },
-    "east": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      8.0,
-      4.0,
-      9.0,
-      5.0
-     ]
-    },
-    "west": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      8.0,
-      4.0,
-      9.0,
-      5.0
-     ]
-    },
-    "up": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      8.0,
-      4.0,
-      9.0,
-      5.0
-     ]
-    },
-    "down": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      8.0,
-      4.0,
-      9.0,
-      5.0
-     ]
-    }
-   }
-  },
-  {
-   "from": [
-    7.0,
-    5.0,
-    7.0
-   ],
-   "to": [
-    8.0,
-    9.0,
-    9.0
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      7.0,
-      7.0,
-      8.0,
-      11.0
-     ]
-    },
-    "south": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      7.0,
-      7.0,
-      8.0,
-      11.0
-     ]
-    },
-    "east": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      7.0,
-      7.0,
-      8.0,
-      8.0
-     ]
-    },
-    "west": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      7.0,
-      7.0,
-      8.0,
-      8.0
-     ]
-    },
-    "up": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      7.0,
-      7.0,
-      8.0,
-      8.0
-     ]
-    },
-    "down": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      7.0,
-      7.0,
-      8.0,
-      8.0
-     ]
-    }
-   }
-  },
-  {
-   "from": [
-    6.0,
-    2.0,
-    7.0
-   ],
-   "to": [
-    7.0,
-    6.0,
-    9.0
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      6.0,
-      10.0,
-      7.0,
-      14.0
-     ]
-    },
-    "south": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      6.0,
-      10.0,
-      7.0,
-      14.0
-     ]
-    },
-    "east": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      6.0,
-      10.0,
-      7.0,
-      11.0
-     ]
-    },
-    "west": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      6.0,
-      10.0,
-      7.0,
-      11.0
-     ]
-    },
-    "up": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      6.0,
-      10.0,
-      7.0,
-      11.0
-     ]
-    },
-    "down": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      6.0,
-      10.0,
-      7.0,
-      11.0
-     ]
-    }
-   }
-  },
-  {
-   "from": [
-    8.0,
-    2.0,
-    7.0
-   ],
-   "to": [
-    9.0,
-    6.0,
-    9.0
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      8.0,
-      10.0,
-      9.0,
-      14.0
-     ]
-    },
-    "south": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      8.0,
-      10.0,
-      9.0,
-      14.0
-     ]
-    },
-    "east": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      8.0,
-      10.0,
-      9.0,
-      11.0
-     ]
-    },
-    "west": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      8.0,
-      10.0,
-      9.0,
-      11.0
-     ]
-    },
-    "up": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      8.0,
-      10.0,
-      9.0,
-      11.0
-     ]
-    },
-    "down": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      8.0,
-      10.0,
-      9.0,
-      11.0
-     ]
-    }
-   }
-  },
-  {
-   "from": [
-    7.0,
-    1.0,
-    7.0
-   ],
-   "to": [
-    8.0,
-    3.0,
-    9.0
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      7.0,
-      13.0,
-      8.0,
-      15.0
-     ]
-    },
-    "south": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      7.0,
-      13.0,
-      8.0,
-      15.0
-     ]
-    },
-    "east": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      7.0,
-      13.0,
-      8.0,
-      14.0
-     ]
-    },
-    "west": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      7.0,
-      13.0,
-      8.0,
-      14.0
-     ]
-    },
-    "up": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      7.0,
-      13.0,
-      8.0,
-      14.0
-     ]
-    },
-    "down": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      7.0,
-      13.0,
-      8.0,
-      14.0
-     ]
-    }
-   }
-  },
-  {
-   "from": [
-    6.0,
-    13.0,
-    7.0
-   ],
-   "to": [
-    7.0,
+    7.5,
     15.0,
-    9.0
+    8.275
    ],
    "faces": {
     "north": {
-     "texture": "items3d:item/copper_chain",
+     "texture": "items3d:block/copper_chain",
      "uv": [
-      6.0,
+      2.0,
       1.0,
-      7.0,
-      3.0
+      3.0,
+      2.0
      ]
     },
     "south": {
-     "texture": "items3d:item/copper_chain",
+     "texture": "items3d:block/copper_chain",
      "uv": [
-      6.0,
+      2.0,
       1.0,
-      7.0,
-      3.0
+      3.0,
+      2.0
      ]
     },
     "east": {
-     "texture": "items3d:item/copper_chain",
+     "texture": "items3d:block/copper_chain",
      "uv": [
-      6.0,
+      2.0,
       1.0,
-      7.0,
+      3.0,
       2.0
      ]
     },
     "west": {
-     "texture": "items3d:item/copper_chain",
+     "texture": "items3d:block/copper_chain",
      "uv": [
-      6.0,
+      2.0,
       1.0,
-      7.0,
+      3.0,
       2.0
      ]
     },
     "up": {
-     "texture": "items3d:item/copper_chain",
+     "texture": "items3d:block/copper_chain",
      "uv": [
-      6.0,
+      2.0,
       1.0,
-      7.0,
+      3.0,
       2.0
      ]
     },
     "down": {
-     "texture": "items3d:item/copper_chain",
+     "texture": "items3d:block/copper_chain",
      "uv": [
-      6.0,
+      2.0,
       1.0,
-      7.0,
+      3.0,
       2.0
      ]
     }
@@ -696,144 +84,221 @@
   },
   {
    "from": [
-    8.0,
-    13.0,
-    7.0
-   ],
-   "to": [
-    9.0,
-    15.0,
-    9.0
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      8.0,
-      1.0,
-      9.0,
-      3.0
-     ]
-    },
-    "south": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      8.0,
-      1.0,
-      9.0,
-      3.0
-     ]
-    },
-    "east": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      8.0,
-      1.0,
-      9.0,
-      2.0
-     ]
-    },
-    "west": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      8.0,
-      1.0,
-      9.0,
-      2.0
-     ]
-    },
-    "up": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      8.0,
-      1.0,
-      9.0,
-      2.0
-     ]
-    },
-    "down": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      8.0,
-      1.0,
-      9.0,
-      2.0
-     ]
-    }
-   },
-   "rotation": {
-    "origin": [
-     8,
-     8,
-     8
-    ],
-    "axis": "y",
-    "angle": 45
-   }
-  },
-  {
-   "from": [
-    7.0,
-    11.0,
-    7.0
-   ],
-   "to": [
-    8.0,
+    7.5,
     14.0,
-    9.0
+    7.725
+   ],
+   "to": [
+    8.5,
+    15.0,
+    8.275
    ],
    "faces": {
     "north": {
-     "texture": "items3d:item/copper_chain",
+     "texture": "items3d:block/copper_chain",
      "uv": [
-      7.0,
+      1.0,
+      1.0,
       2.0,
-      8.0,
-      5.0
+      2.0
      ]
     },
     "south": {
-     "texture": "items3d:item/copper_chain",
+     "texture": "items3d:block/copper_chain",
      "uv": [
-      7.0,
+      1.0,
+      1.0,
       2.0,
-      8.0,
-      5.0
+      2.0
      ]
     },
     "east": {
-     "texture": "items3d:item/copper_chain",
+     "texture": "items3d:block/copper_chain",
      "uv": [
-      7.0,
+      1.0,
+      1.0,
       2.0,
-      8.0,
+      2.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      1.0,
+      1.0,
+      2.0,
+      2.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      1.0,
+      1.0,
+      2.0,
+      2.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      1.0,
+      1.0,
+      2.0,
+      2.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    8.5,
+    14.0,
+    7.725
+   ],
+   "to": [
+    9.5,
+    15.0,
+    8.275
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      1.0,
+      1.0,
+      2.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      1.0,
+      1.0,
+      2.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      1.0,
+      1.0,
+      2.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      1.0,
+      1.0,
+      2.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      1.0,
+      1.0,
+      2.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      1.0,
+      1.0,
+      2.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    6.5,
+    13.0,
+    7.725
+   ],
+   "to": [
+    7.5,
+    14.0,
+    8.275
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      2.0,
+      2.0,
+      3.0,
+      3.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      2.0,
+      2.0,
+      3.0,
+      3.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      2.0,
+      2.0,
+      3.0,
       3.0
      ]
     },
     "west": {
-     "texture": "items3d:item/copper_chain",
+     "texture": "items3d:block/copper_chain",
      "uv": [
-      7.0,
       2.0,
-      8.0,
+      2.0,
+      3.0,
       3.0
      ]
     },
     "up": {
-     "texture": "items3d:item/copper_chain",
+     "texture": "items3d:block/copper_chain",
      "uv": [
-      7.0,
       2.0,
-      8.0,
+      2.0,
+      3.0,
       3.0
      ]
     },
     "down": {
-     "texture": "items3d:item/copper_chain",
+     "texture": "items3d:block/copper_chain",
      "uv": [
-      7.0,
       2.0,
-      8.0,
+      2.0,
+      3.0,
       3.0
      ]
     }
@@ -850,68 +315,145 @@
   },
   {
    "from": [
-    6.0,
-    8.0,
-    7.0
+    8.5,
+    13.0,
+    7.725
    ],
    "to": [
-    7.0,
+    9.5,
+    14.0,
+    8.275
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      2.0,
+      1.0,
+      3.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      2.0,
+      1.0,
+      3.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      2.0,
+      1.0,
+      3.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      2.0,
+      1.0,
+      3.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      2.0,
+      1.0,
+      3.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      2.0,
+      1.0,
+      3.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    6.5,
     12.0,
-    9.0
+    7.725
+   ],
+   "to": [
+    7.5,
+    13.0,
+    8.275
    ],
    "faces": {
     "north": {
-     "texture": "items3d:item/copper_chain",
+     "texture": "items3d:block/copper_chain",
      "uv": [
-      6.0,
-      4.0,
-      7.0,
-      8.0
+      2.0,
+      3.0,
+      3.0,
+      4.0
      ]
     },
     "south": {
-     "texture": "items3d:item/copper_chain",
+     "texture": "items3d:block/copper_chain",
      "uv": [
-      6.0,
-      4.0,
-      7.0,
-      8.0
+      2.0,
+      3.0,
+      3.0,
+      4.0
      ]
     },
     "east": {
-     "texture": "items3d:item/copper_chain",
+     "texture": "items3d:block/copper_chain",
      "uv": [
-      6.0,
-      4.0,
-      7.0,
-      5.0
+      2.0,
+      3.0,
+      3.0,
+      4.0
      ]
     },
     "west": {
-     "texture": "items3d:item/copper_chain",
+     "texture": "items3d:block/copper_chain",
      "uv": [
-      6.0,
-      4.0,
-      7.0,
-      5.0
+      2.0,
+      3.0,
+      3.0,
+      4.0
      ]
     },
     "up": {
-     "texture": "items3d:item/copper_chain",
+     "texture": "items3d:block/copper_chain",
      "uv": [
-      6.0,
-      4.0,
-      7.0,
-      5.0
+      2.0,
+      3.0,
+      3.0,
+      4.0
      ]
     },
     "down": {
-     "texture": "items3d:item/copper_chain",
+     "texture": "items3d:block/copper_chain",
      "uv": [
-      6.0,
-      4.0,
-      7.0,
-      5.0
+      2.0,
+      3.0,
+      3.0,
+      4.0
      ]
     }
    },
@@ -927,68 +469,68 @@
   },
   {
    "from": [
-    8.0,
-    8.0,
-    7.0
-   ],
-   "to": [
-    9.0,
+    7.5,
     12.0,
-    9.0
+    7.725
+   ],
+   "to": [
+    8.5,
+    13.0,
+    8.275
    ],
    "faces": {
     "north": {
-     "texture": "items3d:item/copper_chain",
+     "texture": "items3d:block/copper_chain",
      "uv": [
-      8.0,
-      4.0,
-      9.0,
-      8.0
+      1.0,
+      3.0,
+      2.0,
+      4.0
      ]
     },
     "south": {
-     "texture": "items3d:item/copper_chain",
+     "texture": "items3d:block/copper_chain",
      "uv": [
-      8.0,
-      4.0,
-      9.0,
-      8.0
+      1.0,
+      3.0,
+      2.0,
+      4.0
      ]
     },
     "east": {
-     "texture": "items3d:item/copper_chain",
+     "texture": "items3d:block/copper_chain",
      "uv": [
-      8.0,
-      4.0,
-      9.0,
-      5.0
+      1.0,
+      3.0,
+      2.0,
+      4.0
      ]
     },
     "west": {
-     "texture": "items3d:item/copper_chain",
+     "texture": "items3d:block/copper_chain",
      "uv": [
-      8.0,
-      4.0,
-      9.0,
-      5.0
+      1.0,
+      3.0,
+      2.0,
+      4.0
      ]
     },
     "up": {
-     "texture": "items3d:item/copper_chain",
+     "texture": "items3d:block/copper_chain",
      "uv": [
-      8.0,
-      4.0,
-      9.0,
-      5.0
+      1.0,
+      3.0,
+      2.0,
+      4.0
      ]
     },
     "down": {
-     "texture": "items3d:item/copper_chain",
+     "texture": "items3d:block/copper_chain",
      "uv": [
-      8.0,
-      4.0,
-      9.0,
-      5.0
+      1.0,
+      3.0,
+      2.0,
+      4.0
      ]
     }
    },
@@ -1004,68 +546,145 @@
   },
   {
    "from": [
-    7.0,
-    5.0,
-    7.0
+    8.5,
+    12.0,
+    7.725
    ],
    "to": [
-    8.0,
+    9.5,
+    13.0,
+    8.275
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      3.0,
+      1.0,
+      4.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      3.0,
+      1.0,
+      4.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      3.0,
+      1.0,
+      4.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      3.0,
+      1.0,
+      4.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      3.0,
+      1.0,
+      4.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      3.0,
+      1.0,
+      4.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    6.5,
     9.0,
-    9.0
+    7.725
+   ],
+   "to": [
+    7.5,
+    10.0,
+    8.275
    ],
    "faces": {
     "north": {
-     "texture": "items3d:item/copper_chain",
+     "texture": "items3d:block/copper_chain",
      "uv": [
-      7.0,
-      7.0,
-      8.0,
-      11.0
+      2.0,
+      6.0,
+      3.0,
+      7.0
      ]
     },
     "south": {
-     "texture": "items3d:item/copper_chain",
+     "texture": "items3d:block/copper_chain",
      "uv": [
-      7.0,
-      7.0,
-      8.0,
-      11.0
+      2.0,
+      6.0,
+      3.0,
+      7.0
      ]
     },
     "east": {
-     "texture": "items3d:item/copper_chain",
+     "texture": "items3d:block/copper_chain",
      "uv": [
-      7.0,
-      7.0,
-      8.0,
-      8.0
+      2.0,
+      6.0,
+      3.0,
+      7.0
      ]
     },
     "west": {
-     "texture": "items3d:item/copper_chain",
+     "texture": "items3d:block/copper_chain",
      "uv": [
-      7.0,
-      7.0,
-      8.0,
-      8.0
+      2.0,
+      6.0,
+      3.0,
+      7.0
      ]
     },
     "up": {
-     "texture": "items3d:item/copper_chain",
+     "texture": "items3d:block/copper_chain",
      "uv": [
-      7.0,
-      7.0,
-      8.0,
-      8.0
+      2.0,
+      6.0,
+      3.0,
+      7.0
      ]
     },
     "down": {
-     "texture": "items3d:item/copper_chain",
+     "texture": "items3d:block/copper_chain",
      "uv": [
-      7.0,
-      7.0,
-      8.0,
-      8.0
+      2.0,
+      6.0,
+      3.0,
+      7.0
      ]
     }
    },
@@ -1081,145 +700,68 @@
   },
   {
    "from": [
-    6.0,
-    2.0,
-    7.0
-   ],
-   "to": [
-    7.0,
-    6.0,
-    9.0
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      6.0,
-      10.0,
-      7.0,
-      14.0
-     ]
-    },
-    "south": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      6.0,
-      10.0,
-      7.0,
-      14.0
-     ]
-    },
-    "east": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      6.0,
-      10.0,
-      7.0,
-      11.0
-     ]
-    },
-    "west": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      6.0,
-      10.0,
-      7.0,
-      11.0
-     ]
-    },
-    "up": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      6.0,
-      10.0,
-      7.0,
-      11.0
-     ]
-    },
-    "down": {
-     "texture": "items3d:item/copper_chain",
-     "uv": [
-      6.0,
-      10.0,
-      7.0,
-      11.0
-     ]
-    }
-   },
-   "rotation": {
-    "origin": [
-     8,
-     8,
-     8
-    ],
-    "axis": "y",
-    "angle": 45
-   }
-  },
-  {
-   "from": [
-    8.0,
-    2.0,
-    7.0
-   ],
-   "to": [
+    7.5,
     9.0,
-    6.0,
-    9.0
+    7.725
+   ],
+   "to": [
+    8.5,
+    10.0,
+    8.275
    ],
    "faces": {
     "north": {
-     "texture": "items3d:item/copper_chain",
+     "texture": "items3d:block/copper_chain",
      "uv": [
-      8.0,
-      10.0,
-      9.0,
-      14.0
+      1.0,
+      6.0,
+      2.0,
+      7.0
      ]
     },
     "south": {
-     "texture": "items3d:item/copper_chain",
+     "texture": "items3d:block/copper_chain",
      "uv": [
-      8.0,
-      10.0,
-      9.0,
-      14.0
+      1.0,
+      6.0,
+      2.0,
+      7.0
      ]
     },
     "east": {
-     "texture": "items3d:item/copper_chain",
+     "texture": "items3d:block/copper_chain",
      "uv": [
-      8.0,
-      10.0,
-      9.0,
-      11.0
+      1.0,
+      6.0,
+      2.0,
+      7.0
      ]
     },
     "west": {
-     "texture": "items3d:item/copper_chain",
+     "texture": "items3d:block/copper_chain",
      "uv": [
-      8.0,
-      10.0,
-      9.0,
-      11.0
+      1.0,
+      6.0,
+      2.0,
+      7.0
      ]
     },
     "up": {
-     "texture": "items3d:item/copper_chain",
+     "texture": "items3d:block/copper_chain",
      "uv": [
-      8.0,
-      10.0,
-      9.0,
-      11.0
+      1.0,
+      6.0,
+      2.0,
+      7.0
      ]
     },
     "down": {
-     "texture": "items3d:item/copper_chain",
+     "texture": "items3d:block/copper_chain",
      "uv": [
-      8.0,
-      10.0,
-      9.0,
-      11.0
+      1.0,
+      6.0,
+      2.0,
+      7.0
      ]
     }
    },
@@ -1235,68 +777,3533 @@
   },
   {
    "from": [
-    7.0,
-    1.0,
-    7.0
+    8.5,
+    9.0,
+    7.725
    ],
    "to": [
+    9.5,
+    10.0,
+    8.275
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      6.0,
+      1.0,
+      7.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      6.0,
+      1.0,
+      7.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      6.0,
+      1.0,
+      7.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      6.0,
+      1.0,
+      7.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      6.0,
+      1.0,
+      7.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      6.0,
+      1.0,
+      7.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    6.5,
     8.0,
+    7.725
+   ],
+   "to": [
+    7.5,
+    9.0,
+    8.275
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      2.0,
+      7.0,
+      3.0,
+      8.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      2.0,
+      7.0,
+      3.0,
+      8.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      2.0,
+      7.0,
+      3.0,
+      8.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      2.0,
+      7.0,
+      3.0,
+      8.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      2.0,
+      7.0,
+      3.0,
+      8.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      2.0,
+      7.0,
+      3.0,
+      8.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    8.5,
+    8.0,
+    7.725
+   ],
+   "to": [
+    9.5,
+    9.0,
+    8.275
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      7.0,
+      1.0,
+      8.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      7.0,
+      1.0,
+      8.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      7.0,
+      1.0,
+      8.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      7.0,
+      1.0,
+      8.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      7.0,
+      1.0,
+      8.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      7.0,
+      1.0,
+      8.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    6.5,
+    7.0,
+    7.725
+   ],
+   "to": [
+    7.5,
+    8.0,
+    8.275
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      2.0,
+      8.0,
+      3.0,
+      9.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      2.0,
+      8.0,
+      3.0,
+      9.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      2.0,
+      8.0,
+      3.0,
+      9.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      2.0,
+      8.0,
+      3.0,
+      9.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      2.0,
+      8.0,
+      3.0,
+      9.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      2.0,
+      8.0,
+      3.0,
+      9.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    8.5,
+    7.0,
+    7.725
+   ],
+   "to": [
+    9.5,
+    8.0,
+    8.275
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      8.0,
+      1.0,
+      9.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      8.0,
+      1.0,
+      9.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      8.0,
+      1.0,
+      9.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      8.0,
+      1.0,
+      9.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      8.0,
+      1.0,
+      9.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      8.0,
+      1.0,
+      9.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    6.5,
+    6.0,
+    7.725
+   ],
+   "to": [
+    7.5,
+    7.0,
+    8.275
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      2.0,
+      9.0,
+      3.0,
+      10.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      2.0,
+      9.0,
+      3.0,
+      10.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      2.0,
+      9.0,
+      3.0,
+      10.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      2.0,
+      9.0,
+      3.0,
+      10.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      2.0,
+      9.0,
+      3.0,
+      10.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      2.0,
+      9.0,
+      3.0,
+      10.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    7.5,
+    6.0,
+    7.725
+   ],
+   "to": [
+    8.5,
+    7.0,
+    8.275
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      1.0,
+      9.0,
+      2.0,
+      10.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      1.0,
+      9.0,
+      2.0,
+      10.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      1.0,
+      9.0,
+      2.0,
+      10.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      1.0,
+      9.0,
+      2.0,
+      10.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      1.0,
+      9.0,
+      2.0,
+      10.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      1.0,
+      9.0,
+      2.0,
+      10.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    8.5,
+    6.0,
+    7.725
+   ],
+   "to": [
+    9.5,
+    7.0,
+    8.275
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      9.0,
+      1.0,
+      10.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      9.0,
+      1.0,
+      10.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      9.0,
+      1.0,
+      10.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      9.0,
+      1.0,
+      10.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      9.0,
+      1.0,
+      10.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      9.0,
+      1.0,
+      10.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    6.5,
     3.0,
-    9.0
+    7.725
+   ],
+   "to": [
+    7.5,
+    4.0,
+    8.275
    ],
    "faces": {
     "north": {
-     "texture": "items3d:item/copper_chain",
+     "texture": "items3d:block/copper_chain",
      "uv": [
-      7.0,
-      13.0,
-      8.0,
-      15.0
+      2.0,
+      12.0,
+      3.0,
+      13.0
      ]
     },
     "south": {
-     "texture": "items3d:item/copper_chain",
+     "texture": "items3d:block/copper_chain",
      "uv": [
-      7.0,
-      13.0,
-      8.0,
-      15.0
+      2.0,
+      12.0,
+      3.0,
+      13.0
      ]
     },
     "east": {
-     "texture": "items3d:item/copper_chain",
+     "texture": "items3d:block/copper_chain",
      "uv": [
-      7.0,
+      2.0,
+      12.0,
+      3.0,
+      13.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      2.0,
+      12.0,
+      3.0,
+      13.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      2.0,
+      12.0,
+      3.0,
+      13.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      2.0,
+      12.0,
+      3.0,
+      13.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    7.5,
+    3.0,
+    7.725
+   ],
+   "to": [
+    8.5,
+    4.0,
+    8.275
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      1.0,
+      12.0,
+      2.0,
+      13.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      1.0,
+      12.0,
+      2.0,
+      13.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      1.0,
+      12.0,
+      2.0,
+      13.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      1.0,
+      12.0,
+      2.0,
+      13.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      1.0,
+      12.0,
+      2.0,
+      13.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      1.0,
+      12.0,
+      2.0,
+      13.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    8.5,
+    3.0,
+    7.725
+   ],
+   "to": [
+    9.5,
+    4.0,
+    8.275
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      12.0,
+      1.0,
+      13.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      12.0,
+      1.0,
+      13.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      12.0,
+      1.0,
+      13.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      12.0,
+      1.0,
+      13.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      12.0,
+      1.0,
+      13.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      12.0,
+      1.0,
+      13.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    6.5,
+    2.0,
+    7.725
+   ],
+   "to": [
+    7.5,
+    3.0,
+    8.275
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      2.0,
       13.0,
-      8.0,
+      3.0,
+      14.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      2.0,
+      13.0,
+      3.0,
+      14.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      2.0,
+      13.0,
+      3.0,
       14.0
      ]
     },
     "west": {
-     "texture": "items3d:item/copper_chain",
+     "texture": "items3d:block/copper_chain",
      "uv": [
-      7.0,
+      2.0,
       13.0,
-      8.0,
+      3.0,
       14.0
      ]
     },
     "up": {
-     "texture": "items3d:item/copper_chain",
+     "texture": "items3d:block/copper_chain",
      "uv": [
-      7.0,
+      2.0,
       13.0,
-      8.0,
+      3.0,
       14.0
      ]
     },
     "down": {
-     "texture": "items3d:item/copper_chain",
+     "texture": "items3d:block/copper_chain",
      "uv": [
-      7.0,
+      2.0,
       13.0,
-      8.0,
+      3.0,
       14.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    8.5,
+    2.0,
+    7.725
+   ],
+   "to": [
+    9.5,
+    3.0,
+    8.275
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      13.0,
+      1.0,
+      14.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      13.0,
+      1.0,
+      14.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      13.0,
+      1.0,
+      14.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      13.0,
+      1.0,
+      14.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      13.0,
+      1.0,
+      14.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      13.0,
+      1.0,
+      14.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    6.5,
+    1.0,
+    7.725
+   ],
+   "to": [
+    7.5,
+    2.0,
+    8.275
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      2.0,
+      14.0,
+      3.0,
+      15.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      2.0,
+      14.0,
+      3.0,
+      15.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      2.0,
+      14.0,
+      3.0,
+      15.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      2.0,
+      14.0,
+      3.0,
+      15.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      2.0,
+      14.0,
+      3.0,
+      15.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      2.0,
+      14.0,
+      3.0,
+      15.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    7.5,
+    1.0,
+    7.725
+   ],
+   "to": [
+    8.5,
+    2.0,
+    8.275
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      1.0,
+      14.0,
+      2.0,
+      15.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      1.0,
+      14.0,
+      2.0,
+      15.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      1.0,
+      14.0,
+      2.0,
+      15.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      1.0,
+      14.0,
+      2.0,
+      15.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      1.0,
+      14.0,
+      2.0,
+      15.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      1.0,
+      14.0,
+      2.0,
+      15.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    8.5,
+    1.0,
+    7.725
+   ],
+   "to": [
+    9.5,
+    2.0,
+    8.275
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      14.0,
+      1.0,
+      15.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      14.0,
+      1.0,
+      15.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      14.0,
+      1.0,
+      15.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      14.0,
+      1.0,
+      15.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      14.0,
+      1.0,
+      15.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      0.0,
+      14.0,
+      1.0,
+      15.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    7.725,
+    15.0,
+    6.5
+   ],
+   "to": [
+    8.275,
+    16.0,
+    7.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      0.0,
+      6.0,
+      1.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      0.0,
+      6.0,
+      1.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      0.0,
+      6.0,
+      1.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      0.0,
+      6.0,
+      1.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      0.0,
+      6.0,
+      1.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      0.0,
+      6.0,
+      1.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    7.725,
+    15.0,
+    8.5
+   ],
+   "to": [
+    8.275,
+    16.0,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      0.0,
+      4.0,
+      1.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      0.0,
+      4.0,
+      1.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      0.0,
+      4.0,
+      1.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      0.0,
+      4.0,
+      1.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      0.0,
+      4.0,
+      1.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      0.0,
+      4.0,
+      1.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    7.725,
+    14.0,
+    6.5
+   ],
+   "to": [
+    8.275,
+    15.0,
+    7.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      1.0,
+      6.0,
+      2.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      1.0,
+      6.0,
+      2.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      1.0,
+      6.0,
+      2.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      1.0,
+      6.0,
+      2.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      1.0,
+      6.0,
+      2.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      1.0,
+      6.0,
+      2.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    7.725,
+    14.0,
+    7.5
+   ],
+   "to": [
+    8.275,
+    15.0,
+    8.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      4.0,
+      1.0,
+      5.0,
+      2.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      4.0,
+      1.0,
+      5.0,
+      2.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      4.0,
+      1.0,
+      5.0,
+      2.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      4.0,
+      1.0,
+      5.0,
+      2.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      4.0,
+      1.0,
+      5.0,
+      2.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      4.0,
+      1.0,
+      5.0,
+      2.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    7.725,
+    14.0,
+    8.5
+   ],
+   "to": [
+    8.275,
+    15.0,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      1.0,
+      4.0,
+      2.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      1.0,
+      4.0,
+      2.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      1.0,
+      4.0,
+      2.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      1.0,
+      4.0,
+      2.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      1.0,
+      4.0,
+      2.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      1.0,
+      4.0,
+      2.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    7.725,
+    12.0,
+    6.5
+   ],
+   "to": [
+    8.275,
+    13.0,
+    7.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      3.0,
+      6.0,
+      4.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      3.0,
+      6.0,
+      4.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      3.0,
+      6.0,
+      4.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      3.0,
+      6.0,
+      4.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      3.0,
+      6.0,
+      4.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      3.0,
+      6.0,
+      4.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    7.725,
+    12.0,
+    7.5
+   ],
+   "to": [
+    8.275,
+    13.0,
+    8.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      4.0,
+      3.0,
+      5.0,
+      4.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      4.0,
+      3.0,
+      5.0,
+      4.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      4.0,
+      3.0,
+      5.0,
+      4.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      4.0,
+      3.0,
+      5.0,
+      4.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      4.0,
+      3.0,
+      5.0,
+      4.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      4.0,
+      3.0,
+      5.0,
+      4.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    7.725,
+    12.0,
+    8.5
+   ],
+   "to": [
+    8.275,
+    13.0,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      3.0,
+      4.0,
+      4.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      3.0,
+      4.0,
+      4.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      3.0,
+      4.0,
+      4.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      3.0,
+      4.0,
+      4.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      3.0,
+      4.0,
+      4.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      3.0,
+      4.0,
+      4.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    7.725,
+    11.0,
+    6.5
+   ],
+   "to": [
+    8.275,
+    12.0,
+    7.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      4.0,
+      6.0,
+      5.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      4.0,
+      6.0,
+      5.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      4.0,
+      6.0,
+      5.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      4.0,
+      6.0,
+      5.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      4.0,
+      6.0,
+      5.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      4.0,
+      6.0,
+      5.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    7.725,
+    11.0,
+    8.5
+   ],
+   "to": [
+    8.275,
+    12.0,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      4.0,
+      4.0,
+      5.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      4.0,
+      4.0,
+      5.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      4.0,
+      4.0,
+      5.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      4.0,
+      4.0,
+      5.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      4.0,
+      4.0,
+      5.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      4.0,
+      4.0,
+      5.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    7.725,
+    10.0,
+    6.5
+   ],
+   "to": [
+    8.275,
+    11.0,
+    7.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      5.0,
+      6.0,
+      6.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      5.0,
+      6.0,
+      6.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      5.0,
+      6.0,
+      6.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      5.0,
+      6.0,
+      6.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      5.0,
+      6.0,
+      6.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      5.0,
+      6.0,
+      6.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    7.725,
+    10.0,
+    8.5
+   ],
+   "to": [
+    8.275,
+    11.0,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      5.0,
+      4.0,
+      6.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      5.0,
+      4.0,
+      6.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      5.0,
+      4.0,
+      6.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      5.0,
+      4.0,
+      6.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      5.0,
+      4.0,
+      6.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      5.0,
+      4.0,
+      6.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    7.725,
+    9.0,
+    6.5
+   ],
+   "to": [
+    8.275,
+    10.0,
+    7.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      6.0,
+      6.0,
+      7.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      6.0,
+      6.0,
+      7.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      6.0,
+      6.0,
+      7.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      6.0,
+      6.0,
+      7.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      6.0,
+      6.0,
+      7.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      6.0,
+      6.0,
+      7.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    7.725,
+    9.0,
+    7.5
+   ],
+   "to": [
+    8.275,
+    10.0,
+    8.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      4.0,
+      6.0,
+      5.0,
+      7.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      4.0,
+      6.0,
+      5.0,
+      7.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      4.0,
+      6.0,
+      5.0,
+      7.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      4.0,
+      6.0,
+      5.0,
+      7.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      4.0,
+      6.0,
+      5.0,
+      7.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      4.0,
+      6.0,
+      5.0,
+      7.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    7.725,
+    9.0,
+    8.5
+   ],
+   "to": [
+    8.275,
+    10.0,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      6.0,
+      4.0,
+      7.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      6.0,
+      4.0,
+      7.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      6.0,
+      4.0,
+      7.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      6.0,
+      4.0,
+      7.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      6.0,
+      4.0,
+      7.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      6.0,
+      4.0,
+      7.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    7.725,
+    6.0,
+    6.5
+   ],
+   "to": [
+    8.275,
+    7.0,
+    7.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      9.0,
+      6.0,
+      10.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      9.0,
+      6.0,
+      10.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      9.0,
+      6.0,
+      10.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      9.0,
+      6.0,
+      10.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      9.0,
+      6.0,
+      10.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      9.0,
+      6.0,
+      10.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    7.725,
+    6.0,
+    7.5
+   ],
+   "to": [
+    8.275,
+    7.0,
+    8.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      4.0,
+      9.0,
+      5.0,
+      10.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      4.0,
+      9.0,
+      5.0,
+      10.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      4.0,
+      9.0,
+      5.0,
+      10.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      4.0,
+      9.0,
+      5.0,
+      10.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      4.0,
+      9.0,
+      5.0,
+      10.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      4.0,
+      9.0,
+      5.0,
+      10.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    7.725,
+    6.0,
+    8.5
+   ],
+   "to": [
+    8.275,
+    7.0,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      9.0,
+      4.0,
+      10.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      9.0,
+      4.0,
+      10.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      9.0,
+      4.0,
+      10.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      9.0,
+      4.0,
+      10.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      9.0,
+      4.0,
+      10.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      9.0,
+      4.0,
+      10.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    7.725,
+    5.0,
+    6.5
+   ],
+   "to": [
+    8.275,
+    6.0,
+    7.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      10.0,
+      6.0,
+      11.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      10.0,
+      6.0,
+      11.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      10.0,
+      6.0,
+      11.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      10.0,
+      6.0,
+      11.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      10.0,
+      6.0,
+      11.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      10.0,
+      6.0,
+      11.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    7.725,
+    5.0,
+    8.5
+   ],
+   "to": [
+    8.275,
+    6.0,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      10.0,
+      4.0,
+      11.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      10.0,
+      4.0,
+      11.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      10.0,
+      4.0,
+      11.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      10.0,
+      4.0,
+      11.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      10.0,
+      4.0,
+      11.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      10.0,
+      4.0,
+      11.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    7.725,
+    4.0,
+    6.5
+   ],
+   "to": [
+    8.275,
+    5.0,
+    7.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      11.0,
+      6.0,
+      12.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      11.0,
+      6.0,
+      12.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      11.0,
+      6.0,
+      12.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      11.0,
+      6.0,
+      12.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      11.0,
+      6.0,
+      12.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      11.0,
+      6.0,
+      12.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    7.725,
+    4.0,
+    8.5
+   ],
+   "to": [
+    8.275,
+    5.0,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      11.0,
+      4.0,
+      12.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      11.0,
+      4.0,
+      12.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      11.0,
+      4.0,
+      12.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      11.0,
+      4.0,
+      12.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      11.0,
+      4.0,
+      12.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      11.0,
+      4.0,
+      12.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    7.725,
+    3.0,
+    6.5
+   ],
+   "to": [
+    8.275,
+    4.0,
+    7.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      12.0,
+      6.0,
+      13.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      12.0,
+      6.0,
+      13.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      12.0,
+      6.0,
+      13.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      12.0,
+      6.0,
+      13.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      12.0,
+      6.0,
+      13.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      12.0,
+      6.0,
+      13.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    7.725,
+    3.0,
+    7.5
+   ],
+   "to": [
+    8.275,
+    4.0,
+    8.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      4.0,
+      12.0,
+      5.0,
+      13.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      4.0,
+      12.0,
+      5.0,
+      13.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      4.0,
+      12.0,
+      5.0,
+      13.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      4.0,
+      12.0,
+      5.0,
+      13.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      4.0,
+      12.0,
+      5.0,
+      13.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      4.0,
+      12.0,
+      5.0,
+      13.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    7.725,
+    3.0,
+    8.5
+   ],
+   "to": [
+    8.275,
+    4.0,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      12.0,
+      4.0,
+      13.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      12.0,
+      4.0,
+      13.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      12.0,
+      4.0,
+      13.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      12.0,
+      4.0,
+      13.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      12.0,
+      4.0,
+      13.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      12.0,
+      4.0,
+      13.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    7.725,
+    1.0,
+    6.5
+   ],
+   "to": [
+    8.275,
+    2.0,
+    7.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      14.0,
+      6.0,
+      15.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      14.0,
+      6.0,
+      15.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      14.0,
+      6.0,
+      15.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      14.0,
+      6.0,
+      15.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      14.0,
+      6.0,
+      15.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      14.0,
+      6.0,
+      15.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    7.725,
+    1.0,
+    7.5
+   ],
+   "to": [
+    8.275,
+    2.0,
+    8.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      4.0,
+      14.0,
+      5.0,
+      15.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      4.0,
+      14.0,
+      5.0,
+      15.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      4.0,
+      14.0,
+      5.0,
+      15.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      4.0,
+      14.0,
+      5.0,
+      15.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      4.0,
+      14.0,
+      5.0,
+      15.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      4.0,
+      14.0,
+      5.0,
+      15.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    7.725,
+    1.0,
+    8.5
+   ],
+   "to": [
+    8.275,
+    2.0,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      14.0,
+      4.0,
+      15.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      14.0,
+      4.0,
+      15.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      14.0,
+      4.0,
+      15.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      14.0,
+      4.0,
+      15.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      14.0,
+      4.0,
+      15.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      14.0,
+      4.0,
+      15.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    7.725,
+    0.0,
+    6.5
+   ],
+   "to": [
+    8.275,
+    1.0,
+    7.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      15.0,
+      6.0,
+      16.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      15.0,
+      6.0,
+      16.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      15.0,
+      6.0,
+      16.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      15.0,
+      6.0,
+      16.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      15.0,
+      6.0,
+      16.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      5.0,
+      15.0,
+      6.0,
+      16.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     8,
+     8
+    ],
+    "axis": "y",
+    "angle": 45
+   }
+  },
+  {
+   "from": [
+    7.725,
+    0.0,
+    8.5
+   ],
+   "to": [
+    8.275,
+    1.0,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      15.0,
+      4.0,
+      16.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      15.0,
+      4.0,
+      16.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      15.0,
+      4.0,
+      16.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      15.0,
+      4.0,
+      16.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      15.0,
+      4.0,
+      16.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/copper_chain",
+     "uv": [
+      3.0,
+      15.0,
+      4.0,
+      16.0
      ]
     }
    },
@@ -1358,9 +4365,9 @@
     0
    ],
    "scale": [
-    0.5,
-    0.5,
-    0.5
+    0.55,
+    0.55,
+    0.55
    ]
   },
   "head": {
@@ -1422,13 +4429,13 @@
    ],
    "translation": [
     0,
-    0,
-    0
+    1.5,
+    -1.0
    ],
    "scale": [
-    0.4,
-    0.4,
-    0.4
+    0.36,
+    0.36,
+    0.36
    ]
   },
   "firstperson_lefthand": {
@@ -1439,13 +4446,13 @@
    ],
    "translation": [
     0,
-    0,
-    0
+    1.5,
+    -1.0
    ],
    "scale": [
-    0.4,
-    0.4,
-    0.4
+    0.36,
+    0.36,
+    0.36
    ]
   }
  }

@@ -1,9 +1,10 @@
 {
  "gui_light": "side",
  "textures": {
-  "items3d:block/cake_top": "items3d:block/cake_top",
   "items3d:block/cake_bottom": "items3d:block/cake_bottom",
-  "particle": "items3d:block/cake_top"
+  "items3d:block/cake_top": "items3d:block/cake_top",
+  "items3d:block/cake_side": "items3d:block/cake_side",
+  "particle": "items3d:block/cake_bottom"
  },
  "elements": [
   {
@@ -18,171 +19,59 @@
     15
    ],
    "faces": {
-    "up": {
-     "texture": "items3d:block/cake_top"
-    },
     "down": {
-     "texture": "items3d:block/cake_bottom"
-    }
-   }
-  },
-  {
-   "from": [
-    3,
-    8,
-    3
-   ],
-   "to": [
-    5,
-    9,
-    5
-   ],
-   "faces": {
+     "texture": "items3d:block/cake_bottom",
+     "uv": [
+      1,
+      1,
+      15,
+      15
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/cake_top",
+     "uv": [
+      1,
+      1,
+      15,
+      15
+     ]
+    },
     "north": {
-     "texture": "items3d:block/cake_top"
+     "texture": "items3d:block/cake_side",
+     "uv": [
+      1,
+      8,
+      15,
+      16
+     ]
     },
     "south": {
-     "texture": "items3d:block/cake_top"
-    },
-    "east": {
-     "texture": "items3d:block/cake_top"
-    },
-    "west": {
-     "texture": "items3d:block/cake_top"
-    },
-    "up": {
-     "texture": "items3d:block/cake_top"
-    },
-    "down": {
-     "texture": "items3d:block/cake_top"
-    }
-   }
-  },
-  {
-   "from": [
-    11,
-    8,
-    3
-   ],
-   "to": [
-    13,
-    9,
-    5
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:block/cake_top"
-    },
-    "south": {
-     "texture": "items3d:block/cake_top"
-    },
-    "east": {
-     "texture": "items3d:block/cake_top"
+     "texture": "items3d:block/cake_side",
+     "uv": [
+      1,
+      8,
+      15,
+      16
+     ]
     },
     "west": {
-     "texture": "items3d:block/cake_top"
-    },
-    "up": {
-     "texture": "items3d:block/cake_top"
-    },
-    "down": {
-     "texture": "items3d:block/cake_top"
-    }
-   }
-  },
-  {
-   "from": [
-    3,
-    8,
-    11
-   ],
-   "to": [
-    5,
-    9,
-    13
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:block/cake_top"
-    },
-    "south": {
-     "texture": "items3d:block/cake_top"
+     "texture": "items3d:block/cake_side",
+     "uv": [
+      1,
+      8,
+      15,
+      16
+     ]
     },
     "east": {
-     "texture": "items3d:block/cake_top"
-    },
-    "west": {
-     "texture": "items3d:block/cake_top"
-    },
-    "up": {
-     "texture": "items3d:block/cake_top"
-    },
-    "down": {
-     "texture": "items3d:block/cake_top"
-    }
-   }
-  },
-  {
-   "from": [
-    11,
-    8,
-    11
-   ],
-   "to": [
-    13,
-    9,
-    13
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:block/cake_top"
-    },
-    "south": {
-     "texture": "items3d:block/cake_top"
-    },
-    "east": {
-     "texture": "items3d:block/cake_top"
-    },
-    "west": {
-     "texture": "items3d:block/cake_top"
-    },
-    "up": {
-     "texture": "items3d:block/cake_top"
-    },
-    "down": {
-     "texture": "items3d:block/cake_top"
-    }
-   }
-  },
-  {
-   "from": [
-    7,
-    8,
-    7
-   ],
-   "to": [
-    9,
-    9,
-    9
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:block/cake_top"
-    },
-    "south": {
-     "texture": "items3d:block/cake_top"
-    },
-    "east": {
-     "texture": "items3d:block/cake_top"
-    },
-    "west": {
-     "texture": "items3d:block/cake_top"
-    },
-    "up": {
-     "texture": "items3d:block/cake_top"
-    },
-    "down": {
-     "texture": "items3d:block/cake_top"
+     "texture": "items3d:block/cake_side",
+     "uv": [
+      1,
+      8,
+      15,
+      16
+     ]
     }
    }
   }
@@ -234,9 +123,9 @@
     0
    ],
    "scale": [
-    0.5,
-    0.5,
-    0.5
+    0.55,
+    0.55,
+    0.55
    ]
   },
   "head": {
@@ -298,13 +187,13 @@
    ],
    "translation": [
     0,
-    0,
-    0
+    1.5,
+    -1.0
    ],
    "scale": [
-    0.4,
-    0.4,
-    0.4
+    0.36,
+    0.36,
+    0.36
    ]
   },
   "firstperson_lefthand": {
@@ -315,13 +204,13 @@
    ],
    "translation": [
     0,
-    0,
-    0
+    1.5,
+    -1.0
    ],
    "scale": [
-    0.4,
-    0.4,
-    0.4
+    0.36,
+    0.36,
+    0.36
    ]
   }
  }

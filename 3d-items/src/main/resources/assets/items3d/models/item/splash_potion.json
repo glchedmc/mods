@@ -1,47 +1,47 @@
 {
  "gui_light": "side",
  "textures": {
-  "items3d:item/potion_overlay": "items3d:item/potion_overlay",
+  "items3d:block/white_concrete": "items3d:block/white_concrete",
   "items3d:block/glass": "items3d:block/glass",
   "items3d:block/oak_planks": "items3d:block/oak_planks",
-  "items3d:item/gunpowder": "items3d:item/gunpowder",
-  "particle": "items3d:item/potion_overlay"
+  "items3d:block/gray_concrete": "items3d:block/gray_concrete",
+  "particle": "items3d:block/white_concrete"
  },
  "elements": [
   {
    "from": [
-    5,
-    1,
-    5
+    5.0,
+    1.0,
+    5.0
    ],
    "to": [
-    11,
-    6.2,
-    11
+    11.0,
+    6.4,
+    11.0
    ],
    "faces": {
     "north": {
-     "texture": "items3d:item/potion_overlay",
+     "texture": "items3d:block/white_concrete",
      "tintindex": 0
     },
     "south": {
-     "texture": "items3d:item/potion_overlay",
+     "texture": "items3d:block/white_concrete",
      "tintindex": 0
     },
     "east": {
-     "texture": "items3d:item/potion_overlay",
+     "texture": "items3d:block/white_concrete",
      "tintindex": 0
     },
     "west": {
-     "texture": "items3d:item/potion_overlay",
+     "texture": "items3d:block/white_concrete",
      "tintindex": 0
     },
     "up": {
-     "texture": "items3d:item/potion_overlay",
+     "texture": "items3d:block/white_concrete",
      "tintindex": 0
     },
     "down": {
-     "texture": "items3d:item/potion_overlay",
+     "texture": "items3d:block/white_concrete",
      "tintindex": 0
     }
    }
@@ -443,22 +443,22 @@
    ],
    "faces": {
     "north": {
-     "texture": "items3d:item/gunpowder"
+     "texture": "items3d:block/gray_concrete"
     },
     "south": {
-     "texture": "items3d:item/gunpowder"
+     "texture": "items3d:block/gray_concrete"
     },
     "east": {
-     "texture": "items3d:item/gunpowder"
+     "texture": "items3d:block/gray_concrete"
     },
     "west": {
-     "texture": "items3d:item/gunpowder"
+     "texture": "items3d:block/gray_concrete"
     },
     "up": {
-     "texture": "items3d:item/gunpowder"
+     "texture": "items3d:block/gray_concrete"
     },
     "down": {
-     "texture": "items3d:item/gunpowder"
+     "texture": "items3d:block/gray_concrete"
     }
    }
   }
@@ -510,9 +510,9 @@
     0
    ],
    "scale": [
-    0.475,
-    0.475,
-    0.475
+    0.5225,
+    0.5225,
+    0.5225
    ]
   },
   "head": {
@@ -574,13 +574,13 @@
    ],
    "translation": [
     0,
-    0,
-    0
+    1.5,
+    -1.0
    ],
    "scale": [
-    0.38,
-    0.38,
-    0.38
+    0.342,
+    0.342,
+    0.342
    ]
   },
   "firstperson_lefthand": {
@@ -591,13 +591,13 @@
    ],
    "translation": [
     0,
-    0,
-    0
+    1.5,
+    -1.0
    ],
    "scale": [
-    0.38,
-    0.38,
-    0.38
+    0.342,
+    0.342,
+    0.342
    ]
   }
  }

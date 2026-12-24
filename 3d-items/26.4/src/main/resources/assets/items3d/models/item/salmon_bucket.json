@@ -553,67 +553,67 @@
   },
   {
    "from": [
-    6.36,
-    7.9,
-    3.45
+    6.6,
+    7.8,
+    4.0
    ],
    "to": [
-    8.44,
-    14.78,
-    12.55
+    8.8,
+    12.4,
+    12.0
    ],
    "faces": {
     "north": {
      "texture": "items3d:entity/fish/salmon",
      "uv": [
-      4.55,
-      4.55,
-      5.59,
-      7.99
+      4.0,
+      4.0,
+      5.0,
+      6.5
      ]
     },
     "south": {
      "texture": "items3d:entity/fish/salmon",
      "uv": [
-      10.14,
-      4.55,
-      11.18,
-      7.99
+      9.0,
+      4.0,
+      10.0,
+      6.5
      ]
     },
     "east": {
      "texture": "items3d:entity/fish/salmon",
      "uv": [
-      5.59,
-      4.55,
-      10.14,
-      7.99
+      5.0,
+      4.0,
+      9.0,
+      6.5
      ]
     },
     "west": {
      "texture": "items3d:entity/fish/salmon",
      "uv": [
       0.0,
-      4.55,
-      4.55,
-      7.99
+      4.0,
+      4.0,
+      6.5
      ]
     },
     "up": {
      "texture": "items3d:entity/fish/salmon",
      "uv": [
-      4.55,
+      4.0,
       0.0,
-      5.59,
-      4.55
+      5.0,
+      4.0
      ]
     },
     "down": {
      "texture": "items3d:entity/fish/salmon",
      "uv": [
-      5.59,
-      4.55,
-      6.63,
+      5.0,
+      4.0,
+      6.0,
       0.0
      ]
     }
@@ -630,68 +630,68 @@
   },
   {
    "from": [
-    7.15,
-    9.5,
-    12.35
+    7.35,
+    8.6,
+    11.8
    ],
    "to": [
-    7.65,
-    13.3,
-    14.95
+    8.05,
+    12.0,
+    14.2
    ],
    "faces": {
     "north": {
      "texture": "items3d:entity/fish/salmon",
      "uv": [
-      0,
-      0,
-      4,
-      4
+      4.0,
+      0.0,
+      7.0,
+      13.0
      ]
     },
     "south": {
      "texture": "items3d:entity/fish/salmon",
      "uv": [
-      0,
-      0,
-      4,
-      4
+      4.0,
+      0.0,
+      7.0,
+      13.0
      ]
     },
     "east": {
      "texture": "items3d:entity/fish/salmon",
      "uv": [
-      0,
-      0,
-      4,
-      4
+      4.0,
+      0.0,
+      7.0,
+      13.0
      ]
     },
     "west": {
      "texture": "items3d:entity/fish/salmon",
      "uv": [
-      0,
-      0,
-      4,
-      4
+      4.0,
+      0.0,
+      7.0,
+      13.0
      ]
     },
     "up": {
      "texture": "items3d:entity/fish/salmon",
      "uv": [
-      0,
-      0,
-      4,
-      4
+      4.0,
+      0.0,
+      7.0,
+      13.0
      ]
     },
     "down": {
      "texture": "items3d:entity/fish/salmon",
      "uv": [
-      0,
-      0,
-      4,
-      4
+      4.0,
+      0.0,
+      7.0,
+      13.0
      ]
     }
    },
@@ -753,9 +753,9 @@
     0
    ],
    "scale": [
-    0.5,
-    0.5,
-    0.5
+    0.55,
+    0.55,
+    0.55
    ]
   },
   "head": {
@@ -817,13 +817,13 @@
    ],
    "translation": [
     0,
-    0,
-    0
+    1.5,
+    -1.0
    ],
    "scale": [
-    0.4,
-    0.4,
-    0.4
+    0.36,
+    0.36,
+    0.36
    ]
   },
   "firstperson_lefthand": {
@@ -834,13 +834,13 @@
    ],
    "translation": [
     0,
-    0,
-    0
+    1.5,
+    -1.0
    ],
    "scale": [
-    0.4,
-    0.4,
-    0.4
+    0.36,
+    0.36,
+    0.36
    ]
   }
  }

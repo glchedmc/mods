@@ -1,0 +1,351 @@
+{
+ "gui_light": "side",
+ "textures": {
+  "items3d:entity/chest/copper": "items3d:entity/chest/copper",
+  "particle": "items3d:entity/chest/copper"
+ },
+ "elements": [
+  {
+   "from": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "to": [
+    15.0,
+    10.5,
+    15.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:entity/chest/copper",
+     "uv": [
+      3.5,
+      8.25,
+      7.0,
+      10.75
+     ]
+    },
+    "south": {
+     "texture": "items3d:entity/chest/copper",
+     "uv": [
+      10.5,
+      8.25,
+      14.0,
+      10.75
+     ]
+    },
+    "east": {
+     "texture": "items3d:entity/chest/copper",
+     "uv": [
+      7.0,
+      8.25,
+      10.5,
+      10.75
+     ]
+    },
+    "west": {
+     "texture": "items3d:entity/chest/copper",
+     "uv": [
+      0.0,
+      8.25,
+      3.5,
+      10.75
+     ]
+    },
+    "up": {
+     "texture": "items3d:entity/chest/copper",
+     "uv": [
+      3.5,
+      4.75,
+      7.0,
+      8.25
+     ]
+    },
+    "down": {
+     "texture": "items3d:entity/chest/copper",
+     "uv": [
+      7.0,
+      8.25,
+      10.5,
+      4.75
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    1.0,
+    10.5,
+    1.0
+   ],
+   "to": [
+    15.0,
+    15.0,
+    15.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:entity/chest/copper",
+     "uv": [
+      3.5,
+      3.5,
+      7.0,
+      4.75
+     ]
+    },
+    "south": {
+     "texture": "items3d:entity/chest/copper",
+     "uv": [
+      10.5,
+      3.5,
+      14.0,
+      4.75
+     ]
+    },
+    "east": {
+     "texture": "items3d:entity/chest/copper",
+     "uv": [
+      7.0,
+      3.5,
+      10.5,
+      4.75
+     ]
+    },
+    "west": {
+     "texture": "items3d:entity/chest/copper",
+     "uv": [
+      0.0,
+      3.5,
+      3.5,
+      4.75
+     ]
+    },
+    "up": {
+     "texture": "items3d:entity/chest/copper",
+     "uv": [
+      3.5,
+      0.0,
+      7.0,
+      3.5
+     ]
+    },
+    "down": {
+     "texture": "items3d:entity/chest/copper",
+     "uv": [
+      7.0,
+      3.5,
+      10.5,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    7.0,
+    8.25,
+    0.4
+   ],
+   "to": [
+    9.0,
+    13.2,
+    1.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:entity/chest/copper",
+     "uv": [
+      0.25,
+      0.25,
+      0.75,
+      1.25
+     ]
+    },
+    "south": {
+     "texture": "items3d:entity/chest/copper",
+     "uv": [
+      1.0,
+      0.25,
+      1.5,
+      1.25
+     ]
+    },
+    "east": {
+     "texture": "items3d:entity/chest/copper",
+     "uv": [
+      0.75,
+      0.25,
+      1.0,
+      1.25
+     ]
+    },
+    "west": {
+     "texture": "items3d:entity/chest/copper",
+     "uv": [
+      0.0,
+      0.25,
+      0.25,
+      1.25
+     ]
+    },
+    "up": {
+     "texture": "items3d:entity/chest/copper",
+     "uv": [
+      0.25,
+      0.0,
+      0.75,
+      0.25
+     ]
+    },
+    "down": {
+     "texture": "items3d:entity/chest/copper",
+     "uv": [
+      0.75,
+      0.25,
+      1.25,
+      0.0
+     ]
+    }
+   }
+  }
+ ],
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.625,
+    0.625,
+    0.625
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    3,
+    0
+   ],
+   "scale": [
+    0.25,
+    0.25,
+    0.25
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    15,
+    205,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.55,
+    0.55,
+    0.55
+   ]
+  },
+  "head": {
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    75,
+    315,
+    0
+   ],
+   "translation": [
+    0,
+    2.5,
+    0
+   ],
+   "scale": [
+    0.375,
+    0.375,
+    0.375
+   ]
+  },
+  "thirdperson_lefthand": {
+   "rotation": [
+    75,
+    315,
+    0
+   ],
+   "translation": [
+    0,
+    2.5,
+    0
+   ],
+   "scale": [
+    0.375,
+    0.375,
+    0.375
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    315,
+    0
+   ],
+   "translation": [
+    0,
+    1.5,
+    -1.0
+   ],
+   "scale": [
+    0.36,
+    0.36,
+    0.36
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    0,
+    315,
+    0
+   ],
+   "translation": [
+    0,
+    1.5,
+    -1.0
+   ],
+   "scale": [
+    0.36,
+    0.36,
+    0.36
+   ]
+  }
+ }
+}

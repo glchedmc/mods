@@ -8,22 +8,22 @@
   {
    "from": [
     7.0,
-    0.0,
-    6.7
+    15.0,
+    6.5
    ],
    "to": [
     8.0,
     16.0,
-    9.3
+    9.5
    ],
    "faces": {
     "north": {
      "texture": "items3d:item/armor_stand",
      "uv": [
-      7.0,
-      0.0,
       8.0,
-      16.0
+      0.0,
+      7.0,
+      1.0
      ]
     },
     "south": {
@@ -32,7 +32,7 @@
       7.0,
       0.0,
       8.0,
-      16.0
+      1.0
      ]
     },
     "east": {
@@ -76,22 +76,22 @@
   {
    "from": [
     6.0,
-    0.0,
-    6.7
+    14.0,
+    6.5
    ],
    "to": [
-    7.0,
+    9.0,
     15.0,
-    9.3
+    9.5
    ],
    "faces": {
     "north": {
      "texture": "items3d:item/armor_stand",
      "uv": [
-      6.0,
+      9.0,
       1.0,
-      7.0,
-      16.0
+      6.0,
+      2.0
      ]
     },
     "south": {
@@ -99,16 +99,16 @@
      "uv": [
       6.0,
       1.0,
-      7.0,
-      16.0
+      9.0,
+      2.0
      ]
     },
     "east": {
      "texture": "items3d:item/armor_stand",
      "uv": [
-      6.0,
+      8.0,
       1.0,
-      7.0,
+      9.0,
       2.0
      ]
     },
@@ -126,7 +126,7 @@
      "uv": [
       6.0,
       1.0,
-      7.0,
+      9.0,
       2.0
      ]
     },
@@ -135,7 +135,7 @@
      "uv": [
       6.0,
       1.0,
-      7.0,
+      9.0,
       2.0
      ]
     }
@@ -143,573 +143,505 @@
   },
   {
    "from": [
+    6.0,
+    13.0,
+    6.5
+   ],
+   "to": [
+    9.0,
+    14.0,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/armor_stand",
+     "uv": [
+      9.0,
+      2.0,
+      6.0,
+      3.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/armor_stand",
+     "uv": [
+      6.0,
+      2.0,
+      9.0,
+      3.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/armor_stand",
+     "uv": [
+      8.0,
+      2.0,
+      9.0,
+      3.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/armor_stand",
+     "uv": [
+      6.0,
+      2.0,
+      7.0,
+      3.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/armor_stand",
+     "uv": [
+      6.0,
+      2.0,
+      9.0,
+      3.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/armor_stand",
+     "uv": [
+      6.0,
+      2.0,
+      9.0,
+      3.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    4.0,
+    12.0,
+    6.5
+   ],
+   "to": [
+    11.0,
+    13.0,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/armor_stand",
+     "uv": [
+      11.0,
+      3.0,
+      4.0,
+      4.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/armor_stand",
+     "uv": [
+      4.0,
+      3.0,
+      11.0,
+      4.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/armor_stand",
+     "uv": [
+      10.0,
+      3.0,
+      11.0,
+      4.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/armor_stand",
+     "uv": [
+      4.0,
+      3.0,
+      5.0,
+      4.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/armor_stand",
+     "uv": [
+      4.0,
+      3.0,
+      11.0,
+      4.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/armor_stand",
+     "uv": [
+      4.0,
+      3.0,
+      11.0,
+      4.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    3.0,
+    11.0,
+    6.5
+   ],
+   "to": [
+    12.0,
+    12.0,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/armor_stand",
+     "uv": [
+      12.0,
+      4.0,
+      3.0,
+      5.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/armor_stand",
+     "uv": [
+      3.0,
+      4.0,
+      12.0,
+      5.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/armor_stand",
+     "uv": [
+      11.0,
+      4.0,
+      12.0,
+      5.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/armor_stand",
+     "uv": [
+      3.0,
+      4.0,
+      4.0,
+      5.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/armor_stand",
+     "uv": [
+      3.0,
+      4.0,
+      12.0,
+      5.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/armor_stand",
+     "uv": [
+      3.0,
+      4.0,
+      12.0,
+      5.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    4.0,
+    10.0,
+    6.5
+   ],
+   "to": [
+    11.0,
+    11.0,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/armor_stand",
+     "uv": [
+      11.0,
+      5.0,
+      4.0,
+      6.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/armor_stand",
+     "uv": [
+      4.0,
+      5.0,
+      11.0,
+      6.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/armor_stand",
+     "uv": [
+      10.0,
+      5.0,
+      11.0,
+      6.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/armor_stand",
+     "uv": [
+      4.0,
+      5.0,
+      5.0,
+      6.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/armor_stand",
+     "uv": [
+      4.0,
+      5.0,
+      11.0,
+      6.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/armor_stand",
+     "uv": [
+      4.0,
+      5.0,
+      11.0,
+      6.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    5.0,
+    9.0,
+    6.5
+   ],
+   "to": [
+    10.0,
+    10.0,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/armor_stand",
+     "uv": [
+      10.0,
+      6.0,
+      5.0,
+      7.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/armor_stand",
+     "uv": [
+      5.0,
+      6.0,
+      10.0,
+      7.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/armor_stand",
+     "uv": [
+      9.0,
+      6.0,
+      10.0,
+      7.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/armor_stand",
+     "uv": [
+      5.0,
+      6.0,
+      6.0,
+      7.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/armor_stand",
+     "uv": [
+      5.0,
+      6.0,
+      10.0,
+      7.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/armor_stand",
+     "uv": [
+      5.0,
+      6.0,
+      10.0,
+      7.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    5.0,
     8.0,
-    0.0,
-    6.7
+    6.5
    ],
    "to": [
+    10.0,
     9.0,
-    15.0,
-    9.3
+    9.5
    ],
    "faces": {
     "north": {
      "texture": "items3d:item/armor_stand",
      "uv": [
-      8.0,
-      1.0,
-      9.0,
-      16.0
-     ]
-    },
-    "south": {
-     "texture": "items3d:item/armor_stand",
-     "uv": [
-      8.0,
-      1.0,
-      9.0,
-      16.0
-     ]
-    },
-    "east": {
-     "texture": "items3d:item/armor_stand",
-     "uv": [
-      8.0,
-      1.0,
-      9.0,
-      2.0
-     ]
-    },
-    "west": {
-     "texture": "items3d:item/armor_stand",
-     "uv": [
-      8.0,
-      1.0,
-      9.0,
-      2.0
-     ]
-    },
-    "up": {
-     "texture": "items3d:item/armor_stand",
-     "uv": [
-      8.0,
-      1.0,
-      9.0,
-      2.0
-     ]
-    },
-    "down": {
-     "texture": "items3d:item/armor_stand",
-     "uv": [
-      8.0,
-      1.0,
-      9.0,
-      2.0
-     ]
-    }
-   }
-  },
-  {
-   "from": [
-    4.0,
-    10.0,
-    6.7
-   ],
-   "to": [
-    6.0,
-    13.0,
-    9.3
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:item/armor_stand",
-     "uv": [
-      4.0,
-      3.0,
-      6.0,
-      6.0
-     ]
-    },
-    "south": {
-     "texture": "items3d:item/armor_stand",
-     "uv": [
-      4.0,
-      3.0,
-      6.0,
-      6.0
-     ]
-    },
-    "east": {
-     "texture": "items3d:item/armor_stand",
-     "uv": [
-      4.0,
-      3.0,
-      5.0,
-      4.0
-     ]
-    },
-    "west": {
-     "texture": "items3d:item/armor_stand",
-     "uv": [
-      4.0,
-      3.0,
-      5.0,
-      4.0
-     ]
-    },
-    "up": {
-     "texture": "items3d:item/armor_stand",
-     "uv": [
-      4.0,
-      3.0,
-      5.0,
-      4.0
-     ]
-    },
-    "down": {
-     "texture": "items3d:item/armor_stand",
-     "uv": [
-      4.0,
-      3.0,
-      5.0,
-      4.0
-     ]
-    }
-   }
-  },
-  {
-   "from": [
-    9.0,
-    10.0,
-    6.7
-   ],
-   "to": [
-    11.0,
-    13.0,
-    9.3
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:item/armor_stand",
-     "uv": [
-      9.0,
-      3.0,
-      11.0,
-      6.0
-     ]
-    },
-    "south": {
-     "texture": "items3d:item/armor_stand",
-     "uv": [
-      9.0,
-      3.0,
-      11.0,
-      6.0
-     ]
-    },
-    "east": {
-     "texture": "items3d:item/armor_stand",
-     "uv": [
-      9.0,
-      3.0,
       10.0,
-      4.0
-     ]
-    },
-    "west": {
-     "texture": "items3d:item/armor_stand",
-     "uv": [
-      9.0,
-      3.0,
-      10.0,
-      4.0
-     ]
-    },
-    "up": {
-     "texture": "items3d:item/armor_stand",
-     "uv": [
-      9.0,
-      3.0,
-      10.0,
-      4.0
-     ]
-    },
-    "down": {
-     "texture": "items3d:item/armor_stand",
-     "uv": [
-      9.0,
-      3.0,
-      10.0,
-      4.0
-     ]
-    }
-   }
-  },
-  {
-   "from": [
-    3.0,
-    11.0,
-    6.7
-   ],
-   "to": [
-    4.0,
-    12.0,
-    9.3
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:item/armor_stand",
-     "uv": [
-      3.0,
-      4.0,
-      4.0,
-      5.0
-     ]
-    },
-    "south": {
-     "texture": "items3d:item/armor_stand",
-     "uv": [
-      3.0,
-      4.0,
-      4.0,
-      5.0
-     ]
-    },
-    "east": {
-     "texture": "items3d:item/armor_stand",
-     "uv": [
-      3.0,
-      4.0,
-      4.0,
-      5.0
-     ]
-    },
-    "west": {
-     "texture": "items3d:item/armor_stand",
-     "uv": [
-      3.0,
-      4.0,
-      4.0,
-      5.0
-     ]
-    },
-    "up": {
-     "texture": "items3d:item/armor_stand",
-     "uv": [
-      3.0,
-      4.0,
-      4.0,
-      5.0
-     ]
-    },
-    "down": {
-     "texture": "items3d:item/armor_stand",
-     "uv": [
-      3.0,
-      4.0,
-      4.0,
-      5.0
-     ]
-    }
-   }
-  },
-  {
-   "from": [
-    11.0,
-    11.0,
-    6.7
-   ],
-   "to": [
-    12.0,
-    12.0,
-    9.3
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:item/armor_stand",
-     "uv": [
-      11.0,
-      4.0,
-      12.0,
-      5.0
-     ]
-    },
-    "south": {
-     "texture": "items3d:item/armor_stand",
-     "uv": [
-      11.0,
-      4.0,
-      12.0,
-      5.0
-     ]
-    },
-    "east": {
-     "texture": "items3d:item/armor_stand",
-     "uv": [
-      11.0,
-      4.0,
-      12.0,
-      5.0
-     ]
-    },
-    "west": {
-     "texture": "items3d:item/armor_stand",
-     "uv": [
-      11.0,
-      4.0,
-      12.0,
-      5.0
-     ]
-    },
-    "up": {
-     "texture": "items3d:item/armor_stand",
-     "uv": [
-      11.0,
-      4.0,
-      12.0,
-      5.0
-     ]
-    },
-    "down": {
-     "texture": "items3d:item/armor_stand",
-     "uv": [
-      11.0,
-      4.0,
-      12.0,
-      5.0
-     ]
-    }
-   }
-  },
-  {
-   "from": [
-    5.0,
-    0.0,
-    6.7
-   ],
-   "to": [
-    6.0,
-    10.0,
-    9.3
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:item/armor_stand",
-     "uv": [
+      7.0,
       5.0,
-      6.0,
-      6.0,
-      16.0
+      8.0
      ]
     },
     "south": {
      "texture": "items3d:item/armor_stand",
      "uv": [
       5.0,
-      6.0,
-      6.0,
-      16.0
-     ]
-    },
-    "east": {
-     "texture": "items3d:item/armor_stand",
-     "uv": [
-      5.0,
-      6.0,
-      6.0,
-      7.0
-     ]
-    },
-    "west": {
-     "texture": "items3d:item/armor_stand",
-     "uv": [
-      5.0,
-      6.0,
-      6.0,
-      7.0
-     ]
-    },
-    "up": {
-     "texture": "items3d:item/armor_stand",
-     "uv": [
-      5.0,
-      6.0,
-      6.0,
-      7.0
-     ]
-    },
-    "down": {
-     "texture": "items3d:item/armor_stand",
-     "uv": [
-      5.0,
-      6.0,
-      6.0,
-      7.0
-     ]
-    }
-   }
-  },
-  {
-   "from": [
-    9.0,
-    0.0,
-    6.7
-   ],
-   "to": [
-    10.0,
-    10.0,
-    9.3
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:item/armor_stand",
-     "uv": [
-      9.0,
-      6.0,
+      7.0,
       10.0,
-      16.0
-     ]
-    },
-    "south": {
-     "texture": "items3d:item/armor_stand",
-     "uv": [
-      9.0,
-      6.0,
-      10.0,
-      16.0
+      8.0
      ]
     },
     "east": {
      "texture": "items3d:item/armor_stand",
      "uv": [
       9.0,
-      6.0,
+      7.0,
       10.0,
-      7.0
+      8.0
      ]
     },
     "west": {
      "texture": "items3d:item/armor_stand",
      "uv": [
-      9.0,
+      5.0,
+      7.0,
       6.0,
-      10.0,
-      7.0
+      8.0
      ]
     },
     "up": {
      "texture": "items3d:item/armor_stand",
      "uv": [
-      9.0,
-      6.0,
+      5.0,
+      7.0,
       10.0,
-      7.0
+      8.0
      ]
     },
     "down": {
      "texture": "items3d:item/armor_stand",
      "uv": [
-      9.0,
-      6.0,
+      5.0,
+      7.0,
       10.0,
-      7.0
+      8.0
      ]
     }
    }
   },
   {
    "from": [
-    4.0,
-    6.0,
-    6.7
-   ],
-   "to": [
     5.0,
     7.0,
-    9.3
+    6.5
+   ],
+   "to": [
+    10.0,
+    8.0,
+    9.5
    ],
    "faces": {
     "north": {
      "texture": "items3d:item/armor_stand",
      "uv": [
-      4.0,
-      9.0,
+      10.0,
+      8.0,
       5.0,
-      10.0
+      9.0
      ]
     },
     "south": {
      "texture": "items3d:item/armor_stand",
      "uv": [
-      4.0,
-      9.0,
       5.0,
-      10.0
+      8.0,
+      10.0,
+      9.0
      ]
     },
     "east": {
      "texture": "items3d:item/armor_stand",
      "uv": [
-      4.0,
       9.0,
-      5.0,
-      10.0
+      8.0,
+      10.0,
+      9.0
      ]
     },
     "west": {
      "texture": "items3d:item/armor_stand",
      "uv": [
-      4.0,
-      9.0,
       5.0,
-      10.0
+      8.0,
+      6.0,
+      9.0
      ]
     },
     "up": {
      "texture": "items3d:item/armor_stand",
      "uv": [
-      4.0,
-      9.0,
       5.0,
-      10.0
+      8.0,
+      10.0,
+      9.0
      ]
     },
     "down": {
      "texture": "items3d:item/armor_stand",
      "uv": [
-      4.0,
-      9.0,
       5.0,
-      10.0
+      8.0,
+      10.0,
+      9.0
      ]
     }
    }
   },
   {
    "from": [
-    10.0,
+    4.0,
     6.0,
-    6.7
+    6.5
    ],
    "to": [
     11.0,
     7.0,
-    9.3
+    9.5
    ],
    "faces": {
     "north": {
      "texture": "items3d:item/armor_stand",
      "uv": [
-      10.0,
-      9.0,
       11.0,
+      9.0,
+      4.0,
       10.0
      ]
     },
     "south": {
      "texture": "items3d:item/armor_stand",
      "uv": [
-      10.0,
+      4.0,
       9.0,
       11.0,
       10.0
@@ -727,16 +659,16 @@
     "west": {
      "texture": "items3d:item/armor_stand",
      "uv": [
-      10.0,
+      4.0,
       9.0,
-      11.0,
+      5.0,
       10.0
      ]
     },
     "up": {
      "texture": "items3d:item/armor_stand",
      "uv": [
-      10.0,
+      4.0,
       9.0,
       11.0,
       10.0
@@ -745,10 +677,214 @@
     "down": {
      "texture": "items3d:item/armor_stand",
      "uv": [
-      10.0,
+      4.0,
       9.0,
       11.0,
       10.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    5.0,
+    5.0,
+    6.5
+   ],
+   "to": [
+    10.0,
+    6.0,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/armor_stand",
+     "uv": [
+      10.0,
+      10.0,
+      5.0,
+      11.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/armor_stand",
+     "uv": [
+      5.0,
+      10.0,
+      10.0,
+      11.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/armor_stand",
+     "uv": [
+      9.0,
+      10.0,
+      10.0,
+      11.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/armor_stand",
+     "uv": [
+      5.0,
+      10.0,
+      6.0,
+      11.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/armor_stand",
+     "uv": [
+      5.0,
+      10.0,
+      10.0,
+      11.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/armor_stand",
+     "uv": [
+      5.0,
+      10.0,
+      10.0,
+      11.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    5.0,
+    4.0,
+    6.5
+   ],
+   "to": [
+    10.0,
+    5.0,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/armor_stand",
+     "uv": [
+      10.0,
+      11.0,
+      5.0,
+      12.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/armor_stand",
+     "uv": [
+      5.0,
+      11.0,
+      10.0,
+      12.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/armor_stand",
+     "uv": [
+      9.0,
+      11.0,
+      10.0,
+      12.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/armor_stand",
+     "uv": [
+      5.0,
+      11.0,
+      6.0,
+      12.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/armor_stand",
+     "uv": [
+      5.0,
+      11.0,
+      10.0,
+      12.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/armor_stand",
+     "uv": [
+      5.0,
+      11.0,
+      10.0,
+      12.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    5.0,
+    3.0,
+    6.5
+   ],
+   "to": [
+    10.0,
+    4.0,
+    9.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/armor_stand",
+     "uv": [
+      10.0,
+      12.0,
+      5.0,
+      13.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/armor_stand",
+     "uv": [
+      5.0,
+      12.0,
+      10.0,
+      13.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/armor_stand",
+     "uv": [
+      9.0,
+      12.0,
+      10.0,
+      13.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/armor_stand",
+     "uv": [
+      5.0,
+      12.0,
+      6.0,
+      13.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/armor_stand",
+     "uv": [
+      5.0,
+      12.0,
+      10.0,
+      13.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/armor_stand",
+     "uv": [
+      5.0,
+      12.0,
+      10.0,
+      13.0
      ]
     }
    }
@@ -756,99 +892,31 @@
   {
    "from": [
     4.0,
-    0.0,
-    6.7
-   ],
-   "to": [
-    5.0,
-    3.0,
-    9.3
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:item/armor_stand",
-     "uv": [
-      4.0,
-      13.0,
-      5.0,
-      16.0
-     ]
-    },
-    "south": {
-     "texture": "items3d:item/armor_stand",
-     "uv": [
-      4.0,
-      13.0,
-      5.0,
-      16.0
-     ]
-    },
-    "east": {
-     "texture": "items3d:item/armor_stand",
-     "uv": [
-      4.0,
-      13.0,
-      5.0,
-      14.0
-     ]
-    },
-    "west": {
-     "texture": "items3d:item/armor_stand",
-     "uv": [
-      4.0,
-      13.0,
-      5.0,
-      14.0
-     ]
-    },
-    "up": {
-     "texture": "items3d:item/armor_stand",
-     "uv": [
-      4.0,
-      13.0,
-      5.0,
-      14.0
-     ]
-    },
-    "down": {
-     "texture": "items3d:item/armor_stand",
-     "uv": [
-      4.0,
-      13.0,
-      5.0,
-      14.0
-     ]
-    }
-   }
-  },
-  {
-   "from": [
-    10.0,
-    0.0,
-    6.7
+    2.0,
+    6.5
    ],
    "to": [
     11.0,
     3.0,
-    9.3
+    9.5
    ],
    "faces": {
     "north": {
      "texture": "items3d:item/armor_stand",
      "uv": [
-      10.0,
-      13.0,
       11.0,
-      16.0
+      13.0,
+      4.0,
+      14.0
      ]
     },
     "south": {
      "texture": "items3d:item/armor_stand",
      "uv": [
-      10.0,
+      4.0,
       13.0,
       11.0,
-      16.0
+      14.0
      ]
     },
     "east": {
@@ -863,16 +931,16 @@
     "west": {
      "texture": "items3d:item/armor_stand",
      "uv": [
-      10.0,
+      4.0,
       13.0,
-      11.0,
+      5.0,
       14.0
      ]
     },
     "up": {
      "texture": "items3d:item/armor_stand",
      "uv": [
-      10.0,
+      4.0,
       13.0,
       11.0,
       14.0
@@ -881,7 +949,7 @@
     "down": {
      "texture": "items3d:item/armor_stand",
      "uv": [
-      10.0,
+      4.0,
       13.0,
       11.0,
       14.0
@@ -893,20 +961,20 @@
    "from": [
     3.0,
     1.0,
-    6.7
+    6.5
    ],
    "to": [
-    4.0,
+    12.0,
     2.0,
-    9.3
+    9.5
    ],
    "faces": {
     "north": {
      "texture": "items3d:item/armor_stand",
      "uv": [
-      3.0,
+      12.0,
       14.0,
-      4.0,
+      3.0,
       15.0
      ]
     },
@@ -915,16 +983,16 @@
      "uv": [
       3.0,
       14.0,
-      4.0,
+      12.0,
       15.0
      ]
     },
     "east": {
      "texture": "items3d:item/armor_stand",
      "uv": [
-      3.0,
+      11.0,
       14.0,
-      4.0,
+      12.0,
       15.0
      ]
     },
@@ -942,7 +1010,7 @@
      "uv": [
       3.0,
       14.0,
-      4.0,
+      12.0,
       15.0
      ]
     },
@@ -951,7 +1019,7 @@
      "uv": [
       3.0,
       14.0,
-      4.0,
+      12.0,
       15.0
      ]
     }
@@ -959,68 +1027,68 @@
   },
   {
    "from": [
-    11.0,
-    1.0,
-    6.7
+    4.0,
+    0.0,
+    6.5
    ],
    "to": [
-    12.0,
-    2.0,
-    9.3
+    11.0,
+    1.0,
+    9.5
    ],
    "faces": {
     "north": {
      "texture": "items3d:item/armor_stand",
      "uv": [
       11.0,
-      14.0,
-      12.0,
-      15.0
+      15.0,
+      4.0,
+      16.0
      ]
     },
     "south": {
      "texture": "items3d:item/armor_stand",
      "uv": [
+      4.0,
+      15.0,
       11.0,
-      14.0,
-      12.0,
-      15.0
+      16.0
      ]
     },
     "east": {
      "texture": "items3d:item/armor_stand",
      "uv": [
+      10.0,
+      15.0,
       11.0,
-      14.0,
-      12.0,
-      15.0
+      16.0
      ]
     },
     "west": {
      "texture": "items3d:item/armor_stand",
      "uv": [
-      11.0,
-      14.0,
-      12.0,
-      15.0
+      4.0,
+      15.0,
+      5.0,
+      16.0
      ]
     },
     "up": {
      "texture": "items3d:item/armor_stand",
      "uv": [
+      4.0,
+      15.0,
       11.0,
-      14.0,
-      12.0,
-      15.0
+      16.0
      ]
     },
     "down": {
      "texture": "items3d:item/armor_stand",
      "uv": [
+      4.0,
+      15.0,
       11.0,
-      14.0,
-      12.0,
-      15.0
+      16.0
      ]
     }
    }
@@ -1073,9 +1141,9 @@
     0
    ],
    "scale": [
-    0.5,
-    0.5,
-    0.5
+    0.55,
+    0.55,
+    0.55
    ]
   },
   "head": {
@@ -1137,13 +1205,13 @@
    ],
    "translation": [
     0,
-    0,
-    0
+    1.5,
+    -1.0
    ],
    "scale": [
-    0.4,
-    0.4,
-    0.4
+    0.36,
+    0.36,
+    0.36
    ]
   },
   "firstperson_lefthand": {
@@ -1154,13 +1222,13 @@
    ],
    "translation": [
     0,
-    0,
-    0
+    1.5,
+    -1.0
    ],
    "scale": [
-    0.4,
-    0.4,
-    0.4
+    0.36,
+    0.36,
+    0.36
    ]
   }
  }

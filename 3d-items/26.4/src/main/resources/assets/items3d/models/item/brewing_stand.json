@@ -3,7 +3,6 @@
  "textures": {
   "items3d:block/brewing_stand": "items3d:block/brewing_stand",
   "items3d:block/brewing_stand_base": "items3d:block/brewing_stand_base",
-  "items3d:block/glass": "items3d:block/glass",
   "particle": "items3d:block/brewing_stand"
  },
  "elements": [
@@ -19,6 +18,24 @@
     9
    ],
    "faces": {
+    "down": {
+     "texture": "items3d:block/brewing_stand",
+     "uv": [
+      7,
+      7,
+      9,
+      9
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/brewing_stand",
+     "uv": [
+      7,
+      7,
+      9,
+      9
+     ]
+    },
     "north": {
      "texture": "items3d:block/brewing_stand",
      "uv": [
@@ -37,15 +54,6 @@
       16
      ]
     },
-    "east": {
-     "texture": "items3d:block/brewing_stand",
-     "uv": [
-      7,
-      2,
-      9,
-      16
-     ]
-    },
     "west": {
      "texture": "items3d:block/brewing_stand",
      "uv": [
@@ -55,22 +63,13 @@
       16
      ]
     },
-    "up": {
+    "east": {
      "texture": "items3d:block/brewing_stand",
      "uv": [
       7,
-      7,
+      2,
       9,
-      9
-     ]
-    },
-    "down": {
-     "texture": "items3d:block/brewing_stand",
-     "uv": [
-      7,
-      7,
-      9,
-      9
+      16
      ]
     }
    }
@@ -87,23 +86,59 @@
     11
    ],
    "faces": {
-    "north": {
-     "texture": "items3d:block/brewing_stand_base"
-    },
-    "south": {
-     "texture": "items3d:block/brewing_stand_base"
-    },
-    "east": {
-     "texture": "items3d:block/brewing_stand_base"
-    },
-    "west": {
-     "texture": "items3d:block/brewing_stand_base"
+    "down": {
+     "texture": "items3d:block/brewing_stand_base",
+     "uv": [
+      9,
+      5,
+      15,
+      11
+     ]
     },
     "up": {
-     "texture": "items3d:block/brewing_stand_base"
+     "texture": "items3d:block/brewing_stand_base",
+     "uv": [
+      9,
+      5,
+      15,
+      11
+     ]
     },
-    "down": {
-     "texture": "items3d:block/brewing_stand_base"
+    "north": {
+     "texture": "items3d:block/brewing_stand_base",
+     "uv": [
+      9,
+      14,
+      15,
+      16
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/brewing_stand_base",
+     "uv": [
+      9,
+      14,
+      15,
+      16
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/brewing_stand_base",
+     "uv": [
+      5,
+      14,
+      11,
+      16
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/brewing_stand_base",
+     "uv": [
+      5,
+      14,
+      11,
+      16
+     ]
     }
    }
   },
@@ -119,23 +154,59 @@
     7
    ],
    "faces": {
-    "north": {
-     "texture": "items3d:block/brewing_stand_base"
-    },
-    "south": {
-     "texture": "items3d:block/brewing_stand_base"
-    },
-    "east": {
-     "texture": "items3d:block/brewing_stand_base"
-    },
-    "west": {
-     "texture": "items3d:block/brewing_stand_base"
+    "down": {
+     "texture": "items3d:block/brewing_stand_base",
+     "uv": [
+      1,
+      1,
+      7,
+      7
+     ]
     },
     "up": {
-     "texture": "items3d:block/brewing_stand_base"
+     "texture": "items3d:block/brewing_stand_base",
+     "uv": [
+      1,
+      1,
+      7,
+      7
+     ]
     },
-    "down": {
-     "texture": "items3d:block/brewing_stand_base"
+    "north": {
+     "texture": "items3d:block/brewing_stand_base",
+     "uv": [
+      1,
+      14,
+      7,
+      16
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/brewing_stand_base",
+     "uv": [
+      1,
+      14,
+      7,
+      16
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/brewing_stand_base",
+     "uv": [
+      1,
+      14,
+      7,
+      16
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/brewing_stand_base",
+     "uv": [
+      1,
+      14,
+      7,
+      16
+     ]
     }
    }
   },
@@ -151,119 +222,59 @@
     15
    ],
    "faces": {
-    "north": {
-     "texture": "items3d:block/brewing_stand_base"
-    },
-    "south": {
-     "texture": "items3d:block/brewing_stand_base"
-    },
-    "east": {
-     "texture": "items3d:block/brewing_stand_base"
-    },
-    "west": {
-     "texture": "items3d:block/brewing_stand_base"
+    "down": {
+     "texture": "items3d:block/brewing_stand_base",
+     "uv": [
+      1,
+      9,
+      7,
+      15
+     ]
     },
     "up": {
-     "texture": "items3d:block/brewing_stand_base"
+     "texture": "items3d:block/brewing_stand_base",
+     "uv": [
+      1,
+      9,
+      7,
+      15
+     ]
     },
-    "down": {
-     "texture": "items3d:block/brewing_stand_base"
-    }
-   }
-  },
-  {
-   "from": [
-    9.8,
-    2,
-    5.4
-   ],
-   "to": [
-    12.6,
-    5.6,
-    8.2
-   ],
-   "faces": {
     "north": {
-     "texture": "items3d:block/glass"
+     "texture": "items3d:block/brewing_stand_base",
+     "uv": [
+      1,
+      14,
+      7,
+      16
+     ]
     },
     "south": {
-     "texture": "items3d:block/glass"
-    },
-    "east": {
-     "texture": "items3d:block/glass"
-    },
-    "west": {
-     "texture": "items3d:block/glass"
-    },
-    "up": {
-     "texture": "items3d:block/glass"
-    },
-    "down": {
-     "texture": "items3d:block/glass"
-    }
-   }
-  },
-  {
-   "from": [
-    1.4,
-    2,
-    1.4
-   ],
-   "to": [
-    4.2,
-    5.6,
-    4.2
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:block/glass"
-    },
-    "south": {
-     "texture": "items3d:block/glass"
-    },
-    "east": {
-     "texture": "items3d:block/glass"
+     "texture": "items3d:block/brewing_stand_base",
+     "uv": [
+      1,
+      14,
+      7,
+      16
+     ]
     },
     "west": {
-     "texture": "items3d:block/glass"
-    },
-    "up": {
-     "texture": "items3d:block/glass"
-    },
-    "down": {
-     "texture": "items3d:block/glass"
-    }
-   }
-  },
-  {
-   "from": [
-    1.4,
-    2,
-    9.4
-   ],
-   "to": [
-    4.2,
-    5.6,
-    12.2
-   ],
-   "faces": {
-    "north": {
-     "texture": "items3d:block/glass"
-    },
-    "south": {
-     "texture": "items3d:block/glass"
+     "texture": "items3d:block/brewing_stand_base",
+     "uv": [
+      9,
+      14,
+      15,
+      16
+     ]
     },
     "east": {
-     "texture": "items3d:block/glass"
-    },
-    "west": {
-     "texture": "items3d:block/glass"
-    },
-    "up": {
-     "texture": "items3d:block/glass"
-    },
-    "down": {
-     "texture": "items3d:block/glass"
+     "texture": "items3d:block/brewing_stand_base",
+     "uv": [
+      9,
+      14,
+      15,
+      16
+     ]
     }
    }
   }
@@ -315,9 +326,9 @@
     0
    ],
    "scale": [
-    0.5,
-    0.5,
-    0.5
+    0.55,
+    0.55,
+    0.55
    ]
   },
   "head": {
@@ -379,13 +390,13 @@
    ],
    "translation": [
     0,
-    0,
-    0
+    1.5,
+    -1.0
    ],
    "scale": [
-    0.4,
-    0.4,
-    0.4
+    0.36,
+    0.36,
+    0.36
    ]
   },
   "firstperson_lefthand": {
@@ -396,13 +407,13 @@
    ],
    "translation": [
     0,
-    0,
-    0
+    1.5,
+    -1.0
    ],
    "scale": [
-    0.4,
-    0.4,
-    0.4
+    0.36,
+    0.36,
+    0.36
    ]
   }
  }
