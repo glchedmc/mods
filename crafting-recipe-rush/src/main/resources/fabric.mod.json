@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "reciperush",
+	"version": "${version}",
+	"name": "Crafting Recipe Rush",
+	"description": "Play Wordle right inside Minecraft with Daily, Unlimited, and Minecraft-word modes, streaks, guess distribution stats, Hard Mode, High-Contrast colors, clickable & physical keyboard, and spoiler-free emoji clipboard sharing. Open with /wordle. Client-only.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"icon": "assets/reciperush/icon.png",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Crafting Recipe Rush",
+			"class": "dev.glchd.reciperush.client.HubControl"
+		}
+	},
+	"entrypoints": {
+		"client": ["dev.glchd.reciperush.client.RecipeRushClient"],
+		"modmenu": ["dev.glchd.reciperush.client.ModMenuCompat"]
+	},
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "${mc}",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
