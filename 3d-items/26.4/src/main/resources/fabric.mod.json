@@ -3,7 +3,7 @@
 	"id": "items3d",
 	"version": "${version}",
 	"name": "3D Items",
-	"description": "Makes items look genuinely 3D: handcrafted 3D models for buckets and mob buckets (including the axolotl bucket), boats and chest boats, the mace, minecarts, potions, bottles and many hero items, plus adjustable extra 3D thickness for every other flat item. Toggle everything live in /3ditems settings. Client-only.",
+	"description": "Makes items look genuinely 3D: 204 handcrafted 3D models for buckets and mob buckets (including the axolotl bucket), boats and chest boats, the mace and tools, minecarts, potions, bottles, doors, signs and many hero items, plus 24 falling-reaction variants: while you fall, chests, chest boats and the chest minecart fling their lids open and scream, and the axolotl bucket goes wide-eyed. Adjustable extra 3D thickness for every other flat item. Toggle everything live in /3ditems settings. Client-only.",
 	"authors": [
 		"GLCHD",
 		"Grok"

@@ -48,6 +48,7 @@ public final class Items3dClient implements ClientModInitializer {
 		SETTINGS_KEY = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.items3d.settings", InputConstants.UNKNOWN.getValue(), CATEGORY));
 
 		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
+			FallingReactions.tick(mc);
 			while (SETTINGS_KEY.consumeClick()) {
 				if (mc.gui.screen() == null) mc.gui.setScreen(new SettingsScreen(null));
 			}

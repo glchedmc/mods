@@ -1,0 +1,2169 @@
+{
+ "gui_light": "side",
+ "textures": {},
+ "elements": [
+  {
+   "from": [
+    1.0,
+    1.0,
+    2.0
+   ],
+   "to": [
+    15.0,
+    3.0,
+    14.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      1.5,
+      3.0,
+      3.25,
+      3.5
+     ]
+    },
+    "south": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      4.75,
+      3.0,
+      6.5,
+      3.5
+     ]
+    },
+    "east": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      3.25,
+      3.0,
+      4.75,
+      3.5
+     ]
+    },
+    "west": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      0.0,
+      3.0,
+      1.5,
+      3.5
+     ]
+    },
+    "up": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      1.5,
+      0.0,
+      3.25,
+      3.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      3.25,
+      3.0,
+      5.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    1.0,
+    3.0,
+    2.0
+   ],
+   "to": [
+    2.5,
+    6.5,
+    14.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      1.5,
+      13.75,
+      1.6875,
+      14.625
+     ]
+    },
+    "south": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      3.1875,
+      13.75,
+      3.375,
+      14.625
+     ]
+    },
+    "east": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      1.6875,
+      13.75,
+      3.1875,
+      14.625
+     ]
+    },
+    "west": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      0.0,
+      13.75,
+      1.5,
+      14.625
+     ]
+    },
+    "up": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      1.5,
+      10.75,
+      1.6875,
+      13.75
+     ]
+    },
+    "down": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      1.6875,
+      13.75,
+      1.875,
+      10.75
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    13.5,
+    3.0,
+    2.0
+   ],
+   "to": [
+    15.0,
+    6.5,
+    14.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      1.5,
+      11.75,
+      1.6875,
+      12.625
+     ]
+    },
+    "south": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      3.1875,
+      11.75,
+      3.375,
+      12.625
+     ]
+    },
+    "east": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      1.6875,
+      11.75,
+      3.1875,
+      12.625
+     ]
+    },
+    "west": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      0.0,
+      11.75,
+      1.5,
+      12.625
+     ]
+    },
+    "up": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      1.5,
+      8.75,
+      1.6875,
+      11.75
+     ]
+    },
+    "down": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      1.6875,
+      11.75,
+      1.875,
+      8.75
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    1.0,
+    3.0,
+    13.0
+   ],
+   "to": [
+    15.0,
+    6.5,
+    14.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      0.1875,
+      5.125,
+      1.9375,
+      6.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      2.125,
+      5.125,
+      3.875,
+      6.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      1.9375,
+      5.125,
+      2.125,
+      6.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      0.0,
+      5.125,
+      0.1875,
+      6.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      0.1875,
+      4.75,
+      1.9375,
+      5.125
+     ]
+    },
+    "down": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      1.9375,
+      5.125,
+      3.6875,
+      4.75
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2.5,
+    3.0,
+    1.5
+   ],
+   "to": [
+    13.5,
+    6.5,
+    3.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      0.1875,
+      7.125,
+      1.5625,
+      8.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      1.75,
+      7.125,
+      3.125,
+      8.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      1.5625,
+      7.125,
+      1.75,
+      8.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      0.0,
+      7.125,
+      0.1875,
+      8.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      0.1875,
+      6.75,
+      1.5625,
+      7.125
+     ]
+    },
+    "down": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      1.5625,
+      7.125,
+      2.9375,
+      6.75
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    5.5,
+    3.0,
+    0.5
+   ],
+   "to": [
+    10.5,
+    7.5,
+    2.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      0.1875,
+      7.125,
+      0.8125,
+      8.25
+     ]
+    },
+    "south": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      1.0,
+      7.125,
+      1.625,
+      8.25
+     ]
+    },
+    "east": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      0.8125,
+      7.125,
+      1.0,
+      8.25
+     ]
+    },
+    "west": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      0.0,
+      7.125,
+      0.1875,
+      8.25
+     ]
+    },
+    "up": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      0.1875,
+      6.75,
+      0.8125,
+      7.125
+     ]
+    },
+    "down": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      0.8125,
+      7.125,
+      1.4375,
+      6.75
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2.5,
+    3,
+    9.2
+   ],
+   "to": [
+    13.5,
+    4.2,
+    11.2
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      1,
+      1,
+      6,
+      2
+     ]
+    },
+    "south": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      1,
+      1,
+      6,
+      2
+     ]
+    },
+    "east": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      1,
+      1,
+      6,
+      2
+     ]
+    },
+    "west": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      1,
+      1,
+      6,
+      2
+     ]
+    },
+    "up": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      1,
+      1,
+      6,
+      2
+     ]
+    },
+    "down": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      1,
+      1,
+      6,
+      2
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    0.8,
+    6.5,
+    1.8
+   ],
+   "to": [
+    2.6,
+    7.1,
+    14.2
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      0.5,
+      0.5,
+      3,
+      1.5
+     ]
+    },
+    "south": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      0.5,
+      0.5,
+      3,
+      1.5
+     ]
+    },
+    "east": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      0.5,
+      0.5,
+      3,
+      1.5
+     ]
+    },
+    "west": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      0.5,
+      0.5,
+      3,
+      1.5
+     ]
+    },
+    "up": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      0.5,
+      0.5,
+      3,
+      1.5
+     ]
+    },
+    "down": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      0.5,
+      0.5,
+      3,
+      1.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    13.4,
+    6.5,
+    1.8
+   ],
+   "to": [
+    15.2,
+    7.1,
+    14.2
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      0.5,
+      0.5,
+      3,
+      1.5
+     ]
+    },
+    "south": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      0.5,
+      0.5,
+      3,
+      1.5
+     ]
+    },
+    "east": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      0.5,
+      0.5,
+      3,
+      1.5
+     ]
+    },
+    "west": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      0.5,
+      0.5,
+      3,
+      1.5
+     ]
+    },
+    "up": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      0.5,
+      0.5,
+      3,
+      1.5
+     ]
+    },
+    "down": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      0.5,
+      0.5,
+      3,
+      1.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    0.8,
+    6.5,
+    13.0
+   ],
+   "to": [
+    15.2,
+    7.1,
+    14.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      0.5,
+      0.5,
+      3,
+      1.5
+     ]
+    },
+    "south": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      0.5,
+      0.5,
+      3,
+      1.5
+     ]
+    },
+    "east": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      0.5,
+      0.5,
+      3,
+      1.5
+     ]
+    },
+    "west": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      0.5,
+      0.5,
+      3,
+      1.5
+     ]
+    },
+    "up": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      0.5,
+      0.5,
+      3,
+      1.5
+     ]
+    },
+    "down": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      0.5,
+      0.5,
+      3,
+      1.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2.6,
+    6.5,
+    1.3
+   ],
+   "to": [
+    13.4,
+    7.1,
+    3.1
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      0.5,
+      0.5,
+      3,
+      1.5
+     ]
+    },
+    "south": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      0.5,
+      0.5,
+      3,
+      1.5
+     ]
+    },
+    "east": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      0.5,
+      0.5,
+      3,
+      1.5
+     ]
+    },
+    "west": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      0.5,
+      0.5,
+      3,
+      1.5
+     ]
+    },
+    "up": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      0.5,
+      0.5,
+      3,
+      1.5
+     ]
+    },
+    "down": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      0.5,
+      0.5,
+      3,
+      1.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    14.6,
+    6.6,
+    4.5
+   ],
+   "to": [
+    15.8,
+    7.8,
+    13.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      8.875,
+      2.25,
+      9.025,
+      2.55
+     ]
+    },
+    "south": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      10.15,
+      2.25,
+      10.3,
+      2.55
+     ]
+    },
+    "east": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      9.025,
+      2.25,
+      10.15,
+      2.55
+     ]
+    },
+    "west": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      7.75,
+      2.25,
+      8.875,
+      2.55
+     ]
+    },
+    "up": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      8.875,
+      0.0,
+      9.025,
+      2.25
+     ]
+    },
+    "down": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      9.025,
+      2.25,
+      9.175,
+      0.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     15.2,
+     7.2,
+     9
+    ],
+    "axis": "y",
+    "angle": -22.5
+   }
+  },
+  {
+   "from": [
+    15.6,
+    5.2,
+    12.8
+   ],
+   "to": [
+    16.6,
+    9.2,
+    16.8
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      8.25,
+      2.0,
+      8.375,
+      3.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      8.875,
+      2.0,
+      9.0,
+      3.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      8.375,
+      2.0,
+      8.875,
+      3.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      7.75,
+      2.0,
+      8.25,
+      3.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      8.25,
+      1.0,
+      8.375,
+      2.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      8.375,
+      2.0,
+      8.5,
+      1.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     15.2,
+     7.2,
+     9
+    ],
+    "axis": "y",
+    "angle": -22.5
+   }
+  },
+  {
+   "from": [
+    0.2,
+    6.6,
+    4.5
+   ],
+   "to": [
+    1.4,
+    7.8,
+    13.5
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      8.875,
+      2.25,
+      9.025,
+      2.55
+     ]
+    },
+    "south": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      10.15,
+      2.25,
+      10.3,
+      2.55
+     ]
+    },
+    "east": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      9.025,
+      2.25,
+      10.15,
+      2.55
+     ]
+    },
+    "west": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      7.75,
+      2.25,
+      8.875,
+      2.55
+     ]
+    },
+    "up": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      8.875,
+      0.0,
+      9.025,
+      2.25
+     ]
+    },
+    "down": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      9.025,
+      2.25,
+      9.175,
+      0.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     0.8,
+     7.2,
+     9
+    ],
+    "axis": "y",
+    "angle": 22.5
+   }
+  },
+  {
+   "from": [
+    -0.6,
+    5.2,
+    12.8
+   ],
+   "to": [
+    0.4,
+    9.2,
+    16.8
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      8.25,
+      2.0,
+      8.375,
+      3.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      8.875,
+      2.0,
+      9.0,
+      3.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      8.375,
+      2.0,
+      8.875,
+      3.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      7.75,
+      2.0,
+      8.25,
+      3.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      8.25,
+      1.0,
+      8.375,
+      2.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:entity/boat/mangrove",
+     "uv": [
+      8.375,
+      2.0,
+      8.5,
+      1.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     0.8,
+     7.2,
+     9
+    ],
+    "axis": "y",
+    "angle": 22.5
+   }
+  },
+  {
+   "from": [
+    3.5,
+    3.0,
+    3.2
+   ],
+   "to": [
+    12.5,
+    3.72,
+    8.8
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:entity/chest/normal",
+     "uv": [
+      1.4,
+      6.15,
+      3.65,
+      6.33
+     ]
+    },
+    "south": {
+     "texture": "items3d:entity/chest/normal",
+     "uv": [
+      5.05,
+      6.15,
+      7.3,
+      6.33
+     ]
+    },
+    "east": {
+     "texture": "items3d:entity/chest/normal",
+     "uv": [
+      3.65,
+      6.15,
+      5.05,
+      6.33
+     ]
+    },
+    "west": {
+     "texture": "items3d:entity/chest/normal",
+     "uv": [
+      0.0,
+      6.15,
+      1.4,
+      6.33
+     ]
+    },
+    "up": {
+     "texture": "items3d:entity/chest/normal",
+     "uv": [
+      1.4,
+      4.75,
+      3.65,
+      6.15
+     ]
+    },
+    "down": {
+     "texture": "items3d:entity/chest/normal",
+     "uv": [
+      3.65,
+      6.15,
+      5.9,
+      4.75
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    3.5,
+    3.72,
+    3.2
+   ],
+   "to": [
+    12.5,
+    6.6,
+    3.92
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:entity/chest/normal",
+     "uv": [
+      3.5,
+      8.25,
+      7.0,
+      10.75
+     ]
+    },
+    "south": {
+     "texture": "items3d:entity/chest/normal",
+     "uv": [
+      3.5,
+      8.25,
+      7.0,
+      10.75
+     ]
+    },
+    "east": {
+     "texture": "items3d:entity/chest/normal",
+     "uv": [
+      3.5,
+      8.25,
+      7.0,
+      10.75
+     ]
+    },
+    "west": {
+     "texture": "items3d:entity/chest/normal",
+     "uv": [
+      3.5,
+      8.25,
+      7.0,
+      10.75
+     ]
+    },
+    "up": {
+     "texture": "items3d:entity/chest/normal",
+     "uv": [
+      3.5,
+      8.25,
+      7.0,
+      10.75
+     ]
+    },
+    "down": {
+     "texture": "items3d:entity/chest/normal",
+     "uv": [
+      3.5,
+      8.25,
+      7.0,
+      10.75
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    3.5,
+    3.72,
+    8.08
+   ],
+   "to": [
+    12.5,
+    6.6,
+    8.8
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:entity/chest/normal",
+     "uv": [
+      10.5,
+      8.25,
+      14.0,
+      10.75
+     ]
+    },
+    "south": {
+     "texture": "items3d:entity/chest/normal",
+     "uv": [
+      10.5,
+      8.25,
+      14.0,
+      10.75
+     ]
+    },
+    "east": {
+     "texture": "items3d:entity/chest/normal",
+     "uv": [
+      10.5,
+      8.25,
+      14.0,
+      10.75
+     ]
+    },
+    "west": {
+     "texture": "items3d:entity/chest/normal",
+     "uv": [
+      10.5,
+      8.25,
+      14.0,
+      10.75
+     ]
+    },
+    "up": {
+     "texture": "items3d:entity/chest/normal",
+     "uv": [
+      10.5,
+      8.25,
+      14.0,
+      10.75
+     ]
+    },
+    "down": {
+     "texture": "items3d:entity/chest/normal",
+     "uv": [
+      10.5,
+      8.25,
+      14.0,
+      10.75
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    3.5,
+    3.72,
+    3.92
+   ],
+   "to": [
+    4.22,
+    6.6,
+    8.08
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:entity/chest/normal",
+     "uv": [
+      0.0,
+      8.25,
+      3.5,
+      10.75
+     ]
+    },
+    "south": {
+     "texture": "items3d:entity/chest/normal",
+     "uv": [
+      0.0,
+      8.25,
+      3.5,
+      10.75
+     ]
+    },
+    "east": {
+     "texture": "items3d:entity/chest/normal",
+     "uv": [
+      0.0,
+      8.25,
+      3.5,
+      10.75
+     ]
+    },
+    "west": {
+     "texture": "items3d:entity/chest/normal",
+     "uv": [
+      0.0,
+      8.25,
+      3.5,
+      10.75
+     ]
+    },
+    "up": {
+     "texture": "items3d:entity/chest/normal",
+     "uv": [
+      0.0,
+      8.25,
+      3.5,
+      10.75
+     ]
+    },
+    "down": {
+     "texture": "items3d:entity/chest/normal",
+     "uv": [
+      0.0,
+      8.25,
+      3.5,
+      10.75
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    11.78,
+    3.72,
+    3.92
+   ],
+   "to": [
+    12.5,
+    6.6,
+    8.08
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:entity/chest/normal",
+     "uv": [
+      7.0,
+      8.25,
+      10.5,
+      10.75
+     ]
+    },
+    "south": {
+     "texture": "items3d:entity/chest/normal",
+     "uv": [
+      7.0,
+      8.25,
+      10.5,
+      10.75
+     ]
+    },
+    "east": {
+     "texture": "items3d:entity/chest/normal",
+     "uv": [
+      7.0,
+      8.25,
+      10.5,
+      10.75
+     ]
+    },
+    "west": {
+     "texture": "items3d:entity/chest/normal",
+     "uv": [
+      7.0,
+      8.25,
+      10.5,
+      10.75
+     ]
+    },
+    "up": {
+     "texture": "items3d:entity/chest/normal",
+     "uv": [
+      7.0,
+      8.25,
+      10.5,
+      10.75
+     ]
+    },
+    "down": {
+     "texture": "items3d:entity/chest/normal",
+     "uv": [
+      7.0,
+      8.25,
+      10.5,
+      10.75
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    4.148,
+    3.72,
+    3.848
+   ],
+   "to": [
+    11.852,
+    5.7,
+    8.152
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/black_concrete"
+    },
+    "south": {
+     "texture": "items3d:block/black_concrete"
+    },
+    "east": {
+     "texture": "items3d:block/black_concrete"
+    },
+    "west": {
+     "texture": "items3d:block/black_concrete"
+    },
+    "up": {
+     "texture": "items3d:block/black_concrete"
+    },
+    "down": {
+     "texture": "items3d:block/black_concrete"
+    }
+   }
+  },
+  {
+   "from": [
+    3.5,
+    6.6,
+    7.0
+   ],
+   "to": [
+    12.5,
+    11.752,
+    8.8
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:entity/chest/normal",
+     "uv": [
+      0.45,
+      0.45,
+      2.7,
+      1.738
+     ]
+    },
+    "south": {
+     "texture": "items3d:entity/chest/normal",
+     "uv": [
+      3.15,
+      0.45,
+      5.4,
+      1.738
+     ]
+    },
+    "east": {
+     "texture": "items3d:entity/chest/normal",
+     "uv": [
+      2.7,
+      0.45,
+      3.15,
+      1.738
+     ]
+    },
+    "west": {
+     "texture": "items3d:entity/chest/normal",
+     "uv": [
+      0.0,
+      0.45,
+      0.45,
+      1.738
+     ]
+    },
+    "up": {
+     "texture": "items3d:entity/chest/normal",
+     "uv": [
+      0.45,
+      0.0,
+      2.7,
+      0.45
+     ]
+    },
+    "down": {
+     "texture": "items3d:entity/chest/normal",
+     "uv": [
+      2.7,
+      0.45,
+      4.95,
+      0.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8.0,
+     6.6,
+     8.8
+    ],
+    "axis": "x",
+    "angle": 15
+   }
+  },
+  {
+   "from": [
+    4.6452,
+    6.5,
+    3.05
+   ],
+   "to": [
+    5.6848,
+    7.608,
+    3.776
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "south": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "east": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "west": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "up": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "down": {
+     "texture": "items3d:block/bone_block_side"
+    }
+   }
+  },
+  {
+   "from": [
+    5.0232,
+    10.672,
+    6.9
+   ],
+   "to": [
+    6.0628,
+    11.752,
+    7.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "south": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "east": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "west": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "up": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "down": {
+     "texture": "items3d:block/bone_block_side"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8.0,
+     6.6,
+     8.8
+    ],
+    "axis": "x",
+    "angle": 15
+   }
+  },
+  {
+   "from": [
+    6.5352,
+    6.5,
+    3.05
+   ],
+   "to": [
+    7.5747,
+    7.608,
+    3.776
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "south": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "east": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "west": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "up": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "down": {
+     "texture": "items3d:block/bone_block_side"
+    }
+   }
+  },
+  {
+   "from": [
+    6.9132,
+    10.672,
+    6.9
+   ],
+   "to": [
+    7.9527,
+    11.752,
+    7.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "south": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "east": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "west": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "up": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "down": {
+     "texture": "items3d:block/bone_block_side"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8.0,
+     6.6,
+     8.8
+    ],
+    "axis": "x",
+    "angle": 15
+   }
+  },
+  {
+   "from": [
+    8.4253,
+    6.5,
+    3.05
+   ],
+   "to": [
+    9.4648,
+    7.608,
+    3.776
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "south": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "east": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "west": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "up": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "down": {
+     "texture": "items3d:block/bone_block_side"
+    }
+   }
+  },
+  {
+   "from": [
+    8.8033,
+    10.672,
+    6.9
+   ],
+   "to": [
+    9.8428,
+    11.752,
+    7.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "south": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "east": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "west": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "up": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "down": {
+     "texture": "items3d:block/bone_block_side"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8.0,
+     6.6,
+     8.8
+    ],
+    "axis": "x",
+    "angle": 15
+   }
+  },
+  {
+   "from": [
+    10.3153,
+    6.5,
+    3.05
+   ],
+   "to": [
+    11.3548,
+    7.608,
+    3.776
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "south": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "east": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "west": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "up": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "down": {
+     "texture": "items3d:block/bone_block_side"
+    }
+   }
+  },
+  {
+   "from": [
+    10.6933,
+    10.672,
+    6.9
+   ],
+   "to": [
+    11.7328,
+    11.752,
+    7.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "south": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "east": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "west": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "up": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "down": {
+     "texture": "items3d:block/bone_block_side"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8.0,
+     6.6,
+     8.8
+    ],
+    "axis": "x",
+    "angle": 15
+   }
+  },
+  {
+   "from": [
+    7.3571,
+    4.62,
+    2.5
+   ],
+   "to": [
+    8.6429,
+    6.42,
+    3.2
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:entity/chest/normal",
+     "uv": [
+      0.25,
+      0.25,
+      0.75,
+      1.25
+     ]
+    },
+    "south": {
+     "texture": "items3d:entity/chest/normal",
+     "uv": [
+      1.0,
+      0.25,
+      1.5,
+      1.25
+     ]
+    },
+    "east": {
+     "texture": "items3d:entity/chest/normal",
+     "uv": [
+      0.75,
+      0.25,
+      1.0,
+      1.25
+     ]
+    },
+    "west": {
+     "texture": "items3d:entity/chest/normal",
+     "uv": [
+      0.0,
+      0.25,
+      0.25,
+      1.25
+     ]
+    },
+    "up": {
+     "texture": "items3d:entity/chest/normal",
+     "uv": [
+      0.25,
+      0.0,
+      0.75,
+      0.25
+     ]
+    },
+    "down": {
+     "texture": "items3d:entity/chest/normal",
+     "uv": [
+      0.75,
+      0.25,
+      1.25,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    7.4214,
+    4.8,
+    1.3
+   ],
+   "to": [
+    8.5786,
+    5.7,
+    2.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/red_wool"
+    },
+    "south": {
+     "texture": "items3d:block/red_wool"
+    },
+    "east": {
+     "texture": "items3d:block/red_wool"
+    },
+    "west": {
+     "texture": "items3d:block/red_wool"
+    },
+    "up": {
+     "texture": "items3d:block/red_wool"
+    },
+    "down": {
+     "texture": "items3d:block/red_wool"
+    }
+   }
+  },
+  {
+   "from": [
+    4.76,
+    4.08,
+    2.85
+   ],
+   "to": [
+    6.56,
+    5.88,
+    3.2
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "south": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "east": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "west": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "up": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "down": {
+     "texture": "items3d:block/bone_block_side"
+    }
+   }
+  },
+  {
+   "from": [
+    5.3,
+    4.62,
+    2.7
+   ],
+   "to": [
+    6.02,
+    5.34,
+    2.85
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/black_concrete"
+    },
+    "south": {
+     "texture": "items3d:block/black_concrete"
+    },
+    "east": {
+     "texture": "items3d:block/black_concrete"
+    },
+    "west": {
+     "texture": "items3d:block/black_concrete"
+    },
+    "up": {
+     "texture": "items3d:block/black_concrete"
+    },
+    "down": {
+     "texture": "items3d:block/black_concrete"
+    }
+   }
+  },
+  {
+   "from": [
+    9.44,
+    4.08,
+    2.85
+   ],
+   "to": [
+    11.24,
+    5.88,
+    3.2
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "south": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "east": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "west": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "up": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "down": {
+     "texture": "items3d:block/bone_block_side"
+    }
+   }
+  },
+  {
+   "from": [
+    9.98,
+    4.62,
+    2.7
+   ],
+   "to": [
+    10.7,
+    5.34,
+    2.85
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/black_concrete"
+    },
+    "south": {
+     "texture": "items3d:block/black_concrete"
+    },
+    "east": {
+     "texture": "items3d:block/black_concrete"
+    },
+    "west": {
+     "texture": "items3d:block/black_concrete"
+    },
+    "up": {
+     "texture": "items3d:block/black_concrete"
+    },
+    "down": {
+     "texture": "items3d:block/black_concrete"
+    }
+   }
+  }
+ ],
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.5938,
+    0.5938,
+    0.5938
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    3,
+    0
+   ],
+   "scale": [
+    0.285,
+    0.285,
+    0.285
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.475,
+    0.475,
+    0.475
+   ]
+  },
+  "head": {
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.95,
+    0.95,
+    0.95
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    2.5,
+    0
+   ],
+   "scale": [
+    0.3562,
+    0.3562,
+    0.3562
+   ]
+  },
+  "thirdperson_lefthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    2.5,
+    0
+   ],
+   "scale": [
+    0.3562,
+    0.3562,
+    0.3562
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.38,
+    0.38,
+    0.38
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    0,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.38,
+    0.38,
+    0.38
+   ]
+  }
+ }
+}

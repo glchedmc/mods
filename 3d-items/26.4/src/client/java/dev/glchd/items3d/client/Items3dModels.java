@@ -56,6 +56,9 @@ public final class Items3dModels {
 	public static final class Loaded {
 		public final Map<String, Baked> models = new HashMap<>();
 		public final Map<String, String> categories = new HashMap<>();
+		/** Falling-reaction variants (screaming chests / chest boats / chest minecart, wide-eyed axolotl), keyed by item id. */
+		public final Map<String, Baked> falling = new HashMap<>();
+		public final Map<String, String> fallingCategories = new HashMap<>();
 	}
 
 	public static final ExtraModelKey<Loaded> KEY = ExtraModelKey.create(() -> "items3d custom 3D item models");
@@ -81,25 +84,35 @@ public final class Items3dModels {
 	private static final class Unbaked implements UnbakedExtraModel<Loaded> {
 		private final Map<String, Identifier> ids = new HashMap<>();
 		private final Map<String, String> categories = new HashMap<>();
+		private final Map<String, Identifier> variantIds = new HashMap<>();
+		private final Map<String, String> variantCategories = new HashMap<>();
+
+		private static void readSection(JsonObject root, String section, Map<String, Identifier> ids, Map<String, String> cats) {
+			if (!root.has(section)) return;
+			JsonObject models = root.getAsJsonObject(section);
+			for (Map.Entry<String, JsonElement> e : models.entrySet()) {
+				JsonObject o = e.getValue().getAsJsonObject();
+				ids.put(e.getKey(), Identifier.parse(o.get("model").getAsString()));
+				cats.put(e.getKey(), o.get("category").getAsString());
+			}
+		}
 
 		@Override
 		public void resolveDependencies(ResolvableModel.Resolver resolver) {
 			ids.clear();
 			categories.clear();
+			variantIds.clear();
+			variantCategories.clear();
 			try {
 				Identifier index = Identifier.fromNamespaceAndPath("items3d", "models_index.json");
 				Resource res = Minecraft.getInstance().getResourceManager().getResource(index).orElse(null);
 				if (res == null) return;
 				try (Reader r = res.openAsReader()) {
 					JsonObject root = JsonParser.parseReader(r).getAsJsonObject();
-					JsonObject models = root.getAsJsonObject("models");
-					for (Map.Entry<String, JsonElement> e : models.entrySet()) {
-						JsonObject o = e.getValue().getAsJsonObject();
-						Identifier id = Identifier.parse(o.get("model").getAsString());
-						ids.put(e.getKey(), id);
-						categories.put(e.getKey(), o.get("category").getAsString());
-						resolver.markDependency(id);
-					}
+					readSection(root, "models", ids, categories);
+					readSection(root, "variants", variantIds, variantCategories);
+					for (Identifier id : ids.values()) resolver.markDependency(id);
+					for (Identifier id : variantIds.values()) resolver.markDependency(id);
 				}
 			} catch (Exception e) {
 				Items3dClient.LOGGER.warn("Could not read 3D Items model index", e);
@@ -110,27 +123,39 @@ public final class Items3dModels {
 		public Loaded bake(ModelBaker baker) {
 			Loaded loaded = new Loaded();
 			for (Map.Entry<String, Identifier> e : ids.entrySet()) {
-				try {
-					ResolvedModel resolved = baker.getModel(e.getValue());
-					TextureSlots slots = resolved.getTopTextureSlots();
-					QuadCollection quads = resolved.bakeTopGeometry(slots, baker, BlockModelRotation.IDENTITY);
-					ModelRenderProperties props = ModelRenderProperties.fromResolvedModel(baker, resolved, slots);
-					List<BakedQuad> all = quads.getAll();
-					if (all.isEmpty()) continue;
-					Vector3fc[] extents = computeExtents(all);
-					loaded.models.put(e.getKey(), new Baked(ItemQuads.split(all), extents, props));
-					loaded.categories.put(e.getKey(), categories.get(e.getKey()));
-				} catch (Exception ex) {
-					Items3dClient.LOGGER.warn("Could not bake 3D model for {}", e.getKey(), ex);
-				}
+				Baked b = bakeOne(baker, e.getValue(), e.getKey());
+				if (b == null) continue;
+				loaded.models.put(e.getKey(), b);
+				loaded.categories.put(e.getKey(), categories.get(e.getKey()));
+			}
+			for (Map.Entry<String, Identifier> e : variantIds.entrySet()) {
+				Baked b = bakeOne(baker, e.getValue(), e.getKey() + " (falling)");
+				if (b == null) continue;
+				loaded.falling.put(e.getKey(), b);
+				loaded.fallingCategories.put(e.getKey(), variantCategories.get(e.getKey()));
 			}
 			synchronized (FLAT) {
 				FLAT.clear();
 				THICK.clear();
 				THICK_EXTENTS.clear();
 			}
-			Items3dClient.LOGGER.info("3D Items baked {} custom 3D item models", loaded.models.size());
+			Items3dClient.LOGGER.info("3D Items baked {} custom 3D item models and {} falling-reaction variants", loaded.models.size(), loaded.falling.size());
 			return loaded;
+		}
+	}
+
+	private static Baked bakeOne(ModelBaker baker, Identifier id, String label) {
+		try {
+			ResolvedModel resolved = baker.getModel(id);
+			TextureSlots slots = resolved.getTopTextureSlots();
+			QuadCollection quads = resolved.bakeTopGeometry(slots, baker, BlockModelRotation.IDENTITY);
+			ModelRenderProperties props = ModelRenderProperties.fromResolvedModel(baker, resolved, slots);
+			List<BakedQuad> all = quads.getAll();
+			if (all.isEmpty()) return null;
+			return new Baked(ItemQuads.split(all), computeExtents(all), props);
+		} catch (Exception ex) {
+			Items3dClient.LOGGER.warn("Could not bake 3D model for {}", label, ex);
+			return null;
 		}
 	}
 
@@ -172,13 +197,22 @@ public final class Items3dModels {
 		Loaded loaded = loaded();
 		if (loaded != null && cfg.customModels) {
 			Baked baked = loaded.models.get(id);
-			if (baked != null && cfg.categoryEnabled(loaded.categories.get(id))) {
+			String category = loaded.categories.get(id);
+			// Falling reactions: swap to the screaming / wide-eyed variant while the local player is falling.
+			if (cfg.fallingReactions() && FallingReactions.isFalling() && loaded.falling.containsKey(id)) {
+				baked = loaded.falling.get(id);
+				category = loaded.fallingCategories.get(id);
+			}
+			if (baked != null && cfg.categoryEnabled(category)) {
 				LayerRenderStateAccessor first = (LayerRenderStateAccessor) layers[0];
 				ItemQuads vanilla = first.items3d$quads();
-				if (vanilla != null && !vanilla.all().isEmpty()) {
+				// Special-rendered items (chests, ender chest, copper chests) have no quads on their layer.
+				if (vanilla != null) {
 					first.items3d$setQuads(baked.quads);
-					first.items3d$setExtents(() -> baked.extents);
+					final Baked shown = baked;
+					first.items3d$setExtents(() -> shown.extents);
 					baked.props.applyToLayer(layers[0], ctx);
+					first.items3d$setSpecialRenderer(null);
 					first.items3d$localTransform().identity();
 					for (int i = 1; i < count; i++) {
 						LayerRenderStateAccessor l = (LayerRenderStateAccessor) layers[i];

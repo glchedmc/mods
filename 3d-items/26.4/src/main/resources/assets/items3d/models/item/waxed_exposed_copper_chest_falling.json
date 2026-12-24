@@ -1,0 +1,1113 @@
+{
+ "gui_light": "side",
+ "textures": {},
+ "elements": [
+  {
+   "from": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "to": [
+    15.0,
+    2.12,
+    15.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:entity/chest/copper_exposed",
+     "uv": [
+      3.5,
+      8.25,
+      7.0,
+      8.53
+     ]
+    },
+    "south": {
+     "texture": "items3d:entity/chest/copper_exposed",
+     "uv": [
+      10.5,
+      8.25,
+      14.0,
+      8.53
+     ]
+    },
+    "east": {
+     "texture": "items3d:entity/chest/copper_exposed",
+     "uv": [
+      7.0,
+      8.25,
+      10.5,
+      8.53
+     ]
+    },
+    "west": {
+     "texture": "items3d:entity/chest/copper_exposed",
+     "uv": [
+      0.0,
+      8.25,
+      3.5,
+      8.53
+     ]
+    },
+    "up": {
+     "texture": "items3d:entity/chest/copper_exposed",
+     "uv": [
+      3.5,
+      4.75,
+      7.0,
+      8.25
+     ]
+    },
+    "down": {
+     "texture": "items3d:entity/chest/copper_exposed",
+     "uv": [
+      7.0,
+      8.25,
+      10.5,
+      4.75
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    1,
+    2.12,
+    1
+   ],
+   "to": [
+    15,
+    10,
+    2.12
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:entity/chest/copper_exposed",
+     "uv": [
+      3.5,
+      8.25,
+      7.0,
+      10.75
+     ]
+    },
+    "south": {
+     "texture": "items3d:entity/chest/copper_exposed",
+     "uv": [
+      3.5,
+      8.25,
+      7.0,
+      10.75
+     ]
+    },
+    "east": {
+     "texture": "items3d:entity/chest/copper_exposed",
+     "uv": [
+      3.5,
+      8.25,
+      7.0,
+      10.75
+     ]
+    },
+    "west": {
+     "texture": "items3d:entity/chest/copper_exposed",
+     "uv": [
+      3.5,
+      8.25,
+      7.0,
+      10.75
+     ]
+    },
+    "up": {
+     "texture": "items3d:entity/chest/copper_exposed",
+     "uv": [
+      3.5,
+      8.25,
+      7.0,
+      10.75
+     ]
+    },
+    "down": {
+     "texture": "items3d:entity/chest/copper_exposed",
+     "uv": [
+      3.5,
+      8.25,
+      7.0,
+      10.75
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    1,
+    2.12,
+    13.88
+   ],
+   "to": [
+    15,
+    10,
+    15
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:entity/chest/copper_exposed",
+     "uv": [
+      10.5,
+      8.25,
+      14.0,
+      10.75
+     ]
+    },
+    "south": {
+     "texture": "items3d:entity/chest/copper_exposed",
+     "uv": [
+      10.5,
+      8.25,
+      14.0,
+      10.75
+     ]
+    },
+    "east": {
+     "texture": "items3d:entity/chest/copper_exposed",
+     "uv": [
+      10.5,
+      8.25,
+      14.0,
+      10.75
+     ]
+    },
+    "west": {
+     "texture": "items3d:entity/chest/copper_exposed",
+     "uv": [
+      10.5,
+      8.25,
+      14.0,
+      10.75
+     ]
+    },
+    "up": {
+     "texture": "items3d:entity/chest/copper_exposed",
+     "uv": [
+      10.5,
+      8.25,
+      14.0,
+      10.75
+     ]
+    },
+    "down": {
+     "texture": "items3d:entity/chest/copper_exposed",
+     "uv": [
+      10.5,
+      8.25,
+      14.0,
+      10.75
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    1,
+    2.12,
+    2.12
+   ],
+   "to": [
+    2.12,
+    10,
+    13.88
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:entity/chest/copper_exposed",
+     "uv": [
+      0.0,
+      8.25,
+      3.5,
+      10.75
+     ]
+    },
+    "south": {
+     "texture": "items3d:entity/chest/copper_exposed",
+     "uv": [
+      0.0,
+      8.25,
+      3.5,
+      10.75
+     ]
+    },
+    "east": {
+     "texture": "items3d:entity/chest/copper_exposed",
+     "uv": [
+      0.0,
+      8.25,
+      3.5,
+      10.75
+     ]
+    },
+    "west": {
+     "texture": "items3d:entity/chest/copper_exposed",
+     "uv": [
+      0.0,
+      8.25,
+      3.5,
+      10.75
+     ]
+    },
+    "up": {
+     "texture": "items3d:entity/chest/copper_exposed",
+     "uv": [
+      0.0,
+      8.25,
+      3.5,
+      10.75
+     ]
+    },
+    "down": {
+     "texture": "items3d:entity/chest/copper_exposed",
+     "uv": [
+      0.0,
+      8.25,
+      3.5,
+      10.75
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    13.88,
+    2.12,
+    2.12
+   ],
+   "to": [
+    15,
+    10,
+    13.88
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:entity/chest/copper_exposed",
+     "uv": [
+      7.0,
+      8.25,
+      10.5,
+      10.75
+     ]
+    },
+    "south": {
+     "texture": "items3d:entity/chest/copper_exposed",
+     "uv": [
+      7.0,
+      8.25,
+      10.5,
+      10.75
+     ]
+    },
+    "east": {
+     "texture": "items3d:entity/chest/copper_exposed",
+     "uv": [
+      7.0,
+      8.25,
+      10.5,
+      10.75
+     ]
+    },
+    "west": {
+     "texture": "items3d:entity/chest/copper_exposed",
+     "uv": [
+      7.0,
+      8.25,
+      10.5,
+      10.75
+     ]
+    },
+    "up": {
+     "texture": "items3d:entity/chest/copper_exposed",
+     "uv": [
+      7.0,
+      8.25,
+      10.5,
+      10.75
+     ]
+    },
+    "down": {
+     "texture": "items3d:entity/chest/copper_exposed",
+     "uv": [
+      7.0,
+      8.25,
+      10.5,
+      10.75
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2.008,
+    2.12,
+    2.008
+   ],
+   "to": [
+    13.992,
+    7.75,
+    13.992
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/black_concrete"
+    },
+    "south": {
+     "texture": "items3d:block/black_concrete"
+    },
+    "east": {
+     "texture": "items3d:block/black_concrete"
+    },
+    "west": {
+     "texture": "items3d:block/black_concrete"
+    },
+    "up": {
+     "texture": "items3d:block/black_concrete"
+    },
+    "down": {
+     "texture": "items3d:block/black_concrete"
+    }
+   }
+  },
+  {
+   "from": [
+    1.0,
+    10.0,
+    10.5
+   ],
+   "to": [
+    15.0,
+    22.88,
+    15.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:entity/chest/copper_exposed",
+     "uv": [
+      1.125,
+      1.125,
+      4.625,
+      4.345
+     ]
+    },
+    "south": {
+     "texture": "items3d:entity/chest/copper_exposed",
+     "uv": [
+      5.75,
+      1.125,
+      9.25,
+      4.345
+     ]
+    },
+    "east": {
+     "texture": "items3d:entity/chest/copper_exposed",
+     "uv": [
+      4.625,
+      1.125,
+      5.75,
+      4.345
+     ]
+    },
+    "west": {
+     "texture": "items3d:entity/chest/copper_exposed",
+     "uv": [
+      0.0,
+      1.125,
+      1.125,
+      4.345
+     ]
+    },
+    "up": {
+     "texture": "items3d:entity/chest/copper_exposed",
+     "uv": [
+      1.125,
+      0.0,
+      4.625,
+      1.125
+     ]
+    },
+    "down": {
+     "texture": "items3d:entity/chest/copper_exposed",
+     "uv": [
+      4.625,
+      1.125,
+      8.125,
+      0.0
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8.0,
+     10,
+     15
+    ],
+    "axis": "x",
+    "angle": 15
+   }
+  },
+  {
+   "from": [
+    2.7815,
+    9.9,
+    0.85
+   ],
+   "to": [
+    4.3985,
+    12.52,
+    1.896
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "south": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "east": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "west": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "up": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "down": {
+     "texture": "items3d:block/bone_block_side"
+    }
+   }
+  },
+  {
+   "from": [
+    3.3695,
+    20.18,
+    10.4
+   ],
+   "to": [
+    4.9865,
+    22.88,
+    11.1
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "south": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "east": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "west": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "up": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "down": {
+     "texture": "items3d:block/bone_block_side"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8.0,
+     10,
+     15
+    ],
+    "axis": "x",
+    "angle": 15
+   }
+  },
+  {
+   "from": [
+    5.7215,
+    9.9,
+    0.85
+   ],
+   "to": [
+    7.3385,
+    12.52,
+    1.896
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "south": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "east": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "west": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "up": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "down": {
+     "texture": "items3d:block/bone_block_side"
+    }
+   }
+  },
+  {
+   "from": [
+    6.3095,
+    20.18,
+    10.4
+   ],
+   "to": [
+    7.9265,
+    22.88,
+    11.1
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "south": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "east": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "west": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "up": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "down": {
+     "texture": "items3d:block/bone_block_side"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8.0,
+     10,
+     15
+    ],
+    "axis": "x",
+    "angle": 15
+   }
+  },
+  {
+   "from": [
+    8.6615,
+    9.9,
+    0.85
+   ],
+   "to": [
+    10.2785,
+    12.52,
+    1.896
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "south": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "east": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "west": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "up": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "down": {
+     "texture": "items3d:block/bone_block_side"
+    }
+   }
+  },
+  {
+   "from": [
+    9.2495,
+    20.18,
+    10.4
+   ],
+   "to": [
+    10.8665,
+    22.88,
+    11.1
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "south": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "east": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "west": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "up": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "down": {
+     "texture": "items3d:block/bone_block_side"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8.0,
+     10,
+     15
+    ],
+    "axis": "x",
+    "angle": 15
+   }
+  },
+  {
+   "from": [
+    11.6015,
+    9.9,
+    0.85
+   ],
+   "to": [
+    13.2185,
+    12.52,
+    1.896
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "south": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "east": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "west": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "up": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "down": {
+     "texture": "items3d:block/bone_block_side"
+    }
+   }
+  },
+  {
+   "from": [
+    12.1895,
+    20.18,
+    10.4
+   ],
+   "to": [
+    13.8065,
+    22.88,
+    11.1
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "south": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "east": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "west": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "up": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "down": {
+     "texture": "items3d:block/bone_block_side"
+    }
+   },
+   "rotation": {
+    "origin": [
+     8.0,
+     10,
+     15
+    ],
+    "axis": "x",
+    "angle": 15
+   }
+  },
+  {
+   "from": [
+    7.0,
+    5.05,
+    0.3
+   ],
+   "to": [
+    9.0,
+    9.55,
+    1
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:entity/chest/copper_exposed",
+     "uv": [
+      0.25,
+      0.25,
+      0.75,
+      1.25
+     ]
+    },
+    "south": {
+     "texture": "items3d:entity/chest/copper_exposed",
+     "uv": [
+      1.0,
+      0.25,
+      1.5,
+      1.25
+     ]
+    },
+    "east": {
+     "texture": "items3d:entity/chest/copper_exposed",
+     "uv": [
+      0.75,
+      0.25,
+      1.0,
+      1.25
+     ]
+    },
+    "west": {
+     "texture": "items3d:entity/chest/copper_exposed",
+     "uv": [
+      0.0,
+      0.25,
+      0.25,
+      1.25
+     ]
+    },
+    "up": {
+     "texture": "items3d:entity/chest/copper_exposed",
+     "uv": [
+      0.25,
+      0.0,
+      0.75,
+      0.25
+     ]
+    },
+    "down": {
+     "texture": "items3d:entity/chest/copper_exposed",
+     "uv": [
+      0.75,
+      0.25,
+      1.25,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    7.1,
+    5.5,
+    -0.9
+   ],
+   "to": [
+    8.9,
+    7.75,
+    0.4
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/red_wool"
+    },
+    "south": {
+     "texture": "items3d:block/red_wool"
+    },
+    "east": {
+     "texture": "items3d:block/red_wool"
+    },
+    "west": {
+     "texture": "items3d:block/red_wool"
+    },
+    "up": {
+     "texture": "items3d:block/red_wool"
+    },
+    "down": {
+     "texture": "items3d:block/red_wool"
+    }
+   }
+  },
+  {
+   "from": [
+    2.96,
+    3.7,
+    0.65
+   ],
+   "to": [
+    5.76,
+    6.5,
+    1
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "south": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "east": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "west": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "up": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "down": {
+     "texture": "items3d:block/bone_block_side"
+    }
+   }
+  },
+  {
+   "from": [
+    3.8,
+    4.54,
+    0.5
+   ],
+   "to": [
+    4.92,
+    5.66,
+    0.65
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/black_concrete"
+    },
+    "south": {
+     "texture": "items3d:block/black_concrete"
+    },
+    "east": {
+     "texture": "items3d:block/black_concrete"
+    },
+    "west": {
+     "texture": "items3d:block/black_concrete"
+    },
+    "up": {
+     "texture": "items3d:block/black_concrete"
+    },
+    "down": {
+     "texture": "items3d:block/black_concrete"
+    }
+   }
+  },
+  {
+   "from": [
+    10.24,
+    3.7,
+    0.65
+   ],
+   "to": [
+    13.04,
+    6.5,
+    1
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "south": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "east": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "west": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "up": {
+     "texture": "items3d:block/bone_block_side"
+    },
+    "down": {
+     "texture": "items3d:block/bone_block_side"
+    }
+   }
+  },
+  {
+   "from": [
+    11.08,
+    4.54,
+    0.5
+   ],
+   "to": [
+    12.2,
+    5.66,
+    0.65
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/black_concrete"
+    },
+    "south": {
+     "texture": "items3d:block/black_concrete"
+    },
+    "east": {
+     "texture": "items3d:block/black_concrete"
+    },
+    "west": {
+     "texture": "items3d:block/black_concrete"
+    },
+    "up": {
+     "texture": "items3d:block/black_concrete"
+    },
+    "down": {
+     "texture": "items3d:block/black_concrete"
+    }
+   }
+  }
+ ],
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.625,
+    0.625,
+    0.625
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    3,
+    0
+   ],
+   "scale": [
+    0.25,
+    0.25,
+    0.25
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  "head": {
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    75,
+    315,
+    0
+   ],
+   "translation": [
+    0,
+    2.5,
+    0
+   ],
+   "scale": [
+    0.375,
+    0.375,
+    0.375
+   ]
+  },
+  "thirdperson_lefthand": {
+   "rotation": [
+    75,
+    315,
+    0
+   ],
+   "translation": [
+    0,
+    2.5,
+    0
+   ],
+   "scale": [
+    0.375,
+    0.375,
+    0.375
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    315,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.4,
+    0.4,
+    0.4
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    0,
+    315,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.4,
+    0.4,
+    0.4
+   ]
+  }
+ }
+}

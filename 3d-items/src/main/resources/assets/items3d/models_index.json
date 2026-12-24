@@ -8,8 +8,28 @@
    "model": "items3d:item/acacia_chest_boat",
    "category": "boats"
   },
+  "acacia_door": {
+   "model": "items3d:item/acacia_door",
+   "category": "hero"
+  },
+  "acacia_hanging_sign": {
+   "model": "items3d:item/acacia_hanging_sign",
+   "category": "hero"
+  },
+  "acacia_sign": {
+   "model": "items3d:item/acacia_sign",
+   "category": "hero"
+  },
+  "amethyst_shard": {
+   "model": "items3d:item/amethyst_shard",
+   "category": "hero"
+  },
   "apple": {
    "model": "items3d:item/apple",
+   "category": "hero"
+  },
+  "armor_stand": {
+   "model": "items3d:item/armor_stand",
    "category": "hero"
   },
   "axolotl_bucket": {
@@ -20,9 +40,21 @@
    "model": "items3d:item/bamboo_chest_raft",
    "category": "boats"
   },
+  "bamboo_door": {
+   "model": "items3d:item/bamboo_door",
+   "category": "hero"
+  },
+  "bamboo_hanging_sign": {
+   "model": "items3d:item/bamboo_hanging_sign",
+   "category": "hero"
+  },
   "bamboo_raft": {
    "model": "items3d:item/bamboo_raft",
    "category": "boats"
+  },
+  "bamboo_sign": {
+   "model": "items3d:item/bamboo_sign",
+   "category": "hero"
   },
   "bell": {
    "model": "items3d:item/bell",
@@ -36,21 +68,77 @@
    "model": "items3d:item/birch_chest_boat",
    "category": "boats"
   },
+  "birch_door": {
+   "model": "items3d:item/birch_door",
+   "category": "hero"
+  },
+  "birch_hanging_sign": {
+   "model": "items3d:item/birch_hanging_sign",
+   "category": "hero"
+  },
+  "birch_sign": {
+   "model": "items3d:item/birch_sign",
+   "category": "hero"
+  },
+  "black_bundle": {
+   "model": "items3d:item/black_bundle",
+   "category": "hero"
+  },
+  "blaze_rod": {
+   "model": "items3d:item/blaze_rod",
+   "category": "hero"
+  },
+  "blue_bundle": {
+   "model": "items3d:item/blue_bundle",
+   "category": "hero"
+  },
+  "blue_egg": {
+   "model": "items3d:item/blue_egg",
+   "category": "hero"
+  },
+  "bone": {
+   "model": "items3d:item/bone",
+   "category": "hero"
+  },
   "book": {
    "model": "items3d:item/book",
+   "category": "hero"
+  },
+  "bow": {
+   "model": "items3d:item/bow",
    "category": "hero"
   },
   "bread": {
    "model": "items3d:item/bread",
    "category": "hero"
   },
+  "breeze_rod": {
+   "model": "items3d:item/breeze_rod",
+   "category": "hero"
+  },
   "brewing_stand": {
    "model": "items3d:item/brewing_stand",
+   "category": "hero"
+  },
+  "brown_bundle": {
+   "model": "items3d:item/brown_bundle",
+   "category": "hero"
+  },
+  "brown_egg": {
+   "model": "items3d:item/brown_egg",
+   "category": "hero"
+  },
+  "brush": {
+   "model": "items3d:item/brush",
    "category": "hero"
   },
   "bucket": {
    "model": "items3d:item/bucket",
    "category": "buckets"
+  },
+  "bundle": {
+   "model": "items3d:item/bundle",
+   "category": "hero"
   },
   "cake": {
    "model": "items3d:item/cake",
@@ -72,6 +160,18 @@
    "model": "items3d:item/cherry_chest_boat",
    "category": "boats"
   },
+  "cherry_door": {
+   "model": "items3d:item/cherry_door",
+   "category": "hero"
+  },
+  "cherry_hanging_sign": {
+   "model": "items3d:item/cherry_hanging_sign",
+   "category": "hero"
+  },
+  "cherry_sign": {
+   "model": "items3d:item/cherry_sign",
+   "category": "hero"
+  },
   "chest_minecart": {
    "model": "items3d:item/chest_minecart",
    "category": "minecarts"
@@ -84,12 +184,40 @@
    "model": "items3d:item/cod_bucket",
    "category": "buckets"
   },
+  "comparator": {
+   "model": "items3d:item/comparator",
+   "category": "hero"
+  },
   "compass": {
    "model": "items3d:item/compass",
    "category": "hero"
   },
   "cooked_beef": {
    "model": "items3d:item/cooked_beef",
+   "category": "hero"
+  },
+  "copper_chain": {
+   "model": "items3d:item/copper_chain",
+   "category": "hero"
+  },
+  "crimson_door": {
+   "model": "items3d:item/crimson_door",
+   "category": "hero"
+  },
+  "crimson_hanging_sign": {
+   "model": "items3d:item/crimson_hanging_sign",
+   "category": "hero"
+  },
+  "crimson_sign": {
+   "model": "items3d:item/crimson_sign",
+   "category": "hero"
+  },
+  "crossbow": {
+   "model": "items3d:item/crossbow",
+   "category": "hero"
+  },
+  "cyan_bundle": {
+   "model": "items3d:item/cyan_bundle",
    "category": "hero"
   },
   "dark_oak_boat": {
@@ -100,6 +228,18 @@
    "model": "items3d:item/dark_oak_chest_boat",
    "category": "boats"
   },
+  "dark_oak_door": {
+   "model": "items3d:item/dark_oak_door",
+   "category": "hero"
+  },
+  "dark_oak_hanging_sign": {
+   "model": "items3d:item/dark_oak_hanging_sign",
+   "category": "hero"
+  },
+  "dark_oak_sign": {
+   "model": "items3d:item/dark_oak_sign",
+   "category": "hero"
+  },
   "diamond": {
    "model": "items3d:item/diamond",
    "category": "hero"
@@ -107,6 +247,18 @@
   "dragon_breath": {
    "model": "items3d:item/dragon_breath",
    "category": "potions"
+  },
+  "echo_shard": {
+   "model": "items3d:item/echo_shard",
+   "category": "hero"
+  },
+  "egg": {
+   "model": "items3d:item/egg",
+   "category": "hero"
+  },
+  "elytra": {
+   "model": "items3d:item/elytra",
+   "category": "hero"
   },
   "emerald": {
    "model": "items3d:item/emerald",
@@ -132,6 +284,30 @@
    "model": "items3d:item/experience_bottle",
    "category": "potions"
   },
+  "exposed_copper_chain": {
+   "model": "items3d:item/exposed_copper_chain",
+   "category": "hero"
+  },
+  "fire_charge": {
+   "model": "items3d:item/fire_charge",
+   "category": "hero"
+  },
+  "firework_rocket": {
+   "model": "items3d:item/firework_rocket",
+   "category": "hero"
+  },
+  "fishing_rod": {
+   "model": "items3d:item/fishing_rod",
+   "category": "hero"
+  },
+  "flint_and_steel": {
+   "model": "items3d:item/flint_and_steel",
+   "category": "hero"
+  },
+  "flower_pot": {
+   "model": "items3d:item/flower_pot",
+   "category": "hero"
+  },
   "furnace_minecart": {
    "model": "items3d:item/furnace_minecart",
    "category": "minecarts"
@@ -140,12 +316,32 @@
    "model": "items3d:item/glass_bottle",
    "category": "potions"
   },
+  "glow_item_frame": {
+   "model": "items3d:item/glow_item_frame",
+   "category": "hero"
+  },
+  "goat_horn": {
+   "model": "items3d:item/goat_horn",
+   "category": "hero"
+  },
   "gold_ingot": {
    "model": "items3d:item/gold_ingot",
    "category": "hero"
   },
   "golden_apple": {
    "model": "items3d:item/golden_apple",
+   "category": "hero"
+  },
+  "gray_bundle": {
+   "model": "items3d:item/gray_bundle",
+   "category": "hero"
+  },
+  "green_bundle": {
+   "model": "items3d:item/green_bundle",
+   "category": "hero"
+  },
+  "heart_of_the_sea": {
+   "model": "items3d:item/heart_of_the_sea",
    "category": "hero"
   },
   "honey_bottle": {
@@ -160,8 +356,16 @@
    "model": "items3d:item/hopper_minecart",
    "category": "minecarts"
   },
+  "iron_chain": {
+   "model": "items3d:item/iron_chain",
+   "category": "hero"
+  },
   "iron_ingot": {
    "model": "items3d:item/iron_ingot",
+   "category": "hero"
+  },
+  "item_frame": {
+   "model": "items3d:item/item_frame",
    "category": "hero"
   },
   "jungle_boat": {
@@ -172,6 +376,18 @@
    "model": "items3d:item/jungle_chest_boat",
    "category": "boats"
   },
+  "jungle_door": {
+   "model": "items3d:item/jungle_door",
+   "category": "hero"
+  },
+  "jungle_hanging_sign": {
+   "model": "items3d:item/jungle_hanging_sign",
+   "category": "hero"
+  },
+  "jungle_sign": {
+   "model": "items3d:item/jungle_sign",
+   "category": "hero"
+  },
   "lantern": {
    "model": "items3d:item/lantern",
    "category": "hero"
@@ -179,6 +395,26 @@
   "lava_bucket": {
    "model": "items3d:item/lava_bucket",
    "category": "buckets"
+  },
+  "lead": {
+   "model": "items3d:item/lead",
+   "category": "hero"
+  },
+  "lever": {
+   "model": "items3d:item/lever",
+   "category": "hero"
+  },
+  "light_blue_bundle": {
+   "model": "items3d:item/light_blue_bundle",
+   "category": "hero"
+  },
+  "light_gray_bundle": {
+   "model": "items3d:item/light_gray_bundle",
+   "category": "hero"
+  },
+  "lime_bundle": {
+   "model": "items3d:item/lime_bundle",
+   "category": "hero"
   },
   "lingering_potion": {
    "model": "items3d:item/lingering_potion",
@@ -188,6 +424,10 @@
    "model": "items3d:item/mace",
    "category": "mace"
   },
+  "magenta_bundle": {
+   "model": "items3d:item/magenta_bundle",
+   "category": "hero"
+  },
   "mangrove_boat": {
    "model": "items3d:item/mangrove_boat",
    "category": "boats"
@@ -196,6 +436,18 @@
    "model": "items3d:item/mangrove_chest_boat",
    "category": "boats"
   },
+  "mangrove_door": {
+   "model": "items3d:item/mangrove_door",
+   "category": "hero"
+  },
+  "mangrove_hanging_sign": {
+   "model": "items3d:item/mangrove_hanging_sign",
+   "category": "hero"
+  },
+  "mangrove_sign": {
+   "model": "items3d:item/mangrove_sign",
+   "category": "hero"
+  },
   "milk_bucket": {
    "model": "items3d:item/milk_bucket",
    "category": "buckets"
@@ -203,6 +455,102 @@
   "minecart": {
    "model": "items3d:item/minecart",
    "category": "minecarts"
+  },
+  "music_disc_11": {
+   "model": "items3d:item/music_disc_11",
+   "category": "hero"
+  },
+  "music_disc_13": {
+   "model": "items3d:item/music_disc_13",
+   "category": "hero"
+  },
+  "music_disc_5": {
+   "model": "items3d:item/music_disc_5",
+   "category": "hero"
+  },
+  "music_disc_blocks": {
+   "model": "items3d:item/music_disc_blocks",
+   "category": "hero"
+  },
+  "music_disc_bounce": {
+   "model": "items3d:item/music_disc_bounce",
+   "category": "hero"
+  },
+  "music_disc_cat": {
+   "model": "items3d:item/music_disc_cat",
+   "category": "hero"
+  },
+  "music_disc_chirp": {
+   "model": "items3d:item/music_disc_chirp",
+   "category": "hero"
+  },
+  "music_disc_creator": {
+   "model": "items3d:item/music_disc_creator",
+   "category": "hero"
+  },
+  "music_disc_creator_music_box": {
+   "model": "items3d:item/music_disc_creator_music_box",
+   "category": "hero"
+  },
+  "music_disc_far": {
+   "model": "items3d:item/music_disc_far",
+   "category": "hero"
+  },
+  "music_disc_lava_chicken": {
+   "model": "items3d:item/music_disc_lava_chicken",
+   "category": "hero"
+  },
+  "music_disc_mall": {
+   "model": "items3d:item/music_disc_mall",
+   "category": "hero"
+  },
+  "music_disc_mellohi": {
+   "model": "items3d:item/music_disc_mellohi",
+   "category": "hero"
+  },
+  "music_disc_otherside": {
+   "model": "items3d:item/music_disc_otherside",
+   "category": "hero"
+  },
+  "music_disc_pigstep": {
+   "model": "items3d:item/music_disc_pigstep",
+   "category": "hero"
+  },
+  "music_disc_precipice": {
+   "model": "items3d:item/music_disc_precipice",
+   "category": "hero"
+  },
+  "music_disc_relic": {
+   "model": "items3d:item/music_disc_relic",
+   "category": "hero"
+  },
+  "music_disc_stal": {
+   "model": "items3d:item/music_disc_stal",
+   "category": "hero"
+  },
+  "music_disc_strad": {
+   "model": "items3d:item/music_disc_strad",
+   "category": "hero"
+  },
+  "music_disc_tears": {
+   "model": "items3d:item/music_disc_tears",
+   "category": "hero"
+  },
+  "music_disc_wait": {
+   "model": "items3d:item/music_disc_wait",
+   "category": "hero"
+  },
+  "music_disc_ward": {
+   "model": "items3d:item/music_disc_ward",
+   "category": "hero"
+  },
+  "name_tag": {
+   "model": "items3d:item/name_tag",
+   "category": "hero"
+  },
+  "nether_star": {
+   "model": "items3d:item/nether_star",
+   "category": "hero"
   },
   "netherite_ingot": {
    "model": "items3d:item/netherite_ingot",
@@ -216,9 +564,33 @@
    "model": "items3d:item/oak_chest_boat",
    "category": "boats"
   },
+  "oak_door": {
+   "model": "items3d:item/oak_door",
+   "category": "hero"
+  },
+  "oak_hanging_sign": {
+   "model": "items3d:item/oak_hanging_sign",
+   "category": "hero"
+  },
+  "oak_sign": {
+   "model": "items3d:item/oak_sign",
+   "category": "hero"
+  },
   "ominous_bottle": {
    "model": "items3d:item/ominous_bottle",
    "category": "potions"
+  },
+  "orange_bundle": {
+   "model": "items3d:item/orange_bundle",
+   "category": "hero"
+  },
+  "oxidized_copper_chain": {
+   "model": "items3d:item/oxidized_copper_chain",
+   "category": "hero"
+  },
+  "painting": {
+   "model": "items3d:item/painting",
+   "category": "hero"
   },
   "pale_oak_boat": {
    "model": "items3d:item/pale_oak_boat",
@@ -228,6 +600,22 @@
    "model": "items3d:item/pale_oak_chest_boat",
    "category": "boats"
   },
+  "pale_oak_door": {
+   "model": "items3d:item/pale_oak_door",
+   "category": "hero"
+  },
+  "pale_oak_hanging_sign": {
+   "model": "items3d:item/pale_oak_hanging_sign",
+   "category": "hero"
+  },
+  "pale_oak_sign": {
+   "model": "items3d:item/pale_oak_sign",
+   "category": "hero"
+  },
+  "pink_bundle": {
+   "model": "items3d:item/pink_bundle",
+   "category": "hero"
+  },
   "poplar_boat": {
    "model": "items3d:item/poplar_boat",
    "category": "boats"
@@ -235,6 +623,18 @@
   "poplar_chest_boat": {
    "model": "items3d:item/poplar_chest_boat",
    "category": "boats"
+  },
+  "poplar_door": {
+   "model": "items3d:item/poplar_door",
+   "category": "hero"
+  },
+  "poplar_hanging_sign": {
+   "model": "items3d:item/poplar_hanging_sign",
+   "category": "hero"
+  },
+  "poplar_sign": {
+   "model": "items3d:item/poplar_sign",
+   "category": "hero"
   },
   "potion": {
    "model": "items3d:item/potion",
@@ -248,17 +648,41 @@
    "model": "items3d:item/pufferfish_bucket",
    "category": "buckets"
   },
+  "purple_bundle": {
+   "model": "items3d:item/purple_bundle",
+   "category": "hero"
+  },
   "recovery_compass": {
    "model": "items3d:item/recovery_compass",
+   "category": "hero"
+  },
+  "red_bundle": {
+   "model": "items3d:item/red_bundle",
    "category": "hero"
   },
   "redstone_torch": {
    "model": "items3d:item/redstone_torch",
    "category": "hero"
   },
+  "repeater": {
+   "model": "items3d:item/repeater",
+   "category": "hero"
+  },
+  "saddle": {
+   "model": "items3d:item/saddle",
+   "category": "hero"
+  },
   "salmon_bucket": {
    "model": "items3d:item/salmon_bucket",
    "category": "buckets"
+  },
+  "shears": {
+   "model": "items3d:item/shears",
+   "category": "hero"
+  },
+  "snowball": {
+   "model": "items3d:item/snowball",
+   "category": "hero"
   },
   "soul_campfire": {
    "model": "items3d:item/soul_campfire",
@@ -284,8 +708,24 @@
    "model": "items3d:item/spruce_chest_boat",
    "category": "boats"
   },
+  "spruce_door": {
+   "model": "items3d:item/spruce_door",
+   "category": "hero"
+  },
+  "spruce_hanging_sign": {
+   "model": "items3d:item/spruce_hanging_sign",
+   "category": "hero"
+  },
+  "spruce_sign": {
+   "model": "items3d:item/spruce_sign",
+   "category": "hero"
+  },
   "spyglass": {
    "model": "items3d:item/spyglass",
+   "category": "hero"
+  },
+  "straw_bed": {
+   "model": "items3d:item/straw_bed",
    "category": "hero"
   },
   "sulfur_cube_bucket": {
@@ -308,16 +748,170 @@
    "model": "items3d:item/totem_of_undying",
    "category": "hero"
   },
+  "trident": {
+   "model": "items3d:item/trident",
+   "category": "hero"
+  },
+  "tripwire_hook": {
+   "model": "items3d:item/tripwire_hook",
+   "category": "hero"
+  },
   "tropical_fish_bucket": {
    "model": "items3d:item/tropical_fish_bucket",
    "category": "buckets"
+  },
+  "turtle_egg": {
+   "model": "items3d:item/turtle_egg",
+   "category": "hero"
+  },
+  "warped_door": {
+   "model": "items3d:item/warped_door",
+   "category": "hero"
+  },
+  "warped_hanging_sign": {
+   "model": "items3d:item/warped_hanging_sign",
+   "category": "hero"
+  },
+  "warped_sign": {
+   "model": "items3d:item/warped_sign",
+   "category": "hero"
   },
   "water_bucket": {
    "model": "items3d:item/water_bucket",
    "category": "buckets"
   },
+  "waxed_copper_chain": {
+   "model": "items3d:item/waxed_copper_chain",
+   "category": "hero"
+  },
+  "waxed_exposed_copper_chain": {
+   "model": "items3d:item/waxed_exposed_copper_chain",
+   "category": "hero"
+  },
+  "waxed_oxidized_copper_chain": {
+   "model": "items3d:item/waxed_oxidized_copper_chain",
+   "category": "hero"
+  },
+  "waxed_weathered_copper_chain": {
+   "model": "items3d:item/waxed_weathered_copper_chain",
+   "category": "hero"
+  },
+  "weathered_copper_chain": {
+   "model": "items3d:item/weathered_copper_chain",
+   "category": "hero"
+  },
+  "white_bundle": {
+   "model": "items3d:item/white_bundle",
+   "category": "hero"
+  },
+  "wind_charge": {
+   "model": "items3d:item/wind_charge",
+   "category": "hero"
+  },
   "writable_book": {
    "model": "items3d:item/writable_book",
+   "category": "hero"
+  },
+  "yellow_bundle": {
+   "model": "items3d:item/yellow_bundle",
+   "category": "hero"
+  }
+ },
+ "variants": {
+  "acacia_chest_boat": {
+   "model": "items3d:item/acacia_chest_boat_falling",
+   "category": "boats"
+  },
+  "axolotl_bucket": {
+   "model": "items3d:item/axolotl_bucket_falling",
+   "category": "buckets"
+  },
+  "bamboo_chest_raft": {
+   "model": "items3d:item/bamboo_chest_raft_falling",
+   "category": "boats"
+  },
+  "birch_chest_boat": {
+   "model": "items3d:item/birch_chest_boat_falling",
+   "category": "boats"
+  },
+  "cherry_chest_boat": {
+   "model": "items3d:item/cherry_chest_boat_falling",
+   "category": "boats"
+  },
+  "chest": {
+   "model": "items3d:item/chest_falling",
+   "category": "hero"
+  },
+  "chest_minecart": {
+   "model": "items3d:item/chest_minecart_falling",
+   "category": "minecarts"
+  },
+  "copper_chest": {
+   "model": "items3d:item/copper_chest_falling",
+   "category": "hero"
+  },
+  "dark_oak_chest_boat": {
+   "model": "items3d:item/dark_oak_chest_boat_falling",
+   "category": "boats"
+  },
+  "ender_chest": {
+   "model": "items3d:item/ender_chest_falling",
+   "category": "hero"
+  },
+  "exposed_copper_chest": {
+   "model": "items3d:item/exposed_copper_chest_falling",
+   "category": "hero"
+  },
+  "jungle_chest_boat": {
+   "model": "items3d:item/jungle_chest_boat_falling",
+   "category": "boats"
+  },
+  "mangrove_chest_boat": {
+   "model": "items3d:item/mangrove_chest_boat_falling",
+   "category": "boats"
+  },
+  "oak_chest_boat": {
+   "model": "items3d:item/oak_chest_boat_falling",
+   "category": "boats"
+  },
+  "oxidized_copper_chest": {
+   "model": "items3d:item/oxidized_copper_chest_falling",
+   "category": "hero"
+  },
+  "pale_oak_chest_boat": {
+   "model": "items3d:item/pale_oak_chest_boat_falling",
+   "category": "boats"
+  },
+  "poplar_chest_boat": {
+   "model": "items3d:item/poplar_chest_boat_falling",
+   "category": "boats"
+  },
+  "spruce_chest_boat": {
+   "model": "items3d:item/spruce_chest_boat_falling",
+   "category": "boats"
+  },
+  "trapped_chest": {
+   "model": "items3d:item/trapped_chest_falling",
+   "category": "hero"
+  },
+  "waxed_copper_chest": {
+   "model": "items3d:item/waxed_copper_chest_falling",
+   "category": "hero"
+  },
+  "waxed_exposed_copper_chest": {
+   "model": "items3d:item/waxed_exposed_copper_chest_falling",
+   "category": "hero"
+  },
+  "waxed_oxidized_copper_chest": {
+   "model": "items3d:item/waxed_oxidized_copper_chest_falling",
+   "category": "hero"
+  },
+  "waxed_weathered_copper_chest": {
+   "model": "items3d:item/waxed_weathered_copper_chest_falling",
+   "category": "hero"
+  },
+  "weathered_copper_chest": {
+   "model": "items3d:item/weathered_copper_chest_falling",
    "category": "hero"
   }
  }

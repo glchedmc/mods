@@ -7,7 +7,7 @@ textures without tripping Minecraft's single-atlas check for item models.
 
 Usage: gen_models.py <vanilla_assets_dir> <resources_out_dir>
 """
-import json, os, sys, zipfile
+import json, math, os, sys, zipfile
 from PIL import Image
 
 VANILLA = sys.argv[1]          # .../assets/minecraft
@@ -115,6 +115,7 @@ HANDHELD_DISPLAY = {
 }
 
 MODELS = {}  # item id -> category
+VARIANT_FILES = set()
 
 def write_model(item, elements, category, display=None, particle=None):
     m = {"gui_light": "side", "textures": {}, "elements": elements,
@@ -203,18 +204,28 @@ def buckets():
     for item, (t, (w, h, d)) in fish.items():
         els = []; bucket_shell(els); liquid(els, water, 8.3)
         ft = tex(t); tw, th = texsize(t)
+        # 1.1.0: fish are bigger (1.3x) and sit higher so they clearly poke out above the bucket rim
+        k = 1.3
+        w, h, d = w * k, h * k, d * k
         x0 = 8 - w / 2 - 0.6; z0 = 8 - d / 2
-        els.append(ebox([x0, 6.5, z0], [x0 + w, 6.5 + h + 2.2, z0 + d], ft, 0, 0, tw, th, rotation={"origin": [8, 8, 8], "axis": "z", "angle": 22.5}))
+        yb = 7.9
+        rot = {"origin": [8, 9.5, 8], "axis": "z", "angle": 22.5}
+        els.append(ebox([x0, yb, z0], [x0 + w, yb + h + 2.2, z0 + d], ft, 0, 0, tw, th, rotation=rot))
         # tail fin
-        els.append(box([x0 + w / 2 - 0.2, 8.0, z0 + d - 0.2], [x0 + w / 2 + 0.2, 11.5, min(15.5, z0 + d + 2.0)], ft, [0, 0, 4, 4],
-                       rotation={"origin": [8, 8, 8], "axis": "z", "angle": 22.5}))
+        els.append(box([x0 + w / 2 - 0.25, yb + 1.6, z0 + d - 0.2], [x0 + w / 2 + 0.25, yb + 5.4, min(15.5, z0 + d + 2.4)], ft, [0, 0, 4, 4],
+                       rotation=rot))
+        if item == "pufferfish_bucket":
+            for (sx, sy, sz, ex, ey, ez) in ((x0 - 0.7, yb + 2.2, z0 + 1.5, x0, yb + 3.4, z0 + 2.7),
+                                             (x0 + w, yb + 2.2, z0 + 1.5, x0 + w + 0.7, yb + 3.4, z0 + 2.7),
+                                             (x0 + 1.2, yb + h + 2.2, z0 + 1.5, x0 + 2.4, yb + h + 3.0, z0 + 2.7)):
+                els.append(box([sx, sy, sz], [ex, ey, ez], ft, [0, 0, 2, 2], rotation=rot))
         write_model(item, els, cat)
 
-    # tadpole bucket
+    # tadpole bucket (1.1.0: bigger and higher, above the rim)
     els = []; bucket_shell(els); liquid(els, water, 8.3)
     tp = tex("entity/tadpole/tadpole"); tw, th = texsize("entity/tadpole/tadpole")
-    els.append(ebox([6, 7.6, 5], [10, 10.4, 9.5], tp, 0, 0, tw, th))
-    els.append(box([7.8, 8.4, 9.5], [8.2, 10.0, 13.5], tp, [0, 0, 8, 8]))
+    els.append(ebox([5.4, 8.2, 4.2], [10.6, 12.0, 10.0], tp, 0, 0, tw, th))
+    els.append(box([7.8, 9.2, 10.0], [8.2, 11.4, 14.5], tp, [0, 0, 8, 8]))
     write_model("tadpole_bucket", els, cat)
 
     # sulfur cube bucket
@@ -459,12 +470,19 @@ def heroes():
         box([6, 0, 6], [10, 4, 10], ho),
     ]
     write_model("hopper", els, cat)
-    # bell: hand built body + top
+    # bell: 1.1.0 refined flared silhouette - wide lip, tapering body, rounded crown, dark mouth + clapper
     bt = tex("entity/bell/bell_body"); tw, th = texsize("entity/bell/bell_body")
+    dark = tex("block/black_concrete")
     els = [
-        ebox([3, 1, 3], [13, 10, 13], bt, 0, 0, tw, th),
-        ebox([4, 10, 4], [12, 13, 12], bt, 0, 0, tw, th),
-        box([7, 13, 7], [9, 15, 9], tex("block/dark_oak_planks")),
+        ebox([2.0, 2.2, 2.0], [14.0, 4.0, 14.0], bt, 0, 0, tw, th),     # flared lip
+        ebox([3.0, 4.0, 3.0], [13.0, 6.5, 13.0], bt, 0, 0, tw, th),
+        ebox([3.8, 6.5, 3.8], [12.2, 9.5, 12.2], bt, 0, 0, tw, th),
+        ebox([4.6, 9.5, 4.6], [11.4, 11.5, 11.4], bt, 0, 0, tw, th),
+        ebox([5.4, 11.5, 5.4], [10.6, 13.0, 10.6], bt, 0, 0, tw, th),   # crown
+        box([6.8, 13.0, 6.8], [9.2, 14.2, 9.2], bt, [1, 1, 4, 3]),      # loop base
+        box([7.2, 14.2, 7.2], [8.8, 15.6, 8.8], tex("block/dark_oak_planks")),
+        box([2.6, 1.9, 2.6], [13.4, 2.2, 13.4], dark),                  # dark mouth under the lip
+        box([7.0, 0.6, 7.0], [9.0, 2.2, 9.0], bt, [1, 1, 4, 3]),        # clapper
     ]
     write_model("bell", els, cat)
     # compass / recovery compass / clock: round 3D casing with the face on front and back
@@ -566,6 +584,374 @@ def heroes():
         els.append(box([x, 8, z], [x + 2, 9, z + 2], ckt))
     write_model("cake", els, cat)
 
+
+# ================================================================ 1.1.0 additions
+VARIANTS = {}   # item id -> (falling model name, category)
+
+def item_exists(item):
+    return os.path.exists(os.path.join(VANILLA, "items", item + ".json"))
+
+def sprite_path(item):
+    for k in ("item/" + item, "block/" + item):
+        if os.path.exists(os.path.join(VANILLA, "textures", k + ".png")):
+            return k
+    return None
+
+def sprite_image(path):
+    im = Image.open(os.path.join(VANILLA, "textures", path + ".png")).convert("RGBA")
+    w = im.size[0]
+    return im.crop((0, 0, w, w))   # first frame of animated strips
+
+def sprite_voxel(item, depth=3.0, texture=None, alpha=40, scale=1.0, cx=8.0, cy=8.0, extra_depth=None):
+    """Extrude an item sprite into crisp 3D voxels (greedy-merged rectangles), front/back faces
+    textured per pixel with the sprite itself, sides with the pixel colour. Returns elements."""
+    path = texture or sprite_path(item)
+    im = sprite_image(path)
+    n = im.size[0]
+    t = tex(path)
+    px = im.load()
+    solid = [[px[x, y][3] >= alpha for x in range(n)] for y in range(n)]
+    used = [[False] * n for _ in range(n)]
+    u = 16.0 / n * scale
+    els = []
+    z0 = 8.0 - depth / 2; z1 = 8.0 + depth / 2
+    ox = cx - 8.0 * scale; oy = cy - 8.0 * scale
+    for y in range(n):
+        for x in range(n):
+            if not solid[y][x] or used[y][x]:
+                continue
+            x2 = x
+            while x2 + 1 < n and solid[y][x2 + 1] and not used[y][x2 + 1]:
+                x2 += 1
+            y2 = y
+            while y2 + 1 < n and all(solid[y2 + 1][xx] and not used[y2 + 1][xx] for xx in range(x, x2 + 1)):
+                y2 += 1
+            for yy in range(y, y2 + 1):
+                for xx in range(x, x2 + 1):
+                    used[yy][xx] = True
+            uv = [x * 16.0 / n, y * 16.0 / n, (x2 + 1) * 16.0 / n, (y2 + 1) * 16.0 / n]
+            mx0 = ox + x * u; mx1 = ox + (x2 + 1) * u
+            my1 = oy + 16.0 * scale - y * u; my0 = oy + 16.0 * scale - (y2 + 1) * u
+            side = [uv[0], uv[1], min(16, uv[0] + 16.0 / n), min(16, uv[1] + 16.0 / n)]
+            els.append(box([mx0, my0, z0], [mx1, my1, z1], t,
+                           {"north": face(t, uv), "south": face(t, uv), "east": face(t, side), "west": face(t, side),
+                            "up": face(t, side), "down": face(t, side)}))
+    return els
+
+def diagonal_rod(texture, thickness, length=22.0, uv=None, light=None):
+    """Rod along the sprite diagonal (bottom-left to top-right), like handheld vanilla items."""
+    t = tex(texture)
+    h = length / 2
+    return box([8 - thickness / 2, 8 - h, 8 - thickness / 2], [8 + thickness / 2, 8 + h, 8 + thickness / 2], t, uv,
+               rotation={"origin": [8, 8, 8], "axis": "z", "angle": -45}, light=light)
+
+WOOD_TYPES = ["oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "pale_oak", "poplar", "bamboo", "crimson", "warped"]
+COLORS = ["white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray", "light_gray", "cyan", "purple", "blue", "brown", "green", "red", "black"]
+
+def extras():
+    cat = "hero"
+    made = []
+    def emit(item, els, display=None, category=cat):
+        if not item_exists(item):
+            return
+        write_model(item, els, category, display)
+        made.append(item)
+
+    # ---- voxel-extruded iconic sprites (depth 3)
+    voxel_items = {
+        "trident": 2.6, "bow": 2.4, "crossbow": 3.0, "wind_charge": 4.0, "fire_charge": 4.0, "snowball": 4.0, "egg": 4.0,
+        "blue_egg": 4.0, "brown_egg": 4.0, "nether_star": 3.0, "firework_rocket": 3.0, "brush": 2.6, "goat_horn": 3.0,
+        "saddle": 3.0, "elytra": 2.6, "lead": 2.4, "fishing_rod": 2.4, "flint_and_steel": 2.6, "shears": 2.4,
+        "flower_pot": 4.0, "armor_stand": 2.6, "heart_of_the_sea": 4.0, "turtle_egg": 4.0, "blaze_rod": 2.6,
+        "breeze_rod": 2.6, "amethyst_shard": 2.6, "echo_shard": 2.6, "name_tag": 2.2, "bone": 2.6,
+    }
+    for item, depth in voxel_items.items():
+        if not item_exists(item):
+            continue
+        src = "crossbow_standby" if item == "crossbow" else item
+        if sprite_path(src) is None:
+            src = item
+        els = sprite_voxel(src, depth)
+        if item == "trident":
+            # raised 3D centre prong + collar so the head reads in 3D
+            tt = tex("entity/trident/trident")
+            els.append(box([7.2, 10.5, 6.4], [8.8, 15.8, 9.6], tt, [2, 2, 4, 8], rotation={"origin": [8, 8, 8], "axis": "z", "angle": -45}))
+            els.append(box([6.9, 9.6, 6.6], [9.1, 10.8, 9.4], tt, [0, 0, 4, 2], rotation={"origin": [8, 8, 8], "axis": "z", "angle": -45}))
+        if item in ("wind_charge", "fire_charge", "snowball", "egg", "blue_egg", "brown_egg", "heart_of_the_sea", "turtle_egg"):
+            # rounded core: second slab rotated 45 degrees around y gives an octagonal orb silhouette
+            els2 = sprite_voxel("crossbow_standby" if item == "crossbow" else item, depth * 0.72)
+            for e in els2:
+                e["rotation"] = {"origin": [8, 8, 8], "axis": "y", "angle": 45}
+            els += els2
+        if item == "nether_star":
+            glow = sprite_voxel(item, depth * 0.6)
+            for e in glow:
+                e["rotation"] = {"origin": [8, 8, 8], "axis": "y", "angle": 45}
+                e["light_emission"] = 12
+            for e in els:
+                e["light_emission"] = 12
+            els += glow
+        disp = HANDHELD_DISPLAY if item in ("trident", "brush", "fishing_rod", "blaze_rod", "breeze_rod") else None
+        emit(item, els, disp)
+
+    # ---- bundles: 3D tied leather pouch (all colours)
+    for c in [""] + [c + "_" for c in COLORS]:
+        item = c + "bundle"
+        if item_exists(item) and sprite_path(item):
+            els = sprite_voxel(item, 5.0)
+            emit(item, els)
+
+    # ---- chains: 3D linked chain (item texture extruded, plus cross links)
+    for item in ["iron_chain"] + [p + "copper_chain" for p in ("", "exposed_", "weathered_", "oxidized_", "waxed_", "waxed_exposed_", "waxed_weathered_", "waxed_oxidized_")]:
+        if not item_exists(item):
+            continue
+        sp = sprite_path(item) or sprite_path(item.replace("waxed_", ""))
+        if sp is None:
+            continue
+        els = sprite_voxel(item, 2.0, texture=sp)
+        cross = sprite_voxel(item, 2.0, texture=sp)
+        for e in cross:
+            e["rotation"] = {"origin": [8, 8, 8], "axis": "y", "angle": 45}
+        emit(item, els + cross)
+
+    # ---- item frames & painting: 3D wooden frame with a recessed canvas
+    for item in ("item_frame", "glow_item_frame"):
+        if not item_exists(item):
+            continue
+        ft = tex("item/" + item)
+        els = sprite_voxel(item, 1.6)
+        emit(item, els)
+    if item_exists("painting"):
+        emit("painting", sprite_voxel("painting", 1.6))
+
+    # ---- redstone: repeater & comparator (board + torches), lever, tripwire hook
+    stone = tex("block/smooth_stone")
+    for item, torches in (("repeater", [(4.0, False), (11.0, False)]), ("comparator", [(3.5, False), (10.0, True)])):
+        if not item_exists(item):
+            continue
+        bt = tex("item/" + item)
+        rt = tex("block/redstone_torch")
+        els = [box([1, 6.5, 1], [15, 8.5, 15], stone, {"up": face(bt), "down": face(stone)})]
+        for (z, front) in torches:
+            els.append(box([7.0, 8.5, z - 1.0], [9.0, 12.5, z + 1.0], rt, [7, 4, 9, 12], light=7))
+            els.append(box([6.8, 12.3, z - 1.2], [9.2, 13.3, z + 1.2], rt, [6, 6, 10, 8], light=7))
+        if item == "comparator":
+            qt = tex("item/nether_quartz") if os.path.exists(os.path.join(VANILLA, "textures", "item", "nether_quartz.png")) else stone
+            els.append(box([7.0, 8.5, 12.0], [9.0, 11.0, 14.0], qt))
+        emit(item, els)
+    if item_exists("lever"):
+        lt = tex("block/lever"); cob = tex("block/cobblestone") if os.path.exists(os.path.join(VANILLA, "textures", "block", "cobblestone.png")) else stone
+        els = [box([3, 0, 4], [13, 3, 12], cob),
+               box([7.0, 3, 7.0], [9.0, 15.0, 9.0], lt, [7, 0, 9, 12], rotation={"origin": [8, 3, 8], "axis": "x", "angle": -22.5})]
+        emit("lever", els)
+    if item_exists("tripwire_hook"):
+        emit("tripwire_hook", sprite_voxel("tripwire_hook", 2.6))
+
+    # ---- music discs: 3D beveled vinyl record lying flat-ish, label in the middle
+    discs = sorted(f[:-5] for f in os.listdir(os.path.join(VANILLA, "items")) if f.startswith("music_disc_"))
+    for item in discs:
+        dt = tex("item/" + item)
+        els = []
+        # octagonal disc approximation from three stacked slabs
+        for (inset, y0, y1) in ((0.0, 0.6, 1.6), (0.0, 0.0, 0.6)):
+            pass
+        els.append(box([1.0, 6.6, 3.0], [15.0, 9.4, 13.0], dt, {"north": face(dt), "south": face(dt), "up": face(dt), "down": face(dt)}))
+        els.append(box([3.0, 6.6, 1.0], [13.0, 9.4, 15.0], dt, {"east": face(dt), "west": face(dt), "up": face(dt), "down": face(dt)}))
+        els.append(box([2.0, 6.6, 2.0], [14.0, 9.4, 14.0], dt))
+        # bevelled rim
+        els.append(box([1.6, 6.3, 3.4], [14.4, 6.6, 12.6], dt))
+        els.append(box([3.4, 6.3, 1.6], [12.6, 6.6, 14.4], dt))
+        els.append(box([1.6, 9.4, 3.4], [14.4, 9.7, 12.6], dt))
+        els.append(box([3.4, 9.4, 1.6], [12.6, 9.7, 14.4], dt))
+        # centre hole
+        els.append(box([7.3, 6.2, 7.3], [8.7, 9.8, 8.7], tex("block/black_concrete")))
+        emit(item, els)
+
+    # ---- signs, hanging signs, doors, beds: extruded item sprites with real depth + 3D posts / legs
+    for w in WOOD_TYPES:
+        item = w + "_sign"
+        if item_exists(item) and sprite_path(item):
+            els = sprite_voxel(item, 1.6)
+            st = tex(sprite_path(item))
+            els.append(box([7.0, 0.0, 7.2], [9.0, 6.0, 8.8], st, [6, 10, 10, 16]))
+            emit(item, els)
+        item = w + "_hanging_sign"
+        if item_exists(item) and sprite_path(item):
+            els = sprite_voxel(item, 1.6)
+            emit(item, els)
+        item = w + "_door"
+        if item_exists(item):
+            sp = sprite_path(item)
+            if sp:
+                els = sprite_voxel(item, 3.0, texture=sp)
+                if len(els) == 1:
+                    # solid door sprite (birch, spruce, dark oak, ...): add a raised frame trim and a 3D handle/knocker
+                    # so the door reads as genuinely 3D instead of a single extruded slab.
+                    e0 = els[0]
+                    x0, y0, z0 = e0["from"]; x1, y1, z1 = e0["to"]
+                    dt = tex(sp)
+                    trim = 1.0
+                    f, b = 0.45, 0.45   # how far the trim / handle stands out of the front and back faces
+                    for zz0, zz1 in ((z0 - f, z0 + 0.05), (z1 - 0.05, z1 + b)):
+                        els.append(box([x0, y1 - trim, zz0], [x1, y1, zz1], dt, [x0, 16 - y1, x1, 16 - (y1 - trim)]))       # top rail
+                        els.append(box([x0, y0, zz0], [x1, y0 + trim, zz1], dt, [x0, 16 - (y0 + trim), x1, 16 - y0]))       # bottom rail
+                        els.append(box([x0, y0 + trim, zz0], [x0 + trim, y1 - trim, zz1], dt, [x0, 16 - (y1 - trim), x0 + trim, 16 - (y0 + trim)]))  # left stile
+                        els.append(box([x1 - trim, y0 + trim, zz0], [x1, y1 - trim, zz1], dt, [x1 - trim, 16 - (y1 - trim), x1, 16 - (y0 + trim)]))  # right stile
+                        els.append(box([x0 + trim, 8.0, zz0], [x1 - trim, 9.0, zz1], dt, [x0 + trim, 7.0, x1 - trim, 8.0]))   # middle rail
+                    # handle: back plate + knob sticking out on both faces, on the latch side (right)
+                    hx0, hx1 = x1 - 3.0, x1 - 1.6
+                    hy = 7.0
+                    els.append(box([hx0, hy - 1.4, z0 - 0.75], [hx1, hy + 1.4, z0], dt, [hx0, 16 - (hy + 1.4), hx1, 16 - (hy - 1.4)]))
+                    els.append(box([hx0, hy - 1.4, z1], [hx1, hy + 1.4, z1 + 0.75], dt, [hx0, 16 - (hy + 1.4), hx1, 16 - (hy - 1.4)]))
+                    kx0, kx1 = hx0 + 0.3, hx1 - 0.3
+                    els.append(box([kx0, hy - 0.4, z0 - 1.35], [kx1, hy + 0.4, z0 - 0.7], dt, [kx0, 16 - (hy + 0.4), kx1, 16 - (hy - 0.4)]))
+                    els.append(box([kx0, hy - 0.4, z1 + 0.7], [kx1, hy + 0.4, z1 + 1.35], dt, [kx0, 16 - (hy + 0.4), kx1, 16 - (hy - 0.4)]))
+                emit(item, els)
+    for c in COLORS + ["straw"]:
+        item = c + "_bed"
+        if item_exists(item) and sprite_path(item):
+            emit(item, sprite_voxel(item, 3.4))
+    return made
+
+# ---------------------------------------------------------------- chests (normal 3D + falling screaming variants)
+CHEST_ITEMS = {
+    "chest": "entity/chest/normal",
+    "trapped_chest": "entity/chest/trapped",
+    "ender_chest": "entity/chest/ender",
+}
+for _ox in ("", "exposed_", "weathered_", "oxidized_"):
+    CHEST_ITEMS[_ox + "copper_chest"] = "entity/chest/copper" + ("_" + _ox[:-1] if _ox else "")
+    CHEST_ITEMS["waxed_" + _ox + "copper_chest"] = CHEST_ITEMS[_ox + "copper_chest"]
+
+CHEST_DISPLAY = {
+    "gui": {"rotation": [30, 45, 0], "translation": [0, 0, 0], "scale": [0.625, 0.625, 0.625]},
+    "ground": {"rotation": [0, 0, 0], "translation": [0, 3, 0], "scale": [0.25, 0.25, 0.25]},
+    "fixed": {"rotation": [0, 180, 0], "translation": [0, 0, 0], "scale": [0.5, 0.5, 0.5]},
+    "head": {"rotation": [0, 180, 0], "translation": [0, 0, 0], "scale": [1, 1, 1]},
+    "thirdperson_righthand": {"rotation": [75, 315, 0], "translation": [0, 2.5, 0], "scale": [0.375, 0.375, 0.375]},
+    "thirdperson_lefthand": {"rotation": [75, 315, 0], "translation": [0, 2.5, 0], "scale": [0.375, 0.375, 0.375]},
+    "firstperson_righthand": {"rotation": [0, 315, 0], "translation": [0, 0, 0], "scale": [0.4, 0.4, 0.4]},
+    "firstperson_lefthand": {"rotation": [0, 315, 0], "translation": [0, 0, 0], "scale": [0.4, 0.4, 0.4]},
+}
+
+def chest_closed(els, texture, x0, y0, z0, w, d, h_body, h_lid):
+    ct = tex(texture); tw, th = texsize(texture)
+    els.append(ebox([x0, y0, z0], [x0 + w, y0 + h_body, z0 + d], ct, 0, 19, tw, th))
+    els.append(ebox([x0, y0 + h_body, z0], [x0 + w, y0 + h_body + h_lid, z0 + d], ct, 0, 0, tw, th))
+    lw = w / 7.0
+    els.append(box([x0 + w / 2 - lw / 2, y0 + h_body - h_lid * 0.5, z0 - 0.6], [x0 + w / 2 + lw / 2, y0 + h_body + h_lid * 0.6, z0], ct,
+                   entity_uvs(0, 0, 2, 4, 1, tw, th)))
+
+def chest_screaming(els, texture, x0, y0, z0, w, d, h_body, h_lid, face_details=True):
+    """Chest with its lid flung wide open (~75 degrees, leaning back) showing a dark hollow mouth,
+    with teeth along the rim and the lid edge, wide scared eyes and the latch as a tongue."""
+    ct = tex(texture); tw, th = texsize(texture)
+    dark = tex("block/black_concrete")
+    white = tex("block/bone_block_side") if os.path.exists(os.path.join(VANILLA, "textures", "block", "bone_block_side.png")) else tex("block/white_wool")
+    pupil = tex("block/black_concrete")
+    tongue = tex("block/red_wool") if os.path.exists(os.path.join(VANILLA, "textures", "block", "red_wool.png")) else ct
+    wall = max(0.6, w * 0.08)
+    top = y0 + h_body
+    # hollow body: floor + 4 walls
+    els.append(ebox([x0, y0, z0], [x0 + w, y0 + wall, z0 + d], ct, 0, 19, tw, th))
+    els.append(box([x0, y0 + wall, z0], [x0 + w, top, z0 + wall], ct, entity_uvs(0, 19, 14, 10, 14, tw, th)["north"]))
+    els.append(box([x0, y0 + wall, z0 + d - wall], [x0 + w, top, z0 + d], ct, entity_uvs(0, 19, 14, 10, 14, tw, th)["south"]))
+    els.append(box([x0, y0 + wall, z0 + wall], [x0 + wall, top, z0 + d - wall], ct, entity_uvs(0, 19, 14, 10, 14, tw, th)["west"]))
+    els.append(box([x0 + w - wall, y0 + wall, z0 + wall], [x0 + w, top, z0 + d - wall], ct, entity_uvs(0, 19, 14, 10, 14, tw, th)["east"]))
+    # dark hollow interior, slightly below the rim
+    ins = wall * 0.9
+    els.append(box([x0 + ins, y0 + wall, z0 + ins], [x0 + w - ins, top - h_body * 0.25, z0 + d - ins], dark))
+    # lid flung open: upright slab at the back, leaning back ~15 degrees from vertical (= ~75 degrees open)
+    lid_h = d * 0.92
+    hinge = [x0 + w / 2, top, z0 + d]
+    rot = {"origin": hinge, "axis": "x", "angle": 15}
+    els.append(ebox([x0, top, z0 + d - h_lid], [x0 + w, top + lid_h, z0 + d], ct, 0, 0, tw, th, rotation=rot))
+    # teeth: upper teeth hanging from the lid's front edge, lower teeth on the front rim
+    n = 4 if w >= 8 else 3
+    step = (w - 2 * wall) / n
+    twd = step * 0.55
+    lean = math.tan(math.radians(15))
+    for i in range(n):
+        tx = x0 + wall + step * i + (step - twd) / 2
+        # lower jaw teeth on the front rim
+        els.append(box([tx, top - 0.1, z0 - 0.15], [tx + twd, top + h_body * 0.28, z0 + wall * 0.8], white))
+        # upper teeth under the open lid front edge (lid front edge is near z0 + d - h_lid, shifted back by lean)
+        zt = z0 + d - h_lid
+        els.append(box([tx + step * 0.2, top + lid_h - h_body * 0.3, zt - 0.1], [tx + step * 0.2 + twd, top + lid_h, zt + 0.6], white, rotation=rot))
+    # latch tongue hanging out over the front rim
+    lw = w / 7.0
+    els.append(box([x0 + w / 2 - lw / 2, top - h_body * 0.55, z0 - 0.7], [x0 + w / 2 + lw / 2, top - h_body * 0.05, z0], ct, entity_uvs(0, 0, 2, 4, 1, tw, th)))
+    els.append(box([x0 + w / 2 - lw * 0.45, top - h_body * 0.5, z0 - 1.9], [x0 + w / 2 + lw * 0.45, top - h_body * 0.25, z0 - 0.6], tongue))
+    if face_details:
+        # wide scared eyes on the front face
+        ew = w * 0.2
+        ey0 = y0 + h_body * 0.3; ey1 = ey0 + ew
+        for ex in (x0 + w * 0.14, x0 + w - w * 0.14 - ew):
+            els.append(box([ex, ey0, z0 - 0.35], [ex + ew, ey1, z0], white))
+            p = ew * 0.4
+            els.append(box([ex + (ew - p) / 2, ey0 + (ew - p) / 2, z0 - 0.5], [ex + (ew + p) / 2, ey0 + (ew + p) / 2, z0 - 0.35], pupil))
+
+def chests():
+    for item, texture in CHEST_ITEMS.items():
+        if not item_exists(item):
+            continue
+        if not os.path.exists(os.path.join(VANILLA, "textures", texture + ".png")):
+            continue
+        els = []
+        chest_screaming(els, texture, 1, 1, 1, 14, 14, 9, 4.5)
+        name = item + "_falling"
+        write_model(name, els, "hero", CHEST_DISPLAY)
+        VARIANTS[item] = (name, "hero")
+
+def falling_variants():
+    chests()
+    disp = scaled_display(DISPLAY, 0.95)
+    for wood in WOODS + ["bamboo"]:
+        raft = wood == "bamboo"
+        cbase = "bamboo_chest_raft" if raft else wood + "_chest_boat"
+        t = "entity/boat/" + wood
+        ht = tex(t); tw, th = texsize(t)
+        els = []; boat_hull(els, ht, tw, th, raft); oars(els, ht, tw, th, raft)
+        chest_screaming(els, "entity/chest/normal", 3.5, 3.0, 3.2, 9, 5.6, 3.6, 1.8, face_details=True)
+        name = cbase + "_falling"
+        write_model(name, els, "boats", disp)
+        VARIANTS[cbase] = (name, "boats")
+    mt = tex("entity/minecart/minecart"); tw, th = texsize("entity/minecart/minecart")
+    els = []
+    els.append(ebox([1, 2, 1], [15, 3.5, 15], mt, 0, 0, tw, th))
+    els.append(ebox([1, 3.5, 1], [15, 8, 2.5], mt, 0, 0, tw, th))
+    els.append(ebox([1, 3.5, 13.5], [15, 8, 15], mt, 0, 0, tw, th))
+    els.append(ebox([1, 3.5, 2.5], [2.5, 8, 13.5], mt, 0, 0, tw, th))
+    els.append(ebox([13.5, 3.5, 2.5], [15, 8, 13.5], mt, 0, 0, tw, th))
+    iron = tex("block/iron_block")
+    for x in (1.5, 12.5):
+        for z in (2.0, 11.5):
+            els.append(box([x, 0, z], [x + 2, 2.2, z + 2.5], iron))
+    chest_screaming(els, "entity/chest/normal", 3.2, 3.5, 3.2, 9.6, 9.6, 4.2, 2.0)
+    write_model("chest_minecart_falling", els, "minecarts")
+    VARIANTS["chest_minecart"] = ("chest_minecart_falling", "minecarts")
+    # wide-eyed panicked axolotl
+    els = []; bucket_shell(els); liquid(els, tex("block/water_still"), 8.3)
+    ax = tex("entity/axolotl/axolotl_lucy")
+    tw, th = texsize("entity/axolotl/axolotl_lucy")
+    white = tex("block/white_concrete"); dark = tex("block/black_concrete")
+    els.append(ebox([4.5, 8.0, 5.5], [11.5, 11.0, 12.5], ax, 0, 11, tw, th))
+    els.append(ebox([5.0, 9.4, 1.5], [11.0, 13.4, 5.5], ax, 0, 1, tw, th))
+    # gills perked up and splayed outward
+    els.append(box([5.0, 13.4, 3.4], [11.0, 16.0, 3.9], ax, entity_uvs(3, 37, 8, 3, 0.5, tw, th)))
+    els.append(box([4.3, 9.6, 3.4], [5.0, 14.6, 3.9], ax, entity_uvs(0, 40, 3, 7, 0.5, tw, th), rotation={"origin": [5.0, 10.0, 3.6], "axis": "z", "angle": 45}))
+    els.append(box([11.0, 9.6, 3.4], [11.7, 14.6, 3.9], ax, entity_uvs(11, 40, 3, 7, 0.5, tw, th), rotation={"origin": [11.0, 10.0, 3.6], "axis": "z", "angle": -45}))
+    els.append(box([7.8, 9.0, 12.0], [8.2, 13.0, 15.6], ax, [4 * 16 / tw, 19 * 16 / th, 12 * 16 / tw, 24 * 16 / th]))
+    # big wide white eyes on the front of the head with tiny startled pupils
+    for ex in (5.1, 8.7):
+        els.append(box([ex, 10.9, 1.05], [ex + 2.2, 13.2, 1.5], white))
+        els.append(box([ex + 0.85, 11.8, 0.85], [ex + 1.35, 12.3, 1.05], dark))
+    # tiny startled open "O" mouth
+    els.append(box([7.35, 9.65, 1.2], [8.65, 10.75, 1.5], dark))
+    els.append(box([7.65, 9.9, 1.1], [8.35, 10.5, 1.2], tex("block/black_wool") if os.path.exists(os.path.join(VANILLA, "textures", "block", "black_wool.png")) else dark))
+    write_model("axolotl_bucket_falling", els, "buckets", scaled_display(DISPLAY, 0.92))
+    VARIANTS["axolotl_bucket"] = ("axolotl_bucket_falling", "buckets")
+
 def atlas_and_index():
     sources = []
     for alias, path in sorted(ALIASES.items()):
@@ -575,13 +961,19 @@ def atlas_and_index():
     os.makedirs(p, exist_ok=True)
     with open(os.path.join(p, "items.json"), "w") as f:
         json.dump({"sources": sources}, f, indent=1)
-    idx = {"models": {k: {"model": "items3d:item/" + k, "category": v} for k, v in sorted(MODELS.items())}}
+    idx = {"models": {k: {"model": "items3d:item/" + k, "category": v} for k, v in sorted(MODELS.items()) if k not in VARIANT_FILES}}
+    idx["variants"] = {k: {"model": "items3d:item/" + m, "category": c} for k, (m, c) in sorted(VARIANTS.items())}
     with open(os.path.join(OUT, "assets", "items3d", "models_index.json"), "w") as f:
         json.dump(idx, f, indent=1)
     with open(os.path.join(OUT, "assets", "items3d", "texture_aliases.json"), "w") as f:
         json.dump({k: "minecraft:" + v for k, v in sorted(ALIASES.items())}, f, indent=1)
 
 if __name__ == "__main__":
+    for f in os.listdir(MODEL_DIR):
+        if f.endswith(".json"):
+            os.remove(os.path.join(MODEL_DIR, f))
     buckets(); boats(); mace(); minecarts(); potions(); heroes()
+    extras(); falling_variants()
+    VARIANT_FILES.update(m for m, c in VARIANTS.values())
     atlas_and_index()
-    print("generated", len(MODELS), "models,", len(ALIASES), "texture aliases")
+    print("generated", len(MODELS) - len(VARIANT_FILES), "normal models +", len(VARIANT_FILES), "falling variants,", len(ALIASES), "texture aliases")

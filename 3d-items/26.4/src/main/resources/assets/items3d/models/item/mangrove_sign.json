@@ -1,0 +1,348 @@
+{
+ "gui_light": "side",
+ "textures": {},
+ "elements": [
+  {
+   "from": [
+    2.0,
+    5.0,
+    7.2
+   ],
+   "to": [
+    15.0,
+    14.0,
+    8.8
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/mangrove_sign",
+     "uv": [
+      2.0,
+      2.0,
+      15.0,
+      11.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/mangrove_sign",
+     "uv": [
+      2.0,
+      2.0,
+      15.0,
+      11.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/mangrove_sign",
+     "uv": [
+      2.0,
+      2.0,
+      3.0,
+      3.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/mangrove_sign",
+     "uv": [
+      2.0,
+      2.0,
+      3.0,
+      3.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/mangrove_sign",
+     "uv": [
+      2.0,
+      2.0,
+      3.0,
+      3.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/mangrove_sign",
+     "uv": [
+      2.0,
+      2.0,
+      3.0,
+      3.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    7.0,
+    0.0,
+    7.2
+   ],
+   "to": [
+    10.0,
+    5.0,
+    8.8
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/mangrove_sign",
+     "uv": [
+      7.0,
+      11.0,
+      10.0,
+      16.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/mangrove_sign",
+     "uv": [
+      7.0,
+      11.0,
+      10.0,
+      16.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/mangrove_sign",
+     "uv": [
+      7.0,
+      11.0,
+      8.0,
+      12.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/mangrove_sign",
+     "uv": [
+      7.0,
+      11.0,
+      8.0,
+      12.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/mangrove_sign",
+     "uv": [
+      7.0,
+      11.0,
+      8.0,
+      12.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/mangrove_sign",
+     "uv": [
+      7.0,
+      11.0,
+      8.0,
+      12.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    7.0,
+    0.0,
+    7.2
+   ],
+   "to": [
+    9.0,
+    6.0,
+    8.8
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:item/mangrove_sign",
+     "uv": [
+      6,
+      10,
+      10,
+      16
+     ]
+    },
+    "south": {
+     "texture": "items3d:item/mangrove_sign",
+     "uv": [
+      6,
+      10,
+      10,
+      16
+     ]
+    },
+    "east": {
+     "texture": "items3d:item/mangrove_sign",
+     "uv": [
+      6,
+      10,
+      10,
+      16
+     ]
+    },
+    "west": {
+     "texture": "items3d:item/mangrove_sign",
+     "uv": [
+      6,
+      10,
+      10,
+      16
+     ]
+    },
+    "up": {
+     "texture": "items3d:item/mangrove_sign",
+     "uv": [
+      6,
+      10,
+      10,
+      16
+     ]
+    },
+    "down": {
+     "texture": "items3d:item/mangrove_sign",
+     "uv": [
+      6,
+      10,
+      10,
+      16
+     ]
+    }
+   }
+  }
+ ],
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.625,
+    0.625,
+    0.625
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    3,
+    0
+   ],
+   "scale": [
+    0.3,
+    0.3,
+    0.3
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  "head": {
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    2.5,
+    0
+   ],
+   "scale": [
+    0.375,
+    0.375,
+    0.375
+   ]
+  },
+  "thirdperson_lefthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    2.5,
+    0
+   ],
+   "scale": [
+    0.375,
+    0.375,
+    0.375
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.4,
+    0.4,
+    0.4
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    0,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.4,
+    0.4,
+    0.4
+   ]
+  }
+ }
+}

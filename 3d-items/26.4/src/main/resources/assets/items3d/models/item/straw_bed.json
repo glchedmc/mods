@@ -1,0 +1,8576 @@
+{
+ "gui_light": "side",
+ "textures": {},
+ "elements": [
+  {
+   "from": [
+    0.0,
+    15.75,
+    6.3
+   ],
+   "to": [
+    10.25,
+    16.0,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      0.0,
+      10.25,
+      0.25
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      0.0,
+      10.25,
+      0.25
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      0.25
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      0.25
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      0.25
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      0.0,
+      0.25,
+      0.25
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    10.5,
+    15.5,
+    6.3
+   ],
+   "to": [
+    10.75,
+    16.0,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.5,
+      0.0,
+      10.75,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.5,
+      0.0,
+      10.75,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.5,
+      0.0,
+      10.75,
+      0.25
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.5,
+      0.0,
+      10.75,
+      0.25
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.5,
+      0.0,
+      10.75,
+      0.25
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.5,
+      0.0,
+      10.75,
+      0.25
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    11.0,
+    15.5,
+    6.3
+   ],
+   "to": [
+    11.25,
+    16.0,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      11.0,
+      0.0,
+      11.25,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      11.0,
+      0.0,
+      11.25,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      11.0,
+      0.0,
+      11.25,
+      0.25
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      11.0,
+      0.0,
+      11.25,
+      0.25
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      11.0,
+      0.0,
+      11.25,
+      0.25
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      11.0,
+      0.0,
+      11.25,
+      0.25
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    11.5,
+    15.5,
+    6.3
+   ],
+   "to": [
+    11.75,
+    16.0,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      11.5,
+      0.0,
+      11.75,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      11.5,
+      0.0,
+      11.75,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      11.5,
+      0.0,
+      11.75,
+      0.25
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      11.5,
+      0.0,
+      11.75,
+      0.25
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      11.5,
+      0.0,
+      11.75,
+      0.25
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      11.5,
+      0.0,
+      11.75,
+      0.25
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    0.25,
+    15.25,
+    6.3
+   ],
+   "to": [
+    0.5,
+    15.75,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      0.25,
+      0.5,
+      0.75
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      0.25,
+      0.5,
+      0.75
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      0.25,
+      0.5,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      0.25,
+      0.5,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      0.25,
+      0.5,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      0.25,
+      0.5,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    1.25,
+    15.25,
+    6.3
+   ],
+   "to": [
+    1.5,
+    15.75,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.25,
+      0.25,
+      1.5,
+      0.75
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.25,
+      0.25,
+      1.5,
+      0.75
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.25,
+      0.25,
+      1.5,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.25,
+      0.25,
+      1.5,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.25,
+      0.25,
+      1.5,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.25,
+      0.25,
+      1.5,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2.0,
+    15.5,
+    6.3
+   ],
+   "to": [
+    10.5,
+    15.75,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      0.25,
+      10.5,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      0.25,
+      10.5,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      0.25,
+      2.25,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      0.25,
+      2.25,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      0.25,
+      2.25,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      0.25,
+      2.25,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    10.75,
+    15.5,
+    6.3
+   ],
+   "to": [
+    11.0,
+    15.75,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.75,
+      0.25,
+      11.0,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.75,
+      0.25,
+      11.0,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.75,
+      0.25,
+      11.0,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.75,
+      0.25,
+      11.0,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.75,
+      0.25,
+      11.0,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.75,
+      0.25,
+      11.0,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    11.25,
+    15.5,
+    6.3
+   ],
+   "to": [
+    11.5,
+    15.75,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      11.25,
+      0.25,
+      11.5,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      11.25,
+      0.25,
+      11.5,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      11.25,
+      0.25,
+      11.5,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      11.25,
+      0.25,
+      11.5,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      11.25,
+      0.25,
+      11.5,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      11.25,
+      0.25,
+      11.5,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    11.75,
+    15.5,
+    6.3
+   ],
+   "to": [
+    12.0,
+    15.75,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      11.75,
+      0.25,
+      12.0,
+      0.5
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      11.75,
+      0.25,
+      12.0,
+      0.5
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      11.75,
+      0.25,
+      12.0,
+      0.5
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      11.75,
+      0.25,
+      12.0,
+      0.5
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      11.75,
+      0.25,
+      12.0,
+      0.5
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      11.75,
+      0.25,
+      12.0,
+      0.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    0.0,
+    15.25,
+    6.3
+   ],
+   "to": [
+    0.25,
+    15.5,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      0.5,
+      0.25,
+      0.75
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      0.5,
+      0.25,
+      0.75
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      0.5,
+      0.25,
+      0.75
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      0.5,
+      0.25,
+      0.75
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      0.5,
+      0.25,
+      0.75
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      0.5,
+      0.25,
+      0.75
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    0.5,
+    15.25,
+    6.3
+   ],
+   "to": [
+    1.25,
+    15.5,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.5,
+      0.5,
+      1.25,
+      0.75
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.5,
+      0.5,
+      1.25,
+      0.75
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.5,
+      0.5,
+      0.75,
+      0.75
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.5,
+      0.5,
+      0.75,
+      0.75
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.5,
+      0.5,
+      0.75,
+      0.75
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.5,
+      0.5,
+      0.75,
+      0.75
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    1.5,
+    15.25,
+    6.3
+   ],
+   "to": [
+    10.0,
+    15.5,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.5,
+      0.5,
+      10.0,
+      0.75
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.5,
+      0.5,
+      10.0,
+      0.75
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.5,
+      0.5,
+      1.75,
+      0.75
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.5,
+      0.5,
+      1.75,
+      0.75
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.5,
+      0.5,
+      1.75,
+      0.75
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.5,
+      0.5,
+      1.75,
+      0.75
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2.0,
+    15.0,
+    6.3
+   ],
+   "to": [
+    10.25,
+    15.25,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      0.75,
+      10.25,
+      1.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      0.75,
+      10.25,
+      1.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      0.75,
+      2.25,
+      1.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      0.75,
+      2.25,
+      1.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      0.75,
+      2.25,
+      1.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      0.75,
+      2.25,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    10.5,
+    15.0,
+    6.3
+   ],
+   "to": [
+    10.75,
+    15.25,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.5,
+      0.75,
+      10.75,
+      1.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.5,
+      0.75,
+      10.75,
+      1.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.5,
+      0.75,
+      10.75,
+      1.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.5,
+      0.75,
+      10.75,
+      1.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.5,
+      0.75,
+      10.75,
+      1.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.5,
+      0.75,
+      10.75,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    11.0,
+    15.0,
+    6.3
+   ],
+   "to": [
+    11.25,
+    15.25,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      11.0,
+      0.75,
+      11.25,
+      1.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      11.0,
+      0.75,
+      11.25,
+      1.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      11.0,
+      0.75,
+      11.25,
+      1.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      11.0,
+      0.75,
+      11.25,
+      1.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      11.0,
+      0.75,
+      11.25,
+      1.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      11.0,
+      0.75,
+      11.25,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    11.5,
+    15.0,
+    6.3
+   ],
+   "to": [
+    11.75,
+    15.25,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      11.5,
+      0.75,
+      11.75,
+      1.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      11.5,
+      0.75,
+      11.75,
+      1.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      11.5,
+      0.75,
+      11.75,
+      1.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      11.5,
+      0.75,
+      11.75,
+      1.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      11.5,
+      0.75,
+      11.75,
+      1.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      11.5,
+      0.75,
+      11.75,
+      1.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    0.0,
+    14.75,
+    6.3
+   ],
+   "to": [
+    10.0,
+    15.0,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      1.0,
+      10.0,
+      1.25
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      1.0,
+      10.0,
+      1.25
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      1.0,
+      0.25,
+      1.25
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      1.0,
+      0.25,
+      1.25
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      1.0,
+      0.25,
+      1.25
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      1.0,
+      0.25,
+      1.25
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    0.25,
+    14.5,
+    6.3
+   ],
+   "to": [
+    0.75,
+    14.75,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      1.25,
+      0.75,
+      1.5
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      1.25,
+      0.75,
+      1.5
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      1.25,
+      0.5,
+      1.5
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      1.25,
+      0.5,
+      1.5
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      1.25,
+      0.5,
+      1.5
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      1.25,
+      0.5,
+      1.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    1.25,
+    14.5,
+    6.3
+   ],
+   "to": [
+    1.75,
+    14.75,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.25,
+      1.25,
+      1.75,
+      1.5
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.25,
+      1.25,
+      1.75,
+      1.5
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.25,
+      1.25,
+      1.5,
+      1.5
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.25,
+      1.25,
+      1.5,
+      1.5
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.25,
+      1.25,
+      1.5,
+      1.5
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.25,
+      1.25,
+      1.5,
+      1.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2.0,
+    14.5,
+    6.3
+   ],
+   "to": [
+    12.0,
+    14.75,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      1.25,
+      12.0,
+      1.5
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      1.25,
+      12.0,
+      1.5
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      1.25,
+      2.25,
+      1.5
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      1.25,
+      2.25,
+      1.5
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      1.25,
+      2.25,
+      1.5
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      1.25,
+      2.25,
+      1.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2.0,
+    14.25,
+    6.3
+   ],
+   "to": [
+    10.25,
+    14.5,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      1.5,
+      10.25,
+      1.75
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      1.5,
+      10.25,
+      1.75
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      1.5,
+      2.25,
+      1.75
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      1.5,
+      2.25,
+      1.75
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      1.5,
+      2.25,
+      1.75
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      1.5,
+      2.25,
+      1.75
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    10.5,
+    14.25,
+    6.3
+   ],
+   "to": [
+    10.75,
+    14.5,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.5,
+      1.5,
+      10.75,
+      1.75
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.5,
+      1.5,
+      10.75,
+      1.75
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.5,
+      1.5,
+      10.75,
+      1.75
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.5,
+      1.5,
+      10.75,
+      1.75
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.5,
+      1.5,
+      10.75,
+      1.75
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.5,
+      1.5,
+      10.75,
+      1.75
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    11.0,
+    14.25,
+    6.3
+   ],
+   "to": [
+    11.25,
+    14.5,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      11.0,
+      1.5,
+      11.25,
+      1.75
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      11.0,
+      1.5,
+      11.25,
+      1.75
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      11.0,
+      1.5,
+      11.25,
+      1.75
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      11.0,
+      1.5,
+      11.25,
+      1.75
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      11.0,
+      1.5,
+      11.25,
+      1.75
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      11.0,
+      1.5,
+      11.25,
+      1.75
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    11.5,
+    14.25,
+    6.3
+   ],
+   "to": [
+    11.75,
+    14.5,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      11.5,
+      1.5,
+      11.75,
+      1.75
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      11.5,
+      1.5,
+      11.75,
+      1.75
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      11.5,
+      1.5,
+      11.75,
+      1.75
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      11.5,
+      1.5,
+      11.75,
+      1.75
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      11.5,
+      1.5,
+      11.75,
+      1.75
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      11.5,
+      1.5,
+      11.75,
+      1.75
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    0.0,
+    12.75,
+    6.3
+   ],
+   "to": [
+    10.0,
+    14.25,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      1.75,
+      10.0,
+      3.25
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      1.75,
+      10.0,
+      3.25
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      1.75,
+      0.25,
+      2.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      1.75,
+      0.25,
+      2.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      1.75,
+      0.25,
+      2.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      1.75,
+      0.25,
+      2.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    10.0,
+    12.75,
+    6.3
+   ],
+   "to": [
+    12.0,
+    14.0,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.0,
+      2.0,
+      12.0,
+      3.25
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.0,
+      2.0,
+      12.0,
+      3.25
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.0,
+      2.0,
+      10.25,
+      2.25
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.0,
+      2.0,
+      10.25,
+      2.25
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.0,
+      2.0,
+      10.25,
+      2.25
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.0,
+      2.0,
+      10.25,
+      2.25
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    0.25,
+    12.5,
+    6.3
+   ],
+   "to": [
+    0.5,
+    12.75,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      3.25,
+      0.5,
+      3.5
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      3.25,
+      0.5,
+      3.5
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      3.25,
+      0.5,
+      3.5
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      3.25,
+      0.5,
+      3.5
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      3.25,
+      0.5,
+      3.5
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      3.25,
+      0.5,
+      3.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    0.75,
+    12.5,
+    6.3
+   ],
+   "to": [
+    1.0,
+    12.75,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.75,
+      3.25,
+      1.0,
+      3.5
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.75,
+      3.25,
+      1.0,
+      3.5
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.75,
+      3.25,
+      1.0,
+      3.5
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.75,
+      3.25,
+      1.0,
+      3.5
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.75,
+      3.25,
+      1.0,
+      3.5
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.75,
+      3.25,
+      1.0,
+      3.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2.0,
+    12.5,
+    6.3
+   ],
+   "to": [
+    11.0,
+    12.75,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      3.25,
+      11.0,
+      3.5
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      3.25,
+      11.0,
+      3.5
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      3.25,
+      2.25,
+      3.5
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      3.25,
+      2.25,
+      3.5
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      3.25,
+      2.25,
+      3.5
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      3.25,
+      2.25,
+      3.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2.0,
+    12.25,
+    6.3
+   ],
+   "to": [
+    10.25,
+    12.5,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      3.5,
+      10.25,
+      3.75
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      3.5,
+      10.25,
+      3.75
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      3.5,
+      2.25,
+      3.75
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      3.5,
+      2.25,
+      3.75
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      3.5,
+      2.25,
+      3.75
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      3.5,
+      2.25,
+      3.75
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    10.75,
+    12.25,
+    6.3
+   ],
+   "to": [
+    11.0,
+    12.5,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.75,
+      3.5,
+      11.0,
+      3.75
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.75,
+      3.5,
+      11.0,
+      3.75
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.75,
+      3.5,
+      11.0,
+      3.75
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.75,
+      3.5,
+      11.0,
+      3.75
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.75,
+      3.5,
+      11.0,
+      3.75
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.75,
+      3.5,
+      11.0,
+      3.75
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    0.0,
+    12.0,
+    6.3
+   ],
+   "to": [
+    1.0,
+    12.25,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      3.75,
+      1.0,
+      4.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      3.75,
+      1.0,
+      4.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      3.75,
+      0.25,
+      4.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      3.75,
+      0.25,
+      4.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      3.75,
+      0.25,
+      4.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      3.75,
+      0.25,
+      4.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2.0,
+    10.75,
+    6.3
+   ],
+   "to": [
+    10.0,
+    12.25,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      3.75,
+      10.0,
+      5.25
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      3.75,
+      10.0,
+      5.25
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      3.75,
+      2.25,
+      4.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      3.75,
+      2.25,
+      4.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      3.75,
+      2.25,
+      4.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      3.75,
+      2.25,
+      4.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    10.0,
+    11.75,
+    6.3
+   ],
+   "to": [
+    11.0,
+    12.0,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.0,
+      4.0,
+      11.0,
+      4.25
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.0,
+      4.0,
+      11.0,
+      4.25
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.0,
+      4.0,
+      10.25,
+      4.25
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.0,
+      4.0,
+      10.25,
+      4.25
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.0,
+      4.0,
+      10.25,
+      4.25
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.0,
+      4.0,
+      10.25,
+      4.25
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    0.25,
+    11.5,
+    6.3
+   ],
+   "to": [
+    0.5,
+    11.75,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      4.25,
+      0.5,
+      4.5
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      4.25,
+      0.5,
+      4.5
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      4.25,
+      0.5,
+      4.5
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      4.25,
+      0.5,
+      4.5
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      4.25,
+      0.5,
+      4.5
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      4.25,
+      0.5,
+      4.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    0.75,
+    11.5,
+    6.3
+   ],
+   "to": [
+    1.0,
+    11.75,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.75,
+      4.25,
+      1.0,
+      4.5
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.75,
+      4.25,
+      1.0,
+      4.5
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.75,
+      4.25,
+      1.0,
+      4.5
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.75,
+      4.25,
+      1.0,
+      4.5
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.75,
+      4.25,
+      1.0,
+      4.5
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.75,
+      4.25,
+      1.0,
+      4.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    10.0,
+    11.5,
+    6.3
+   ],
+   "to": [
+    10.25,
+    11.75,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.0,
+      4.25,
+      10.25,
+      4.5
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.0,
+      4.25,
+      10.25,
+      4.5
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.0,
+      4.25,
+      10.25,
+      4.5
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.0,
+      4.25,
+      10.25,
+      4.5
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.0,
+      4.25,
+      10.25,
+      4.5
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.0,
+      4.25,
+      10.25,
+      4.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    10.75,
+    11.5,
+    6.3
+   ],
+   "to": [
+    11.0,
+    11.75,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.75,
+      4.25,
+      11.0,
+      4.5
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.75,
+      4.25,
+      11.0,
+      4.5
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.75,
+      4.25,
+      11.0,
+      4.5
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.75,
+      4.25,
+      11.0,
+      4.5
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.75,
+      4.25,
+      11.0,
+      4.5
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      10.75,
+      4.25,
+      11.0,
+      4.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    12.5,
+    11.25,
+    6.3
+   ],
+   "to": [
+    12.75,
+    11.75,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.5,
+      4.25,
+      12.75,
+      4.75
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.5,
+      4.25,
+      12.75,
+      4.75
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.5,
+      4.25,
+      12.75,
+      4.5
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.5,
+      4.25,
+      12.75,
+      4.5
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.5,
+      4.25,
+      12.75,
+      4.5
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.5,
+      4.25,
+      12.75,
+      4.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    13.25,
+    11.25,
+    6.3
+   ],
+   "to": [
+    13.5,
+    11.75,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.25,
+      4.25,
+      13.5,
+      4.75
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.25,
+      4.25,
+      13.5,
+      4.75
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.25,
+      4.25,
+      13.5,
+      4.5
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.25,
+      4.25,
+      13.5,
+      4.5
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.25,
+      4.25,
+      13.5,
+      4.5
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.25,
+      4.25,
+      13.5,
+      4.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    12.25,
+    11.25,
+    6.3
+   ],
+   "to": [
+    12.5,
+    11.5,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.25,
+      4.5,
+      12.5,
+      4.75
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.25,
+      4.5,
+      12.5,
+      4.75
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.25,
+      4.5,
+      12.5,
+      4.75
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.25,
+      4.5,
+      12.5,
+      4.75
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.25,
+      4.5,
+      12.5,
+      4.75
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.25,
+      4.5,
+      12.5,
+      4.75
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    13.0,
+    11.25,
+    6.3
+   ],
+   "to": [
+    13.25,
+    11.5,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.0,
+      4.5,
+      13.25,
+      4.75
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.0,
+      4.5,
+      13.25,
+      4.75
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.0,
+      4.5,
+      13.25,
+      4.75
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.0,
+      4.5,
+      13.25,
+      4.75
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.0,
+      4.5,
+      13.25,
+      4.75
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.0,
+      4.5,
+      13.25,
+      4.75
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    13.5,
+    11.25,
+    6.3
+   ],
+   "to": [
+    14.0,
+    11.5,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.5,
+      4.5,
+      14.0,
+      4.75
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.5,
+      4.5,
+      14.0,
+      4.75
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.5,
+      4.5,
+      13.75,
+      4.75
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.5,
+      4.5,
+      13.75,
+      4.75
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.5,
+      4.5,
+      13.75,
+      4.75
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.5,
+      4.5,
+      13.75,
+      4.75
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    14.25,
+    11.25,
+    6.3
+   ],
+   "to": [
+    14.75,
+    11.5,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      4.5,
+      14.75,
+      4.75
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      4.5,
+      14.75,
+      4.75
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      4.5,
+      14.5,
+      4.75
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      4.5,
+      14.5,
+      4.75
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      4.5,
+      14.5,
+      4.75
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      4.5,
+      14.5,
+      4.75
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    12.25,
+    10.75,
+    6.3
+   ],
+   "to": [
+    12.75,
+    11.0,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.25,
+      5.0,
+      12.75,
+      5.25
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.25,
+      5.0,
+      12.75,
+      5.25
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.25,
+      5.0,
+      12.5,
+      5.25
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.25,
+      5.0,
+      12.5,
+      5.25
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.25,
+      5.0,
+      12.5,
+      5.25
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.25,
+      5.0,
+      12.5,
+      5.25
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    13.0,
+    10.75,
+    6.3
+   ],
+   "to": [
+    13.75,
+    11.0,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.0,
+      5.0,
+      13.75,
+      5.25
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.0,
+      5.0,
+      13.75,
+      5.25
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.0,
+      5.0,
+      13.25,
+      5.25
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.0,
+      5.0,
+      13.25,
+      5.25
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.0,
+      5.0,
+      13.25,
+      5.25
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.0,
+      5.0,
+      13.25,
+      5.25
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    14.25,
+    10.25,
+    6.3
+   ],
+   "to": [
+    14.5,
+    11.0,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      5.0,
+      14.5,
+      5.75
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      5.0,
+      14.5,
+      5.75
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      5.0,
+      14.5,
+      5.25
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      5.0,
+      14.5,
+      5.25
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      5.0,
+      14.5,
+      5.25
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      5.0,
+      14.5,
+      5.25
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    0.0,
+    9.75,
+    6.3
+   ],
+   "to": [
+    2.0,
+    10.75,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      5.25,
+      2.0,
+      6.25
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      5.25,
+      2.0,
+      6.25
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      5.25,
+      0.25,
+      5.5
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      5.25,
+      0.25,
+      5.5
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      5.25,
+      0.25,
+      5.5
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      5.25,
+      0.25,
+      5.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    6.0,
+    4.75,
+    6.3
+   ],
+   "to": [
+    8.0,
+    10.75,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      6.0,
+      5.25,
+      8.0,
+      11.25
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      6.0,
+      5.25,
+      8.0,
+      11.25
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      6.0,
+      5.25,
+      6.25,
+      5.5
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      6.0,
+      5.25,
+      6.25,
+      5.5
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      6.0,
+      5.25,
+      6.25,
+      5.5
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      6.0,
+      5.25,
+      6.25,
+      5.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    12.5,
+    10.25,
+    6.3
+   ],
+   "to": [
+    12.75,
+    10.75,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.5,
+      5.25,
+      12.75,
+      5.75
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.5,
+      5.25,
+      12.75,
+      5.75
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.5,
+      5.25,
+      12.75,
+      5.5
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.5,
+      5.25,
+      12.75,
+      5.5
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.5,
+      5.25,
+      12.75,
+      5.5
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.5,
+      5.25,
+      12.75,
+      5.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    13.25,
+    10.5,
+    6.3
+   ],
+   "to": [
+    14.0,
+    10.75,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.25,
+      5.25,
+      14.0,
+      5.5
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.25,
+      5.25,
+      14.0,
+      5.5
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.25,
+      5.25,
+      13.5,
+      5.5
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.25,
+      5.25,
+      13.5,
+      5.5
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.25,
+      5.25,
+      13.5,
+      5.5
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.25,
+      5.25,
+      13.5,
+      5.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    14.5,
+    10.5,
+    6.3
+   ],
+   "to": [
+    14.75,
+    10.75,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.5,
+      5.25,
+      14.75,
+      5.5
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.5,
+      5.25,
+      14.75,
+      5.5
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.5,
+      5.25,
+      14.75,
+      5.5
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.5,
+      5.25,
+      14.75,
+      5.5
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.5,
+      5.25,
+      14.75,
+      5.5
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.5,
+      5.25,
+      14.75,
+      5.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    13.25,
+    10.25,
+    6.3
+   ],
+   "to": [
+    13.75,
+    10.5,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.25,
+      5.5,
+      13.75,
+      5.75
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.25,
+      5.5,
+      13.75,
+      5.75
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.25,
+      5.5,
+      13.5,
+      5.75
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.25,
+      5.5,
+      13.5,
+      5.75
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.25,
+      5.5,
+      13.5,
+      5.75
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.25,
+      5.5,
+      13.5,
+      5.75
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    4.0,
+    4.75,
+    6.3
+   ],
+   "to": [
+    6.0,
+    9.75,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      4.0,
+      6.25,
+      6.0,
+      11.25
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      4.0,
+      6.25,
+      6.0,
+      11.25
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      4.0,
+      6.25,
+      4.25,
+      6.5
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      4.0,
+      6.25,
+      4.25,
+      6.5
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      4.0,
+      6.25,
+      4.25,
+      6.5
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      4.0,
+      6.25,
+      4.25,
+      6.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    8.0,
+    4.75,
+    6.3
+   ],
+   "to": [
+    12.0,
+    9.75,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      8.0,
+      6.25,
+      12.0,
+      11.25
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      8.0,
+      6.25,
+      12.0,
+      11.25
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      8.0,
+      6.25,
+      8.25,
+      6.5
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      8.0,
+      6.25,
+      8.25,
+      6.5
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      8.0,
+      6.25,
+      8.25,
+      6.5
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      8.0,
+      6.25,
+      8.25,
+      6.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    0.25,
+    9.0,
+    6.3
+   ],
+   "to": [
+    0.75,
+    9.5,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      6.5,
+      0.75,
+      7.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      6.5,
+      0.75,
+      7.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      6.5,
+      0.5,
+      6.75
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      6.5,
+      0.5,
+      6.75
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      6.5,
+      0.5,
+      6.75
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      6.5,
+      0.5,
+      6.75
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    0.0,
+    9.0,
+    6.3
+   ],
+   "to": [
+    0.25,
+    9.25,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      6.75,
+      0.25,
+      7.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      6.75,
+      0.25,
+      7.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      6.75,
+      0.25,
+      7.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      6.75,
+      0.25,
+      7.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      6.75,
+      0.25,
+      7.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      6.75,
+      0.25,
+      7.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    0.75,
+    9.0,
+    6.3
+   ],
+   "to": [
+    1.25,
+    9.25,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.75,
+      6.75,
+      1.25,
+      7.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.75,
+      6.75,
+      1.25,
+      7.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.75,
+      6.75,
+      1.0,
+      7.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.75,
+      6.75,
+      1.0,
+      7.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.75,
+      6.75,
+      1.0,
+      7.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.75,
+      6.75,
+      1.0,
+      7.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    1.5,
+    8.75,
+    6.3
+   ],
+   "to": [
+    1.75,
+    9.25,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.5,
+      6.75,
+      1.75,
+      7.25
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.5,
+      6.75,
+      1.75,
+      7.25
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.5,
+      6.75,
+      1.75,
+      7.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.5,
+      6.75,
+      1.75,
+      7.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.5,
+      6.75,
+      1.75,
+      7.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.5,
+      6.75,
+      1.75,
+      7.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    12.5,
+    8.5,
+    6.3
+   ],
+   "to": [
+    12.75,
+    9.25,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.5,
+      6.75,
+      12.75,
+      7.5
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.5,
+      6.75,
+      12.75,
+      7.5
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.5,
+      6.75,
+      12.75,
+      7.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.5,
+      6.75,
+      12.75,
+      7.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.5,
+      6.75,
+      12.75,
+      7.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.5,
+      6.75,
+      12.75,
+      7.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    13.25,
+    9.0,
+    6.3
+   ],
+   "to": [
+    14.0,
+    9.25,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.25,
+      6.75,
+      14.0,
+      7.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.25,
+      6.75,
+      14.0,
+      7.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.25,
+      6.75,
+      13.5,
+      7.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.25,
+      6.75,
+      13.5,
+      7.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.25,
+      6.75,
+      13.5,
+      7.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.25,
+      6.75,
+      13.5,
+      7.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    14.25,
+    9.0,
+    6.3
+   ],
+   "to": [
+    14.75,
+    9.25,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      6.75,
+      14.75,
+      7.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      6.75,
+      14.75,
+      7.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      6.75,
+      14.5,
+      7.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      6.75,
+      14.5,
+      7.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      6.75,
+      14.5,
+      7.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      6.75,
+      14.5,
+      7.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    1.0,
+    8.75,
+    6.3
+   ],
+   "to": [
+    1.5,
+    9.0,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.0,
+      7.0,
+      1.5,
+      7.25
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.0,
+      7.0,
+      1.5,
+      7.25
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.0,
+      7.0,
+      1.25,
+      7.25
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.0,
+      7.0,
+      1.25,
+      7.25
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.0,
+      7.0,
+      1.25,
+      7.25
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.0,
+      7.0,
+      1.25,
+      7.25
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    1.75,
+    8.75,
+    6.3
+   ],
+   "to": [
+    2.0,
+    9.0,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.75,
+      7.0,
+      2.0,
+      7.25
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.75,
+      7.0,
+      2.0,
+      7.25
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.75,
+      7.0,
+      2.0,
+      7.25
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.75,
+      7.0,
+      2.0,
+      7.25
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.75,
+      7.0,
+      2.0,
+      7.25
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.75,
+      7.0,
+      2.0,
+      7.25
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    12.25,
+    8.75,
+    6.3
+   ],
+   "to": [
+    12.5,
+    9.0,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.25,
+      7.0,
+      12.5,
+      7.25
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.25,
+      7.0,
+      12.5,
+      7.25
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.25,
+      7.0,
+      12.5,
+      7.25
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.25,
+      7.0,
+      12.5,
+      7.25
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.25,
+      7.0,
+      12.5,
+      7.25
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.25,
+      7.0,
+      12.5,
+      7.25
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    13.0,
+    8.75,
+    6.3
+   ],
+   "to": [
+    13.75,
+    9.0,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.0,
+      7.0,
+      13.75,
+      7.25
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.0,
+      7.0,
+      13.75,
+      7.25
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.0,
+      7.0,
+      13.25,
+      7.25
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.0,
+      7.0,
+      13.25,
+      7.25
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.0,
+      7.0,
+      13.25,
+      7.25
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.0,
+      7.0,
+      13.25,
+      7.25
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    14.25,
+    8.5,
+    6.3
+   ],
+   "to": [
+    14.5,
+    9.0,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      7.0,
+      14.5,
+      7.5
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      7.0,
+      14.5,
+      7.5
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      7.0,
+      14.5,
+      7.25
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      7.0,
+      14.5,
+      7.25
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      7.0,
+      14.5,
+      7.25
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      7.0,
+      14.5,
+      7.25
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    0.0,
+    8.5,
+    6.3
+   ],
+   "to": [
+    1.0,
+    8.75,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      7.25,
+      1.0,
+      7.5
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      7.25,
+      1.0,
+      7.5
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      7.25,
+      0.25,
+      7.5
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      7.25,
+      0.25,
+      7.5
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      7.25,
+      0.25,
+      7.5
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      7.25,
+      0.25,
+      7.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    13.25,
+    8.5,
+    6.3
+   ],
+   "to": [
+    14.0,
+    8.75,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.25,
+      7.25,
+      14.0,
+      7.5
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.25,
+      7.25,
+      14.0,
+      7.5
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.25,
+      7.25,
+      13.5,
+      7.5
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.25,
+      7.25,
+      13.5,
+      7.5
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.25,
+      7.25,
+      13.5,
+      7.5
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.25,
+      7.25,
+      13.5,
+      7.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    14.5,
+    8.5,
+    6.3
+   ],
+   "to": [
+    14.75,
+    8.75,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.5,
+      7.25,
+      14.75,
+      7.5
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.5,
+      7.25,
+      14.75,
+      7.5
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.5,
+      7.25,
+      14.75,
+      7.5
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.5,
+      7.25,
+      14.75,
+      7.5
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.5,
+      7.25,
+      14.75,
+      7.5
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.5,
+      7.25,
+      14.75,
+      7.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    0.25,
+    8.25,
+    6.3
+   ],
+   "to": [
+    0.75,
+    8.5,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      7.5,
+      0.75,
+      7.75
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      7.5,
+      0.75,
+      7.75
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      7.5,
+      0.5,
+      7.75
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      7.5,
+      0.5,
+      7.75
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      7.5,
+      0.5,
+      7.75
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      7.5,
+      0.5,
+      7.75
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    1.0,
+    8.25,
+    6.3
+   ],
+   "to": [
+    2.0,
+    8.5,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.0,
+      7.5,
+      2.0,
+      7.75
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.0,
+      7.5,
+      2.0,
+      7.75
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.0,
+      7.5,
+      1.25,
+      7.75
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.0,
+      7.5,
+      1.25,
+      7.75
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.0,
+      7.5,
+      1.25,
+      7.75
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.0,
+      7.5,
+      1.25,
+      7.75
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    1.0,
+    8.0,
+    6.3
+   ],
+   "to": [
+    1.25,
+    8.25,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.0,
+      7.75,
+      1.25,
+      8.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.0,
+      7.75,
+      1.25,
+      8.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.0,
+      7.75,
+      1.25,
+      8.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.0,
+      7.75,
+      1.25,
+      8.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.0,
+      7.75,
+      1.25,
+      8.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.0,
+      7.75,
+      1.25,
+      8.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    1.5,
+    8.0,
+    6.3
+   ],
+   "to": [
+    1.75,
+    8.25,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.5,
+      7.75,
+      1.75,
+      8.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.5,
+      7.75,
+      1.75,
+      8.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.5,
+      7.75,
+      1.75,
+      8.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.5,
+      7.75,
+      1.75,
+      8.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.5,
+      7.75,
+      1.75,
+      8.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.5,
+      7.75,
+      1.75,
+      8.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    12.25,
+    8.0,
+    6.3
+   ],
+   "to": [
+    12.75,
+    8.25,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.25,
+      7.75,
+      12.75,
+      8.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.25,
+      7.75,
+      12.75,
+      8.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.25,
+      7.75,
+      12.5,
+      8.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.25,
+      7.75,
+      12.5,
+      8.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.25,
+      7.75,
+      12.5,
+      8.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.25,
+      7.75,
+      12.5,
+      8.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    13.0,
+    8.0,
+    6.3
+   ],
+   "to": [
+    14.0,
+    8.25,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.0,
+      7.75,
+      14.0,
+      8.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.0,
+      7.75,
+      14.0,
+      8.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.0,
+      7.75,
+      13.25,
+      8.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.0,
+      7.75,
+      13.25,
+      8.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.0,
+      7.75,
+      13.25,
+      8.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.0,
+      7.75,
+      13.25,
+      8.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    14.25,
+    8.0,
+    6.3
+   ],
+   "to": [
+    14.75,
+    8.25,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      7.75,
+      14.75,
+      8.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      7.75,
+      14.75,
+      8.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      7.75,
+      14.5,
+      8.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      7.75,
+      14.5,
+      8.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      7.75,
+      14.5,
+      8.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      7.75,
+      14.5,
+      8.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    12.5,
+    7.5,
+    6.3
+   ],
+   "to": [
+    12.75,
+    8.0,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.5,
+      8.0,
+      12.75,
+      8.5
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.5,
+      8.0,
+      12.75,
+      8.5
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.5,
+      8.0,
+      12.75,
+      8.25
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.5,
+      8.0,
+      12.75,
+      8.25
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.5,
+      8.0,
+      12.75,
+      8.25
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.5,
+      8.0,
+      12.75,
+      8.25
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    13.25,
+    7.75,
+    6.3
+   ],
+   "to": [
+    13.75,
+    8.0,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.25,
+      8.0,
+      13.75,
+      8.25
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.25,
+      8.0,
+      13.75,
+      8.25
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.25,
+      8.0,
+      13.5,
+      8.25
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.25,
+      8.0,
+      13.5,
+      8.25
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.25,
+      8.0,
+      13.5,
+      8.25
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.25,
+      8.0,
+      13.5,
+      8.25
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    14.25,
+    7.75,
+    6.3
+   ],
+   "to": [
+    14.5,
+    8.0,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      8.0,
+      14.5,
+      8.25
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      8.0,
+      14.5,
+      8.25
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      8.0,
+      14.5,
+      8.25
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      8.0,
+      14.5,
+      8.25
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      8.0,
+      14.5,
+      8.25
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      8.0,
+      14.5,
+      8.25
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    0.25,
+    7.5,
+    6.3
+   ],
+   "to": [
+    0.5,
+    7.75,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      8.25,
+      0.5,
+      8.5
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      8.25,
+      0.5,
+      8.5
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      8.25,
+      0.5,
+      8.5
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      8.25,
+      0.5,
+      8.5
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      8.25,
+      0.5,
+      8.5
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      8.25,
+      0.5,
+      8.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    0.75,
+    7.5,
+    6.3
+   ],
+   "to": [
+    2.0,
+    7.75,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.75,
+      8.25,
+      2.0,
+      8.5
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.75,
+      8.25,
+      2.0,
+      8.5
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.75,
+      8.25,
+      1.0,
+      8.5
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.75,
+      8.25,
+      1.0,
+      8.5
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.75,
+      8.25,
+      1.0,
+      8.5
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.75,
+      8.25,
+      1.0,
+      8.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    12.25,
+    7.5,
+    6.3
+   ],
+   "to": [
+    12.5,
+    7.75,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.25,
+      8.25,
+      12.5,
+      8.5
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.25,
+      8.25,
+      12.5,
+      8.5
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.25,
+      8.25,
+      12.5,
+      8.5
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.25,
+      8.25,
+      12.5,
+      8.5
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.25,
+      8.25,
+      12.5,
+      8.5
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.25,
+      8.25,
+      12.5,
+      8.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    13.0,
+    7.5,
+    6.3
+   ],
+   "to": [
+    13.5,
+    7.75,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.0,
+      8.25,
+      13.5,
+      8.5
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.0,
+      8.25,
+      13.5,
+      8.5
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.0,
+      8.25,
+      13.25,
+      8.5
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.0,
+      8.25,
+      13.25,
+      8.5
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.0,
+      8.25,
+      13.25,
+      8.5
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.0,
+      8.25,
+      13.25,
+      8.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    1.0,
+    7.0,
+    6.3
+   ],
+   "to": [
+    1.25,
+    7.5,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.0,
+      8.5,
+      1.25,
+      9.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.0,
+      8.5,
+      1.25,
+      9.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.0,
+      8.5,
+      1.25,
+      8.75
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.0,
+      8.5,
+      1.25,
+      8.75
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.0,
+      8.5,
+      1.25,
+      8.75
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.0,
+      8.5,
+      1.25,
+      8.75
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    1.5,
+    7.0,
+    6.3
+   ],
+   "to": [
+    1.75,
+    7.5,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.5,
+      8.5,
+      1.75,
+      9.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.5,
+      8.5,
+      1.75,
+      9.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.5,
+      8.5,
+      1.75,
+      8.75
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.5,
+      8.5,
+      1.75,
+      8.75
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.5,
+      8.5,
+      1.75,
+      8.75
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.5,
+      8.5,
+      1.75,
+      8.75
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    13.5,
+    7.25,
+    6.3
+   ],
+   "to": [
+    14.0,
+    7.5,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.5,
+      8.5,
+      14.0,
+      8.75
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.5,
+      8.5,
+      14.0,
+      8.75
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.5,
+      8.5,
+      13.75,
+      8.75
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.5,
+      8.5,
+      13.75,
+      8.75
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.5,
+      8.5,
+      13.75,
+      8.75
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.5,
+      8.5,
+      13.75,
+      8.75
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    14.25,
+    7.25,
+    6.3
+   ],
+   "to": [
+    14.75,
+    7.5,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      8.5,
+      14.75,
+      8.75
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      8.5,
+      14.75,
+      8.75
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      8.5,
+      14.5,
+      8.75
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      8.5,
+      14.5,
+      8.75
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      8.5,
+      14.5,
+      8.75
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      8.5,
+      14.5,
+      8.75
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    0.25,
+    6.75,
+    6.3
+   ],
+   "to": [
+    0.5,
+    7.25,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      8.75,
+      0.5,
+      9.25
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      8.75,
+      0.5,
+      9.25
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      8.75,
+      0.5,
+      9.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      8.75,
+      0.5,
+      9.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      8.75,
+      0.5,
+      9.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      8.75,
+      0.5,
+      9.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    0.75,
+    6.75,
+    6.3
+   ],
+   "to": [
+    1.0,
+    7.25,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.75,
+      8.75,
+      1.0,
+      9.25
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.75,
+      8.75,
+      1.0,
+      9.25
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.75,
+      8.75,
+      1.0,
+      9.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.75,
+      8.75,
+      1.0,
+      9.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.75,
+      8.75,
+      1.0,
+      9.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.75,
+      8.75,
+      1.0,
+      9.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    1.25,
+    7.0,
+    6.3
+   ],
+   "to": [
+    1.5,
+    7.25,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.25,
+      8.75,
+      1.5,
+      9.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.25,
+      8.75,
+      1.5,
+      9.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.25,
+      8.75,
+      1.5,
+      9.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.25,
+      8.75,
+      1.5,
+      9.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.25,
+      8.75,
+      1.5,
+      9.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.25,
+      8.75,
+      1.5,
+      9.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    1.75,
+    7.0,
+    6.3
+   ],
+   "to": [
+    2.0,
+    7.25,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.75,
+      8.75,
+      2.0,
+      9.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.75,
+      8.75,
+      2.0,
+      9.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.75,
+      8.75,
+      2.0,
+      9.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.75,
+      8.75,
+      2.0,
+      9.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.75,
+      8.75,
+      2.0,
+      9.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.75,
+      8.75,
+      2.0,
+      9.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    12.5,
+    6.75,
+    6.3
+   ],
+   "to": [
+    12.75,
+    7.25,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.5,
+      8.75,
+      12.75,
+      9.25
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.5,
+      8.75,
+      12.75,
+      9.25
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.5,
+      8.75,
+      12.75,
+      9.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.5,
+      8.75,
+      12.75,
+      9.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.5,
+      8.75,
+      12.75,
+      9.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.5,
+      8.75,
+      12.75,
+      9.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    13.25,
+    6.75,
+    6.3
+   ],
+   "to": [
+    13.75,
+    7.25,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.25,
+      8.75,
+      13.75,
+      9.25
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.25,
+      8.75,
+      13.75,
+      9.25
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.25,
+      8.75,
+      13.5,
+      9.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.25,
+      8.75,
+      13.5,
+      9.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.25,
+      8.75,
+      13.5,
+      9.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.25,
+      8.75,
+      13.5,
+      9.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    14.25,
+    6.5,
+    6.3
+   ],
+   "to": [
+    14.5,
+    7.25,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      8.75,
+      14.5,
+      9.5
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      8.75,
+      14.5,
+      9.5
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      8.75,
+      14.5,
+      9.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      8.75,
+      14.5,
+      9.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      8.75,
+      14.5,
+      9.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      8.75,
+      14.5,
+      9.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    0.0,
+    6.75,
+    6.3
+   ],
+   "to": [
+    0.25,
+    7.0,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      9.0,
+      0.25,
+      9.25
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      9.0,
+      0.25,
+      9.25
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      9.0,
+      0.25,
+      9.25
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      9.0,
+      0.25,
+      9.25
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      9.0,
+      0.25,
+      9.25
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      9.0,
+      0.25,
+      9.25
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    0.5,
+    6.75,
+    6.3
+   ],
+   "to": [
+    0.75,
+    7.0,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.5,
+      9.0,
+      0.75,
+      9.25
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.5,
+      9.0,
+      0.75,
+      9.25
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.5,
+      9.0,
+      0.75,
+      9.25
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.5,
+      9.0,
+      0.75,
+      9.25
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.5,
+      9.0,
+      0.75,
+      9.25
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.5,
+      9.0,
+      0.75,
+      9.25
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    12.25,
+    6.75,
+    6.3
+   ],
+   "to": [
+    12.5,
+    7.0,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.25,
+      9.0,
+      12.5,
+      9.25
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.25,
+      9.0,
+      12.5,
+      9.25
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.25,
+      9.0,
+      12.5,
+      9.25
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.25,
+      9.0,
+      12.5,
+      9.25
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.25,
+      9.0,
+      12.5,
+      9.25
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.25,
+      9.0,
+      12.5,
+      9.25
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    13.0,
+    6.75,
+    6.3
+   ],
+   "to": [
+    13.25,
+    7.0,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.0,
+      9.0,
+      13.25,
+      9.25
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.0,
+      9.0,
+      13.25,
+      9.25
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.0,
+      9.0,
+      13.25,
+      9.25
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.0,
+      9.0,
+      13.25,
+      9.25
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.0,
+      9.0,
+      13.25,
+      9.25
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.0,
+      9.0,
+      13.25,
+      9.25
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    13.75,
+    6.75,
+    6.3
+   ],
+   "to": [
+    14.0,
+    7.0,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.75,
+      9.0,
+      14.0,
+      9.25
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.75,
+      9.0,
+      14.0,
+      9.25
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.75,
+      9.0,
+      14.0,
+      9.25
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.75,
+      9.0,
+      14.0,
+      9.25
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.75,
+      9.0,
+      14.0,
+      9.25
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.75,
+      9.0,
+      14.0,
+      9.25
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    14.5,
+    6.75,
+    6.3
+   ],
+   "to": [
+    14.75,
+    7.0,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.5,
+      9.0,
+      14.75,
+      9.25
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.5,
+      9.0,
+      14.75,
+      9.25
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.5,
+      9.0,
+      14.75,
+      9.25
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.5,
+      9.0,
+      14.75,
+      9.25
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.5,
+      9.0,
+      14.75,
+      9.25
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.5,
+      9.0,
+      14.75,
+      9.25
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    1.0,
+    6.5,
+    6.3
+   ],
+   "to": [
+    1.25,
+    6.75,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.0,
+      9.25,
+      1.25,
+      9.5
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.0,
+      9.25,
+      1.25,
+      9.5
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.0,
+      9.25,
+      1.25,
+      9.5
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.0,
+      9.25,
+      1.25,
+      9.5
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.0,
+      9.25,
+      1.25,
+      9.5
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.0,
+      9.25,
+      1.25,
+      9.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    1.5,
+    6.5,
+    6.3
+   ],
+   "to": [
+    1.75,
+    6.75,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.5,
+      9.25,
+      1.75,
+      9.5
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.5,
+      9.25,
+      1.75,
+      9.5
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.5,
+      9.25,
+      1.75,
+      9.5
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.5,
+      9.25,
+      1.75,
+      9.5
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.5,
+      9.25,
+      1.75,
+      9.5
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.5,
+      9.25,
+      1.75,
+      9.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    13.5,
+    6.5,
+    6.3
+   ],
+   "to": [
+    13.75,
+    6.75,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.5,
+      9.25,
+      13.75,
+      9.5
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.5,
+      9.25,
+      13.75,
+      9.5
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.5,
+      9.25,
+      13.75,
+      9.5
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.5,
+      9.25,
+      13.75,
+      9.5
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.5,
+      9.25,
+      13.75,
+      9.5
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.5,
+      9.25,
+      13.75,
+      9.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    12.25,
+    6.25,
+    6.3
+   ],
+   "to": [
+    12.75,
+    6.5,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.25,
+      9.5,
+      12.75,
+      9.75
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.25,
+      9.5,
+      12.75,
+      9.75
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.25,
+      9.5,
+      12.5,
+      9.75
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.25,
+      9.5,
+      12.5,
+      9.75
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.25,
+      9.5,
+      12.5,
+      9.75
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.25,
+      9.5,
+      12.5,
+      9.75
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    13.0,
+    6.25,
+    6.3
+   ],
+   "to": [
+    13.5,
+    6.5,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.0,
+      9.5,
+      13.5,
+      9.75
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.0,
+      9.5,
+      13.5,
+      9.75
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.0,
+      9.5,
+      13.25,
+      9.75
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.0,
+      9.5,
+      13.25,
+      9.75
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.0,
+      9.5,
+      13.25,
+      9.75
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.0,
+      9.5,
+      13.25,
+      9.75
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    12.5,
+    6.0,
+    6.3
+   ],
+   "to": [
+    12.75,
+    6.25,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.5,
+      9.75,
+      12.75,
+      10.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.5,
+      9.75,
+      12.75,
+      10.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.5,
+      9.75,
+      12.75,
+      10.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.5,
+      9.75,
+      12.75,
+      10.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.5,
+      9.75,
+      12.75,
+      10.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      12.5,
+      9.75,
+      12.75,
+      10.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    13.25,
+    6.0,
+    6.3
+   ],
+   "to": [
+    13.75,
+    6.25,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.25,
+      9.75,
+      13.75,
+      10.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.25,
+      9.75,
+      13.75,
+      10.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.25,
+      9.75,
+      13.5,
+      10.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.25,
+      9.75,
+      13.5,
+      10.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.25,
+      9.75,
+      13.5,
+      10.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      13.25,
+      9.75,
+      13.5,
+      10.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    14.25,
+    6.0,
+    6.3
+   ],
+   "to": [
+    14.5,
+    6.25,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      9.75,
+      14.5,
+      10.0
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      9.75,
+      14.5,
+      10.0
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      9.75,
+      14.5,
+      10.0
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      9.75,
+      14.5,
+      10.0
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      9.75,
+      14.5,
+      10.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      14.25,
+      9.75,
+      14.5,
+      10.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    0.0,
+    4.75,
+    6.3
+   ],
+   "to": [
+    4.0,
+    5.75,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      10.25,
+      4.0,
+      11.25
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      10.25,
+      4.0,
+      11.25
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      10.25,
+      0.25,
+      10.5
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      10.25,
+      0.25,
+      10.5
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      10.25,
+      0.25,
+      10.5
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.0,
+      10.25,
+      0.25,
+      10.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    0.25,
+    4.5,
+    6.3
+   ],
+   "to": [
+    0.75,
+    4.75,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      11.25,
+      0.75,
+      11.5
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      11.25,
+      0.75,
+      11.5
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      11.25,
+      0.5,
+      11.5
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      11.25,
+      0.5,
+      11.5
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      11.25,
+      0.5,
+      11.5
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      11.25,
+      0.5,
+      11.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    1.0,
+    4.25,
+    6.3
+   ],
+   "to": [
+    1.25,
+    4.75,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.0,
+      11.25,
+      1.25,
+      11.75
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.0,
+      11.25,
+      1.25,
+      11.75
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.0,
+      11.25,
+      1.25,
+      11.5
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.0,
+      11.25,
+      1.25,
+      11.5
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.0,
+      11.25,
+      1.25,
+      11.5
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.0,
+      11.25,
+      1.25,
+      11.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    1.5,
+    4.5,
+    6.3
+   ],
+   "to": [
+    2.5,
+    4.75,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.5,
+      11.25,
+      2.5,
+      11.5
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.5,
+      11.25,
+      2.5,
+      11.5
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.5,
+      11.25,
+      1.75,
+      11.5
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.5,
+      11.25,
+      1.75,
+      11.5
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.5,
+      11.25,
+      1.75,
+      11.5
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.5,
+      11.25,
+      1.75,
+      11.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2.75,
+    4.5,
+    6.3
+   ],
+   "to": [
+    3.5,
+    4.75,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.75,
+      11.25,
+      3.5,
+      11.5
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.75,
+      11.25,
+      3.5,
+      11.5
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.75,
+      11.25,
+      3.0,
+      11.5
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.75,
+      11.25,
+      3.0,
+      11.5
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.75,
+      11.25,
+      3.0,
+      11.5
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.75,
+      11.25,
+      3.0,
+      11.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    1.5,
+    3.25,
+    6.3
+   ],
+   "to": [
+    1.75,
+    4.5,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.5,
+      11.5,
+      1.75,
+      12.75
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.5,
+      11.5,
+      1.75,
+      12.75
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.5,
+      11.5,
+      1.75,
+      11.75
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.5,
+      11.5,
+      1.75,
+      11.75
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.5,
+      11.5,
+      1.75,
+      11.75
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.5,
+      11.5,
+      1.75,
+      11.75
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2.0,
+    4.25,
+    6.3
+   ],
+   "to": [
+    2.25,
+    4.5,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      11.5,
+      2.25,
+      11.75
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      11.5,
+      2.25,
+      11.75
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      11.5,
+      2.25,
+      11.75
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      11.5,
+      2.25,
+      11.75
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      11.5,
+      2.25,
+      11.75
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      11.5,
+      2.25,
+      11.75
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2.75,
+    4.25,
+    6.3
+   ],
+   "to": [
+    3.0,
+    4.5,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.75,
+      11.5,
+      3.0,
+      11.75
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.75,
+      11.5,
+      3.0,
+      11.75
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.75,
+      11.5,
+      3.0,
+      11.75
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.75,
+      11.5,
+      3.0,
+      11.75
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.75,
+      11.5,
+      3.0,
+      11.75
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.75,
+      11.5,
+      3.0,
+      11.75
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    0.25,
+    3.75,
+    6.3
+   ],
+   "to": [
+    0.75,
+    4.0,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      12.0,
+      0.75,
+      12.25
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      12.0,
+      0.75,
+      12.25
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      12.0,
+      0.5,
+      12.25
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      12.0,
+      0.5,
+      12.25
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      12.0,
+      0.5,
+      12.25
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      0.25,
+      12.0,
+      0.5,
+      12.25
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    1.0,
+    3.5,
+    6.3
+   ],
+   "to": [
+    1.25,
+    4.0,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.0,
+      12.0,
+      1.25,
+      12.5
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.0,
+      12.0,
+      1.25,
+      12.5
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.0,
+      12.0,
+      1.25,
+      12.25
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.0,
+      12.0,
+      1.25,
+      12.25
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.0,
+      12.0,
+      1.25,
+      12.25
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.0,
+      12.0,
+      1.25,
+      12.25
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    1.75,
+    3.75,
+    6.3
+   ],
+   "to": [
+    2.5,
+    4.0,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.75,
+      12.0,
+      2.5,
+      12.25
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.75,
+      12.0,
+      2.5,
+      12.25
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.75,
+      12.0,
+      2.0,
+      12.25
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.75,
+      12.0,
+      2.0,
+      12.25
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.75,
+      12.0,
+      2.0,
+      12.25
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      1.75,
+      12.0,
+      2.0,
+      12.25
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2.75,
+    3.75,
+    6.3
+   ],
+   "to": [
+    3.5,
+    4.0,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.75,
+      12.0,
+      3.5,
+      12.25
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.75,
+      12.0,
+      3.5,
+      12.25
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.75,
+      12.0,
+      3.0,
+      12.25
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.75,
+      12.0,
+      3.0,
+      12.25
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.75,
+      12.0,
+      3.0,
+      12.25
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.75,
+      12.0,
+      3.0,
+      12.25
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2.0,
+    3.5,
+    6.3
+   ],
+   "to": [
+    2.25,
+    3.75,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      12.25,
+      2.25,
+      12.5
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      12.25,
+      2.25,
+      12.5
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      12.25,
+      2.25,
+      12.5
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      12.25,
+      2.25,
+      12.5
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      12.25,
+      2.25,
+      12.5
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.0,
+      12.25,
+      2.25,
+      12.5
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    2.75,
+    3.5,
+    6.3
+   ],
+   "to": [
+    3.0,
+    3.75,
+    9.7
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.75,
+      12.25,
+      3.0,
+      12.5
+     ]
+    },
+    "south": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.75,
+      12.25,
+      3.0,
+      12.5
+     ]
+    },
+    "east": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.75,
+      12.25,
+      3.0,
+      12.5
+     ]
+    },
+    "west": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.75,
+      12.25,
+      3.0,
+      12.5
+     ]
+    },
+    "up": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.75,
+      12.25,
+      3.0,
+      12.5
+     ]
+    },
+    "down": {
+     "texture": "items3d:block/straw_bed",
+     "uv": [
+      2.75,
+      12.25,
+      3.0,
+      12.5
+     ]
+    }
+   }
+  }
+ ],
+ "display": {
+  "gui": {
+   "rotation": [
+    30,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.625,
+    0.625,
+    0.625
+   ]
+  },
+  "ground": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    3,
+    0
+   ],
+   "scale": [
+    0.3,
+    0.3,
+    0.3
+   ]
+  },
+  "fixed": {
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.5,
+    0.5,
+    0.5
+   ]
+  },
+  "head": {
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    1,
+    1,
+    1
+   ]
+  },
+  "thirdperson_righthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    2.5,
+    0
+   ],
+   "scale": [
+    0.375,
+    0.375,
+    0.375
+   ]
+  },
+  "thirdperson_lefthand": {
+   "rotation": [
+    75,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    2.5,
+    0
+   ],
+   "scale": [
+    0.375,
+    0.375,
+    0.375
+   ]
+  },
+  "firstperson_righthand": {
+   "rotation": [
+    0,
+    45,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.4,
+    0.4,
+    0.4
+   ]
+  },
+  "firstperson_lefthand": {
+   "rotation": [
+    0,
+    225,
+    0
+   ],
+   "translation": [
+    0,
+    0,
+    0
+   ],
+   "scale": [
+    0.4,
+    0.4,
+    0.4
+   ]
+  }
+ }
+}

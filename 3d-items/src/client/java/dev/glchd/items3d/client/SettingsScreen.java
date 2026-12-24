@@ -45,13 +45,19 @@ public final class SettingsScreen extends ThemedScreen {
 		master(() -> c().enabled, v -> c().enabled = v, "Turns all 3D Items effects on or off (also controlled by Mod Hub).");
 
 		Section custom = section("Custom 3D Models");
-		toggle(custom, "Custom 3D models", () -> c().customModels, v -> c().customModels = v, "Use the handcrafted 3D models for buckets, boats, the mace, minecarts, potions and hero items.");
+		toggle(custom, "Custom 3D models", () -> c().customModels, v -> c().customModels = v, "Use the handcrafted 3D models for buckets, boats, the mace, minecarts, potions, weapons, tools and hero items.");
 		toggle(custom, "Buckets & Mob Buckets", () -> c().buckets, v -> c().buckets = v, "3D buckets, water/lava/milk/powder snow buckets and mob buckets with the mob peeking out.");
 		toggle(custom, "Boats & Chest Boats", () -> c().boats, v -> c().boats = v, "3D boats, rafts and chest boats with a 3D chest.");
-		toggle(custom, "Mace & Tools", () -> c().mace, v -> c().mace = v, "3D mace, and 3D thickness for swords, pickaxes, axes, shovels, hoes and spears.");
+		toggle(custom, "Mace & Tools", () -> c().mace, v -> c().mace = v, "3D mace, trident, bow, crossbow, brush, spyglass and other tools, and 3D thickness for swords, pickaxes, axes, shovels, hoes and spears.");
 		toggle(custom, "Minecarts", () -> c().minecarts, v -> c().minecarts = v, "3D minecarts with their chest, furnace, hopper or TNT cargo.");
 		toggle(custom, "Potions & Bottles", () -> c().potions, v -> c().potions = v, "3D potion flasks and bottles. Potion colours stay as in vanilla.");
-		toggle(custom, "Hero Items", () -> c().hero, v -> c().hero = v, "3D lanterns, campfires, torches, totem, compass, clock, gems, ingots, books, apples and more.");
+		toggle(custom, "Hero Items", () -> c().hero, v -> c().hero = v, "3D lanterns, campfires, torches, totem, compass, clock, gems, ingots, books, apples, chests (while falling), music discs, bundles, frames, signs, doors and more.");
+
+		Section fall = section("Falling Reactions");
+		toggle(fall, "Falling Reactions", () -> c().fallingReactions(), v -> c().fallingReactions = v,
+			"While you are falling, held chests, chest boats and the chest minecart fling their lids open and scream, and the axolotl in an axolotl bucket goes wide-eyed. Back to normal when you land.");
+		toggle(fall, "Chest Fall Scream Sound", () -> c().chestScreamSound(), v -> c().chestScreamSound = v,
+			"Play a comical scream when you start falling while holding a chest, chest boat or chest minecart.");
 
 		Section thick = section("Universal 3D Thickness");
 		toggle(thick, "Thicken all other flat items", () -> c().thickness, v -> c().thickness = v, "Gives every other flat item extra 3D depth.");

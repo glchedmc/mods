@@ -26,6 +26,8 @@ public final class Items3dConfig {
 	public float thicknessMultiplier = DEFAULT_THICKNESS;
 	public boolean applyGui = true;
 	public boolean applyWorld = true;
+	public Boolean fallingReactions = Boolean.TRUE;
+	public Boolean chestScreamSound = Boolean.TRUE;
 
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
@@ -67,10 +69,22 @@ public final class Items3dConfig {
 		thicknessMultiplier = DEFAULT_THICKNESS;
 		applyGui = true;
 		applyWorld = true;
+		fallingReactions = Boolean.TRUE;
+		chestScreamSound = Boolean.TRUE;
+	}
+
+	public boolean fallingReactions() {
+		return fallingReactions == null || fallingReactions;
+	}
+
+	public boolean chestScreamSound() {
+		return chestScreamSound == null || chestScreamSound;
 	}
 
 	public void sanitize() {
 		thicknessMultiplier = clampThickness(thicknessMultiplier);
+		if (fallingReactions == null) fallingReactions = Boolean.TRUE;
+		if (chestScreamSound == null) chestScreamSound = Boolean.TRUE;
 	}
 
 	public static Items3dConfig load(Path file) {

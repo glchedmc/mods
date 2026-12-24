@@ -4,13 +4,81 @@
  "elements": [
   {
    "from": [
+    2.0,
+    2.2,
+    2.0
+   ],
+   "to": [
+    14.0,
+    4.0,
+    14.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:entity/bell/bell_body",
+     "uv": [
+      6.0,
+      6.0,
+      12.0,
+      6.9
+     ]
+    },
+    "south": {
+     "texture": "items3d:entity/bell/bell_body",
+     "uv": [
+      18.0,
+      6.0,
+      24.0,
+      6.9
+     ]
+    },
+    "east": {
+     "texture": "items3d:entity/bell/bell_body",
+     "uv": [
+      12.0,
+      6.0,
+      18.0,
+      6.9
+     ]
+    },
+    "west": {
+     "texture": "items3d:entity/bell/bell_body",
+     "uv": [
+      0.0,
+      6.0,
+      6.0,
+      6.9
+     ]
+    },
+    "up": {
+     "texture": "items3d:entity/bell/bell_body",
+     "uv": [
+      6.0,
+      0.0,
+      12.0,
+      6.0
+     ]
+    },
+    "down": {
+     "texture": "items3d:entity/bell/bell_body",
+     "uv": [
+      12.0,
+      6.0,
+      18.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
     3.0,
-    1.0,
+    4.0,
     3.0
    ],
    "to": [
     13.0,
-    10.0,
+    6.5,
     13.0
    ],
    "faces": {
@@ -20,7 +88,7 @@
       5.0,
       5.0,
       10.0,
-      9.5
+      6.25
      ]
     },
     "south": {
@@ -29,7 +97,7 @@
       15.0,
       5.0,
       20.0,
-      9.5
+      6.25
      ]
     },
     "east": {
@@ -38,7 +106,7 @@
       10.0,
       5.0,
       15.0,
-      9.5
+      6.25
      ]
     },
     "west": {
@@ -47,7 +115,7 @@
       0.0,
       5.0,
       5.0,
-      9.5
+      6.25
      ]
     },
     "up": {
@@ -72,67 +140,67 @@
   },
   {
    "from": [
-    4.0,
-    10.0,
-    4.0
+    3.8,
+    6.5,
+    3.8
    ],
    "to": [
-    12.0,
-    13.0,
-    12.0
+    12.2,
+    9.5,
+    12.2
    ],
    "faces": {
     "north": {
      "texture": "items3d:entity/bell/bell_body",
      "uv": [
-      4.0,
-      4.0,
-      8.0,
-      5.5
+      4.2,
+      4.2,
+      8.4,
+      5.7
      ]
     },
     "south": {
      "texture": "items3d:entity/bell/bell_body",
      "uv": [
-      12.0,
-      4.0,
-      16.0,
-      5.5
+      12.6,
+      4.2,
+      16.8,
+      5.7
      ]
     },
     "east": {
      "texture": "items3d:entity/bell/bell_body",
      "uv": [
-      8.0,
-      4.0,
-      12.0,
-      5.5
+      8.4,
+      4.2,
+      12.6,
+      5.7
      ]
     },
     "west": {
      "texture": "items3d:entity/bell/bell_body",
      "uv": [
       0.0,
-      4.0,
-      4.0,
-      5.5
+      4.2,
+      4.2,
+      5.7
      ]
     },
     "up": {
      "texture": "items3d:entity/bell/bell_body",
      "uv": [
-      4.0,
+      4.2,
       0.0,
-      8.0,
-      4.0
+      8.4,
+      4.2
      ]
     },
     "down": {
      "texture": "items3d:entity/bell/bell_body",
      "uv": [
-      8.0,
-      4.0,
-      12.0,
+      8.4,
+      4.2,
+      12.6,
       0.0
      ]
     }
@@ -140,14 +208,218 @@
   },
   {
    "from": [
-    7,
-    13,
-    7
+    4.6,
+    9.5,
+    4.6
    ],
    "to": [
-    9,
-    15,
-    9
+    11.4,
+    11.5,
+    11.4
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:entity/bell/bell_body",
+     "uv": [
+      3.4,
+      3.4,
+      6.8,
+      4.4
+     ]
+    },
+    "south": {
+     "texture": "items3d:entity/bell/bell_body",
+     "uv": [
+      10.2,
+      3.4,
+      13.6,
+      4.4
+     ]
+    },
+    "east": {
+     "texture": "items3d:entity/bell/bell_body",
+     "uv": [
+      6.8,
+      3.4,
+      10.2,
+      4.4
+     ]
+    },
+    "west": {
+     "texture": "items3d:entity/bell/bell_body",
+     "uv": [
+      0.0,
+      3.4,
+      3.4,
+      4.4
+     ]
+    },
+    "up": {
+     "texture": "items3d:entity/bell/bell_body",
+     "uv": [
+      3.4,
+      0.0,
+      6.8,
+      3.4
+     ]
+    },
+    "down": {
+     "texture": "items3d:entity/bell/bell_body",
+     "uv": [
+      6.8,
+      3.4,
+      10.2,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    5.4,
+    11.5,
+    5.4
+   ],
+   "to": [
+    10.6,
+    13.0,
+    10.6
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:entity/bell/bell_body",
+     "uv": [
+      2.6,
+      2.6,
+      5.2,
+      3.35
+     ]
+    },
+    "south": {
+     "texture": "items3d:entity/bell/bell_body",
+     "uv": [
+      7.8,
+      2.6,
+      10.4,
+      3.35
+     ]
+    },
+    "east": {
+     "texture": "items3d:entity/bell/bell_body",
+     "uv": [
+      5.2,
+      2.6,
+      7.8,
+      3.35
+     ]
+    },
+    "west": {
+     "texture": "items3d:entity/bell/bell_body",
+     "uv": [
+      0.0,
+      2.6,
+      2.6,
+      3.35
+     ]
+    },
+    "up": {
+     "texture": "items3d:entity/bell/bell_body",
+     "uv": [
+      2.6,
+      0.0,
+      5.2,
+      2.6
+     ]
+    },
+    "down": {
+     "texture": "items3d:entity/bell/bell_body",
+     "uv": [
+      5.2,
+      2.6,
+      7.8,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    6.8,
+    13.0,
+    6.8
+   ],
+   "to": [
+    9.2,
+    14.2,
+    9.2
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:entity/bell/bell_body",
+     "uv": [
+      1,
+      1,
+      4,
+      3
+     ]
+    },
+    "south": {
+     "texture": "items3d:entity/bell/bell_body",
+     "uv": [
+      1,
+      1,
+      4,
+      3
+     ]
+    },
+    "east": {
+     "texture": "items3d:entity/bell/bell_body",
+     "uv": [
+      1,
+      1,
+      4,
+      3
+     ]
+    },
+    "west": {
+     "texture": "items3d:entity/bell/bell_body",
+     "uv": [
+      1,
+      1,
+      4,
+      3
+     ]
+    },
+    "up": {
+     "texture": "items3d:entity/bell/bell_body",
+     "uv": [
+      1,
+      1,
+      4,
+      3
+     ]
+    },
+    "down": {
+     "texture": "items3d:entity/bell/bell_body",
+     "uv": [
+      1,
+      1,
+      4,
+      3
+     ]
+    }
+   }
+  },
+  {
+   "from": [
+    7.2,
+    14.2,
+    7.2
+   ],
+   "to": [
+    8.8,
+    15.6,
+    8.8
    ],
    "faces": {
     "north": {
@@ -167,6 +439,106 @@
     },
     "down": {
      "texture": "items3d:block/dark_oak_planks"
+    }
+   }
+  },
+  {
+   "from": [
+    2.6,
+    1.9,
+    2.6
+   ],
+   "to": [
+    13.4,
+    2.2,
+    13.4
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:block/black_concrete"
+    },
+    "south": {
+     "texture": "items3d:block/black_concrete"
+    },
+    "east": {
+     "texture": "items3d:block/black_concrete"
+    },
+    "west": {
+     "texture": "items3d:block/black_concrete"
+    },
+    "up": {
+     "texture": "items3d:block/black_concrete"
+    },
+    "down": {
+     "texture": "items3d:block/black_concrete"
+    }
+   }
+  },
+  {
+   "from": [
+    7.0,
+    0.6,
+    7.0
+   ],
+   "to": [
+    9.0,
+    2.2,
+    9.0
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:entity/bell/bell_body",
+     "uv": [
+      1,
+      1,
+      4,
+      3
+     ]
+    },
+    "south": {
+     "texture": "items3d:entity/bell/bell_body",
+     "uv": [
+      1,
+      1,
+      4,
+      3
+     ]
+    },
+    "east": {
+     "texture": "items3d:entity/bell/bell_body",
+     "uv": [
+      1,
+      1,
+      4,
+      3
+     ]
+    },
+    "west": {
+     "texture": "items3d:entity/bell/bell_body",
+     "uv": [
+      1,
+      1,
+      4,
+      3
+     ]
+    },
+    "up": {
+     "texture": "items3d:entity/bell/bell_body",
+     "uv": [
+      1,
+      1,
+      4,
+      3
+     ]
+    },
+    "down": {
+     "texture": "items3d:entity/bell/bell_body",
+     "uv": [
+      1,
+      1,
+      4,
+      3
+     ]
     }
    }
   }

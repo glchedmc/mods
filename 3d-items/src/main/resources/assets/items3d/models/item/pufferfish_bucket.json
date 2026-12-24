@@ -548,67 +548,67 @@
   },
   {
    "from": [
-    5.15,
-    6.5,
-    5.75
+    4.475,
+    7.9,
+    5.075
    ],
    "to": [
-    9.65,
-    13.2,
-    10.25
+    10.325,
+    15.95,
+    10.925
    ],
    "faces": {
     "north": {
      "texture": "items3d:entity/fish/pufferfish",
      "uv": [
-      2.25,
-      2.25,
-      4.5,
-      5.6
+      2.925,
+      2.925,
+      5.85,
+      6.95
      ]
     },
     "south": {
      "texture": "items3d:entity/fish/pufferfish",
      "uv": [
-      6.75,
-      2.25,
-      9.0,
-      5.6
+      8.775,
+      2.925,
+      11.7,
+      6.95
      ]
     },
     "east": {
      "texture": "items3d:entity/fish/pufferfish",
      "uv": [
-      4.5,
-      2.25,
-      6.75,
-      5.6
+      5.85,
+      2.925,
+      8.775,
+      6.95
      ]
     },
     "west": {
      "texture": "items3d:entity/fish/pufferfish",
      "uv": [
       0.0,
-      2.25,
-      2.25,
-      5.6
+      2.925,
+      2.925,
+      6.95
      ]
     },
     "up": {
      "texture": "items3d:entity/fish/pufferfish",
      "uv": [
-      2.25,
+      2.925,
       0.0,
-      4.5,
-      2.25
+      5.85,
+      2.925
      ]
     },
     "down": {
      "texture": "items3d:entity/fish/pufferfish",
      "uv": [
-      4.5,
-      2.25,
-      6.75,
+      5.85,
+      2.925,
+      8.775,
       0.0
      ]
     }
@@ -616,7 +616,7 @@
    "rotation": {
     "origin": [
      8,
-     8,
+     9.5,
      8
     ],
     "axis": "z",
@@ -625,14 +625,14 @@
   },
   {
    "from": [
-    7.2,
-    8.0,
-    10.05
+    7.15,
+    9.5,
+    10.725
    ],
    "to": [
-    7.6,
-    11.5,
-    12.25
+    7.65,
+    13.3,
+    13.325
    ],
    "faces": {
     "north": {
@@ -693,7 +693,238 @@
    "rotation": {
     "origin": [
      8,
+     9.5,
+     8
+    ],
+    "axis": "z",
+    "angle": 22.5
+   }
+  },
+  {
+   "from": [
+    3.775,
+    10.1,
+    6.575
+   ],
+   "to": [
+    4.475,
+    11.3,
+    7.775
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:entity/fish/pufferfish",
+     "uv": [
+      0,
+      0,
+      2,
+      2
+     ]
+    },
+    "south": {
+     "texture": "items3d:entity/fish/pufferfish",
+     "uv": [
+      0,
+      0,
+      2,
+      2
+     ]
+    },
+    "east": {
+     "texture": "items3d:entity/fish/pufferfish",
+     "uv": [
+      0,
+      0,
+      2,
+      2
+     ]
+    },
+    "west": {
+     "texture": "items3d:entity/fish/pufferfish",
+     "uv": [
+      0,
+      0,
+      2,
+      2
+     ]
+    },
+    "up": {
+     "texture": "items3d:entity/fish/pufferfish",
+     "uv": [
+      0,
+      0,
+      2,
+      2
+     ]
+    },
+    "down": {
+     "texture": "items3d:entity/fish/pufferfish",
+     "uv": [
+      0,
+      0,
+      2,
+      2
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
      8,
+     9.5,
+     8
+    ],
+    "axis": "z",
+    "angle": 22.5
+   }
+  },
+  {
+   "from": [
+    10.325,
+    10.1,
+    6.575
+   ],
+   "to": [
+    11.025,
+    11.3,
+    7.775
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:entity/fish/pufferfish",
+     "uv": [
+      0,
+      0,
+      2,
+      2
+     ]
+    },
+    "south": {
+     "texture": "items3d:entity/fish/pufferfish",
+     "uv": [
+      0,
+      0,
+      2,
+      2
+     ]
+    },
+    "east": {
+     "texture": "items3d:entity/fish/pufferfish",
+     "uv": [
+      0,
+      0,
+      2,
+      2
+     ]
+    },
+    "west": {
+     "texture": "items3d:entity/fish/pufferfish",
+     "uv": [
+      0,
+      0,
+      2,
+      2
+     ]
+    },
+    "up": {
+     "texture": "items3d:entity/fish/pufferfish",
+     "uv": [
+      0,
+      0,
+      2,
+      2
+     ]
+    },
+    "down": {
+     "texture": "items3d:entity/fish/pufferfish",
+     "uv": [
+      0,
+      0,
+      2,
+      2
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     9.5,
+     8
+    ],
+    "axis": "z",
+    "angle": 22.5
+   }
+  },
+  {
+   "from": [
+    5.675,
+    15.95,
+    6.575
+   ],
+   "to": [
+    6.875,
+    16.75,
+    7.775
+   ],
+   "faces": {
+    "north": {
+     "texture": "items3d:entity/fish/pufferfish",
+     "uv": [
+      0,
+      0,
+      2,
+      2
+     ]
+    },
+    "south": {
+     "texture": "items3d:entity/fish/pufferfish",
+     "uv": [
+      0,
+      0,
+      2,
+      2
+     ]
+    },
+    "east": {
+     "texture": "items3d:entity/fish/pufferfish",
+     "uv": [
+      0,
+      0,
+      2,
+      2
+     ]
+    },
+    "west": {
+     "texture": "items3d:entity/fish/pufferfish",
+     "uv": [
+      0,
+      0,
+      2,
+      2
+     ]
+    },
+    "up": {
+     "texture": "items3d:entity/fish/pufferfish",
+     "uv": [
+      0,
+      0,
+      2,
+      2
+     ]
+    },
+    "down": {
+     "texture": "items3d:entity/fish/pufferfish",
+     "uv": [
+      0,
+      0,
+      2,
+      2
+     ]
+    }
+   },
+   "rotation": {
+    "origin": [
+     8,
+     9.5,
      8
     ],
     "axis": "z",
