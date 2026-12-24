@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "pixelartstudio",
+	"version": "${version}",
+	"name": "In-Game Pixel Art Studio",
+	"description": "Pixel art studio inside Minecraft: 16x16, 24x24 and 32x32 canvases, a 24-colour real block palette, pencil with smooth drag lines, eraser, fill bucket, eyedropper, Mirror X, 40-step undo/redo, grid and coordinate rulers, a survival Build Blueprint shopping list, a 12-slot gallery, starter templates, crisp PNG export, and online Pictionary with 80 Minecraft prompts, live streamed drawing and Join Queue matchmaking. Open with /pixelart. Client-only.",
+	"authors": [
+		"GLCHD",
+		"Grok"
+	],
+	"license": "MIT",
+	"icon": "assets/pixelartstudio/icon.png",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "In-Game Pixel Art Studio",
+			"class": "dev.glchd.pixelartstudio.client.HubControl"
+		}
+	},
+	"entrypoints": {
+		"client": [
+			"dev.glchd.pixelartstudio.client.PixelArtStudioClient"
+		],
+		"modmenu": [
+			"dev.glchd.pixelartstudio.client.ModMenuCompat"
+		]
+	},
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "${mc}",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
