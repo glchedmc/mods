@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "redstonepinball",
+	"version": "${version}",
+	"name": "Redstone Pinball",
+	"description": "Arcade Redstone Pinball inside Minecraft: glowing redstone pop bumpers, piston slingshots, Creeper drop targets that start multiball, a Nether Portal spinner, rollover lanes with multipliers, Kickback, ball save, nudging and tilt, an LED scoreboard with high scores, and Online 1v1 Score Battles. Open with /pinball. Client-only.",
+	"authors": [
+		"GLCHD",
+		"Grok"
+	],
+	"license": "MIT",
+	"icon": "assets/redstonepinball/icon.png",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Redstone Pinball",
+			"class": "dev.glchd.redstonepinball.client.HubControl"
+		}
+	},
+	"entrypoints": {
+		"client": [
+			"dev.glchd.redstonepinball.client.RedstonePinballClient"
+		],
+		"modmenu": [
+			"dev.glchd.redstonepinball.client.ModMenuCompat"
+		]
+	},
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "${mc}",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
