@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "ingameuno",
+	"version": "${version}",
+	"name": "In-Game Uno",
+	"description": "Play Uno inside Minecraft against 3 AI opponents with the full 108-card deck, Wild color picker, UNO! callouts, optional stacking and draw-until-playable rules, AI speed/difficulty and persistent stats. Open with /uno. Client-only.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"icon": "assets/ingameuno/icon.png",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "In-Game Uno",
+			"class": "dev.glchd.ingameuno.client.HubControl"
+		}
+	},
+	"entrypoints": {
+		"client": ["dev.glchd.ingameuno.client.InGameUnoClient"],
+		"modmenu": ["dev.glchd.ingameuno.client.ModMenuCompat"]
+	},
+	"suggests": {
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "${mc}",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
