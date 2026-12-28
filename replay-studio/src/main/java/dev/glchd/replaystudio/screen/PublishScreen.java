@@ -52,6 +52,8 @@ public class PublishScreen extends Panel {
 	private @Nullable Clip preview;
 	private String saturnStatus = "";
 	private int scroll;
+	private int bodyScroll, bodyContent, bodyTop, bodyBottom;
+	private int musicListX, musicListY, musicListW, musicListH;
 	private boolean vertical;
 
 	public PublishScreen(@Nullable Screen parent, Path media, String kind) {
@@ -233,7 +235,7 @@ public class PublishScreen extends Panel {
 
 	// ------------------------------------------------------------------ drawing
 	private void field(GuiGraphicsExtractor g, int x, int y, int w, String value, String hint, int id) {
-		Ui.rrb(g, x, y, w, 15, 3, 0xFF10131C, typing == id ? Ui.C_ACCENT : Ui.C_CARD_BORDER);
+		Ui.rrb(g, x, y, w, 15, 5, 0xFF10131C, typing == id ? Ui.C_ACCENT : Ui.C_CARD_BORDER);
 		boolean empty = value.isEmpty();
 		String shown = empty && typing != id ? hint : value + (typing == id && (System.currentTimeMillis() / 500) % 2 == 0 ? "_" : "");
 		label(g, clipText(shown, w - 8), x + 4, y + 4, empty && typing != id ? Ui.C_SUB : Ui.C_TEXT);
@@ -254,11 +256,17 @@ public class PublishScreen extends Panel {
 		button(g, px + pw - 20, py + 5, 14, 14, "x", false, true, this::onClose, "Close (Esc)");
 
 		int top = py + 24, bottom = py + ph - 26;
+		bodyTop = top;
+		bodyBottom = bottom;
+		bodyScroll = Math.max(0, Math.min(bodyScroll, Math.max(0, bodyContent - (bottom - top))));
+		g.enableScissor(px + 1, top - 2, px + pw - 1, bottom);
+		clip(px + 1, top - 2, px + pw - 1, bottom);
 		int colW = (pw - 30) / 2;
 		int lx = px + 10, rx = lx + colW + 10;
 
 		// left column: text + categories + platforms
-		int y = top;
+		int y = top - bodyScroll;
+		int leftTop = y;
 		header(g, lx, y, colW, "Title");
 		y += 11;
 		field(g, lx, y, colW, title, "Title", 1);
@@ -317,7 +325,12 @@ public class PublishScreen extends Panel {
 				}
 				selected.put(p, !selected.get(p));
 			}, conn ? "Connected. Click to toggle." : "Not connected. Click to set up " + Accounts.LABELS[i]);
-			if (!conn) g.fill(bx + bw - 5, byy + 2, bx + bw - 2, byy + 5, Ui.C_WARN);
+			// connection status badge: green dot = connected, amber ring = not connected
+			if (conn) Ui.rr(g, bx + bw - 7, byy + 3, 4, 4, 2, Ui.C_GOOD);
+			else {
+				Ui.rr(g, bx + bw - 8, byy + 2, 6, 6, 3, Ui.C_WARN);
+				Ui.rr(g, bx + bw - 7, byy + 3, 4, 4, 2, 0xFF1E1E2A);
+			}
 		}
 		y += 17 * ((Accounts.PLATFORMS.length + cols - 1) / cols) + 3;
 		int hw = (colW - 3) / 2;
@@ -325,14 +338,17 @@ public class PublishScreen extends Panel {
 		int pw3 = (hw - 4) / 3;
 		for (int i = 0; i < 3; i++) {
 			final String v = pv[i];
-			button(g, lx + i * (pw3 + 2), y, pw3, 14, v.substring(0, 1).toUpperCase() + v.substring(1, 3), privacy.equals(v), true, () -> privacy = v, "Privacy: " + v);
+			String pl = v.substring(0, 1).toUpperCase() + v.substring(1);
+			if (font.width(pl) > pw3 - 4) pl = pl.substring(0, 3);
+			button(g, lx + i * (pw3 + 2), y, pw3, 14, pl, privacy.equals(v), true, () -> privacy = v, "Privacy: " + v);
 		}
 		field(g, lx + hw + 3, y, hw, subreddit, "subreddit", 4);
 		y += 17;
 		toggle(g, lx, y, colW, vertical ? "Vertical 9:16 (Shorts / Reels)" : "Widescreen 16:9", vertical, () -> vertical = !vertical, "Marks the post as vertical: adds #Shorts on YouTube");
 
+		int leftEnd = y + 14;
 		// right column: music + queue
-		y = top;
+		y = top - bodyScroll;
 		header(g, rx, y, colW, "Music track");
 		y += 11;
 		field(g, rx, y, colW - 62, musicSearch, "Search music...", 5);
@@ -351,7 +367,12 @@ public class PublishScreen extends Panel {
 		}
 		int rows = listH / 12;
 		musicScroll = Math.max(0, Math.min(musicScroll, Math.max(0, shown.size() - rows)));
-		clip(rx, y, rx + colW, y + listH);
+		clip(rx, Math.max(y, top - 2), rx + colW, Math.min(y + listH, bottom));
+		g.enableScissor(rx + 1, Math.max(y + 1, top - 2), rx + colW - 1, Math.max(Math.max(y + 1, top - 2) + 1, Math.min(y + listH - 1, bottom)));
+		musicListX = rx;
+		musicListY = y;
+		musicListW = colW;
+		musicListH = listH;
 		for (int i = musicScroll; i < shown.size() && i < musicScroll + rows; i++) {
 			MusicLibrary.Track t = shown.get(i);
 			int ry = y + 2 + (i - musicScroll) * 12;
@@ -366,7 +387,9 @@ public class PublishScreen extends Panel {
 				musicIndex = tracks.indexOf(t);
 			};
 		}
-		clip(0, 0, width, height);
+		g.disableScissor();
+		g.enableScissor(px + 1, top - 2, px + pw - 1, bottom);
+		clip(px + 1, top - 2, px + pw - 1, bottom);
 		Hit lh = hit(rx, y, colW, listH);
 		if (lh != null) lh.tip = "Scroll to see more tracks";
 		y += listH + 4;
@@ -406,6 +429,17 @@ public class PublishScreen extends Panel {
 			y += 13;
 		}
 
+		bodyContent = Math.max(leftEnd, y) - (top - bodyScroll) + 2;
+		g.disableScissor();
+		clip(0, 0, width, height);
+		int viewH = bottom - top;
+		if (bodyContent > viewH) {
+			int knobH = Math.max(14, viewH * viewH / bodyContent);
+			int knobY = top + (viewH - knobH) * bodyScroll / Math.max(1, bodyContent - viewH);
+			Ui.rr(g, px + pw - 5, top, 3, viewH, 1, Ui.C_TRACK);
+			Ui.rr(g, px + pw - 5, knobY, 3, knobH, 1, Ui.C_ACCENT);
+		}
+
 		// footer
 		int fy = py + ph - 22;
 		g.fill(px + 8, fy - 3, px + pw - 8, fy - 2, Ui.C_CARD_BORDER);
@@ -438,7 +472,11 @@ public class PublishScreen extends Panel {
 
 	@Override
 	public boolean mouseScrolled(double x, double y, double sx, double sy) {
-		musicScroll = Math.max(0, musicScroll - (int) Math.signum(sy));
+		if (x >= musicListX && x < musicListX + musicListW && y >= musicListY && y < musicListY + musicListH) {
+			musicScroll = Math.max(0, musicScroll - (int) Math.signum(sy));
+			return true;
+		}
+		bodyScroll = Math.max(0, bodyScroll - (int) Math.round(sy * 18));
 		return true;
 	}
 

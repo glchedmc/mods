@@ -12,8 +12,8 @@ A client-only Fabric mod for Minecraft **26.3** and **26.4** that adds replay re
 
 | Minecraft | Source | Jar |
 |---|---|---|
-| 26.3 | `replay-studio/` | `replaystudio-1.4.0+mc26.3.jar` |
-| 26.4 | `replay-studio/26.4/` | `replaystudio-1.4.0+mc26.4.jar` |
+| 26.3 | `replay-studio/` | `replaystudio-1.4.1+mc26.3.jar` |
+| 26.4 | `replay-studio/26.4/` | `replaystudio-1.4.1+mc26.4.jar` |
 
 Needs Fabric Loader 0.20.1+ and Fabric API. ffmpeg is optional (see below).
 
@@ -81,6 +81,13 @@ Needs Fabric Loader 0.20.1+ and Fabric API. ffmpeg is optional (see below).
 - **Music track:** pick a track from `~/.saturn/music/` (shared with Saturn) and set its volume and start offset. The choice is written to the Saturn sidecar.
 - **Accounts:** set up in the **Accounts** screen. Connected accounts are stored in `~/.saturn/social-accounts.json` using Saturn's shared format (`schemaVersion: 1`, `targets[]`, owner-only `0600` permissions), so an account connected in Saturn or in-game works in both. Replay Studio's own extras (custom categories, remembered platforms, media host) are kept in `~/.saturn/replaystudio-publish.json`.
 - YouTube, Instagram, TikTok, X, Twitch and Reddit need a developer app client ID (and sign-in in your browser). Discord webhooks and Bluesky app passwords work without one.
+
+### 7. 1.4.1: cleaner UI and Saturn music
+- **Cleaner, smoother UI:** rounded corners are softly anti-aliased, panels and cards use thin low-contrast hairlines with a gentle top highlight and a faint shadow, and buttons, category chips and tabs are pill-shaped with clear hover and selected states.
+- **Controls:** sliders have slimmer rounded tracks and round thumbs that grow on hover; off switches get a darker inset track; text fields have rounder corners.
+- **Clip editor timeline:** rounded timeline bar, a soft rounded selection tint for the trimmed range, rounded trim handles with a subtle shadow, and a crisp playhead with a rounded knob. Game / Voice / Mic stem badges are pills.
+- **Music:** the music picker also finds tracks in Saturn's own app-data music folder (Saturn Client and Saturn Lite, including their custom/ subfolders).
+- Responsive layout, scrolling and clipping fixes for the clip editor, publish, accounts, photo review and gallery screens.
 
 ## Controls
 

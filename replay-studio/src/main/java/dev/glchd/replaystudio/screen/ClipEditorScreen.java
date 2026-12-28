@@ -56,6 +56,16 @@ public class ClipEditorScreen extends Panel {
 	private String postTitle = "";
 	private String postCategory = "highlights";
 	private int typingField; // 0 none, 1 caption, 2 title
+	private int sideScroll, sideContent, sideX, sideY, sideH, sideWi;
+
+	@Override
+	public boolean mouseScrolled(double mx, double my, double sx, double sy) {
+		if (mx >= sideX && mx < sideX + sideWi && my >= sideY && my < sideY + sideH) {
+			sideScroll = Math.max(0, sideScroll - (int) Math.round(sy * 18));
+			return true;
+		}
+		return super.mouseScrolled(mx, my, sx, sy);
+	}
 	private float @Nullable [] wave;
 	private volatile String saturnStatus = "";
 
@@ -287,7 +297,7 @@ public class ClipEditorScreen extends Panel {
 	@Override
 	protected void draw(GuiGraphicsExtractor g) {
 		g.fill(0, 0, width, height, 0xFF0B0B10);
-		// top bar
+		// top bar (responsive: drops the file name, then shortens button labels, so nothing overlaps on narrow windows)
 		Ui.rrb(g, 4, 2, width - 8, 18, 5, Ui.C_PANEL, Ui.C_PANEL_BORDER);
 		int x = 8;
 		button(g, x, 4, 40, 14, "Close", false, true, this::onClose, "Save the edit and go back (Esc)");
@@ -295,23 +305,25 @@ public class ClipEditorScreen extends Panel {
 		Component title = Component.literal("Clip Editor").withStyle(ChatFormatting.BOLD);
 		g.text(font, title, x, 7, Ui.C_TEXT, false);
 		x += font.width(title) + 8;
-		label(g, clipText(file.getFileName().toString(), Math.max(30, width / 3)), x, 7, Ui.C_SUB);
-		int rx = width - 8;
-		rx -= 56;
-		rx -= 118;
-		button(g, rx, 4, 114, 14, "Send to Saturn Studio", true, true, this::sendToSaturn, "Save caption, title and category into the Saturn sidecar so Saturn's Clips Studio can post it");
-		rx -= 4;
-		rx -= 92;
-		button(g, rx, 4, 88, 14, "Post Everywhere", true, true, () -> {
+		boolean narrow = width < 470;
+		String saturnLab = narrow ? "Saturn" : "Send to Saturn Studio";
+		String postLab = narrow ? "Post" : "Post Everywhere";
+		int satW = Math.max(narrow ? 44 : 114, font.width(saturnLab) + 12);
+		int postW = Math.max(narrow ? 36 : 88, font.width(postLab) + 12);
+		int rx = width - 8 - satW;
+		button(g, rx, 4, satW, 14, saturnLab, true, true, this::sendToSaturn, "Save caption, title and category into the Saturn sidecar so Saturn's Clips Studio can post it");
+		rx -= 4 + postW;
+		button(g, rx, 4, postW, 14, postLab, true, true, () -> {
 			save();
 			Minecraft.getInstance().gui.setScreen(new PublishScreen(this, file, file.startsWith(Studio.renders()) ? "render" : "clip"));
 		}, "One-click post to YouTube, Instagram, X, TikTok, Twitch, Discord, Bluesky, Reddit and webhooks");
-		rx -= 4;
+		rx -= 4 + 54;
 		button(g, rx, 4, 54, 14, "Export", true, !exporting, this::export, "Render the trimmed clip with speed, 9:16 crop and captions (E)");
 		rx -= 40;
 		button(g, rx, 4, 38, 14, "Redo", false, !redo.isEmpty(), this::doRedo, "Ctrl+Y");
 		rx -= 40;
 		button(g, rx, 4, 38, 14, "Undo", false, !undo.isEmpty(), this::doUndo, "Ctrl+Z");
+		if (rx - 8 > x + 24) label(g, clipText(file.getFileName().toString(), rx - 8 - x), x, 7, Ui.C_SUB);
 
 		// layout
 		int sideW = Math.min(190, width / 3);
@@ -378,9 +390,18 @@ public class ClipEditorScreen extends Panel {
 			centered(g, loadStatus.isEmpty() ? "Loading preview..." : loadStatus, px + pw / 2, py + ph / 2 - 4, Ui.C_SUB);
 		}
 
-		// side panel
+		// side panel (scrollable + clipped so nothing bleeds into the timeline on short windows)
 		Ui.rrb(g, sx, py, sideW, ph, 5, Ui.C_PANEL, Ui.C_PANEL_BORDER);
-		int y = py + 6, w = sideW - 12, lx = sx + 6;
+		sideX = sx;
+		sideY = py;
+		sideH = ph;
+		sideWi = sideW;
+		int sideView = Math.max(20, ph - 8);
+		sideScroll = Math.max(0, Math.min(sideScroll, Math.max(0, sideContent - sideView)));
+		g.enableScissor(sx + 1, py + 1, sx + sideW - 1, py + ph - 1);
+		clip(sx + 1, py + 1, sx + sideW - 1, py + ph - 1);
+		int y = py + 6 - sideScroll, w = sideW - 16, lx = sx + 6;
+		int sideTop = y;
 		header(g, lx, y, w, "Trim");
 		y += 13;
 		label(g, "In " + fmt(edit.in) + "   Out " + fmt(edit.out), lx, y, Ui.C_SUB);
@@ -425,7 +446,7 @@ public class ClipEditorScreen extends Panel {
 		y += 17;
 		if (selectedCaption >= 0 && selectedCaption < edit.captions.size()) {
 			ClipEdit.Caption c = edit.captions.get(selectedCaption);
-			Ui.rrb(g, lx, y, w, 14, 3, 0xFF10131C, typing ? Ui.C_ACCENT : Ui.C_CARD_BORDER);
+			Ui.rrb(g, lx, y, w, 14, 5, 0xFF10131C, typing ? Ui.C_ACCENT : Ui.C_CARD_BORDER);
 			label(g, clipText((typing ? "> " : "") + c.text + (typing ? "_" : ""), w - 6), lx + 3, y + 3, Ui.C_TEXT);
 			Hit th = hit(lx, y, w, 14);
 			if (th != null) th.left = () -> typing = true;
@@ -446,7 +467,7 @@ public class ClipEditorScreen extends Panel {
 			button(g, lx, y, w, 14, "Delete caption", false, true, () -> { checkpoint(); edit.captions.remove(c); selectedCaption = -1; typing = false; }, null);
 			y += 17;
 		}
-		for (int i = 0; i < edit.captions.size() && y < py + ph - 16; i++) {
+		for (int i = 0; i < edit.captions.size(); i++) {
 			final int ci = i;
 			ClipEdit.Caption c = edit.captions.get(i);
 			if (ci == selectedCaption) continue;
@@ -454,7 +475,7 @@ public class ClipEditorScreen extends Panel {
 			y += 14;
 		}
 
-		if (y < py + ph - 62) {
+		{
 			header(g, lx, y, w, "Post to Saturn");
 			y += 13;
 			field(g, lx, y, w, postTitle, "Title", typingField == 2, () -> typingField = 2);
@@ -462,14 +483,25 @@ public class ClipEditorScreen extends Panel {
 			field(g, lx, y, w, postCaption, "Caption", typingField == 1, () -> typingField = 1);
 			y += 17;
 			String[] cats = dev.glchd.replaystudio.core.SaturnMeta.CATEGORIES;
-			int cbw = (w - 5 * 2) / 6;
+			int cbw = (w - 2 * 3) / 3;
 			for (int i = 0; i < cats.length; i++) {
 				final String cc = cats[i];
-				String lab = cc.equals("highlights") ? "Highl." : cc.equals("cinematic") ? "Cinema" : Character.toUpperCase(cc.charAt(0)) + cc.substring(1);
-				button(g, lx + i * (cbw + 2), y, cbw, 13, lab, postCategory.equals(cc), true, () -> postCategory = cc, cc);
+				String lab = Character.toUpperCase(cc.charAt(0)) + cc.substring(1);
+				button(g, lx + (i % 3) * (cbw + 3), y + (i / 3) * 16, cbw, 14, lab, postCategory.equals(cc), true, () -> postCategory = cc, "Category: " + cc);
 			}
-			y += 16;
+			y += 34;
 			if (!saturnStatus.isEmpty()) label(g, clipText(saturnStatus, w), lx, y, Ui.C_GOOD);
+		}
+
+		sideContent = (y + sideScroll) - sideTop + 4;
+		g.disableScissor();
+		clip(0, 0, width, height);
+		if (sideContent > sideView) {
+			int trackH = ph - 6;
+			int knobH = Math.max(12, trackH * sideView / sideContent);
+			int knobY = py + 3 + (trackH - knobH) * sideScroll / Math.max(1, sideContent - sideView);
+			Ui.rr(g, sx + sideW - 5, py + 3, 3, trackH, 1, Ui.C_TRACK);
+			Ui.rr(g, sx + sideW - 5, knobY, 3, knobH, 1, Ui.C_ACCENT);
 		}
 
 		// bottom timeline
@@ -478,10 +510,11 @@ public class ClipEditorScreen extends Panel {
 		tlX0 = 12;
 		tlX1 = width - 12;
 		tlY = by + 6;
-		g.fill(tlX0, tlY, tlX1, tlY + 16, 0xFF15151D);
+		Ui.rr(g, tlX0, tlY, tlX1 - tlX0, 16, 4, 0xFF15151D);
 		int ix = tToX(edit.in), ox = tToX(edit.out);
-		g.fill(tlX0, tlY, ix, tlY + 16, 0xAA000000);
-		g.fill(ox, tlY, tlX1, tlY + 16, 0xAA000000);
+		// trimmed-away parts: dim rounded caps
+		if (ix - tlX0 > 1) Ui.rr(g, tlX0, tlY, ix - tlX0, 16, 4, 0x99000000);
+		if (tlX1 - ox > 1) Ui.rr(g, ox, tlY, tlX1 - ox, 16, 4, 0x99000000);
 		float[] wv = wave;
 		if (wv != null && wv.length > 0) {
 			int mid = tlY + 8;
@@ -495,16 +528,43 @@ public class ClipEditorScreen extends Panel {
 		} else {
 			label(g, "no audio track", tlX0 + 6, tlY + 4, 0xFF55556A);
 		}
-		// trim handles with grips
-		Ui.rr(g, ix - 2, tlY - 3, 6, 22, 2, Ui.C_GOOD);
-		Ui.rr(g, ox - 4, tlY - 3, 6, 22, 2, Ui.C_BAD);
-		g.fill(ix, tlY, ix + 3, tlY + 16, Ui.C_GOOD);
-		g.fill(ox - 3, tlY, ox, tlY + 16, Ui.C_BAD);
+		// selected range: soft rounded selection pill outline
+		if (ox - ix >= 2) {
+			Ui.rr(g, ix, tlY, ox - ix, 16, 3, 0x337DDC9A);
+			g.fill(ix + 2, tlY, ox - 2, tlY + 1, 0xCC7DDC9A);
+			g.fill(ix + 2, tlY + 15, ox - 2, tlY + 16, 0xCC7DDC9A);
+		}
+		// trim handles with grips; hovered / dragged handle grows and brightens
+		boolean hovIn = Math.abs(mouseX - ix) <= 6 && mouseY >= tlY - 4 && mouseY <= tlY + 20;
+		boolean hovOut = !hovIn && Math.abs(mouseX - ox) <= 6 && mouseY >= tlY - 4 && mouseY <= tlY + 20;
+		boolean actIn = hovIn || (dragging != null && dragHandle == 1);
+		boolean actOut = hovOut || (dragging != null && dragHandle == 2);
+		int gi = actIn ? 8 : 6, go = actOut ? 8 : 6;
+		Ui.rr(g, ix - gi / 2, tlY - 2, gi, 22, gi / 2, 0x40000000);
+		Ui.rr(g, ox - go / 2 - 1, tlY - 2, go, 22, go / 2, 0x40000000);
+		Ui.rr(g, ix - gi / 2 + 1, tlY - 3, gi, 22, gi / 2, actIn ? 0xFFB6F5C8 : Ui.C_GOOD);
+		Ui.rr(g, ox - go / 2 - 1, tlY - 3, go, 22, go / 2, actOut ? 0xFFFFA3A3 : Ui.C_BAD);
+		g.fill(ix - 1, tlY + 2, ix + 1, tlY + 4, 0xFF0B2A16);
+		g.fill(ix - 1, tlY + 7, ix + 1, tlY + 9, 0xFF0B2A16);
+		g.fill(ix - 1, tlY + 12, ix + 1, tlY + 14, 0xFF0B2A16);
+		g.fill(ox - 1, tlY + 2, ox + 1, tlY + 4, 0xFF2A0B0B);
+		g.fill(ox - 1, tlY + 7, ox + 1, tlY + 9, 0xFF2A0B0B);
+		g.fill(ox - 1, tlY + 12, ox + 1, tlY + 14, 0xFF2A0B0B);
+		if (actIn) label(g, "In " + fmt(edit.in), Math.max(tlX0, ix - 4), tlY - 12, Ui.C_GOOD);
+		if (actOut) {
+			String ol = "Out " + fmt(edit.out);
+			label(g, ol, Math.min(tlX1 - font.width(ol), ox - font.width(ol) + 4), tlY - 12, Ui.C_BAD);
+		}
 		for (ClipEdit.Caption c : edit.captions) {
-			g.fill(tToX(c.start), tlY + 12, Math.max(tToX(c.start) + 2, tToX(c.end)), tlY + 15, 0xFF000000 | ClipEdit.COLORS[c.color]);
+			int cs = tToX(c.start), ce = Math.max(cs + 2, tToX(c.end));
+			Ui.rr(g, cs, tlY + 12, ce - cs, 3, 1, 0xFF000000 | ClipEdit.COLORS[c.color]);
 		}
 		int hx = tToX(t);
-		g.fill(hx - 1, tlY - 2, hx + 1, tlY + 18, 0xFFFFFFFF);
+		g.fill(hx + 1, tlY - 1, hx + 2, tlY + 17, 0x55000000);
+		g.fill(hx, tlY - 1, hx + 1, tlY + 17, 0xFFFFFFFF);
+		// playhead head: small rounded knob
+		Ui.rr(g, hx - 3, tlY - 6, 7, 6, 3, 0xFFFFFFFF);
+		Ui.rr(g, hx - 1, tlY - 4, 3, 2, 1, Ui.C_ACCENT);
 		Hit tl = hit(tlX0, tlY - 2, tlX1 - tlX0, 20);
 		if (tl != null) {
 			tl.tip = "Drag to scrub. Drag the green/red handles to trim.";
@@ -527,13 +587,28 @@ public class ClipEditorScreen extends Panel {
 		cx0 += 28;
 		String info = fmt(t) + " / " + fmt(edit.duration) + "   out " + fmt(edit.outputLength()) + " at " + String.format(Locale.ROOT, "%.2fx", edit.speed);
 		label(g, info, cx0, cy0 + 4, Ui.C_TEXT);
+		// audio stem cues: which separate stems this clip has (Game / Voice chat / Mic)
+		int stx = width - 12;
+		String[] stemIds = {"mic", "svc", "game"};
+		String[] stemLabs = {"Mic", "Voice", "Game"};
+		int[] stemCols = {0xFFFFB86B, 0xFF7DDC9A, 0xFF7FB2FF};
+		for (int i = 0; i < 3; i++) {
+			boolean has = Files.exists(dev.glchd.replaystudio.saturn.SaturnBridge.stemFile(file, stemIds[i]));
+			int pw2 = font.width(stemLabs[i]) + 12;
+			stx -= pw2;
+			if (stx < cx0 + font.width(info) + 8) break;
+			Ui.pill(g, stx, cy0 + 1, pw2 - 3, 13, has ? 0xFF1B2230 : 0xFF14141B, has ? Ui.alpha(stemCols[i], 0.55f) : 0xFF262633);
+			Ui.rr(g, stx + 3, cy0 + 5, 4, 4, 2, has ? stemCols[i] : 0xFF44445A);
+			label(g, stemLabs[i], stx + 9, cy0 + 4, has ? Ui.C_TEXT : 0xFF5A5A6E);
+			stx -= 3;
+		}
 		if (!exportStatus.isEmpty()) {
 			label(g, clipText(exportStatus, width - 24), 12, by - 11, exporting ? Ui.C_WARN : Ui.C_GOOD);
 		}
 	}
 
 	private void field(GuiGraphicsExtractor g, int fx, int y, int w, String value, String hint, boolean active, Runnable focus) {
-		Ui.rrb(g, fx, y, w, 15, 3, 0xFF10131C, active ? Ui.C_ACCENT : Ui.C_CARD_BORDER);
+		Ui.rrb(g, fx, y, w, 15, 5, 0xFF10131C, active ? Ui.C_ACCENT : Ui.C_CARD_BORDER);
 		boolean empty = value.isEmpty();
 		String shown = empty && !active ? hint : value + (active && (System.currentTimeMillis() / 500) % 2 == 0 ? "_" : "");
 		label(g, clipText(shown, w - 8), fx + 4, y + 4, empty && !active ? Ui.C_SUB : Ui.C_TEXT);

@@ -721,7 +721,7 @@ public final class Publishers {
 			return "reddit";
 		}
 
-		static final String UA = "ReplayClipStudio/1.4.0 (by GLCHD and Grok)";
+		static final String UA = "ReplayClipStudio/1.4.1 (by GLCHD and Grok)";
 
 		static Map<String, String> auth() throws Exception {
 			Map<String, String> h = bearer(OAuthLoopback.validToken("reddit", Endpoints.redditToken, true));

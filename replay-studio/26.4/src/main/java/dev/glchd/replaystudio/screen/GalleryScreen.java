@@ -187,47 +187,61 @@ public class GalleryScreen extends Panel {
 
 		int bx = px + pw - 22;
 		button(g, bx, py + 6, 14, 14, "x", false, true, this::onClose, "Close (Esc)");
-		bx -= 58;
-		button(g, bx, py + 6, 54, 14, "Settings", false, true, () -> Minecraft.getInstance().gui.setScreen(new ConfigScreen(this)), "Open Replay Studio settings (/replay settings)");
+		boolean compactHead = pw < 470;
+		int setW = compactHead ? 22 : 54;
+		bx -= setW + 4;
+		button(g, bx, py + 6, setW, 14, compactHead ? "Set" : "Settings", false, true, () -> Minecraft.getInstance().gui.setScreen(new ConfigScreen(this)), "Open Replay Studio settings (/replay settings)");
 		boolean inWorld = Minecraft.getInstance().level != null;
 		if (Recorder.recording()) {
 			bx -= 48;
 			button(g, bx, py + 6, 44, 14, Recorder.paused() ? "Resume" : "Pause", Recorder.paused(), true, Recorder::togglePause, "Pause or resume recording");
 		}
-		bx -= 62;
-		button(g, bx, py + 6, 58, 14, "Take Photo", false, inWorld, () -> {
+		int photoW = compactHead ? 42 : 58;
+		bx -= photoW + 4;
+		button(g, bx, py + 6, photoW, 14, compactHead ? "Photo" : "Take Photo", false, inWorld, () -> {
 			Minecraft.getInstance().gui.setScreen(null);
 			Minecraft.getInstance().execute(dev.glchd.replaystudio.capture.PhotoCapture::request);
 		}, "Snap a photo from the current POV (F7)");
 		if (tab != 1) {
-			bx -= 78;
-			button(g, bx, py + 6, 74, 14, categoryFilter.isEmpty() ? "All categories" : dev.glchd.replaystudio.social.Categories.get(categoryFilter).label, !categoryFilter.isEmpty(), true, () -> {
+			int catW = compactHead ? 58 : 74;
+			bx -= catW + 4;
+			button(g, bx, py + 6, catW, 14, categoryFilter.isEmpty() ? (compactHead ? "Category" : "All categories") : dev.glchd.replaystudio.social.Categories.get(categoryFilter).label, !categoryFilter.isEmpty(), true, () -> {
 				List<dev.glchd.replaystudio.social.Categories.Preset> cs = dev.glchd.replaystudio.social.Categories.all();
 				int idx = -1;
 				for (int i = 0; i < cs.size(); i++) if (cs.get(i).id.equals(categoryFilter)) idx = i;
 				categoryFilter = idx + 1 >= cs.size() ? "" : cs.get(idx + 1).id;
 				scroll = 0;
 			}, "Filter this gallery by category (click to cycle)");
-			bx -= 4;
 		}
-		bx -= 86;
-		button(g, bx, py + 6, 82, 14, Recorder.recording() ? "■ Stop Replay" : "● Start Replay", Recorder.recording(), inWorld,
+		int recW = compactHead ? 60 : 82;
+		bx -= recW + 4;
+		button(g, bx, py + 6, recW, 14, Recorder.recording() ? (compactHead ? "■ Stop" : "■ Stop Replay") : (compactHead ? "● Record" : "● Start Replay"), Recorder.recording(), inWorld,
 			Recorder::toggle, inWorld ? "Start or stop recording a replay (hotkey: ')" : "Join a world or server to record a replay.");
 
+		// Tabs sit beside the title when there is room, otherwise on their own row under the header (narrow windows).
 		int tx = px + 16 + font.width(title) + 12;
+		int tabsW = TABS.length * 51 - 3;
+		boolean tabsBelow = tx + tabsW + 6 > bx;
+		int tabY = py + 6;
+		if (tabsBelow) {
+			tx = px + 8;
+			tabY = py + 24;
+		}
+		int tabW = tabsBelow ? Math.min(64, (pw - 16 - (TABS.length - 1) * 3) / TABS.length) : 48;
 		for (int i = 0; i < TABS.length; i++) {
 			final int k = i;
-			button(g, tx, py + 6, 48, 14, TABS[i], tab == i, true, () -> {
+			button(g, tx, tabY, tabW, 14, TABS[i], tab == i, true, () -> {
 				tab = k;
 				selected = null;
 				renaming = false;
 				scroll = 0;
 				rescan();
 			}, null);
-			tx += 51;
+			tx += tabW + 3;
 		}
 
-		int gx = px + 8, gy = py + 28, gw = pw - 16, gh = ph - 28 - 64;
+		int headH = tabsBelow ? 44 : 28;
+		int gx = px + 8, gy = py + headH, gw = pw - 16, gh = ph - headH - 64;
 		int cols = Math.max(2, gw / 176);
 		int cw = (gw - (cols - 1) * 6) / cols, th = cw * 9 / 16, ch = th + (tab == 1 ? 34 : 24);
 		List<Item> shownItems = visibleItems();
@@ -266,7 +280,7 @@ public class GalleryScreen extends Panel {
 				String dur = Studio.fmtTime(m.durationSeconds()).replaceAll("\\.\\d+$", "");
 				String badge = dur + " • " + m.keyframeCount + " kf";
 				int bw = font.width(badge) + 6;
-				Ui.rr(g, cx + cw - bw - 4, cy + 4, bw, 11, 3, 0xCC0D1018);
+				Ui.pill(g, cx + cw - bw - 4, cy + 4, bw, 11, 0xCC0D1018, 0);
 				g.text(font, badge, cx + cw - bw - 1, cy + 6, Ui.C_ACCENT, false);
 				label(g, clipText(m.world, cw - 8), cx + 4, cy + th + 13, 0xFFB0B8CC);
 				label(g, DATE.format(Instant.ofEpochMilli(it.modified())) + "  •  " + Studio.fmtSize(it.size()), cx + 4, cy + th + 23, Ui.C_SUB);
@@ -301,7 +315,7 @@ public class GalleryScreen extends Panel {
 			label(g, "Tip: Use /replay start, press ', or click ● Start Replay on the Pause menu to record.", px + 10, fy + 12, Ui.C_SUB);
 		} else if (renaming && tab == 1) {
 			label(g, "Rename replay:", px + 10, fy + 7, Ui.C_TEXT);
-			Ui.rrb(g, px + 92, fy + 4, 240, 15, 3, 0xFF10131C, Ui.C_ACCENT);
+			Ui.rrb(g, px + 92, fy + 4, 240, 15, 5, 0xFF10131C, Ui.C_ACCENT);
 			label(g, clipText(renameDraft + "_", 232), px + 96, fy + 8, Ui.C_TEXT);
 			button(g, px + 338, fy + 4, 52, 15, "Save", true, !renameDraft.isBlank(), () -> finishRename(it), "Save new name (Enter)");
 			button(g, px + 394, fy + 4, 52, 15, "Cancel", false, true, () -> renaming = false, "Cancel rename (Esc)");
@@ -316,42 +330,48 @@ public class GalleryScreen extends Panel {
 			}
 			label(g, clipText(info, pw - 20), px + 10, fy + 6, Ui.C_TEXT);
 			int ax = px + 10, ay = fy + 20;
+			boolean compactBar = pw < 520;
+			// widths shrink on narrow windows so every action stays on one row inside the panel
+			int wEdit = pw < 400 ? 40 : 56, wPlay = pw < 400 ? 40 : compactBar ? 48 : 72, wSat = pw < 400 ? 50 : compactBar ? 60 : 92;
+			int wPost = pw < 400 ? 40 : 64, wFolder = pw < 400 ? 46 : compactBar ? 52 : 76, wDel = pw < 400 ? 50 : 66;
+			int wWatch = pw < 400 ? 52 : 64, wRen = pw < 400 ? 50 : 58;
+			int gap = compactBar ? 3 : 4;
 			if (tab == 1) {
-				button(g, ax, ay, 64, 15, "▶ Watch", true, inWorld, () -> openReplay(it, true), "Open in the clean Replay Viewer");
-				ax += 68;
-				button(g, ax, ay, 64, 15, "Edit", true, inWorld, () -> openReplay(it, false), "Open in the Full Keyframe Replay Editor");
-				ax += 68;
-				button(g, ax, ay, 58, 15, "Rename", false, true, () -> {
+				button(g, ax, ay, wWatch, 15, "▶ Watch", true, inWorld, () -> openReplay(it, true), "Open in the clean Replay Viewer");
+				ax += wWatch + gap;
+				button(g, ax, ay, wWatch, 15, "Edit", true, inWorld, () -> openReplay(it, false), "Open in the Full Keyframe Replay Editor");
+				ax += wWatch + gap;
+				button(g, ax, ay, wRen, 15, "Rename", false, true, () -> {
 					renaming = true;
 					renameDraft = it.name().replace(".rsr", "");
 				}, "Rename this replay file and its project");
-				ax += 62;
+				ax += wRen + gap;
 			} else {
 				if (!it.folder()) {
-					button(g, ax, ay, 56, 15, "Edit", true, true, () -> Minecraft.getInstance().gui.setScreen(new ClipEditorScreen(this, it.path())),
+					button(g, ax, ay, wEdit, 15, "Edit", true, true, () -> Minecraft.getInstance().gui.setScreen(new ClipEditorScreen(this, it.path())),
 						"Open this clip in the in-game Clip Editor (trim, speed, 9:16 Shorts, captions, export)");
-					ax += 60;
+					ax += wEdit + gap;
 				}
-				button(g, ax, ay, 72, 15, it.folder() ? "Open frames" : "Play", false, true, () -> Studio.open(it.path()), "Open in your computer's video player");
-				ax += 76;
+				button(g, ax, ay, wPlay, 15, it.folder() ? (compactBar ? "Frames" : "Open frames") : "Play", false, true, () -> Studio.open(it.path()), "Open in your computer's video player");
+				ax += wPlay + gap;
 			}
 			if (tab != 1) {
 				final String kind = tab == 3 ? "photo" : tab == 2 ? "render" : "clip";
-				button(g, ax, ay, 92, 15, "Send to Saturn", true, true, () -> {
+				button(g, ax, ay, wSat, 15, compactBar ? "Saturn" : "Send to Saturn", true, true, () -> {
 					String msg = dev.glchd.replaystudio.saturn.SaturnBridge.send(it.path(), kind, null, null, null);
 					Hud.toast(msg, msg.startsWith("Sent") ? Hud.GOOD : Hud.BAD);
 				}, "Writes/refreshes the Saturn sidecar JSON so Saturn's Clips & Photo Studio can post it");
-				ax += 96;
+				ax += wSat + gap;
 				if (!it.folder()) {
-					button(g, ax, ay, 64, 15, "Post", true, true, () -> Minecraft.getInstance().gui.setScreen(new PublishScreen(this, it.path(), kind)),
+					button(g, ax, ay, wPost, 15, "Post", true, true, () -> Minecraft.getInstance().gui.setScreen(new PublishScreen(this, it.path(), kind)),
 						"Quick Publish: one-click post to YouTube, Instagram, X, TikTok, Twitch, Discord, Bluesky, Reddit and webhooks");
-					ax += 68;
+					ax += wPost + gap;
 				}
 			}
-			button(g, ax, ay, 76, 15, "Show folder", false, true, () -> Studio.open(it.path().getParent()), null);
-			ax += 80;
+			button(g, ax, ay, wFolder, 15, compactBar ? "Folder" : "Show folder", false, true, () -> Studio.open(it.path().getParent()), null);
+			ax += wFolder + gap;
 			boolean armed = System.currentTimeMillis() - deleteArmed < 3000;
-			button(g, ax, ay, 66, 15, armed ? "Sure?" : "Delete", armed, true, () -> {
+			button(g, ax, ay, wDel, 15, armed ? "Sure?" : "Delete", armed, true, () -> {
 				if (System.currentTimeMillis() - deleteArmed < 3000) {
 					delete(it);
 					deleteArmed = 0;

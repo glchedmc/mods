@@ -25,6 +25,13 @@ public class AccountsScreen extends Panel {
 	private volatile boolean working;
 	private final List<Accounts.DiscordChannel> channels = new ArrayList<>(Accounts.discordChannels());
 	private int discordEdit;
+	private int formScroll, formContent, formTab = -1;
+
+	@Override
+	public boolean mouseScrolled(double mx, double my, double sx, double sy) {
+		formScroll = Math.max(0, formScroll - (int) Math.round(sy * 18));
+		return true;
+	}
 
 	public AccountsScreen(@Nullable Screen parent) {
 		this(parent, "discord");
@@ -101,21 +108,48 @@ public class AccountsScreen extends Panel {
 		int px = (width - pw) / 2, py = (height - ph) / 2;
 		Ui.rrb(g, px, py, pw, ph, 8, Ui.C_PANEL, Ui.C_PANEL_BORDER);
 		g.text(font, Component.literal("Connected Accounts").withStyle(ChatFormatting.BOLD), px + 12, py + 8, Ui.C_TEXT, false);
-		label(g, "shared with Saturn", px + 120, py + 8, Ui.C_SUB);
+		if (pw >= 300) label(g, "shared with Saturn", px + 120, py + 8, Ui.C_SUB);
 		button(g, px + pw - 20, py + 5, 14, 14, "x", false, true, this::onClose, "Close (Esc)");
 
-		int tx = px + 8, ty = py + 24, tw = 84;
+		int tx = px + 8, ty = py + 24, tw = pw < 380 ? 74 : 84;
+		int tabStep = Math.max(13, Math.min(19, (ph - 30) / TABS.length));
+		int tabH = Math.min(17, tabStep - 2);
 		for (int i = 0; i < TABS.length; i++) {
 			final int ti = i;
 			boolean conn = !TABS[i].equals("mediahost") && Accounts.connected(TABS[i]);
-			button(g, tx, ty + i * 19, tw, 17, (conn ? "● " : "○ ") + TAB_LABELS[i], tab == i, true, () -> {
+			button(g, tx, ty + i * tabStep, tw, tabH, TAB_LABELS[i], tab == i, true, () -> {
 				tab = ti;
 				focus = "";
 				status = "";
 			}, conn ? "Connected" : "Not connected");
+			if (!TABS[i].equals("mediahost")) {
+				int dy0 = ty + i * tabStep + tabH / 2 - 2;
+				if (conn) Ui.rr(g, tx + tw - 8, dy0, 4, 4, 2, Ui.C_GOOD);
+				else {
+					Ui.rr(g, tx + tw - 8, dy0, 4, 4, 2, tab == i ? 0xFFBFD3FF : 0xFF55556A);
+				}
+			}
 		}
 		int lx = tx + tw + 10, w = px + pw - 10 - lx, y = ty;
 		String p = TABS[tab];
+		int formTop = ty - 2, formBottom = py + ph - 44;
+		if (formTab != tab) {
+			formTab = tab;
+			formScroll = 0;
+		}
+		formScroll = Math.max(0, Math.min(formScroll, Math.max(0, formContent - (formBottom - formTop))));
+		g.enableScissor(lx - 2, formTop, px + pw - 1, formBottom);
+		clip(lx - 2, formTop, px + pw - 1, formBottom);
+		y -= formScroll;
+		int formStart = y;
+		// connection status card header
+		if (!p.equals("mediahost")) {
+			boolean conn = Accounts.connected(p);
+			String badge = conn ? "Connected" : "Not connected";
+			int bw0 = font.width(badge) + 14;
+			Ui.rrb(g, lx + w - bw0, y - 2, bw0, 12, 5, conn ? 0xFF16301F : 0xFF2A2416, conn ? Ui.C_GOOD : Ui.C_WARN);
+			label(g, badge, lx + w - bw0 + 7, y, conn ? Ui.C_GOOD : Ui.C_WARN);
+		}
 		for (String line : wrap(help(p), w)) {
 			label(g, line, lx, y, Ui.C_SUB);
 			y += 10;
@@ -138,7 +172,7 @@ public class AccountsScreen extends Panel {
 				String v = Accounts.s(p, f.key);
 				String shown = f.masked && !v.isEmpty() && !focus.equals(f.key) ? "•".repeat(Math.min(24, v.length())) : v;
 				boolean foc = focus.equals(f.key);
-				Ui.rrb(g, lx, y, w, 15, 3, 0xFF10131C, foc ? Ui.C_ACCENT : Ui.C_CARD_BORDER);
+				Ui.rrb(g, lx, y, w, 15, 5, 0xFF10131C, foc ? Ui.C_ACCENT : Ui.C_CARD_BORDER);
 				String txt = shown.isEmpty() && !foc ? f.hint : shown + (foc && (System.currentTimeMillis() / 500) % 2 == 0 ? "_" : "");
 				label(g, clipText(txt, w - 8), lx + 4, y + 4, shown.isEmpty() && !foc ? Ui.C_SUB : Ui.C_TEXT);
 				Hit h = hit(lx, y, w, 15);
@@ -146,6 +180,18 @@ public class AccountsScreen extends Panel {
 				y += 19;
 			}
 		}
+		formContent = y - formStart + 4;
+		g.disableScissor();
+		clip(0, 0, width, height);
+		int formView = formBottom - formTop;
+		if (formContent > formView) {
+			int knobH = Math.max(12, formView * formView / formContent);
+			int knobY = formTop + (formView - knobH) * formScroll / Math.max(1, formContent - formView);
+			Ui.rr(g, px + pw - 5, formTop, 3, formView, 1, Ui.C_TRACK);
+			Ui.rr(g, px + pw - 5, knobY, 3, knobH, 1, Ui.C_ACCENT);
+		}
+		g.fill(lx, formBottom + 1, lx + w, formBottom + 2, Ui.C_CARD_BORDER);
+
 		int by = py + ph - 40;
 		int bw = (w - 8) / 3;
 		boolean oauth = p.equals("youtube") || p.equals("x") || p.equals("instagram") || p.equals("tiktok") || p.equals("twitch") || p.equals("reddit");
@@ -169,7 +215,7 @@ public class AccountsScreen extends Panel {
 		}, "Removes the saved credentials for this platform");
 		int sy = py + ph - 18;
 		if (!status.isEmpty()) label(g, clipText(status, w), lx, sy, status.startsWith("Error") ? Ui.C_BAD : status.startsWith("OK") ? Ui.C_GOOD : Ui.C_WARN);
-		label(g, clipText(Accounts.file().toString(), pw - 20), px + 10, sy, 0xFF55556A);
+		if (status.isEmpty()) label(g, clipText(Accounts.file().toString(), pw - 20), px + 10, sy, 0xFF55556A);
 	}
 
 	private int drawDiscord(GuiGraphicsExtractor g, int lx, int y, int w) {
@@ -178,9 +224,17 @@ public class AccountsScreen extends Panel {
 		for (int i = 0; i < channels.size(); i++) {
 			final int ii = i;
 			String n = channels.get(i).name;
-			int cw = Math.max(40, font.width(n) + 10);
+			int cw = Math.min(w - 46, Math.max(40, font.width(n) + 10));
+			if (cx + cw > lx + w - 43 && cx > lx) {
+				cx = lx;
+				y += 17;
+			}
 			button(g, cx, y, cw, 14, n, i == discordEdit, true, () -> discordEdit = ii, null);
 			cx += cw + 3;
+		}
+		if (cx + 40 > lx + w && cx > lx) {
+			cx = lx;
+			y += 17;
 		}
 		button(g, cx, y, 40, 14, "+ Add", false, true, () -> {
 			Accounts.DiscordChannel c = new Accounts.DiscordChannel();
@@ -204,7 +258,7 @@ public class AccountsScreen extends Panel {
 			boolean foc = focus.equals(key);
 			boolean masked = f[0].equals("botToken") || f[0].equals("webhookUrl");
 			String shown = masked && !v.isEmpty() && !foc ? "•".repeat(Math.min(24, v.length())) : v;
-			Ui.rrb(g, lx, y, w, 15, 3, 0xFF10131C, foc ? Ui.C_ACCENT : Ui.C_CARD_BORDER);
+			Ui.rrb(g, lx, y, w, 15, 5, 0xFF10131C, foc ? Ui.C_ACCENT : Ui.C_CARD_BORDER);
 			label(g, clipText(shown + (foc && (System.currentTimeMillis() / 500) % 2 == 0 ? "_" : ""), w - 8), lx + 4, y + 4, Ui.C_TEXT);
 			Hit h = hit(lx, y, w, 15);
 			if (h != null) h.left = () -> focus = key;

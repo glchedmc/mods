@@ -204,10 +204,14 @@ public abstract class ThemedScreen extends Screen {
 			g.text(font, val, x + w - 8 - font.width(val), y + 3, Ui.C_SUB, false);
 			int tx = x + 8, tw = w - 16, ty = y + 17;
 			float frac = (float) Math.max(0, Math.min(1, (v - min) / (max - min)));
-			Ui.rr(g, tx, ty, tw, 4, 2, Ui.C_TRACK);
-			Ui.rr(g, tx, ty, Math.max(4, (int) (tw * frac)), 4, 2, Ui.C_ACCENT);
+			Ui.rr(g, tx, ty + 1, tw, 3, 1, Ui.C_TRACK);
+			Ui.rr(g, tx, ty + 1, Math.max(3, (int) (tw * frac)), 3, 1, Ui.C_ACCENT);
 			int kx = tx + (int) ((tw - 8) * frac);
-			Ui.rr(g, kx, ty - 2, 8, 8, 4, 0xFFFFFFFF);
+			boolean kh = mouseX >= tx - 2 && mouseX < tx + tw + 2 && mouseY >= y + 12 && mouseY < y + 25;
+			int kr = kh ? 5 : 4;
+			Ui.rr(g, kx + 4 - kr - 1, ty + 2 - kr, (kr + 1) * 2, (kr + 1) * 2, kr + 1, 0x40000000);
+			Ui.rr(g, kx + 4 - kr, ty + 2 - kr + 1, kr * 2, kr * 2, kr, 0xFFFFFFFF);
+			Ui.rr(g, kx + 3, ty + 1, 2, 2, 1, kh ? Ui.C_ACCENT : 0xFFB9C8EA);
 			Hit h = hit(tx - 2, y + 12, tw + 4, 13);
 			if (h != null) {
 				h.trackX = tx + 4;
@@ -339,7 +343,7 @@ public abstract class ThemedScreen extends Screen {
 			String v = key.getTranslatedKeyMessage().getString();
 			g.text(font, clip(label, w - 30 - font.width(v)), x + 8, y + 4, 0xFFB0B0C4, false);
 			int kw = font.width(v) + 8;
-			Ui.rrb(g, x + w - 8 - kw, y + 1, kw, 13, 3, 0xFF1E1E2A, Ui.C_CARD_BORDER);
+			Ui.rrb(g, x + w - 8 - kw, y + 1, kw, 13, 6, 0xFF1E1E2A, Ui.C_CARD_BORDER);
 			g.text(font, v, x + w - 4 - kw, y + 3, Ui.C_TEXT, false);
 			Hit h = hit(x + 2, y, w - 4, 15);
 			if (h != null) {
@@ -415,16 +419,20 @@ public abstract class ThemedScreen extends Screen {
 	// ============================================================================================ drawing helpers for subclasses
 	protected void drawSwitch(GuiGraphicsExtractor g, int x, int y, boolean on) {
 		Ui.rr(g, x, y, 22, 11, 5, on ? Ui.C_ACCENT : Ui.C_OFF);
-		Ui.rr(g, on ? x + 12 : x + 2, y + 2, 7, 7, 3, 0xFFFFFFFF);
+		if (!on) Ui.rr(g, x + 1, y + 1, 20, 9, 4, 0xFF23232F);
+		Ui.rr(g, on ? x + 12 : x + 2, y + 2, 7, 7, 3, on ? 0xFFFFFFFF : 0xFFC8C8D8);
 	}
 
 	/** Entity ESP's quick-button chip. */
 	protected @Nullable Hit chip(GuiGraphicsExtractor g, int x, int y, int w, int h, String label, boolean selected, @Nullable Runnable onClick, @Nullable String tip) {
 		Hit hh = hit(x, y, w, h);
 		boolean hov = hh != null && hh.contains(mouseX, mouseY);
-		int fill = selected ? Ui.C_ACCENT : (hov ? 0xFF2B2B3B : 0xFF1E1E2A);
-		int border = selected ? 0xFF7FAAFF : (hov ? 0xFF4A4A62 : Ui.C_CARD_BORDER);
-		Ui.rrb(g, x, y, w, h, 4, fill, border);
+		int fill = selected ? Ui.C_ACCENT : (hov ? 0xFF2A2A3A : 0xFF1D1D28);
+		int border = selected ? 0x667FAAFF : (hov ? 0xFF3E3E54 : 0xFF2A2A38);
+		Ui.rrb(g, x, y, w, h, Math.min(w, h) / 2, fill, border);
+		if (selected && h >= 12) {
+			g.fill(x + h / 2, y + 1, x + w - h / 2, y + 2, 0x33FFFFFF);
+		}
 		String t = clip(label, w - 4);
 		g.text(font, t, x + (w - font.width(t)) / 2, y + (h - 8) / 2, selected || hov ? 0xFFFFFFFF : Ui.C_TEXT, false);
 		if (hh != null) {
@@ -594,7 +602,7 @@ public abstract class ThemedScreen extends Screen {
 			g.text(font, clip(sub, subMax), subX, py + 10, Ui.C_SUB, false);
 		}
 		boolean closeHover = mouseX >= cx && mouseX < cx + 14 && mouseY >= py + 6 && mouseY < py + 20;
-		Ui.rr(g, cx, py + 6, 14, 14, 4, closeHover ? 0xFF5A2D35 : 0xFF23232F);
+		Ui.rr(g, cx, py + 6, 14, 14, 7, closeHover ? 0xFF5A2D35 : 0xFF23232F);
 		g.text(font, "×", cx + 4, py + 9, closeHover ? 0xFFFF8080 : Ui.C_SUB, false);
 		Hit ch = hit(cx, py + 6, 14, 14);
 		if (ch != null) {
@@ -617,7 +625,7 @@ public abstract class ThemedScreen extends Screen {
 				mh.tip = masterTip == null ? null : List.of(masterTip);
 			}
 		}
-		g.fill(px + 8, py + 25, px + pw - 8, py + 26, 0xFF23232F);
+		g.fill(px + 8, py + 25, px + pw - 8, py + 26, 0x662A2A38);
 	}
 
 	private void drawCards(GuiGraphicsExtractor g) {
@@ -675,7 +683,7 @@ public abstract class ThemedScreen extends Screen {
 
 	private void drawFooter(GuiGraphicsExtractor g) {
 		int fy = py + ph - 14;
-		g.fill(px + 8, fy - 3, px + pw - 8, fy - 2, 0xFF23232F);
+		g.fill(px + 8, fy - 3, px + pw - 8, fy - 2, 0x662A2A38);
 		String r = footerRight();
 		int rwid = font.width(r);
 		g.text(font, clip(footerLeft(), pw - 30 - rwid), px + 10, fy + 2, 0xFF6C6C84, false);

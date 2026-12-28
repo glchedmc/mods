@@ -894,7 +894,7 @@ public class EditorScreen extends Panel {
 		label(g, "Text Captions", x, y, Ui.C_SUB);
 		y += 11;
 		// Inline caption text box
-		Ui.rrb(g, x, y, w, 14, 3, typingCaption ? 0xFF242438 : 0xFF161622, typingCaption ? Ui.C_ACCENT : Ui.C_CARD_BORDER);
+		Ui.rrb(g, x, y, w, 14, 5, typingCaption ? 0xFF242438 : 0xFF161622, typingCaption ? Ui.C_ACCENT : Ui.C_CARD_BORDER);
 		String shown = captionDraft + (typingCaption && (System.currentTimeMillis() / 500) % 2 == 0 ? "_" : "");
 		label(g, clipText(shown.isEmpty() ? "Click to type caption..." : shown, w - 8), x + 4, y + 3, shown.isEmpty() ? Ui.C_SUB : Ui.C_TEXT);
 		Hit tb = hit(x, y, w, 14);

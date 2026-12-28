@@ -135,9 +135,13 @@ public abstract class Panel extends Screen {
 	protected @Nullable Hit button(GuiGraphicsExtractor g, int x, int y, int w, int h, String text, boolean selected, boolean enabled, @Nullable Runnable click,
 		@Nullable String tip) {
 		boolean hov = enabled && hover(x, y, w, h);
-		int fill = !enabled ? 0xFF1A1A22 : selected ? Ui.C_ACCENT : hov ? 0xFF2B2B3B : 0xFF1E1E2A;
-		int border = selected ? 0xFF7FAAFF : hov ? 0xFF4A4A62 : Ui.C_CARD_BORDER;
-		Ui.rrb(g, x, y, w, h, 4, fill, border);
+		int fill = !enabled ? 0xFF16161D : selected ? Ui.C_ACCENT : hov ? 0xFF2A2A3A : 0xFF1D1D28;
+		int border = selected ? 0x667FAAFF : hov ? 0xFF3E3E54 : 0xFF2A2A38;
+		// pill shape: fully rounded ends
+		Ui.rrb(g, x, y, w, h, Math.min(w, h) / 2, fill, border);
+		if (selected && enabled && h >= 12) {
+			g.fill(x + h / 2, y + 1, x + w - h / 2, y + 2, 0x33FFFFFF);
+		}
 		String t = clipText(text, w - 4);
 		g.text(font, t, x + (w - font.width(t)) / 2, y + (h - 8) / 2, !enabled ? 0xFF5A5A6E : selected || hov ? 0xFFFFFFFF : Ui.C_TEXT, false);
 		Hit hh = hit(x, y, w, h);
@@ -155,10 +159,14 @@ public abstract class Panel extends Screen {
 		g.text(font, shown, x + w - font.width(shown), y, Ui.C_SUB, false);
 		int ty = y + 12;
 		double f = (Math.max(min, Math.min(max, value)) - min) / (max - min);
-		Ui.rr(g, x, ty, w, 4, 2, Ui.C_TRACK);
-		Ui.rr(g, x, ty, Math.max(4, (int) (w * f)), 4, 2, Ui.C_ACCENT);
+		Ui.rr(g, x, ty + 1, w, 3, 1, Ui.C_TRACK);
+		Ui.rr(g, x, ty + 1, Math.max(3, (int) (w * f)), 3, 1, Ui.C_ACCENT);
 		int kx = x + (int) (w * f);
-		Ui.rr(g, kx - 3, ty - 2, 7, 8, 3, 0xFFFFFFFF);
+		boolean kh = hover(x - 3, y, w + 6, 20);
+		int kr = kh ? 5 : 4;
+		Ui.rr(g, kx - kr - 1, ty + 2 - kr - 1 + 1, (kr + 1) * 2, (kr + 1) * 2, kr + 1, 0x40000000);
+		Ui.rr(g, kx - kr, ty + 2 - kr + 1, kr * 2, kr * 2, kr, 0xFFFFFFFF);
+		Ui.rr(g, kx - 1, ty + 1, 2, 2, 1, kh ? Ui.C_ACCENT : 0xFFB9C8EA);
 		Hit hh = hit(x - 3, y, w + 6, 20);
 		if (hh != null) {
 			hh.tip = tip;
@@ -182,7 +190,8 @@ public abstract class Panel extends Screen {
 		g.text(font, clipText(text, w - 28), x, y + 3, on ? Ui.C_TEXT : 0xFFB0B0C4, false);
 		int sx = x + w - 22;
 		Ui.rr(g, sx, y + 1, 22, 11, 5, on ? Ui.C_ACCENT : Ui.C_OFF);
-		Ui.rr(g, on ? sx + 12 : sx + 2, y + 3, 7, 7, 3, 0xFFFFFFFF);
+		if (!on) Ui.rr(g, sx + 1, y + 2, 20, 9, 4, 0xFF23232F);
+		Ui.rr(g, on ? sx + 12 : sx + 2, y + 3, 7, 7, 3, on ? 0xFFFFFFFF : 0xFFC8C8D8);
 		Hit hh = hit(x, y, w, 14);
 		if (hh != null) {
 			hh.left = flip;
@@ -193,7 +202,7 @@ public abstract class Panel extends Screen {
 	protected void header(GuiGraphicsExtractor g, int x, int y, int w, String text) {
 		Ui.rr(g, x, y + 1, 2, 8, 1, Ui.C_ACCENT);
 		g.text(font, text, x + 6, y + 1, Ui.C_TEXT, false);
-		g.fill(x + 6 + font.width(text) + 4, y + 5, x + w, y + 6, 0xFF2A2A38);
+		g.fill(x + 6 + font.width(text) + 4, y + 5, x + w, y + 6, 0x662A2A38);
 	}
 
 	protected List<String> wrap(String text, int maxW) {

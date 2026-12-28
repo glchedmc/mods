@@ -110,7 +110,7 @@ public class ReplayStudio implements ClientModInitializer {
 		Thread t = new Thread(Studio::probe, "Replay Studio ffmpeg probe");
 		t.setDaemon(true);
 		t.start();
-		LOG.info("Replay and Clip Studio 1.4.0 ready. /replay, Save clip: F6, video: F10, replay: ', studio: [");
+		LOG.info("Replay and Clip Studio 1.4.1 ready. /replay, Save clip: F6, video: F10, replay: ', studio: [");
 	}
 
 	private static LiteralArgumentBuilder<FabricClientCommandSource> buildCommand(String name) {

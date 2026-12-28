@@ -742,6 +742,51 @@ public class CoreTests {
 		check(MusicLibrary.search(lib, "epic").size() == 1 && MusicLibrary.search(lib, "zzz").isEmpty(), "music search filter");
 		check(MusicLibrary.isAudio("a.MP3") && MusicLibrary.isAudio("b.m4a") && MusicLibrary.isAudio("c.ogg") && !MusicLibrary.isAudio("d.mp4"), "music extensions");
 
+		// ---- Saturn app-data music scan (temp directories only; user.home is pointed at a temp dir and restored)
+		{
+			String savedHome = System.getProperty("user.home");
+			Path fakeHome = Files.createTempDirectory("rs-music-home");
+			try {
+				System.setProperty("user.home", fakeHome.toString());
+				Path gm2 = fakeHome.resolve("game/replaystudio/music");
+				Files.createDirectories(gm2);
+				Files.writeString(gm2.resolve("Studio Song.wav"), "x");
+				Path cfg = fakeHome.resolve(".config");
+				Path client = cfg.resolve("Saturn Client").resolve("music");
+				Files.createDirectories(client.resolve("custom"));
+				Files.writeString(client.resolve("Saturn Built In.mp3"), "x");
+				Files.writeString(client.resolve("custom").resolve("Preview Tune.m4a"), "x");
+				Files.writeString(client.resolve("cover.png"), "x");
+				Path lite = cfg.resolve("Saturn Lite").resolve("music");
+				Files.createDirectories(lite);
+				Files.writeString(lite.resolve("Lite Track.ogg"), "x");
+				Path mac = fakeHome.resolve("Library").resolve("Application Support").resolve("Saturn Client").resolve("music");
+				Files.createDirectories(mac);
+				Files.writeString(mac.resolve("Mac Layout.flac"), "x");
+				Files.writeString(mac.resolve("Studio Song.wav"), "x"); // same name as the studio track: deduplicated
+				List<Path> appDirs = MusicLibrary.saturnAppMusic();
+				check(appDirs.contains(client) && appDirs.contains(lite) && appDirs.contains(mac), "app-data music folders listed (Saturn Client, Saturn Lite, other layouts)");
+				List<MusicLibrary.Track> found = MusicLibrary.scan(gm2);
+				check(found.stream().anyMatch(t -> t.name().equals("Saturn Built In") && t.source().equals("Saturn")), "app-data scan finds Saturn Client built-in track");
+				check(found.stream().anyMatch(t -> t.name().equals("Preview Tune")), "app-data scan finds Saturn Client custom/ track");
+				check(found.stream().anyMatch(t -> t.name().equals("Lite Track")), "app-data scan finds Saturn Lite track");
+				check(found.stream().anyMatch(t -> t.name().equals("Mac Layout")), "app-data scan finds other-layout Saturn folder");
+				check(found.stream().noneMatch(t -> t.name().equals("cover")), "app-data scan ignores non-audio files");
+				check(found.stream().filter(t -> t.name().equals("Studio Song")).count() == 1, "app-data scan dedupes a track already in replaystudio/music");
+				check(found.stream().filter(t -> t.name().equals("Studio Song")).allMatch(t -> t.source().equals("Studio")), "studio copy wins the dedupe");
+				// missing app-data folders are never created by the scan
+				Path emptyHome = Files.createTempDirectory("rs-music-empty");
+				System.setProperty("user.home", emptyHome.toString());
+				MusicLibrary.scan(emptyHome.resolve("game/replaystudio/music"));
+				boolean created = false;
+				for (Path d : MusicLibrary.saturnAppMusic()) if (Files.exists(d)) created = true;
+				check(!created, "app-data scan never creates Saturn's app-data folders");
+			} finally {
+				System.setProperty("user.home", savedHome);
+			}
+			check(savedHome.equals(System.getProperty("user.home")), "user.home restored after app-data music test");
+		}
+
 		float[] game = new float[48000 * 2];
 		java.util.Arrays.fill(game, 0.1f);
 		float[] voice = new float[48000];

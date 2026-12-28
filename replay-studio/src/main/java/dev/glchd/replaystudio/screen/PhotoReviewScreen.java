@@ -71,10 +71,10 @@ public class PhotoReviewScreen extends Panel {
 		// header
 		g.text(font, Component.literal("Photo").withStyle(ChatFormatting.BOLD), px + 12, py + 9, Ui.C_TEXT, false);
 		String sub = photo.getWidth() + "x" + photo.getHeight() + "  " + (photo.getHeight() > photo.getWidth() ? "9:16" : "16:9") + "  POV: " + Pov.LABELS[PovCamera.preset()];
-		label(g, sub, px + 52, py + 9, Ui.C_SUB);
+		label(g, clipText(sub, pw - 84), px + 52, py + 9, Ui.C_SUB);
 		button(g, px + pw - 22, py + 6, 14, 14, "x", false, true, this::onClose, "Discard photo (Esc)");
 
-		int sideW = 200;
+		int sideW = Math.max(150, Math.min(200, pw * 2 / 5));
 		int ix = px + 10, iy = py + 26, iw = pw - sideW - 26, ih = ph - 36;
 		Ui.rrb(g, ix, iy, iw, ih, 5, 0xFF050508, Ui.C_CARD_BORDER);
 		if (preview.id() != null) {
@@ -87,10 +87,16 @@ public class PhotoReviewScreen extends Panel {
 			Ver.draw(g, preview, ix + (iw - dw) / 2, iy + (ih - dh) / 2, dw, dh);
 		}
 
-		int sx = px + pw - sideW - 8, y = iy, w = sideW;
+		int sx = px + pw - sideW - 8, w = sideW;
+		int sideView = ih;
+		sideScroll = Math.max(0, Math.min(sideScroll, Math.max(0, sideContent - sideView)));
+		g.enableScissor(sx - 2, iy - 1, px + pw - 1, iy + ih + 1);
+		clip(sx - 2, iy - 1, px + pw - 1, iy + ih + 1);
+		int y = iy - sideScroll;
+		int sideStart = y;
 		header(g, sx, y, w, "Caption");
 		y += 13;
-		Ui.rrb(g, sx, y, w, 16, 4, 0xFF10131C, typing ? Ui.C_ACCENT : Ui.C_CARD_BORDER);
+		Ui.rrb(g, sx, y, w, 16, 5, 0xFF10131C, typing ? Ui.C_ACCENT : Ui.C_CARD_BORDER);
 		String shown = caption.isEmpty() && !typing ? "Add a caption..." : caption + (typing && (System.currentTimeMillis() / 500) % 2 == 0 ? "_" : "");
 		label(g, clipText(shown, w - 8), sx + 4, y + 4, caption.isEmpty() && !typing ? Ui.C_SUB : Ui.C_TEXT);
 		Hit ch = hit(sx, y, w, 16);
@@ -121,10 +127,14 @@ public class PhotoReviewScreen extends Panel {
 		y += 21;
 		header(g, sx, y, w, "Custom POV");
 		y += 13;
-		button(g, sx, y, 16, 15, "<", false, true, () -> PovCamera.cycle(-1), "Previous POV");
-		button(g, sx + w - 16, y, 16, 15, ">", false, true, () -> PovCamera.cycle(1), "Next POV");
-		centered(g, Pov.LABELS[PovCamera.preset()], sx + w / 2, y + 4, Ui.C_TEXT);
-		y += 18;
+		int pcols = w >= 186 ? 2 : 1;
+		int pbw = (w - (pcols - 1) * 3) / pcols;
+		for (int i = 0; i < Pov.LABELS.length; i++) {
+			final int pi = i;
+			button(g, sx + (i % pcols) * (pbw + 3), y + (i / pcols) * 16, pbw, 14, Pov.LABELS[i], PovCamera.preset() == i, true, () -> PovCamera.set(pi),
+				"Use this POV for the retake");
+		}
+		y += ((Pov.LABELS.length + pcols - 1) / pcols) * 16 + 3;
 		int hw = (w - 3) / 2;
 		button(g, sx, y, hw, 15, "Retake", false, true, () -> {
 			Minecraft.getInstance().gui.setScreen(null);
@@ -142,7 +152,25 @@ public class PhotoReviewScreen extends Panel {
 		button(g, sx + phw + 3, y, phw, 15, "Save only", false, true, () -> save(false), "Save to replaystudio/photos without marking it for Saturn");
 		y += 19;
 		if (!status.isEmpty()) label(g, clipText(status, w), sx, y, Ui.C_GOOD);
-		label(g, "Enter = save & send", sx, iy + ih - 9, Ui.C_SUB);
+		if (status.isEmpty()) label(g, "Enter = save & send", sx, y, Ui.C_SUB);
+		y += 11;
+		sideContent = y - sideStart;
+		g.disableScissor();
+		clip(0, 0, width, height);
+		if (sideContent > sideView) {
+			int knobH = Math.max(12, sideView * sideView / sideContent);
+			int knobY = iy + (sideView - knobH) * sideScroll / Math.max(1, sideContent - sideView);
+			Ui.rr(g, px + pw - 5, iy, 3, sideView, 1, Ui.C_TRACK);
+			Ui.rr(g, px + pw - 5, knobY, 3, knobH, 1, Ui.C_ACCENT);
+		}
+	}
+
+	private int sideScroll, sideContent;
+
+	@Override
+	public boolean mouseScrolled(double mx, double my, double sx, double sy) {
+		sideScroll = Math.max(0, sideScroll - (int) Math.round(sy * 18));
+		return true;
 	}
 
 	private void postNow() {
