@@ -1,0 +1,33 @@
+{
+	"schemaVersion": 1,
+	"id": "discordvc",
+	"version": "${version}",
+	"name": "Discord Voice Chat Switcher",
+	"description": "Be on a Discord call and use Simple Voice Chat at the same time, and pick which mic you talk on with one key: Discord, Voice Chat, Both or Muted. Talks to the Discord desktop app over its local RPC socket to mute/unmute and deafen Discord, read and change Discord input/output volume and devices, and show who is speaking in Discord. Hooks into Simple Voice Chat to mute your in-game mic and duck audio. Falls back to Discord's own mute hotkey when RPC is not set up. Opens with /discordvc or /dvc. Client-side; Simple Voice Chat optional.",
+	"authors": ["GLCHD", "Grok"],
+	"license": "MIT",
+	"icon": "assets/discordvc/icon.png",
+	"environment": "client",
+	"custom": {
+		"mod_hub:control": {
+			"version": 1,
+			"name": "Discord Voice Chat Switcher",
+			"class": "dev.glchd.discordvc.HubControl"
+		}
+	},
+	"entrypoints": {
+		"client": ["dev.glchd.discordvc.DiscordVoiceSwitcher"],
+		"modmenu": ["dev.glchd.discordvc.ModMenuCompat"],
+		"voicechat": ["dev.glchd.discordvc.svc.DvcVoicechatPlugin"]
+	},
+	"suggests": {
+		"voicechat": ">=2.6.0",
+		"modmenu": "*"
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "${mc}",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

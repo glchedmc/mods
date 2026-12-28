@@ -873,6 +873,24 @@
           "size": 61846
         }
       ]
+    },
+    {
+      "slug": "discord-voice-switcher",
+      "name": "Discord Voice Chat Switcher",
+      "description": "Stay on a Discord call and use Simple Voice Chat at the same time, and switch which mic you talk on with one key (V): Discord, Voice Chat, Both or Muted. Controls Discord mute, deafen, volumes and devices over Discord RPC, with a Discord mute-hotkey fallback, and ducks Discord while someone talks in Simple Voice Chat. Opens with /discordvc or /dvc. Client-only.",
+      "folder": "discord-voice-switcher",
+      "category": "Fun & Utility",
+      "command": "/discordvc",
+      "files": [
+        {
+          "name": "discord-voice-switcher-1.0.0+mc26.3.jar",
+          "size": 109980
+        },
+        {
+          "name": "discord-voice-switcher-1.0.0+mc26.4.jar",
+          "size": 110076
+        }
+      ]
     }
   ]
 }

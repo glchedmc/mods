@@ -1,0 +1,9 @@
+{
+	"key.category.discordvc.main": "Discord Voice Chat Switcher",
+	"key.discordvc.cycle": "Switch mic (Discord / Voice Chat / Both / Muted)",
+	"key.discordvc.push_to_switch": "Push to switch mic (hold)",
+	"key.discordvc.discord_only": "Talk on Discord only",
+	"key.discordvc.vc_only": "Talk on Voice Chat only",
+	"key.discordvc.quick_mute": "Quick mute (both mics)",
+	"key.discordvc.menu": "Open Discord Voice Chat Switcher settings"
+}
