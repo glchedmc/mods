@@ -307,6 +307,7 @@ public final class RenderJob {
 					return;
 				}
 			}
+			dev.glchd.replaystudio.saturn.ClipMeta.writeRender(j.out);
 			Hud.toast("Render finished: " + j.out.getFileName(), Hud.GOOD);
 		} catch (Exception e) {
 			Hud.toast("Render failed: " + e.getMessage(), Hud.BAD);

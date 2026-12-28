@@ -51,6 +51,13 @@ public class ClipEditorScreen extends Panel {
 	private volatile boolean exporting;
 	private int tlX0, tlX1, tlY;
 	private int dragHandle; // 1 in, 2 out, 3 playhead
+	// Saturn posting metadata (1.3.0)
+	private String postCaption = "";
+	private String postTitle = "";
+	private String postCategory = "highlights";
+	private int typingField; // 0 none, 1 caption, 2 title
+	private float @Nullable [] wave;
+	private volatile String saturnStatus = "";
 
 	public ClipEditorScreen(@Nullable Screen parent, Path file) {
 		super("Clip Editor", parent);
@@ -118,6 +125,8 @@ public class ClipEditorScreen extends Panel {
 			try (Stream<Path> s = Files.list(dir)) {
 				s.filter(x -> x.toString().endsWith(".jpg")).sorted().forEach(ps::add);
 			}
+			loadWave(ff);
+			loadPostMeta();
 			Minecraft.getInstance().execute(() -> {
 				for (Path x : ps) {
 					try (InputStream in = Files.newInputStream(x)) {
@@ -201,6 +210,61 @@ public class ClipEditorScreen extends Panel {
 		restore(redo.removeLast());
 	}
 
+	private void loadWave(String ff) {
+		try {
+			Path wav = Files.createTempFile("replaystudio-wave-", ".wav");
+			Process p = new ProcessBuilder(ff, "-hide_banner", "-loglevel", "error", "-y", "-i", file.toString(), "-vn", "-ac", "1", "-ar", "8000",
+				"-c:a", "pcm_s16le", wav.toString()).redirectErrorStream(true).start();
+			p.getInputStream().readAllBytes();
+			p.waitFor(60, TimeUnit.SECONDS);
+			if (Files.exists(wav) && Files.size(wav) > 44) {
+				int[] info = new int[2];
+				float[] pcm = dev.glchd.replaystudio.core.AudioPcm.readWav(wav, info);
+				wave = dev.glchd.replaystudio.core.AudioPcm.peaks(pcm, Math.max(1, info[0]), 600);
+			}
+			Files.deleteIfExists(wav);
+		} catch (Exception ignored) {
+		}
+		if (wave == null) {
+			// no muxed audio: try the game stem
+			try {
+				Path stem = dev.glchd.replaystudio.saturn.SaturnBridge.stemFile(file, "game");
+				if (!Files.exists(stem)) stem = dev.glchd.replaystudio.saturn.SaturnBridge.stemFile(file, "svc");
+				if (Files.exists(stem)) {
+					int[] info = new int[2];
+					float[] pcm = dev.glchd.replaystudio.core.AudioPcm.readWav(stem, info);
+					wave = dev.glchd.replaystudio.core.AudioPcm.peaks(pcm, Math.max(1, info[0]), 600);
+				}
+			} catch (Exception ignored) {
+			}
+		}
+	}
+
+	private void loadPostMeta() {
+		try {
+			Path sc = dev.glchd.replaystudio.core.SaturnMeta.sidecarFor(file);
+			if (Files.exists(sc)) {
+				String j = Files.readString(sc);
+				postCaption = dev.glchd.replaystudio.saturn.SaturnBridge.str(j, "caption", "");
+				postTitle = dev.glchd.replaystudio.saturn.SaturnBridge.str(j, "title", "");
+				postCategory = dev.glchd.replaystudio.core.SaturnMeta.category(dev.glchd.replaystudio.saturn.SaturnBridge.str(j, "category", "highlights"));
+			}
+		} catch (Exception ignored) {
+		}
+	}
+
+	private void sendToSaturn() {
+		save();
+		String kind = file.startsWith(Studio.renders()) ? "render" : "clip";
+		Thread th = new Thread(() -> {
+			String msg = dev.glchd.replaystudio.saturn.SaturnBridge.send(file, kind, postCaption, postCategory, postTitle.isBlank() ? null : postTitle);
+			saturnStatus = msg;
+			Hud.toast(msg, msg.startsWith("Sent") ? Hud.GOOD : Hud.BAD);
+		}, "Replay Studio Saturn handoff");
+		th.setDaemon(true);
+		th.start();
+	}
+
 	private void save() {
 		try {
 			Files.writeString(sidecar(file), GSON.toJson(edit));
@@ -234,6 +298,9 @@ public class ClipEditorScreen extends Panel {
 		label(g, clipText(file.getFileName().toString(), Math.max(30, width / 3)), x, 7, Ui.C_SUB);
 		int rx = width - 8;
 		rx -= 56;
+		rx -= 118;
+		button(g, rx, 4, 114, 14, "Send to Saturn Studio", true, true, this::sendToSaturn, "Save caption, title and category into the Saturn sidecar so Saturn's Clips Studio can post it");
+		rx -= 4;
 		button(g, rx, 4, 54, 14, "Export", true, !exporting, this::export, "Render the trimmed clip with speed, 9:16 crop and captions (E)");
 		rx -= 40;
 		button(g, rx, 4, 38, 14, "Redo", false, !redo.isEmpty(), this::doRedo, "Ctrl+Y");
@@ -381,6 +448,24 @@ public class ClipEditorScreen extends Panel {
 			y += 14;
 		}
 
+		if (y < py + ph - 62) {
+			header(g, lx, y, w, "Post to Saturn");
+			y += 13;
+			field(g, lx, y, w, postTitle, "Title", typingField == 2, () -> typingField = 2);
+			y += 17;
+			field(g, lx, y, w, postCaption, "Caption", typingField == 1, () -> typingField = 1);
+			y += 17;
+			String[] cats = dev.glchd.replaystudio.core.SaturnMeta.CATEGORIES;
+			int cbw = (w - 5 * 2) / 6;
+			for (int i = 0; i < cats.length; i++) {
+				final String cc = cats[i];
+				String lab = cc.equals("highlights") ? "Highl." : cc.equals("cinematic") ? "Cinema" : Character.toUpperCase(cc.charAt(0)) + cc.substring(1);
+				button(g, lx + i * (cbw + 2), y, cbw, 13, lab, postCategory.equals(cc), true, () -> postCategory = cc, cc);
+			}
+			y += 16;
+			if (!saturnStatus.isEmpty()) label(g, clipText(saturnStatus, w), lx, y, Ui.C_GOOD);
+		}
+
 		// bottom timeline
 		int by = height - 58;
 		Ui.rrb(g, 4, by, width - 8, 54, 5, Ui.C_PANEL, Ui.C_PANEL_BORDER);
@@ -391,6 +476,22 @@ public class ClipEditorScreen extends Panel {
 		int ix = tToX(edit.in), ox = tToX(edit.out);
 		g.fill(tlX0, tlY, ix, tlY + 16, 0xAA000000);
 		g.fill(ox, tlY, tlX1, tlY + 16, 0xAA000000);
+		float[] wv = wave;
+		if (wv != null && wv.length > 0) {
+			int mid = tlY + 8;
+			for (int wx = tlX0 + 1; wx < tlX1 - 1; wx++) {
+				int bi = (int) ((long) (wx - tlX0) * wv.length / Math.max(1, tlX1 - tlX0));
+				float pk = wv[Math.max(0, Math.min(wv.length - 1, bi))];
+				int hh = Math.max(1, Math.round(pk * 7));
+				boolean inside = wx >= ix && wx <= ox;
+				g.fill(wx, mid - hh, wx + 1, mid + hh, inside ? 0xCC7FB2FF : 0x554F6F9F);
+			}
+		} else {
+			label(g, "no audio track", tlX0 + 6, tlY + 4, 0xFF55556A);
+		}
+		// trim handles with grips
+		Ui.rr(g, ix - 2, tlY - 3, 6, 22, 2, Ui.C_GOOD);
+		Ui.rr(g, ox - 4, tlY - 3, 6, 22, 2, Ui.C_BAD);
 		g.fill(ix, tlY, ix + 3, tlY + 16, Ui.C_GOOD);
 		g.fill(ox - 3, tlY, ox, tlY + 16, Ui.C_BAD);
 		for (ClipEdit.Caption c : edit.captions) {
@@ -423,6 +524,15 @@ public class ClipEditorScreen extends Panel {
 		if (!exportStatus.isEmpty()) {
 			label(g, clipText(exportStatus, width - 24), 12, by - 11, exporting ? Ui.C_WARN : Ui.C_GOOD);
 		}
+	}
+
+	private void field(GuiGraphicsExtractor g, int fx, int y, int w, String value, String hint, boolean active, Runnable focus) {
+		Ui.rrb(g, fx, y, w, 15, 3, 0xFF10131C, active ? Ui.C_ACCENT : Ui.C_CARD_BORDER);
+		boolean empty = value.isEmpty();
+		String shown = empty && !active ? hint : value + (active && (System.currentTimeMillis() / 500) % 2 == 0 ? "_" : "");
+		label(g, clipText(shown, w - 8), fx + 4, y + 4, empty && !active ? Ui.C_SUB : Ui.C_TEXT);
+		Hit h = hit(fx, y, w, 15);
+		if (h != null) h.left = focus;
 	}
 
 	private void scrub(double tt) {
@@ -486,6 +596,14 @@ public class ClipEditorScreen extends Panel {
 	@Override
 	public boolean keyPressed(KeyEvent event) {
 		int k = event.key();
+		if (typingField != 0) {
+			if (k == InputConstants.KEY_ESCAPE || k == InputConstants.KEY_RETURN || k == InputConstants.KEY_NUMPADENTER || k == InputConstants.KEY_TAB) typingField = 0;
+			else if (k == InputConstants.KEY_BACKSPACE) {
+				if (typingField == 1 && !postCaption.isEmpty()) postCaption = postCaption.substring(0, postCaption.length() - 1);
+				if (typingField == 2 && !postTitle.isEmpty()) postTitle = postTitle.substring(0, postTitle.length() - 1);
+			}
+			return true;
+		}
 		if (typing && selectedCaption >= 0 && selectedCaption < edit.captions.size()) {
 			ClipEdit.Caption c = edit.captions.get(selectedCaption);
 			if (k == InputConstants.KEY_ESCAPE || k == InputConstants.KEY_RETURN || k == InputConstants.KEY_NUMPADENTER) typing = false;
@@ -514,6 +632,15 @@ public class ClipEditorScreen extends Panel {
 
 	@Override
 	public boolean charTyped(CharacterEvent event) {
+		if (typingField != 0) {
+			int cp = event.codepoint();
+			if (cp >= 32) {
+				String add = new String(Character.toChars(cp));
+				if (typingField == 1 && postCaption.length() < 200) postCaption += add;
+				if (typingField == 2 && postTitle.length() < 80) postTitle += add;
+			}
+			return true;
+		}
 		if (typing && selectedCaption >= 0 && selectedCaption < edit.captions.size()) {
 			ClipEdit.Caption c = edit.captions.get(selectedCaption);
 			int cp = event.codepoint();

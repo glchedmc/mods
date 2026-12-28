@@ -4,7 +4,10 @@
 	"version": "${version}",
 	"name": "Replay and Clip Studio",
 	"description": "Record replays, edit them on a keyframe timeline with a free camera and character animation, render to video, and save clips from a rolling buffer with one key. No OBS needed. Client-only.",
-	"authors": ["GLCHD", "Grok"],
+	"authors": [
+		"GLCHD",
+		"Grok"
+	],
 	"license": "MIT",
 	"icon": "assets/replaystudio/icon.png",
 	"environment": "client",
@@ -16,12 +19,22 @@
 		}
 	},
 	"entrypoints": {
-		"client": ["dev.glchd.replaystudio.ReplayStudio"],
-		"modmenu": ["dev.glchd.replaystudio.ModMenuCompat"]
+		"client": [
+			"dev.glchd.replaystudio.ReplayStudio"
+		],
+		"modmenu": [
+			"dev.glchd.replaystudio.ModMenuCompat"
+		],
+		"voicechat": [
+			"dev.glchd.replaystudio.audio.ReplayVoicechatPlugin"
+		]
 	},
-	"mixins": ["replaystudio.mixins.json"],
+	"mixins": [
+		"replaystudio.mixins.json"
+	],
 	"suggests": {
-		"modmenu": "*"
+		"modmenu": "*",
+		"voicechat": "*"
 	},
 	"depends": {
 		"fabricloader": ">=0.20.1",

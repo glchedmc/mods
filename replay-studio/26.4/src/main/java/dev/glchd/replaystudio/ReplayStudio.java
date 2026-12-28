@@ -39,10 +39,12 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 public class ReplayStudio implements ClientModInitializer {
+	/** Minecraft version this jar targets (written to Saturn sidecars). */
+	public static final String MC_VERSION = "26.4";
 	public static final String MOD_ID = "replaystudio";
 	public static final Logger LOG = LoggerFactory.getLogger("Replay and Clip Studio");
 	private static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(Identifier.fromNamespaceAndPath(MOD_ID, "main"));
-	public static KeyMapping SAVE_CLIP, VIDEO, REPLAY, STUDIO, MARKER, SETTINGS;
+	public static KeyMapping SAVE_CLIP, VIDEO, REPLAY, STUDIO, MARKER, SETTINGS, PHOTO, POV_NEXT, POV_PREV;
 
 	private static KeyMapping key(String name, int code) {
 		return KeyMappingHelper.registerKeyMapping(new KeyMapping("key.replaystudio." + name, code, CATEGORY));
@@ -59,6 +61,10 @@ public class ReplayStudio implements ClientModInitializer {
 		STUDIO = key("studio", InputConstants.KEY_LBRACKET);
 		MARKER = key("marker", none);
 		SETTINGS = key("settings", none);
+		PHOTO = key("photo", InputConstants.KEY_F7);
+		POV_NEXT = key("pov_next", none);
+		POV_PREV = key("pov_prev", none);
+		dev.glchd.replaystudio.audio.AudioCapture.start();
 		HudElementRegistry.addLast(Identifier.fromNamespaceAndPath(MOD_ID, "hud"), Hud::render);
 		LevelExtractionEvents.END_EXTRACTION.register(context -> {
 			try {
@@ -87,14 +93,14 @@ public class ReplayStudio implements ClientModInitializer {
 		});
 		ScreenEvents.AFTER_INIT.register(ReplayStudio::onScreenInit);
 		ClientCommandRegistrationCallback.EVENT.register((dispatcher, ctx) -> {
-			for (String name : new String[] {"replay", "replaystudio"}) {
+			for (String name : new String[] {"replay", "replaystudio", "clipstudio"}) {
 				dispatcher.register(buildCommand(name));
 			}
 		});
 		Thread t = new Thread(Studio::probe, "Replay Studio ffmpeg probe");
 		t.setDaemon(true);
 		t.start();
-		LOG.info("Replay and Clip Studio 1.2.0 ready. /replay, Save clip: F6, video: F10, replay: ', studio: [");
+		LOG.info("Replay and Clip Studio 1.3.0 ready. /replay, Save clip: F6, video: F10, replay: ', studio: [");
 	}
 
 	private static LiteralArgumentBuilder<FabricClientCommandSource> buildCommand(String name) {
@@ -137,6 +143,24 @@ public class ReplayStudio implements ClientModInitializer {
 				Minecraft.getInstance().execute(() -> Playback.openLatest(null, false));
 				return 1;
 			}))
+			.then(ClientCommands.literal("photo").executes(c -> {
+				Minecraft.getInstance().execute(dev.glchd.replaystudio.capture.PhotoCapture::request);
+				return 1;
+			}))
+			.then(ClientCommands.literal("clip").executes(c -> {
+				Minecraft.getInstance().execute(() -> Capture.saveClip("", true));
+				return 1;
+			}))
+			.then(ClientCommands.literal("pov")
+				.executes(c -> {
+					Minecraft.getInstance().execute(() -> dev.glchd.replaystudio.pov.PovCamera.cycle(1));
+					return 1;
+				})
+				.then(ClientCommands.argument("preset", StringArgumentType.word()).executes(c -> {
+					String id = StringArgumentType.getString(c, "preset");
+					Minecraft.getInstance().execute(() -> dev.glchd.replaystudio.pov.PovCamera.set(dev.glchd.replaystudio.core.Pov.indexOf(id)));
+					return 1;
+				})))
 			.then(ClientCommands.literal("settings").executes(c -> {
 				Minecraft mc = Minecraft.getInstance();
 				mc.execute(() -> mc.gui.setScreen(new ConfigScreen(null)));
@@ -201,7 +225,7 @@ public class ReplayStudio implements ClientModInitializer {
 
 	private static void onTick(Minecraft mc) {
 		Config c = Config.get();
-		KeyMapping[] all = {SAVE_CLIP, VIDEO, REPLAY, STUDIO, MARKER, SETTINGS};
+		KeyMapping[] all = {SAVE_CLIP, VIDEO, REPLAY, STUDIO, MARKER, SETTINGS, PHOTO, POV_NEXT, POV_PREV};
 		if (!c.enabled) {
 			for (KeyMapping k : all) drain(k);
 			Recorder.stop("mod turned off");
@@ -216,11 +240,16 @@ public class ReplayStudio implements ClientModInitializer {
 			while (MARKER.consumeClick()) Recorder.marker();
 			while (STUDIO.consumeClick()) mc.gui.setScreen(new GalleryScreen(null, 1));
 			while (SETTINGS.consumeClick()) mc.gui.setScreen(new ConfigScreen(null));
+			while (PHOTO.consumeClick()) dev.glchd.replaystudio.capture.PhotoCapture.request();
+			while (POV_NEXT.consumeClick()) dev.glchd.replaystudio.pov.PovCamera.cycle(1);
+			while (POV_PREV.consumeClick()) dev.glchd.replaystudio.pov.PovCamera.cycle(-1);
 		} else {
 			for (KeyMapping k : all) drain(k);
 		}
 		Recorder.tick(mc);
 		AutoClips.tick(mc);
 		Capture.tick();
+		dev.glchd.replaystudio.capture.PhotoCapture.tick();
+		dev.glchd.replaystudio.pov.PovCamera.tick();
 	}
 }

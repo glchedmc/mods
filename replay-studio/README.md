@@ -1,7 +1,7 @@
 # Replay and Clip Studio
 
 A client-only Fabric mod for Minecraft **26.3** and **26.4** that adds replay recording, a keyframe timeline editor
-(camera + character animation), an OBS-style rolling clip buffer with auto-clips, and a gallery.
+(camera + character animation), an OBS-style rolling clip buffer with auto-clips, and a gallery, one-click custom-POV photos, clip audio with Simple Voice Chat, and Saturn Clips & Photo Studio handoff.
 
 - Mod id `replaystudio`, by GLCHD and Grok. MIT licence.
 - **Client-only and server-safe:** no custom packets, nothing for the server to install. It only reads what your
@@ -12,8 +12,8 @@ A client-only Fabric mod for Minecraft **26.3** and **26.4** that adds replay re
 
 | Minecraft | Source | Jar |
 |---|---|---|
-| 26.3 | `replay-studio/` | `replaystudio-1.0.0+mc26.3.jar` |
-| 26.4 | `replay-studio/26.4/` | `replaystudio-1.0.0+mc26.4.jar` |
+| 26.3 | `replay-studio/` | `replaystudio-1.3.0+mc26.3.jar` |
+| 26.4 | `replay-studio/26.4/` | `replaystudio-1.3.0+mc26.4.jar` |
 
 Needs Fabric Loader 0.20.1+ and Fabric API. ffmpeg is optional (see below).
 
@@ -65,8 +65,15 @@ Needs Fabric Loader 0.20.1+ and Fabric API. ffmpeg is optional (see below).
   - **Rare ore:** you break diamond, emerald (both normal and deepslate) or ancient debris that you were mining.
 
 ### 4. Gallery
-- `[` opens the gallery with tabs for **Clips**, **Replays** and **Renders**. It has a thumbnail grid, a details panel,
+- `[` opens the gallery with tabs for **Clips**, **Replays**, **Renders** and **Photos**. It has a thumbnail grid, a details panel,
   Open (a replay opens in the editor), Show in folder, and Delete (click twice to confirm).
+
+### 5. 1.3.0: photos, custom POVs, clip audio and Saturn handoff
+- **One-click photo:** `F7`, `/replay photo` or `/clipstudio photo`. Optionally hides the HUD for a clean shot, can crop to 9:16, and opens a review screen to add a caption, title and category before saving (or saves instantly).
+- **Custom POVs:** First-Person, Third-Person Back, Selfie (Front), Shoulder Cam, Cinematic Orbit, Top-Down, Low-Angle Hero and three saved Custom slots (right/up/forward offsets, extra yaw/pitch/roll, FOV, look-at-player). Cycle with the Next/Previous POV keys or `/replay pov <preset>`. The chosen POV applies to photos and clips.
+- **Clip audio:** clips record game audio, Simple Voice Chat (when installed) and optionally your own mic. Each is saved as its own WAV stem next to the clip and mixed into the MP4 when ffmpeg is available. Per-stem volume sliders are in settings. The clip editor shows the audio waveform.
+- **Saturn Clips & Photo Studio:** clips, photos and renders get a `schemaVersion: 2` sidecar JSON (`<filename>.json`) with caption, title, category, tags, POV and audio tracks, in `replaystudio/clips/`, `replaystudio/photos/` and `replaystudio/renders/`. **Send to Saturn** in the gallery and clip editor refreshes it.
+- Commands: `/replay`, `/replaystudio` and `/clipstudio`, with `settings` (opens the settings screen), `photo`, `clip` and `pov <preset>` subcommands.
 
 ## Controls
 
@@ -77,6 +84,8 @@ or with the author's other mods.
 |---|---|
 | Save clip (last N seconds) | `F6` |
 | Start/stop video recording | `F10` |
+| Take photo (custom POV) | `F7` |
+| Next / previous custom POV | unbound |
 | Start/stop replay recording | `'` (apostrophe) |
 | Open Studio (gallery) | `[` |
 | Add replay marker | unbound |
@@ -113,6 +122,7 @@ Everything goes in `.minecraft/replaystudio/` (your game directory):
 - `clips/`: saved clips and manual recordings (`.mp4`, or a `*_frames` folder without ffmpeg)
 - `replays/`: `.rsr` replays and their `.rsr.json` editor projects
 - `renders/`: editor renders (`.mp4` or a `*_png` folder)
+- `photos/`: one-click custom-POV photos (`.png`) with their Saturn sidecar JSON
 - `.thumbs/`: gallery thumbnails
 - `ffmpeg.log`: ffmpeg output when something fails
 
@@ -137,7 +147,7 @@ On a Mac, install it with `brew install ffmpeg` and restart the game.
 ## Limitations (please read)
 
 - **Untested in game.** Both versions compile, the mixin targets were checked against both game jars with javap, and the
-  pure-Java core (splines, easing, the ring buffer, the replay format and pixel crop/scale) has 40 passing unit tests.
+  pure-Java core (splines, easing, the ring buffer, the replay format and pixel crop/scale) has 127 passing unit tests (including audio mixing and WAV writing, Saturn sidecar JSON and custom POV math).
   Nothing has been run inside Minecraft yet, so expect bugs on first launch. Mixins are non-required, so a broken hook
   turns that feature off instead of crashing the game.
 - **Replays play back in place:** the terrain is the world you currently have loaded. To watch one, you must be in the

@@ -16,6 +16,10 @@ public abstract class CameraMixin {
 	private boolean detached;
 
 	@Shadow
+	@org.spongepowered.asm.mixin.Final
+	private org.joml.Quaternionf rotation;
+
+	@Shadow
 	protected abstract void setRotation(float yRot, float xRot);
 
 	@Shadow
@@ -24,6 +28,18 @@ public abstract class CameraMixin {
 	@Inject(method = "alignWithEntity", at = @At("TAIL"))
 	private void replaystudio$camera(float partialTicks, CallbackInfo ci) {
 		double[] p = Playback.cameraPose();
+		if (p == null) {
+			p = dev.glchd.replaystudio.pov.PovCamera.cameraPose();
+			if (p != null) {
+				this.setRotation((float) p[3], (float) p[4]);
+				this.setPosition(p[0], p[1], p[2]);
+				this.detached = true;
+				if (p[5] != 0) {
+					this.rotation.rotateZ((float) Math.toRadians(p[5]));
+				}
+				return;
+			}
+		}
 		if (p != null) {
 			this.setRotation((float) p[3], (float) p[4]);
 			this.setPosition(p[0], p[1], p[2]);
@@ -36,6 +52,11 @@ public abstract class CameraMixin {
 		double[] p = Playback.cameraPose();
 		if (p != null) {
 			cir.setReturnValue((float) Math.max(5, Math.min(170, p[5])));
+			return;
+		}
+		double[] q = dev.glchd.replaystudio.pov.PovCamera.cameraPose();
+		if (q != null) {
+			cir.setReturnValue((float) Math.max(5, Math.min(170, q[6])));
 		}
 	}
 }

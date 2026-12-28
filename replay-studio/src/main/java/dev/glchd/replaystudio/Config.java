@@ -45,6 +45,31 @@ public final class Config {
 	public boolean pauseMenuButtons = true;
 	public boolean titleMenuButton = true;
 
+	// audio (1.3.0)
+	public boolean recordAudio = true;
+	public boolean recordGameAudio = true;
+	public boolean recordVoiceChat = true;
+	public boolean recordOwnMic = false;
+	public boolean recordAudioAlways = false;
+	public float gameVolume = 1.0f;
+	public float voiceVolume = 1.0f;
+	public float micVolume = 1.0f;
+	public boolean keepAudioStems = true;
+
+	// photos & POV (1.3.0)
+	public boolean photoVertical = false;
+	public boolean photoHideHud = true;
+	public boolean photoInstantSave = false;
+	public boolean photoSendToSaturn = true;
+	public int povPreset = 0;
+	public String photoCategory = "highlights";
+	public dev.glchd.replaystudio.core.Pov.Slot[] povSlots = {new dev.glchd.replaystudio.core.Pov.Slot(), new dev.glchd.replaystudio.core.Pov.Slot(),
+		new dev.glchd.replaystudio.core.Pov.Slot()};
+
+	// Saturn handoff (1.3.0)
+	public boolean clipSendToSaturn = false;
+	public String saturnCategory = "highlights";
+
 	// tools
 	public String ffmpegPath = "";
 	public double flySpeed = 8.0;
@@ -63,6 +88,19 @@ public final class Config {
 		recordRadius = Math.max(16, Math.min(256, recordRadius));
 		flySpeed = Math.max(0.5, Math.min(100, flySpeed));
 		if (ffmpegPath == null) ffmpegPath = "";
+		gameVolume = clamp(gameVolume);
+		voiceVolume = clamp(voiceVolume);
+		micVolume = clamp(micVolume);
+		povPreset = Math.max(0, Math.min(9, povPreset));
+		if (povSlots == null || povSlots.length != 3) povSlots = new dev.glchd.replaystudio.core.Pov.Slot[] {new dev.glchd.replaystudio.core.Pov.Slot(),
+			new dev.glchd.replaystudio.core.Pov.Slot(), new dev.glchd.replaystudio.core.Pov.Slot()};
+		for (int i = 0; i < 3; i++) if (povSlots[i] == null) povSlots[i] = new dev.glchd.replaystudio.core.Pov.Slot();
+		if (photoCategory == null) photoCategory = "highlights";
+		if (saturnCategory == null) saturnCategory = "highlights";
+	}
+
+	private static float clamp(float v) {
+		return Float.isNaN(v) ? 1f : Math.max(0f, Math.min(2f, v));
 	}
 
 	private static Path file() {

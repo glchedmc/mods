@@ -5,5 +5,8 @@
 	"key.replaystudio.replay": "Start/stop replay recording",
 	"key.replaystudio.studio": "Open Clips & Replays",
 	"key.replaystudio.marker": "Add replay marker",
-	"key.replaystudio.settings": "Open Replay and Clip Studio settings"
+	"key.replaystudio.settings": "Open Replay and Clip Studio settings",
+	"key.replaystudio.photo": "Take photo (custom POV)",
+	"key.replaystudio.pov_next": "Next custom POV",
+	"key.replaystudio.pov_prev": "Previous custom POV"
 }

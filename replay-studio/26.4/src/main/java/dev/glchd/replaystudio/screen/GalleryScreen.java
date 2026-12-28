@@ -34,7 +34,7 @@ import org.jspecify.annotations.Nullable;
 
 /** Replay Library, Clips & Renders: dark ui-kit cards with world/duration/keyframe metadata, Watch, Edit, Rename and Delete. */
 public class GalleryScreen extends Panel {
-	private static final String[] TABS = {"Clips", "Replays", "Renders"};
+	private static final String[] TABS = {"Clips", "Replays", "Renders", "Photos"};
 	private static final DateTimeFormatter DATE = DateTimeFormatter.ofPattern("MMM d, HH:mm").withZone(ZoneId.systemDefault());
 	private static int tab = 1;
 	private static final Map<String, ReplayMeta> META_CACHE = new ConcurrentHashMap<>();
@@ -69,6 +69,7 @@ public class GalleryScreen extends Panel {
 		return switch (tab) {
 			case 1 -> Studio.replays();
 			case 2 -> Studio.renders();
+			case 3 -> dev.glchd.replaystudio.saturn.SaturnBridge.photos();
 			default -> Studio.clips();
 		};
 	}
@@ -107,7 +108,7 @@ public class GalleryScreen extends Panel {
 			s.forEach(p -> {
 				String n = p.getFileName().toString();
 				boolean folder = Files.isDirectory(p);
-				boolean ok = tab == 1 ? n.endsWith(".rsr") : folder ? (n.endsWith("_frames") || n.endsWith("_png")) : (n.endsWith(".mp4") || n.endsWith(".mov"));
+				boolean ok = tab == 1 ? n.endsWith(".rsr") : tab == 3 ? (!folder && (n.endsWith(".png") || n.endsWith(".jpg"))) : folder ? (n.endsWith("_frames") || n.endsWith("_png")) : (n.endsWith(".mp4") || n.endsWith(".mov"));
 				if (ok) {
 					items.add(new Item(p, n, folder, size(p), p.toFile().lastModified()));
 				}
@@ -177,6 +178,11 @@ public class GalleryScreen extends Panel {
 			bx -= 48;
 			button(g, bx, py + 6, 44, 14, Recorder.paused() ? "Resume" : "Pause", Recorder.paused(), true, Recorder::togglePause, "Pause or resume recording");
 		}
+		bx -= 62;
+		button(g, bx, py + 6, 58, 14, "Take Photo", false, inWorld, () -> {
+			Minecraft.getInstance().gui.setScreen(null);
+			Minecraft.getInstance().execute(dev.glchd.replaystudio.capture.PhotoCapture::request);
+		}, "Snap a photo from the current POV (F7)");
 		bx -= 86;
 		button(g, bx, py + 6, 82, 14, Recorder.recording() ? "■ Stop Replay" : "● Start Replay", Recorder.recording(), inWorld,
 			Recorder::toggle, inWorld ? "Start or stop recording a replay (hotkey: ')" : "Join a world or server to record a replay.");
@@ -184,14 +190,14 @@ public class GalleryScreen extends Panel {
 		int tx = px + 16 + font.width(title) + 12;
 		for (int i = 0; i < TABS.length; i++) {
 			final int k = i;
-			button(g, tx, py + 6, 54, 14, TABS[i], tab == i, true, () -> {
+			button(g, tx, py + 6, 48, 14, TABS[i], tab == i, true, () -> {
 				tab = k;
 				selected = null;
 				renaming = false;
 				scroll = 0;
 				rescan();
 			}, null);
-			tx += 58;
+			tx += 51;
 		}
 
 		int gx = px + 8, gy = py + 28, gw = pw - 16, gh = ph - 28 - 64;
@@ -206,6 +212,7 @@ public class GalleryScreen extends Panel {
 			String msg = switch (tab) {
 				case 1 -> "No replays yet. Click ● Start Replay above, press ', or run /replay start.";
 				case 2 -> "No renders yet. Open a replay in the Editor and click Render.";
+				case 3 -> "No photos yet. Press F7, run /clipstudio photo, or click Take Photo above.";
 				default -> "No clips yet. Press F6 to save the last seconds, F10 to record video.";
 			};
 			centered(g, msg, gx + gw / 2, gy + gh / 2 - 4, Ui.C_SUB);
@@ -299,6 +306,14 @@ public class GalleryScreen extends Panel {
 				}
 				button(g, ax, ay, 72, 15, it.folder() ? "Open frames" : "Play", false, true, () -> Studio.open(it.path()), "Open in your computer's video player");
 				ax += 76;
+			}
+			if (tab != 1) {
+				final String kind = tab == 3 ? "photo" : tab == 2 ? "render" : "clip";
+				button(g, ax, ay, 92, 15, "Send to Saturn", true, true, () -> {
+					String msg = dev.glchd.replaystudio.saturn.SaturnBridge.send(it.path(), kind, null, null, null);
+					Hud.toast(msg, msg.startsWith("Sent") ? Hud.GOOD : Hud.BAD);
+				}, "Writes/refreshes the Saturn sidecar JSON so Saturn's Clips & Photo Studio can post it");
+				ax += 96;
 			}
 			button(g, ax, ay, 76, 15, "Show folder", false, true, () -> Studio.open(it.path().getParent()), null);
 			ax += 80;

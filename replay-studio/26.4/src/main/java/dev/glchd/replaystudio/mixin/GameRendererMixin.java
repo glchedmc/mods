@@ -20,10 +20,12 @@ public abstract class GameRendererMixin {
 	@Inject(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/render/GuiRenderer;render()V"))
 	private void replaystudio$beforeGui(CallbackInfo ci) {
 		Capture.onFrame(((GameRenderer) (Object) this).mainRenderTarget(), false);
+		dev.glchd.replaystudio.capture.PhotoCapture.onFrame(((GameRenderer) (Object) this).mainRenderTarget(), false);
 	}
 
 	@Inject(method = "render", at = @At("RETURN"))
 	private void replaystudio$afterFrame(CallbackInfo ci) {
 		Capture.onFrame(((GameRenderer) (Object) this).mainRenderTarget(), true);
+		dev.glchd.replaystudio.capture.PhotoCapture.onFrame(((GameRenderer) (Object) this).mainRenderTarget(), true);
 	}
 }

@@ -15,7 +15,11 @@
 		"AbstractClientPlayerMixin",
 		"LevelRendererMixin",
 		"ChunkSectionsMixin",
-		"AdvancementToastMixin"
+		"AdvancementToastMixin",
+		"SoundBufferMixin",
+		"ChannelMixin",
+		"ListenerMixin",
+		"HudAccessor"
 	],
 	"injectors": {
 		"defaultRequire": 0

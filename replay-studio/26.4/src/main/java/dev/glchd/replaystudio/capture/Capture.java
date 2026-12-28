@@ -251,7 +251,10 @@ public final class Capture {
 					return;
 				}
 				Path out = writeFrames(frames, fps, vertical, Studio.clips(), base);
-				Hud.toast("Clip saved: " + out.getFileName(), Hud.GOOD);
+				long first = frames.get(0).nanos();
+				long last = frames.get(frames.size() - 1).nanos() + 1_000_000_000L / fps;
+				dev.glchd.replaystudio.saturn.ClipMeta.writeClip(out, frames, fps, vertical, first, last, reason, "clip");
+				Hud.toast("Clip saved: " + out.getFileName() + (dev.glchd.replaystudio.Config.get().recordAudio ? " (with audio)" : ""), Hud.GOOD);
 			} catch (Throwable t) {
 				ReplayStudio.LOG.warn("Replay Studio: clip save failed", t);
 				Hud.toast("Clip failed: " + t.getMessage(), Hud.BAD);
@@ -398,6 +401,7 @@ public final class Capture {
 		SAVE.execute(() -> {
 			try {
 				Path p = v.finish();
+				dev.glchd.replaystudio.saturn.ClipMeta.writeClip(p, null, v.fps, false, v.started, System.nanoTime(), "", "clip");
 				Hud.toast("Recording saved: " + p.getFileName(), Hud.GOOD);
 			} catch (Throwable t) {
 				Hud.toast("Recording failed: " + t.getMessage(), Hud.BAD);
