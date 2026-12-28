@@ -129,21 +129,7 @@ public final class Online {
 			return;
 		}
 		queuedPeers.values().removeIf(t -> now - t > 20_000);
-		// discover mod users: ping each online player once, and re-ping unknown ones every 15 s
-		if (now - lastPing > 15_000) {
-			lastPing = now;
-			int sent = 0;
-			for (String n : GwNet.onlineNames()) {
-				if (sent >= 12) {
-					break;
-				}
-				if (!MobGuessWhoClient.config().knows(n) || !pingedAll.contains(n.toLowerCase(Locale.ROOT))) {
-					GwNet.send(n, "pi", "ping");
-					pingedAll.add(n.toLowerCase(Locale.ROOT));
-					sent++;
-				}
-			}
-		}
+		// No discovery pings while searching: only players already known to have the mod get queue messages.
 		if (now - lastQm > 6_000) {
 			lastQm = now;
 			int sent = 0;
@@ -274,7 +260,9 @@ public final class Online {
 		GuessGame g = MobGuessWhoClient.onlineGame();
 		boolean inThisGame = g != null && g.opponent.equalsIgnoreCase(from) && g.gameId.equals(p.game());
 		switch (p.type()) {
-			case "pi" -> GwNet.send(from, "po", p.game());
+			case "pi" -> {
+				// Discovery pings are no longer answered (no automatic outgoing whispers).
+			}
 			case "po" -> {
 				if (pinged.remove(from.toLowerCase(Locale.ROOT))) {
 					MobGuessWhoClient.msg(from + " has Mob Guess Who - challenge them in the Online tab!");

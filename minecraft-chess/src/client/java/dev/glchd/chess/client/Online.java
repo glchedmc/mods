@@ -195,7 +195,9 @@ public final class Online {
 		ChessGame g = ChessGame.current;
 		boolean inThisGame = g != null && g.mode == ChessGame.Mode.ONLINE && g.opponent.equalsIgnoreCase(from) && g.gameId.equals(p.game());
 		switch (p.type()) {
-			case "pi" -> ChessNet.send(from, "po", p.game());
+			case "pi" -> {
+				// Discovery pings are no longer answered (no automatic outgoing whispers).
+			}
 			case "po" -> {
 				if (pinged.remove(from.toLowerCase(java.util.Locale.ROOT))) {
 					ChessClient.msg(from + " has Minecraft Chess - challenge them in the Players tab!");

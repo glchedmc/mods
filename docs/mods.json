@@ -428,12 +428,12 @@
       "command": "/chess",
       "files": [
         {
-          "name": "minecraft-chess-1.0.4+mc26.3.jar",
-          "size": 189967
+          "name": "minecraft-chess-1.0.5+mc26.3.jar",
+          "size": 189962
         },
         {
-          "name": "minecraft-chess-1.0.4+mc26.4.jar",
-          "size": 190103
+          "name": "minecraft-chess-1.0.5+mc26.4.jar",
+          "size": 190098
         }
       ]
     },

@@ -172,12 +172,7 @@ public final class Online {
 				break;
 			}
 			if (!knows(n)) {
-				Long t = pingedAt.get(key(n));
-				if (t == null || now - t > 60_000) {
-					pingedAt.put(key(n), now);
-					GameNet.send(n, "pi", "ping");
-					sent++;
-				}
+				// Never discovery-ping players who are not known to have the mod.
 				continue;
 			}
 			Long t = qmSentAt.get(key(n));
@@ -189,15 +184,8 @@ public final class Online {
 		}
 	}
 
+	/** Discovery pings to every online player were removed: this no longer sends anything. */
 	public static void pingAll() {
-		long now = System.currentTimeMillis();
-		for (String n : GameNet.onlineNames()) {
-			Long t = pingedAt.get(key(n));
-			if (!knows(n) && (t == null || now - t > 30_000)) {
-				pingedAt.put(key(n), now);
-				GameNet.send(n, "pi", "ping");
-			}
-		}
 	}
 
 	public static boolean challenge(String player, boolean rematch) {
@@ -379,7 +367,9 @@ public final class Online {
 		modUsers.add(key(from));
 		String me = GameNet.me();
 		switch (p.type()) {
-			case "pi" -> GameNet.send(from, "po", p.game());
+			case "pi" -> {
+				// Discovery pings are no longer answered (no automatic outgoing whispers).
+			}
 			case "po" -> {
 				if (queued) {
 					qmSentAt.put(key(from), System.currentTimeMillis());

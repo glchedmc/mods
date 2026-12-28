@@ -93,7 +93,6 @@ public final class Online {
 	private static final long INVITE_TTL = 90_000;
 	private static final long QUEUE_ENTRY_TTL = 14_000;
 	private static final long ANNOUNCE_EVERY = 5_000;
-	private static long lastPingAll;
 
 	private Online() {
 	}
@@ -132,8 +131,11 @@ public final class Online {
 			return;
 		}
 		queued = false;
+		// Only tell players already known to have the mod (never whisper strangers).
 		for (String n : TycoonNet.onlineNames()) {
-			TycoonNet.send(n, "qx", "queue");
+			if (hasMod(n)) {
+				TycoonNet.send(n, "qx", "queue");
+			}
 		}
 		QUEUE_SEEN.clear();
 		queuePartner = null;
@@ -141,8 +143,11 @@ public final class Online {
 
 	private static void announceQueue() {
 		lastAnnounce = System.currentTimeMillis();
+		// Only announce to players already known to have the mod (never whisper strangers).
 		for (String n : TycoonNet.onlineNames()) {
-			TycoonNet.send(n, "qm", "queue", "0", String.valueOf(queuedAt));
+			if (hasMod(n)) {
+				TycoonNet.send(n, "qm", "queue", "0", String.valueOf(queuedAt));
+			}
 		}
 	}
 
@@ -313,19 +318,8 @@ public final class Online {
 				tryPair();
 			}
 		}
-		// discover who has the mod: ping everyone online every 60s (cheap, hidden)
-		if (now - lastPingAll > 60_000) {
-			lastPingAll = now;
-			int n = 0;
-			for (String name : TycoonNet.onlineNames()) {
-				if (n++ >= 8) {
-					break;
-				}
-				if (!hasMod(name)) {
-					TycoonNet.send(name, "pi", "ping");
-				}
-			}
-		}
+		// No automatic discovery pings: the mod never whispers anyone unless the player
+		// explicitly challenges someone, answers a challenge, or plays an active match.
 	}
 
 	// ============================================================================================ incoming
@@ -341,7 +335,9 @@ public final class Online {
 		boolean fromOpponent = m != null && m.name.equalsIgnoreCase(from);
 		boolean inThisGame = fromOpponent && m.game.equals(p.game());
 		switch (p.type()) {
-			case "pi" -> TycoonNet.send(from, "po", p.game());
+			case "pi" -> {
+				// Discovery pings are no longer answered (no automatic outgoing whispers).
+			}
 			case "po" -> PINGED.remove(from.toLowerCase(Locale.ROOT));
 			case "qm" -> {
 				if (!queued || busy()) {
