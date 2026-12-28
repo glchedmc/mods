@@ -63,6 +63,27 @@ public final class Hud {
 				HudPanel.draw(g, font, 6, 6, lines, accent, 0.92f);
 			}
 		}
+		java.util.List<dev.glchd.replaystudio.social.UploadQueue.Job> jobs = dev.glchd.replaystudio.social.UploadQueue.visible();
+		if (!jobs.isEmpty() && !mc.gui.hud.isHidden()) {
+			List<HudPanel.Line> ul = new ArrayList<>();
+			int accent = Ui.C_ACCENT;
+			for (dev.glchd.replaystudio.social.UploadQueue.Job jb : jobs) {
+				int col = switch (jb.state) {
+					case POSTED -> Ui.C_GOOD;
+					case ERROR -> Ui.C_BAD;
+					case QUEUED -> Ui.C_SUB;
+					default -> Ui.C_WARN;
+				};
+				if (jb.state == dev.glchd.replaystudio.social.UploadQueue.State.ERROR) accent = Ui.C_BAD;
+				String line = jb.line();
+				if (line.length() > 64) line = line.substring(0, 62) + "..";
+				if (jb.state == dev.glchd.replaystudio.social.UploadQueue.State.UPLOADING && jb.progress > 0 && !line.contains("%")) line += " " + (int) (jb.progress * 100) + "%";
+				ul.add(HudPanel.Line.of(line, col));
+			}
+			ul.add(0, HudPanel.Line.of("Posting", Ui.C_TEXT));
+			int uw = HudPanel.width(font, ul);
+			HudPanel.draw(g, font, g.guiWidth() - uw - 6, g.guiHeight() - 12 - ul.size() * 10 - 8, ul, accent, 0.92f);
+		}
 		if (now < toastUntil && !toast.isEmpty()) {
 			float a = Math.min(1f, (toastUntil - now) / 400f);
 			List<HudPanel.Line> l = List.of(HudPanel.Line.of(toast, Ui.alpha(Ui.C_TEXT, Math.max(0.1f, a))));

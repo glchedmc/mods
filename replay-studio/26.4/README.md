@@ -1,7 +1,7 @@
 # Replay and Clip Studio
 
 A client-only Fabric mod for Minecraft **26.3** and **26.4** that adds replay recording, a keyframe timeline editor
-(camera + character animation), an OBS-style rolling clip buffer with auto-clips, and a gallery, one-click custom-POV photos, clip audio with Simple Voice Chat, and Saturn Clips & Photo Studio handoff.
+(camera + character animation), an OBS-style rolling clip buffer with auto-clips, and a gallery, one-click custom-POV photos, clip audio with Simple Voice Chat, Saturn Clips & Photo Studio handoff, and one-click publishing to social platforms.
 
 - Mod id `replaystudio`, by GLCHD and Grok. MIT licence.
 - **Client-only and server-safe:** no custom packets, nothing for the server to install. It only reads what your
@@ -12,8 +12,8 @@ A client-only Fabric mod for Minecraft **26.3** and **26.4** that adds replay re
 
 | Minecraft | Source | Jar |
 |---|---|---|
-| 26.3 | `replay-studio/` | `replaystudio-1.3.0+mc26.3.jar` |
-| 26.4 | `replay-studio/26.4/` | `replaystudio-1.3.0+mc26.4.jar` |
+| 26.3 | `replay-studio/` | `replaystudio-1.4.0+mc26.3.jar` |
+| 26.4 | `replay-studio/26.4/` | `replaystudio-1.4.0+mc26.4.jar` |
 
 Needs Fabric Loader 0.20.1+ and Fabric API. ffmpeg is optional (see below).
 
@@ -74,6 +74,13 @@ Needs Fabric Loader 0.20.1+ and Fabric API. ffmpeg is optional (see below).
 - **Clip audio:** clips record game audio, Simple Voice Chat (when installed) and optionally your own mic. Each is saved as its own WAV stem next to the clip and mixed into the MP4 when ffmpeg is available. Per-stem volume sliders are in settings. The clip editor shows the audio waveform.
 - **Saturn Clips & Photo Studio:** clips, photos and renders get a `schemaVersion: 2` sidecar JSON (`<filename>.json`) with caption, title, category, tags, POV and audio tracks, in `replaystudio/clips/`, `replaystudio/photos/` and `replaystudio/renders/`. **Send to Saturn** in the gallery and clip editor refreshes it.
 - Commands: `/replay`, `/replaystudio` and `/clipstudio`, with `settings` (opens the settings screen), `photo`, `clip` and `pov <preset>` subcommands.
+
+### 6. 1.4.0: one-click publishing, categories and music
+- **One-Click Publish:** a **Publish** button in the clip editor, the photo review screen and the gallery posts a clip or photo to **Discord** (webhook or bot channel), **YouTube**, **Instagram**, **TikTok**, **X**, **Twitch**, **Bluesky**, **Reddit** and any **custom webhook**. Pick several platforms at once; uploads run in a background queue with progress and result links.
+- **Categories:** one-click category chips (Highlights, PvP, Build, Funny, Cinematic, Shorts, Clutch, Other) fill in default hashtags, the YouTube category and suggested platforms. Add your own custom categories; the platforms you picked last time for each category are remembered.
+- **Music track:** pick a track from `~/.saturn/music/` (shared with Saturn) and set its volume and start offset. The choice is written to the Saturn sidecar.
+- **Accounts:** set up in the **Accounts** screen. Connected accounts are stored in `~/.saturn/social-accounts.json` using Saturn's shared format (`schemaVersion: 1`, `targets[]`, owner-only `0600` permissions), so an account connected in Saturn or in-game works in both. Replay Studio's own extras (custom categories, remembered platforms, media host) are kept in `~/.saturn/replaystudio-publish.json`.
+- YouTube, Instagram, TikTok, X, Twitch and Reddit need a developer app client ID (and sign-in in your browser). Discord webhooks and Bluesky app passwords work without one.
 
 ## Controls
 
@@ -147,7 +154,7 @@ On a Mac, install it with `brew install ffmpeg` and restart the game.
 ## Limitations (please read)
 
 - **Untested in game.** Both versions compile, the mixin targets were checked against both game jars with javap, and the
-  pure-Java core (splines, easing, the ring buffer, the replay format and pixel crop/scale) has 127 passing unit tests (including audio mixing and WAV writing, Saturn sidecar JSON and custom POV math).
+  pure-Java core (splines, easing, the ring buffer, the replay format and pixel crop/scale) has 234 passing unit tests (including audio mixing and WAV writing, Saturn sidecar JSON and custom POV math).
   Nothing has been run inside Minecraft yet, so expect bugs on first launch. Mixins are non-required, so a broken hook
   turns that feature off instead of crashing the game.
 - **Replays play back in place:** the terrain is the world you currently have loaded. To watch one, you must be in the

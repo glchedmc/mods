@@ -53,6 +53,16 @@ public class ReplayStudio implements ClientModInitializer {
 	@Override
 	public void onInitializeClient() {
 		Config.load();
+		dev.glchd.replaystudio.social.Accounts.setGameDir(net.fabricmc.loader.api.FabricLoader.getInstance().getGameDir());
+		dev.glchd.replaystudio.social.UploadQueue.setEnv(new dev.glchd.replaystudio.social.UploadQueue.Env() {
+			public java.nio.file.Path gameDir() {
+				return net.fabricmc.loader.api.FabricLoader.getInstance().getGameDir();
+			}
+
+			public String ffmpeg() {
+				return Studio.ffmpeg();
+			}
+		});
 		int none = InputConstants.UNKNOWN.getValue();
 		// F6, F10, ' and [ are not bound by vanilla or by this author's other mods (OBS Control, Laptop, Phone, Mod Hub).
 		SAVE_CLIP = key("save_clip", InputConstants.KEY_F6);
@@ -100,7 +110,7 @@ public class ReplayStudio implements ClientModInitializer {
 		Thread t = new Thread(Studio::probe, "Replay Studio ffmpeg probe");
 		t.setDaemon(true);
 		t.start();
-		LOG.info("Replay and Clip Studio 1.3.0 ready. /replay, Save clip: F6, video: F10, replay: ', studio: [");
+		LOG.info("Replay and Clip Studio 1.4.0 ready. /replay, Save clip: F6, video: F10, replay: ', studio: [");
 	}
 
 	private static LiteralArgumentBuilder<FabricClientCommandSource> buildCommand(String name) {
@@ -161,6 +171,16 @@ public class ReplayStudio implements ClientModInitializer {
 					Minecraft.getInstance().execute(() -> dev.glchd.replaystudio.pov.PovCamera.set(dev.glchd.replaystudio.core.Pov.indexOf(id)));
 					return 1;
 				})))
+			.then(ClientCommands.literal("publish").executes(c -> {
+				Minecraft mc = Minecraft.getInstance();
+				mc.execute(() -> mc.gui.setScreen(new dev.glchd.replaystudio.screen.GalleryScreen(null, 0)));
+				return 1;
+			}))
+			.then(ClientCommands.literal("accounts").executes(c -> {
+				Minecraft mc = Minecraft.getInstance();
+				mc.execute(() -> mc.gui.setScreen(new dev.glchd.replaystudio.screen.AccountsScreen(null)));
+				return 1;
+			}))
 			.then(ClientCommands.literal("settings").executes(c -> {
 				Minecraft mc = Minecraft.getInstance();
 				mc.execute(() -> mc.gui.setScreen(new ConfigScreen(null)));

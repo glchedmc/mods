@@ -135,12 +135,23 @@ public class PhotoReviewScreen extends Panel {
 			Config.save();
 		}, "Switch between vertical 9:16 and widescreen. Applies to the retake.");
 		y += 22;
-		button(g, sx, y, w, 18, "Save & Send to Saturn", true, true, () -> save(true), "Save the PNG + caption metadata where Saturn's Clips & Photo Studio finds it");
+		button(g, sx, y, w, 18, "Post Now", true, true, this::postNow, "Save the photo and open Quick Publish: caption, category chips, platform pills, one click to post");
 		y += 21;
-		button(g, sx, y, w, 15, "Save photo only", false, true, () -> save(false), "Save to replaystudio/photos without marking it for Saturn");
+		int phw = (w - 3) / 2;
+		button(g, sx, y, phw, 15, "Save & Saturn", false, true, () -> save(true), "Save the PNG + caption metadata where Saturn's Clips & Photo Studio finds it");
+		button(g, sx + phw + 3, y, phw, 15, "Save only", false, true, () -> save(false), "Save to replaystudio/photos without marking it for Saturn");
 		y += 19;
 		if (!status.isEmpty()) label(g, clipText(status, w), sx, y, Ui.C_GOOD);
 		label(g, "Enter = save & send", sx, iy + ih - 9, Ui.C_SUB);
+	}
+
+	private void postNow() {
+		try {
+			Path p = PhotoCapture.save(photo, caption, category, tags, true);
+			Minecraft.getInstance().gui.setScreen(new PublishScreen(parent, p, "photo"));
+		} catch (Exception e) {
+			status = "Save failed: " + e.getMessage();
+		}
 	}
 
 	private void save(boolean saturn) {

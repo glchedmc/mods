@@ -55,6 +55,9 @@ public final class SaturnMeta {
 		public boolean hasGameAudio;
 		public boolean hasVoiceChat;
 		public List<Track> tracks = new ArrayList<>();
+		/** Optional music track chosen in the Publish screen (1.4.0). */
+		public String musicFile;
+		public double musicVolume = 0.6, musicOffsetSec;
 	}
 
 	public static String aspectOf(int w, int h) {
@@ -70,7 +73,9 @@ public final class SaturnMeta {
 		if (c == null) return "other";
 		String t = c.trim().toLowerCase();
 		for (String k : CATEGORIES) if (k.equals(t)) return k;
-		return "other";
+		if (t.equals("shorts") || t.equals("clutch")) return t;
+		String slug = t.replaceAll("[^a-z0-9]+", "-").replaceAll("(^-|-$)", "");
+		return slug.isEmpty() ? "other" : slug;
 	}
 
 	public static String escape(String s) {
@@ -147,6 +152,13 @@ public final class SaturnMeta {
 			}
 			b.append(m.tracks.isEmpty() ? "]" : "\n    ]");
 			b.append("\n  }");
+		}
+		if (m.musicFile != null && !m.musicFile.isBlank()) {
+			b.append(",\n  \"music\": {\n");
+			b.append("    \"file\": \"").append(escape(m.musicFile)).append("\",\n");
+			b.append("    \"volume\": ").append(num(m.musicVolume)).append(",\n");
+			b.append("    \"offsetSec\": ").append(num(m.musicOffsetSec)).append("\n");
+			b.append("  }");
 		}
 		b.append("\n}\n");
 		return b.toString();

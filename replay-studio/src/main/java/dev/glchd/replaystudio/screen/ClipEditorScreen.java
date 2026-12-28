@@ -301,6 +301,12 @@ public class ClipEditorScreen extends Panel {
 		rx -= 118;
 		button(g, rx, 4, 114, 14, "Send to Saturn Studio", true, true, this::sendToSaturn, "Save caption, title and category into the Saturn sidecar so Saturn's Clips Studio can post it");
 		rx -= 4;
+		rx -= 92;
+		button(g, rx, 4, 88, 14, "Post Everywhere", true, true, () -> {
+			save();
+			Minecraft.getInstance().gui.setScreen(new PublishScreen(this, file, file.startsWith(Studio.renders()) ? "render" : "clip"));
+		}, "One-click post to YouTube, Instagram, X, TikTok, Twitch, Discord, Bluesky, Reddit and webhooks");
+		rx -= 4;
 		button(g, rx, 4, 54, 14, "Export", true, !exporting, this::export, "Render the trimmed clip with speed, 9:16 crop and captions (E)");
 		rx -= 40;
 		button(g, rx, 4, 38, 14, "Redo", false, !redo.isEmpty(), this::doRedo, "Ctrl+Y");

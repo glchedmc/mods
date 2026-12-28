@@ -617,23 +617,23 @@
       "category": "Utility",
       "files": [
         {
-          "name": "replaystudio-1.3.0+mc26.3.jar",
-          "size": 351163
+          "name": "replaystudio-1.4.0+mc26.3.jar",
+          "size": 491492
         },
         {
-          "name": "replaystudio-1.3.0+mc26.4.jar",
-          "size": 351992
+          "name": "replaystudio-1.4.0+mc26.4.jar",
+          "size": 492332
         }
       ],
-      "version": "1.3.0",
+      "version": "1.4.0",
       "jars": [
         {
-          "name": "replaystudio-1.3.0+mc26.3.jar",
-          "size": 351163
+          "name": "replaystudio-1.4.0+mc26.3.jar",
+          "size": 491492
         },
         {
-          "name": "replaystudio-1.3.0+mc26.4.jar",
-          "size": 351992
+          "name": "replaystudio-1.4.0+mc26.4.jar",
+          "size": 492332
         }
       ]
     },

@@ -45,6 +45,7 @@ public class GalleryScreen extends Panel {
 	private long deleteArmed;
 	private long scannedAt;
 	private long lastClick;
+	private String categoryFilter = "";
 	private boolean renaming;
 	private String renameDraft = "";
 
@@ -99,6 +100,21 @@ public class GalleryScreen extends Panel {
 		if (META_CACHE.size() > 128) META_CACHE.clear();
 		META_CACHE.put(key, m);
 		return m;
+	}
+
+	private List<Item> visibleItems() {
+		if (categoryFilter.isEmpty() || tab == 1) return items;
+		List<Item> out = new ArrayList<>();
+		for (Item it : items) {
+			String cat = "";
+			try {
+				Path sc = dev.glchd.replaystudio.core.SaturnMeta.sidecarFor(it.path());
+				if (Files.exists(sc)) cat = dev.glchd.replaystudio.social.Categories.id(dev.glchd.replaystudio.saturn.SaturnBridge.str(Files.readString(sc), "category", ""));
+			} catch (Exception ignored) {
+			}
+			if (cat.equals(categoryFilter)) out.add(it);
+		}
+		return out;
 	}
 
 	private void rescan() {
@@ -183,6 +199,17 @@ public class GalleryScreen extends Panel {
 			Minecraft.getInstance().gui.setScreen(null);
 			Minecraft.getInstance().execute(dev.glchd.replaystudio.capture.PhotoCapture::request);
 		}, "Snap a photo from the current POV (F7)");
+		if (tab != 1) {
+			bx -= 78;
+			button(g, bx, py + 6, 74, 14, categoryFilter.isEmpty() ? "All categories" : dev.glchd.replaystudio.social.Categories.get(categoryFilter).label, !categoryFilter.isEmpty(), true, () -> {
+				List<dev.glchd.replaystudio.social.Categories.Preset> cs = dev.glchd.replaystudio.social.Categories.all();
+				int idx = -1;
+				for (int i = 0; i < cs.size(); i++) if (cs.get(i).id.equals(categoryFilter)) idx = i;
+				categoryFilter = idx + 1 >= cs.size() ? "" : cs.get(idx + 1).id;
+				scroll = 0;
+			}, "Filter this gallery by category (click to cycle)");
+			bx -= 4;
+		}
 		bx -= 86;
 		button(g, bx, py + 6, 82, 14, Recorder.recording() ? "■ Stop Replay" : "● Start Replay", Recorder.recording(), inWorld,
 			Recorder::toggle, inWorld ? "Start or stop recording a replay (hotkey: ')" : "Join a world or server to record a replay.");
@@ -203,12 +230,13 @@ public class GalleryScreen extends Panel {
 		int gx = px + 8, gy = py + 28, gw = pw - 16, gh = ph - 28 - 64;
 		int cols = Math.max(2, gw / 176);
 		int cw = (gw - (cols - 1) * 6) / cols, th = cw * 9 / 16, ch = th + (tab == 1 ? 34 : 24);
-		int rows = (items.size() + cols - 1) / cols;
+		List<Item> shownItems = visibleItems();
+		int rows = (shownItems.size() + cols - 1) / cols;
 		int total = rows * (ch + 6);
 		scroll = Math.max(0, Math.min(Math.max(0, total - gh), scroll));
 		g.enableScissor(gx, gy, gx + gw, gy + gh);
 		clip(gx, gy, gx + gw, gy + gh);
-		if (items.isEmpty()) {
+		if (shownItems.isEmpty()) {
 			String msg = switch (tab) {
 				case 1 -> "No replays yet. Click ● Start Replay above, press ', or run /replay start.";
 				case 2 -> "No renders yet. Open a replay in the Editor and click Render.";
@@ -217,8 +245,8 @@ public class GalleryScreen extends Panel {
 			};
 			centered(g, msg, gx + gw / 2, gy + gh / 2 - 4, Ui.C_SUB);
 		}
-		for (int i = 0; i < items.size(); i++) {
-			Item it = items.get(i);
+		for (int i = 0; i < shownItems.size(); i++) {
+			Item it = shownItems.get(i);
 			int cx = gx + (i % cols) * (cw + 6), cy = gy + (i / cols) * (ch + 6) - scroll;
 			if (cy + ch < gy || cy > gy + gh) continue;
 			boolean sel = selected != null && selected.path().equals(it.path());
@@ -314,6 +342,11 @@ public class GalleryScreen extends Panel {
 					Hud.toast(msg, msg.startsWith("Sent") ? Hud.GOOD : Hud.BAD);
 				}, "Writes/refreshes the Saturn sidecar JSON so Saturn's Clips & Photo Studio can post it");
 				ax += 96;
+				if (!it.folder()) {
+					button(g, ax, ay, 64, 15, "Post", true, true, () -> Minecraft.getInstance().gui.setScreen(new PublishScreen(this, it.path(), kind)),
+						"Quick Publish: one-click post to YouTube, Instagram, X, TikTok, Twitch, Discord, Bluesky, Reddit and webhooks");
+					ax += 68;
+				}
 			}
 			button(g, ax, ay, 76, 15, "Show folder", false, true, () -> Studio.open(it.path().getParent()), null);
 			ax += 80;
