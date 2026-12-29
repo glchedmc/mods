@@ -67,6 +67,16 @@ Requirements: Java 25, Fabric Loader 0.20.1 or newer, Fabric API, and optionally
 | [Stored Damage Shockwave](stored-damage-shockwave/) | Part of the damage you take is stored as a charge. Jump to release it as a shockwave before it overloads and hurts you. Commands: /damageshockwave. | 26.3, 26.4 |
 | [Mobs Leave Changing Ground](mob-death-ground-effects/) | Defeated mobs leave temporary patches of changed terrain that affect you and nearby mobs, depending on which mob you killed. Commands: /mobdeathground. | 26.3, 26.4 |
 | [Food Changes Your Size](food-changes-your-size/) | Foods change your body size and movement: meat makes you giant, fruit makes you tiny, and eating the same food twice causes a backlash. Commands: /foodsize. | 26.3, 26.4 |
+| [Inventory Magnet Challenge](inventory-magnet-challenge/) | Dropped items are pulled toward you, but a full inventory creates a magnetic pulse that pulls hostile mobs toward you too. Commands: /inventorymagnet. | 26.3, 26.4 |
+| [Mining Noise Challenge](mining-noise-challenge/) | Mining, sprinting, and fighting create noise that draws nearby hostile mobs toward your location. Sneaking reduces noise. Commands: /miningnoise. | 26.3, 26.4 |
+| [Unused Hotbar Items Fade](hotbar-memory-challenge/) | Hotbar items that go unused for too long become locked temporarily; rotate through different tools and supplies to keep them available. Commands: /fadinghotbar. | 26.3, 26.4 |
+| [Landing Shockwave Challenge](landing-shockwave-challenge/) | Every landing sends out a shockwave that pushes nearby mobs and items, with stronger waves after bigger falls. Commands: /landingshockwaves. | 26.3, 26.4 |
+| [Ground Color Protection](block-color-protection/) | Stand on different colored blocks to gain resistance to a matching group of mobs; the protective color changes as you mine. Commands: /groundprotection. | 26.3, 26.4 |
+| [Sleeping Mobs Challenge](sleeping-mobs-challenge/) | Most hostile mobs sleep until you come close or make noise, but sleeping groups wake together. Commands: /sleepingmobs. | 26.3, 26.4 |
+| [Gravity Tide Challenge](gravity-tide-challenge/) | A repeating gravity tide changes how high you jump and how fast you fall, with visible countdown warnings. Commands: /gravitytides. | 26.3, 26.4 |
+| [Mobs Steal Your Experience](mobs-steal-your-experience/) | Hostile mobs absorb nearby experience orbs and level up; killing them returns the experience. Commands: /mobstealingxp. | 26.3, 26.4 |
+| [Torch Lifespan Challenge](torch-lifespan-challenge/) | Placed torches burn out over time, and darkness around expired torches speeds up hostile mobs. Commands: /torchlifespan. | 26.3, 26.4 |
+| [Returning Chunk Challenge](chunk-lock-challenge/) | Every few minutes you must return to a marked area or face increasing penalties; the safe area moves as you progress. Commands: /returningchunks. | 26.3, 26.4 |
 
 ## Older mods and experiments
 

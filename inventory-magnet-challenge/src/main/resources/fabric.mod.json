@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "inventorymagnet",
+  "version": "${version}",
+  "name": "Inventory Magnet Challenge",
+  "description": "Dropped items are pulled toward you, but a full inventory creates a magnetic pulse that pulls hostile mobs toward you too.",
+  "authors": [
+    "GLCHD",
+    "Grok"
+  ],
+  "license": "MIT",
+  "icon": "assets/inventorymagnet/icon.png",
+  "environment": "*",
+  "custom": {
+    "mod_hub:control": {
+      "version": 1,
+      "name": "Inventory Magnet Challenge",
+      "class": "dev.glchd.inventorymagnet.client.HubControl"
+    }
+  },
+  "entrypoints": {
+    "main": [
+      "dev.glchd.inventorymagnet.ChallengeMod"
+    ],
+    "client": [
+      "dev.glchd.inventorymagnet.client.ModClient"
+    ],
+    "modmenu": [
+      "dev.glchd.inventorymagnet.client.ModMenuCompat"
+    ]
+  },
+  "suggests": {
+    "modmenu": "*"
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "${mc}",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

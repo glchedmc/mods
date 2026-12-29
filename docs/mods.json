@@ -1071,6 +1071,186 @@
           "size": 72951
         }
       ]
+    },
+    {
+      "slug": "inventorymagnet",
+      "name": "Inventory Magnet Challenge",
+      "description": "Dropped items are pulled toward you, but a full inventory creates a magnetic pulse that pulls hostile mobs toward you too. Open settings with /inventorymagnet.",
+      "folder": "inventory-magnet-challenge",
+      "category": "Fun & Utility",
+      "command": "/inventorymagnet",
+      "files": [
+        {
+          "name": "inventorymagnet-1.0.0+mc26.3.jar",
+          "size": 74686
+        },
+        {
+          "name": "inventorymagnet-1.0.0+mc26.4.jar",
+          "size": 74716
+        }
+      ]
+    },
+    {
+      "slug": "miningnoise",
+      "name": "Mining Noise Challenge",
+      "description": "Mining, sprinting, and fighting create noise that draws nearby hostile mobs toward your location. Sneaking reduces noise. Open settings with /miningnoise.",
+      "folder": "mining-noise-challenge",
+      "category": "Fun & Utility",
+      "command": "/miningnoise",
+      "files": [
+        {
+          "name": "miningnoise-1.0.0+mc26.3.jar",
+          "size": 74947
+        },
+        {
+          "name": "miningnoise-1.0.0+mc26.4.jar",
+          "size": 74978
+        }
+      ]
+    },
+    {
+      "slug": "fadinghotbar",
+      "name": "Unused Hotbar Items Fade",
+      "description": "Hotbar items that go unused for too long become locked temporarily; rotate through different tools and supplies to keep them available. Open settings with /fadinghotbar.",
+      "folder": "hotbar-memory-challenge",
+      "category": "Fun & Utility",
+      "command": "/fadinghotbar",
+      "files": [
+        {
+          "name": "fadinghotbar-1.0.0+mc26.3.jar",
+          "size": 77960
+        },
+        {
+          "name": "fadinghotbar-1.0.0+mc26.4.jar",
+          "size": 77961
+        }
+      ]
+    },
+    {
+      "slug": "landingshockwaves",
+      "name": "Landing Shockwave Challenge",
+      "description": "Every landing sends out a shockwave that pushes nearby mobs and items, with stronger waves after bigger falls. Open settings with /landingshockwaves.",
+      "folder": "landing-shockwave-challenge",
+      "category": "Fun & Utility",
+      "command": "/landingshockwaves",
+      "files": [
+        {
+          "name": "landingshockwaves-1.0.0+mc26.3.jar",
+          "size": 75324
+        },
+        {
+          "name": "landingshockwaves-1.0.0+mc26.4.jar",
+          "size": 75324
+        }
+      ]
+    },
+    {
+      "slug": "groundprotection",
+      "name": "Ground Color Protection",
+      "description": "Stand on different colored blocks to gain resistance to a matching group of mobs; the protective color changes as you mine. Open settings with /groundprotection.",
+      "folder": "block-color-protection",
+      "category": "Fun & Utility",
+      "command": "/groundprotection",
+      "files": [
+        {
+          "name": "groundprotection-1.0.0+mc26.3.jar",
+          "size": 75814
+        },
+        {
+          "name": "groundprotection-1.0.0+mc26.4.jar",
+          "size": 75847
+        }
+      ]
+    },
+    {
+      "slug": "sleepingmobs",
+      "name": "Sleeping Mobs Challenge",
+      "description": "Most hostile mobs sleep until you come close or make noise, but sleeping groups wake together. Open settings with /sleepingmobs.",
+      "folder": "sleeping-mobs-challenge",
+      "category": "Fun & Utility",
+      "command": "/sleepingmobs",
+      "files": [
+        {
+          "name": "sleepingmobs-1.0.0+mc26.3.jar",
+          "size": 77068
+        },
+        {
+          "name": "sleepingmobs-1.0.0+mc26.4.jar",
+          "size": 77063
+        }
+      ]
+    },
+    {
+      "slug": "gravitytides",
+      "name": "Gravity Tide Challenge",
+      "description": "A repeating gravity tide changes how high you jump and how fast you fall, with visible countdown warnings. Open settings with /gravitytides.",
+      "folder": "gravity-tide-challenge",
+      "category": "Fun & Utility",
+      "command": "/gravitytides",
+      "files": [
+        {
+          "name": "gravitytides-1.0.0+mc26.3.jar",
+          "size": 75341
+        },
+        {
+          "name": "gravitytides-1.0.0+mc26.4.jar",
+          "size": 75343
+        }
+      ]
+    },
+    {
+      "slug": "mobstealingxp",
+      "name": "Mobs Steal Your Experience",
+      "description": "Hostile mobs absorb nearby experience orbs and level up; killing them returns the experience. Open settings with /mobstealingxp.",
+      "folder": "mobs-steal-your-experience",
+      "category": "Fun & Utility",
+      "command": "/mobstealingxp",
+      "files": [
+        {
+          "name": "mobstealingxp-1.0.0+mc26.3.jar",
+          "size": 76693
+        },
+        {
+          "name": "mobstealingxp-1.0.0+mc26.4.jar",
+          "size": 76723
+        }
+      ]
+    },
+    {
+      "slug": "torchlifespan",
+      "name": "Torch Lifespan Challenge",
+      "description": "Placed torches burn out over time, and darkness around expired torches speeds up hostile mobs. Open settings with /torchlifespan.",
+      "folder": "torch-lifespan-challenge",
+      "category": "Fun & Utility",
+      "command": "/torchlifespan",
+      "files": [
+        {
+          "name": "torchlifespan-1.0.0+mc26.3.jar",
+          "size": 80256
+        },
+        {
+          "name": "torchlifespan-1.0.0+mc26.4.jar",
+          "size": 80286
+        }
+      ]
+    },
+    {
+      "slug": "returningchunks",
+      "name": "Returning Chunk Challenge",
+      "description": "Every few minutes you must return to a marked area or face increasing penalties; the safe area moves as you progress. Open settings with /returningchunks.",
+      "folder": "chunk-lock-challenge",
+      "category": "Fun & Utility",
+      "command": "/returningchunks",
+      "files": [
+        {
+          "name": "returningchunks-1.0.0+mc26.3.jar",
+          "size": 76480
+        },
+        {
+          "name": "returningchunks-1.0.0+mc26.4.jar",
+          "size": 76471
+        }
+      ]
     }
   ]
 }

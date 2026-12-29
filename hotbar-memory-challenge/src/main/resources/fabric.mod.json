@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "fadinghotbar",
+  "version": "${version}",
+  "name": "Unused Hotbar Items Fade",
+  "description": "Hotbar items that go unused for too long become locked temporarily; rotate through different tools and supplies to keep them available.",
+  "authors": [
+    "GLCHD",
+    "Grok"
+  ],
+  "license": "MIT",
+  "icon": "assets/fadinghotbar/icon.png",
+  "environment": "*",
+  "custom": {
+    "mod_hub:control": {
+      "version": 1,
+      "name": "Unused Hotbar Items Fade",
+      "class": "dev.glchd.fadinghotbar.client.HubControl"
+    }
+  },
+  "entrypoints": {
+    "main": [
+      "dev.glchd.fadinghotbar.ChallengeMod"
+    ],
+    "client": [
+      "dev.glchd.fadinghotbar.client.ModClient"
+    ],
+    "modmenu": [
+      "dev.glchd.fadinghotbar.client.ModMenuCompat"
+    ]
+  },
+  "suggests": {
+    "modmenu": "*"
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "${mc}",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
