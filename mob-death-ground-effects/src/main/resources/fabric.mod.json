@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "mobdeathground",
+  "version": "${version}",
+  "name": "Mobs Leave Changing Ground",
+  "description": "Defeated mobs leave temporary patches of changed terrain that affect you and nearby mobs, depending on which mob you killed.",
+  "authors": [
+    "GLCHD",
+    "Grok"
+  ],
+  "license": "MIT",
+  "icon": "assets/mobdeathground/icon.png",
+  "environment": "*",
+  "custom": {
+    "mod_hub:control": {
+      "version": 1,
+      "name": "Mobs Leave Changing Ground",
+      "class": "dev.glchd.mobdeathground.client.HubControl"
+    }
+  },
+  "entrypoints": {
+    "main": [
+      "dev.glchd.mobdeathground.ChallengeMod"
+    ],
+    "client": [
+      "dev.glchd.mobdeathground.client.ModClient"
+    ],
+    "modmenu": [
+      "dev.glchd.mobdeathground.client.ModMenuCompat"
+    ]
+  },
+  "suggests": {
+    "modmenu": "*"
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "${mc}",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

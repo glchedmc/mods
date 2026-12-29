@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "linkedmobs",
+  "version": "${version}",
+  "name": "Linked Mobs Challenge",
+  "description": "Nearby hostile mobs are chained together: damage spreads along the chain, and surviving mobs become enraged when a linked mob dies.",
+  "authors": [
+    "GLCHD",
+    "Grok"
+  ],
+  "license": "MIT",
+  "icon": "assets/linkedmobs/icon.png",
+  "environment": "*",
+  "custom": {
+    "mod_hub:control": {
+      "version": 1,
+      "name": "Linked Mobs Challenge",
+      "class": "dev.glchd.linkedmobs.client.HubControl"
+    }
+  },
+  "entrypoints": {
+    "main": [
+      "dev.glchd.linkedmobs.ChallengeMod"
+    ],
+    "client": [
+      "dev.glchd.linkedmobs.client.ModClient"
+    ],
+    "modmenu": [
+      "dev.glchd.linkedmobs.client.ModMenuCompat"
+    ]
+  },
+  "suggests": {
+    "modmenu": "*"
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "${mc}",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

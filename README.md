@@ -57,6 +57,16 @@ Requirements: Java 25, Fabric Loader 0.20.1 or newer, Fabric API, and optionally
 | [Winter Sky and Aurora](winter-sky-and-aurora/) | Animated Northern Lights across the night sky with color palettes, intensity and speed sliders, an always-on option, and gentle frosty breath puffs. Commands: /aurora. Client-only. | 26.3, 26.4 |
 | [XP Rate Tracker](xp-rate-tracker/) | Tracks XP per minute and per hour, session total, level progress, and time until your next or target level. | 26.3, 26.4 |
 | [Snowball Fight Stats](snowball-fight-stats/) | Snowball fight tracker: thrown snowballs, hits, misses, accuracy %, current and best streak, with frost-burst particles and a chime on hits, and a compact dark-glass scoreboard HUD with corner and color options. Client-only. | 26.3, 26.4 |
+| [Following Shadow Challenge](following-shadow-challenge/) | A visible shadow retraces your recent path and hurts you if it catches you. Killing mobs pushes the shadow farther back. Commands: /shadowchallenge. | 26.3, 26.4 |
+| [Mobs Copy Your Actions](mobs-copy-your-actions/) | Nearby hostile mobs copy your jumping, sprinting, eating, and mining, gaining matching strengths. Sneaking keeps them from copying you. Commands: /copyingmobs. | 26.3, 26.4 |
+| [Crumbling Footsteps Challenge](crumbling-footsteps-challenge/) | Blocks beneath your feet crack after you walk over them, disappear, and later grow back. Sneaking keeps the ground stable. Commands: /crumblingfootsteps. | 26.3, 26.4 |
+| [Repeated Blocks Awaken Mobs](repeated-blocks-awaken-mobs/) | Breaking the same kind of block over and over builds up energy until a hostile mob bursts out. Switch block types to calm it down. Commands: /repeatedblocks. | 26.3, 26.4 |
+| [Mobs Grow From Dropped Items](mobs-grow-from-dropped-items/) | Hostile mobs absorb nearby dropped items and grow bigger and stronger. Defeat them to get every absorbed item back. Commands: /growingmobs. | 26.3, 26.4 |
+| [Biome Rules Challenge](biome-rules-challenge/) | Every kind of biome enforces its own survival rule, from freezing when standing still in snow to extra hunger in deserts. Commands: /biomerules. | 26.3, 26.4 |
+| [Linked Mobs Challenge](linked-mobs-challenge/) | Nearby hostile mobs are chained together: damage spreads along the chain, and surviving mobs become enraged when a linked mob dies. Commands: /linkedmobs. | 26.3, 26.4 |
+| [Stored Damage Shockwave](stored-damage-shockwave/) | Part of the damage you take is stored as a charge. Jump to release it as a shockwave before it overloads and hurts you. Commands: /damageshockwave. | 26.3, 26.4 |
+| [Mobs Leave Changing Ground](mob-death-ground-effects/) | Defeated mobs leave temporary patches of changed terrain that affect you and nearby mobs, depending on which mob you killed. Commands: /mobdeathground. | 26.3, 26.4 |
+| [Food Changes Your Size](food-changes-your-size/) | Foods change your body size and movement: meat makes you giant, fruit makes you tiny, and eating the same food twice causes a backlash. Commands: /foodsize. | 26.3, 26.4 |
 
 ## Older mods and experiments
 

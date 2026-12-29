@@ -891,6 +891,186 @@
           "size": 110076
         }
       ]
+    },
+    {
+      "slug": "shadowchallenge",
+      "name": "Following Shadow Challenge",
+      "description": "A visible shadow retraces your recent path and hurts you if it catches you. Killing mobs pushes the shadow farther back. Open settings with /shadowchallenge.",
+      "folder": "following-shadow-challenge",
+      "category": "Fun & Utility",
+      "command": "/shadowchallenge",
+      "files": [
+        {
+          "name": "shadowchallenge-1.0.0+mc26.3.jar",
+          "size": 71386
+        },
+        {
+          "name": "shadowchallenge-1.0.0+mc26.4.jar",
+          "size": 71420
+        }
+      ]
+    },
+    {
+      "slug": "copyingmobs",
+      "name": "Mobs Copy Your Actions",
+      "description": "Nearby hostile mobs copy your jumping, sprinting, eating, and mining, gaining matching strengths. Sneaking keeps them from copying you. Open settings with /copyingmobs.",
+      "folder": "mobs-copy-your-actions",
+      "category": "Fun & Utility",
+      "command": "/copyingmobs",
+      "files": [
+        {
+          "name": "copyingmobs-1.0.0+mc26.3.jar",
+          "size": 71185
+        },
+        {
+          "name": "copyingmobs-1.0.0+mc26.4.jar",
+          "size": 71220
+        }
+      ]
+    },
+    {
+      "slug": "crumblingfootsteps",
+      "name": "Crumbling Footsteps Challenge",
+      "description": "Blocks beneath your feet crack after you walk over them, disappear, and later grow back. Sneaking keeps the ground stable. Open settings with /crumblingfootsteps.",
+      "folder": "crumbling-footsteps-challenge",
+      "category": "Fun & Utility",
+      "command": "/crumblingfootsteps",
+      "files": [
+        {
+          "name": "crumblingfootsteps-1.0.0+mc26.3.jar",
+          "size": 72744
+        },
+        {
+          "name": "crumblingfootsteps-1.0.0+mc26.4.jar",
+          "size": 72778
+        }
+      ]
+    },
+    {
+      "slug": "repeatedblocks",
+      "name": "Repeated Blocks Awaken Mobs",
+      "description": "Breaking the same kind of block over and over builds up energy until a hostile mob bursts out. Switch block types to calm it down. Open settings with /repeatedblocks.",
+      "folder": "repeated-blocks-awaken-mobs",
+      "category": "Fun & Utility",
+      "command": "/repeatedblocks",
+      "files": [
+        {
+          "name": "repeatedblocks-1.0.0+mc26.3.jar",
+          "size": 73101
+        },
+        {
+          "name": "repeatedblocks-1.0.0+mc26.4.jar",
+          "size": 73134
+        }
+      ]
+    },
+    {
+      "slug": "growingmobs",
+      "name": "Mobs Grow From Dropped Items",
+      "description": "Hostile mobs absorb nearby dropped items and grow bigger and stronger. Defeat them to get every absorbed item back. Open settings with /growingmobs.",
+      "folder": "mobs-grow-from-dropped-items",
+      "category": "Fun & Utility",
+      "command": "/growingmobs",
+      "files": [
+        {
+          "name": "growingmobs-1.0.0+mc26.3.jar",
+          "size": 73233
+        },
+        {
+          "name": "growingmobs-1.0.0+mc26.4.jar",
+          "size": 73268
+        }
+      ]
+    },
+    {
+      "slug": "biomerules",
+      "name": "Biome Rules Challenge",
+      "description": "Every kind of biome enforces its own survival rule, from freezing when standing still in snow to extra hunger in deserts. Open settings with /biomerules.",
+      "folder": "biome-rules-challenge",
+      "category": "Fun & Utility",
+      "command": "/biomerules",
+      "files": [
+        {
+          "name": "biomerules-1.0.0+mc26.3.jar",
+          "size": 73722
+        },
+        {
+          "name": "biomerules-1.0.0+mc26.4.jar",
+          "size": 73756
+        }
+      ]
+    },
+    {
+      "slug": "linkedmobs",
+      "name": "Linked Mobs Challenge",
+      "description": "Nearby hostile mobs are chained together: damage spreads along the chain, and surviving mobs become enraged when a linked mob dies. Open settings with /linkedmobs.",
+      "folder": "linked-mobs-challenge",
+      "category": "Fun & Utility",
+      "command": "/linkedmobs",
+      "files": [
+        {
+          "name": "linkedmobs-1.0.0+mc26.3.jar",
+          "size": 70928
+        },
+        {
+          "name": "linkedmobs-1.0.0+mc26.4.jar",
+          "size": 70962
+        }
+      ]
+    },
+    {
+      "slug": "damageshockwave",
+      "name": "Stored Damage Shockwave",
+      "description": "Part of the damage you take is stored as a charge. Jump to release it as a shockwave before it overloads and hurts you. Open settings with /damageshockwave.",
+      "folder": "stored-damage-shockwave",
+      "category": "Fun & Utility",
+      "command": "/damageshockwave",
+      "files": [
+        {
+          "name": "damageshockwave-1.0.0+mc26.3.jar",
+          "size": 72087
+        },
+        {
+          "name": "damageshockwave-1.0.0+mc26.4.jar",
+          "size": 72116
+        }
+      ]
+    },
+    {
+      "slug": "mobdeathground",
+      "name": "Mobs Leave Changing Ground",
+      "description": "Defeated mobs leave temporary patches of changed terrain that affect you and nearby mobs, depending on which mob you killed. Open settings with /mobdeathground.",
+      "folder": "mob-death-ground-effects",
+      "category": "Fun & Utility",
+      "command": "/mobdeathground",
+      "files": [
+        {
+          "name": "mobdeathground-1.0.0+mc26.3.jar",
+          "size": 72920
+        },
+        {
+          "name": "mobdeathground-1.0.0+mc26.4.jar",
+          "size": 72948
+        }
+      ]
+    },
+    {
+      "slug": "foodsize",
+      "name": "Food Changes Your Size",
+      "description": "Foods change your body size and movement: meat makes you giant, fruit makes you tiny, and eating the same food twice causes a backlash. Open settings with /foodsize.",
+      "folder": "food-changes-your-size",
+      "category": "Fun & Utility",
+      "command": "/foodsize",
+      "files": [
+        {
+          "name": "foodsize-1.0.0+mc26.3.jar",
+          "size": 72918
+        },
+        {
+          "name": "foodsize-1.0.0+mc26.4.jar",
+          "size": 72951
+        }
+      ]
     }
   ]
 }
