@@ -1251,6 +1251,186 @@
           "size": 76471
         }
       ]
+    },
+    {
+      "slug": "jumpplatforms",
+      "name": "Jumping Leaves Platforms",
+      "description": "Jumping creates a temporary platform beneath you, but each platform consumes a building block or some hunger. Open settings with /jumpplatforms.",
+      "folder": "stacking-jump-challenge",
+      "category": "Fun & Utility",
+      "command": "/jumpplatforms",
+      "files": [
+        {
+          "name": "jumpplatforms-1.0.0+mc26.3.jar",
+          "size": 77790
+        },
+        {
+          "name": "jumpplatforms-1.0.0+mc26.4.jar",
+          "size": 77820
+        }
+      ]
+    },
+    {
+      "slug": "mobevolution",
+      "name": "Mobs Evolve After Kills",
+      "description": "Each mob species evolves after you defeat enough of that species, gaining a visible new ability. Open settings with /mobevolution.",
+      "folder": "mob-evolution-challenge",
+      "category": "Fun & Utility",
+      "command": "/mobevolution",
+      "files": [
+        {
+          "name": "mobevolution-1.0.0+mc26.3.jar",
+          "size": 76391
+        },
+        {
+          "name": "mobevolution-1.0.0+mc26.4.jar",
+          "size": 76399
+        }
+      ]
+    },
+    {
+      "slug": "animalhealth",
+      "name": "Shared Health With Animals",
+      "description": "Hurting passive animals hurts you, while feeding them restores some of your health. Open settings with /animalhealth.",
+      "folder": "shared-health-with-animals",
+      "category": "Fun & Utility",
+      "command": "/animalhealth",
+      "files": [
+        {
+          "name": "animalhealth-1.0.0+mc26.3.jar",
+          "size": 75133
+        },
+        {
+          "name": "animalhealth-1.0.0+mc26.4.jar",
+          "size": 75165
+        }
+      ]
+    },
+    {
+      "slug": "weathermobs",
+      "name": "Weather Transforms Mobs",
+      "description": "Rain, snow, and thunderstorms give hostile mobs different visible abilities. Open settings with /weathermobs.",
+      "folder": "weather-transforms-mobs",
+      "category": "Fun & Utility",
+      "command": "/weathermobs",
+      "files": [
+        {
+          "name": "weathermobs-1.0.0+mc26.3.jar",
+          "size": 75283
+        },
+        {
+          "name": "weathermobs-1.0.0+mc26.4.jar",
+          "size": 75314
+        }
+      ]
+    },
+    {
+      "slug": "blockdebt",
+      "name": "Block Debt Challenge",
+      "description": "Every broken block adds to a block debt that you must repay by placing blocks before the ground starts shaking. Open settings with /blockdebt.",
+      "folder": "block-debt-challenge",
+      "category": "Fun & Utility",
+      "command": "/blockdebt",
+      "files": [
+        {
+          "name": "blockdebt-1.0.0+mc26.3.jar",
+          "size": 77455
+        },
+        {
+          "name": "blockdebt-1.0.0+mc26.4.jar",
+          "size": 77455
+        }
+      ]
+    },
+    {
+      "slug": "movinglight",
+      "name": "Moving Safe Light",
+      "description": "A moving circle of light wanders through the world; staying outside it draws hostile mobs toward you. Open settings with /movinglight.",
+      "folder": "moving-safe-light",
+      "category": "Fun & Utility",
+      "command": "/movinglight",
+      "files": [
+        {
+          "name": "movinglight-1.0.0+mc26.3.jar",
+          "size": 76884
+        },
+        {
+          "name": "movinglight-1.0.0+mc26.4.jar",
+          "size": 76917
+        }
+      ]
+    },
+    {
+      "slug": "itemweight",
+      "name": "Selected Item Controls Weight",
+      "description": "The item in your hand changes your body weight: heavy items slow you but make landing shockwaves, while light items make you faster and let you jump higher. Open settings with /itemweight.",
+      "folder": "selected-item-weight",
+      "category": "Fun & Utility",
+      "command": "/itemweight",
+      "files": [
+        {
+          "name": "itemweight-1.0.0+mc26.3.jar",
+          "size": 75315
+        },
+        {
+          "name": "itemweight-1.0.0+mc26.4.jar",
+          "size": 75346
+        }
+      ]
+    },
+    {
+      "slug": "echoingattacks",
+      "name": "Echoing Attacks Challenge",
+      "description": "Your attacks repeat a few seconds later in the same place, striking anything that is still there. Open settings with /echoingattacks.",
+      "folder": "echoing-attacks-challenge",
+      "category": "Fun & Utility",
+      "command": "/echoingattacks",
+      "files": [
+        {
+          "name": "echoingattacks-1.0.0+mc26.3.jar",
+          "size": 74519
+        },
+        {
+          "name": "echoingattacks-1.0.0+mc26.4.jar",
+          "size": 74546
+        }
+      ]
+    },
+    {
+      "slug": "mobdistractions",
+      "name": "Throwing Items Distracts Mobs",
+      "description": "Hostile mobs investigate dropped items and fight over them; chosen items can be used as a temporary distraction. Open settings with /mobdistractions.",
+      "folder": "throwing-items-distracts-mobs",
+      "category": "Fun & Utility",
+      "command": "/mobdistractions",
+      "files": [
+        {
+          "name": "mobdistractions-1.0.0+mc26.3.jar",
+          "size": 77372
+        },
+        {
+          "name": "mobdistractions-1.0.0+mc26.4.jar",
+          "size": 77376
+        }
+      ]
+    },
+    {
+      "slug": "movingfloors",
+      "name": "Rising and Falling Floors",
+      "description": "Marked patches of terrain briefly lift and lower players and mobs in a wave pattern, with warnings before each wave. Open settings with /movingfloors.",
+      "folder": "vertical-world-shift",
+      "category": "Fun & Utility",
+      "command": "/movingfloors",
+      "files": [
+        {
+          "name": "movingfloors-1.0.0+mc26.3.jar",
+          "size": 78549
+        },
+        {
+          "name": "movingfloors-1.0.0+mc26.4.jar",
+          "size": 78544
+        }
+      ]
     }
   ]
 }

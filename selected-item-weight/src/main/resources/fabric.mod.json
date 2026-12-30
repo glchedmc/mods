@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "itemweight",
+  "version": "${version}",
+  "name": "Selected Item Controls Weight",
+  "description": "The item in your hand changes your body weight: heavy items slow you but make landing shockwaves, while light items make you faster and let you jump higher.",
+  "authors": [
+    "GLCHD",
+    "Grok"
+  ],
+  "license": "MIT",
+  "icon": "assets/itemweight/icon.png",
+  "environment": "*",
+  "custom": {
+    "mod_hub:control": {
+      "version": 1,
+      "name": "Selected Item Controls Weight",
+      "class": "dev.glchd.itemweight.client.HubControl"
+    }
+  },
+  "entrypoints": {
+    "main": [
+      "dev.glchd.itemweight.ChallengeMod"
+    ],
+    "client": [
+      "dev.glchd.itemweight.client.ModClient"
+    ],
+    "modmenu": [
+      "dev.glchd.itemweight.client.ModMenuCompat"
+    ]
+  },
+  "suggests": {
+    "modmenu": "*"
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "${mc}",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

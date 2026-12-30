@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "animalhealth",
+  "version": "${version}",
+  "name": "Shared Health With Animals",
+  "description": "Hurting passive animals hurts you, while feeding them restores some of your health.",
+  "authors": [
+    "GLCHD",
+    "Grok"
+  ],
+  "license": "MIT",
+  "icon": "assets/animalhealth/icon.png",
+  "environment": "*",
+  "custom": {
+    "mod_hub:control": {
+      "version": 1,
+      "name": "Shared Health With Animals",
+      "class": "dev.glchd.animalhealth.client.HubControl"
+    }
+  },
+  "entrypoints": {
+    "main": [
+      "dev.glchd.animalhealth.ChallengeMod"
+    ],
+    "client": [
+      "dev.glchd.animalhealth.client.ModClient"
+    ],
+    "modmenu": [
+      "dev.glchd.animalhealth.client.ModMenuCompat"
+    ]
+  },
+  "suggests": {
+    "modmenu": "*"
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "${mc}",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

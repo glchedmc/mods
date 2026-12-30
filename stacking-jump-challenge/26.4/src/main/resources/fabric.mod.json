@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "jumpplatforms",
+  "version": "${version}",
+  "name": "Jumping Leaves Platforms",
+  "description": "Jumping creates a temporary platform beneath you, but each platform consumes a building block or some hunger.",
+  "authors": [
+    "GLCHD",
+    "Grok"
+  ],
+  "license": "MIT",
+  "icon": "assets/jumpplatforms/icon.png",
+  "environment": "*",
+  "custom": {
+    "mod_hub:control": {
+      "version": 1,
+      "name": "Jumping Leaves Platforms",
+      "class": "dev.glchd.jumpplatforms.client.HubControl"
+    }
+  },
+  "entrypoints": {
+    "main": [
+      "dev.glchd.jumpplatforms.ChallengeMod"
+    ],
+    "client": [
+      "dev.glchd.jumpplatforms.client.ModClient"
+    ],
+    "modmenu": [
+      "dev.glchd.jumpplatforms.client.ModMenuCompat"
+    ]
+  },
+  "suggests": {
+    "modmenu": "*"
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "${mc}",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

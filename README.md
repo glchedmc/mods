@@ -77,6 +77,16 @@ Requirements: Java 25, Fabric Loader 0.20.1 or newer, Fabric API, and optionally
 | [Mobs Steal Your Experience](mobs-steal-your-experience/) | Hostile mobs absorb nearby experience orbs and level up; killing them returns the experience. Commands: /mobstealingxp. | 26.3, 26.4 |
 | [Torch Lifespan Challenge](torch-lifespan-challenge/) | Placed torches burn out over time, and darkness around expired torches speeds up hostile mobs. Commands: /torchlifespan. | 26.3, 26.4 |
 | [Returning Chunk Challenge](chunk-lock-challenge/) | Every few minutes you must return to a marked area or face increasing penalties; the safe area moves as you progress. Commands: /returningchunks. | 26.3, 26.4 |
+| [Jumping Leaves Platforms](stacking-jump-challenge/) | Jumping creates a temporary platform beneath you, but each platform consumes a building block or some hunger. Commands: /jumpplatforms. | 26.3, 26.4 |
+| [Mobs Evolve After Kills](mob-evolution-challenge/) | Each mob species evolves after you defeat enough of that species, gaining a visible new ability. Commands: /mobevolution. | 26.3, 26.4 |
+| [Shared Health With Animals](shared-health-with-animals/) | Hurting passive animals hurts you, while feeding them restores some of your health. Commands: /animalhealth. | 26.3, 26.4 |
+| [Weather Transforms Mobs](weather-transforms-mobs/) | Rain, snow, and thunderstorms give hostile mobs different visible abilities. Commands: /weathermobs. | 26.3, 26.4 |
+| [Block Debt Challenge](block-debt-challenge/) | Every broken block adds to a block debt that you must repay by placing blocks before the ground starts shaking. Commands: /blockdebt. | 26.3, 26.4 |
+| [Moving Safe Light](moving-safe-light/) | A moving circle of light wanders through the world; staying outside it draws hostile mobs toward you. Commands: /movinglight. | 26.3, 26.4 |
+| [Selected Item Controls Weight](selected-item-weight/) | The item in your hand changes your body weight: heavy items slow you but make landing shockwaves, while light items make you faster and let you jump higher. Commands: /itemweight. | 26.3, 26.4 |
+| [Echoing Attacks Challenge](echoing-attacks-challenge/) | Your attacks repeat a few seconds later in the same place, striking anything that is still there. Commands: /echoingattacks. | 26.3, 26.4 |
+| [Throwing Items Distracts Mobs](throwing-items-distracts-mobs/) | Hostile mobs investigate dropped items and fight over them; chosen items can be used as a temporary distraction. Commands: /mobdistractions. | 26.3, 26.4 |
+| [Rising and Falling Floors](vertical-world-shift/) | Marked patches of terrain briefly lift and lower players and mobs in a wave pattern, with warnings before each wave. Commands: /movingfloors. | 26.3, 26.4 |
 
 ## Older mods and experiments
 
