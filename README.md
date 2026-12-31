@@ -117,6 +117,16 @@ Requirements: Java 25, Fabric Loader 0.20.1 or newer, Fabric API, and optionally
 | [Mobs Copy Your Buildings](mobs-copy-your-buildings/) | Hostile mobs near blocks you place copy them into temporary structures that trap you; destroy the copied structure to stun its builder. Commands: /mobbuildingcopies. | 26.3, 26.4 |
 | [Mobs Plant Monster Seeds](mobs-plant-seeds/) | Hostile mobs plant seeds that hatch into new monsters; destroy the seeds before they hatch to get supplies instead. Commands: /mobseeds. | 26.3, 26.4 |
 | [Healing Leaves Decoys](healing-leaves-decoys/) | Healing creates a decoy where you stand that draws hostile mobs toward it, but overhealing turns the decoy into a monster. Commands: /healingdecoys. | 26.3, 26.4 |
+| [Turn-Based Movement Challenge](alternating-player-mob-turns/) | You and hostile mobs take turns: mobs slow down while you act during your turn, and you must defend yourself during theirs. Commands: /turnbasedmoves. | 26.3, 26.4 |
+| [Walking Shapes Challenge](walking-shapes-challenge/) | Follow a changing movement pattern shown on screen, such as walking forward, circling, or jumping, to earn bonuses and avoid penalties. Commands: /walkingshapes. | 26.3, 26.4 |
+| [Broken Blocks Become Bubbles](broken-blocks-become-puddles/) | Breaking some blocks releases rising bubbles; touch a bubble to float upward, but hostile mobs can ride bubbles too. Commands: /blockbubbles. | 26.3, 26.4 |
+| [Mob Football Challenge](mob-football-challenge/) | Attacks knock a glowing ball around; hit the ball into hostile mobs to damage them, and keep it away from goals where mobs score against you. Commands: /mobfootball. | 26.3, 26.4 |
+| [Collected Colors Power Attacks](color-mixing-weapons/) | Breaking differently colored blocks collects color charges; combine colors, then release them to trigger a different attack. Commands: /collectedcolors. | 26.3, 26.4 |
+| [Mobs Steal Your Movement](mobs-steal-your-jump/) | Hostile mobs that hit you steal some of your speed and jump strength; defeat those mobs or land a charged hit to take it back. Commands: /mobstealmovement. | 26.3, 26.4 |
+| [Mobs Lay Puzzle Tiles](mobs-lay-puzzle-tiles/) | Hostile mobs lay marked tiles around you; step on every tile of a pattern before time runs out to clear it, or the pattern erupts. Commands: /mobpuzzle. | 26.3, 26.4 |
+| [Animals Follow You in a Train](walking-builds-a-train/) | Walking near animals adds them to a growing train behind you; the train powers you up, but sharp turns and hostile attacks break it apart. Commands: /animaltrain. | 26.3, 26.4 |
+| [Momentum Mining Challenge](momentum-mining-challenge/) | Running builds momentum that makes mining and attacks faster; stopping suddenly releases the leftover momentum as a gust. Commands: /momentummining. | 26.3, 26.4 |
+| [Mobs Claim Territory](mobs-hold-territory/) | Hostile mobs plant flags and claim areas; stand inside a claimed area to recapture it and gain a temporary power boost. Commands: /mobterritory. | 26.3, 26.4 |
 
 ## Older mods and experiments
 

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "mobstealmovement",
+  "version": "${version}",
+  "name": "Mobs Steal Your Movement",
+  "description": "Hostile mobs that hit you steal some of your speed and jump strength; defeat those mobs or land a charged hit to take it back.",
+  "authors": [
+    "GLCHD",
+    "Grok"
+  ],
+  "license": "MIT",
+  "icon": "assets/mobstealmovement/icon.png",
+  "environment": "*",
+  "custom": {
+    "mod_hub:control": {
+      "version": 1,
+      "name": "Mobs Steal Your Movement",
+      "class": "dev.glchd.mobstealmovement.client.HubControl"
+    }
+  },
+  "entrypoints": {
+    "main": [
+      "dev.glchd.mobstealmovement.ChallengeMod"
+    ],
+    "client": [
+      "dev.glchd.mobstealmovement.client.ModClient"
+    ],
+    "modmenu": [
+      "dev.glchd.mobstealmovement.client.ModMenuCompat"
+    ]
+  },
+  "suggests": {
+    "modmenu": "*"
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "${mc}",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

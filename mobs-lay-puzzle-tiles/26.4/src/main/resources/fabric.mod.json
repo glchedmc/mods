@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "mobpuzzle",
+  "version": "${version}",
+  "name": "Mobs Lay Puzzle Tiles",
+  "description": "Hostile mobs lay marked tiles around you; step on every tile of a pattern before time runs out to clear it, or the pattern erupts.",
+  "authors": [
+    "GLCHD",
+    "Grok"
+  ],
+  "license": "MIT",
+  "icon": "assets/mobpuzzle/icon.png",
+  "environment": "*",
+  "custom": {
+    "mod_hub:control": {
+      "version": 1,
+      "name": "Mobs Lay Puzzle Tiles",
+      "class": "dev.glchd.mobpuzzle.client.HubControl"
+    }
+  },
+  "entrypoints": {
+    "main": [
+      "dev.glchd.mobpuzzle.ChallengeMod"
+    ],
+    "client": [
+      "dev.glchd.mobpuzzle.client.ModClient"
+    ],
+    "modmenu": [
+      "dev.glchd.mobpuzzle.client.ModMenuCompat"
+    ]
+  },
+  "suggests": {
+    "modmenu": "*"
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "${mc}",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

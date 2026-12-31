@@ -1971,6 +1971,186 @@
           "size": 80044
         }
       ]
+    },
+    {
+      "slug": "turnbasedmoves",
+      "name": "Turn-Based Movement Challenge",
+      "description": "You and hostile mobs take turns: mobs slow down while you act during your turn, and you must defend yourself during theirs. Open settings with /turnbasedmoves.",
+      "folder": "alternating-player-mob-turns",
+      "category": "Fun & Utility",
+      "command": "/turnbasedmoves",
+      "files": [
+        {
+          "name": "turnbasedmoves-1.0.0+mc26.3.jar",
+          "size": 81753
+        },
+        {
+          "name": "turnbasedmoves-1.0.0+mc26.4.jar",
+          "size": 81787
+        }
+      ]
+    },
+    {
+      "slug": "walkingshapes",
+      "name": "Walking Shapes Challenge",
+      "description": "Follow a changing movement pattern shown on screen, such as walking forward, circling, or jumping, to earn bonuses and avoid penalties. Open settings with /walkingshapes.",
+      "folder": "walking-shapes-challenge",
+      "category": "Fun & Utility",
+      "command": "/walkingshapes",
+      "files": [
+        {
+          "name": "walkingshapes-1.0.0+mc26.3.jar",
+          "size": 79442
+        },
+        {
+          "name": "walkingshapes-1.0.0+mc26.4.jar",
+          "size": 79471
+        }
+      ]
+    },
+    {
+      "slug": "blockbubbles",
+      "name": "Broken Blocks Become Bubbles",
+      "description": "Breaking some blocks releases rising bubbles; touch a bubble to float upward, but hostile mobs can ride bubbles too. Open settings with /blockbubbles.",
+      "folder": "broken-blocks-become-puddles",
+      "category": "Fun & Utility",
+      "command": "/blockbubbles",
+      "files": [
+        {
+          "name": "blockbubbles-1.0.0+mc26.3.jar",
+          "size": 79435
+        },
+        {
+          "name": "blockbubbles-1.0.0+mc26.4.jar",
+          "size": 79472
+        }
+      ]
+    },
+    {
+      "slug": "mobfootball",
+      "name": "Mob Football Challenge",
+      "description": "Attacks knock a glowing ball around; hit the ball into hostile mobs to damage them, and keep it away from goals where mobs score against you. Open settings with /mobfootball.",
+      "folder": "mob-football-challenge",
+      "category": "Fun & Utility",
+      "command": "/mobfootball",
+      "files": [
+        {
+          "name": "mobfootball-1.0.0+mc26.3.jar",
+          "size": 80148
+        },
+        {
+          "name": "mobfootball-1.0.0+mc26.4.jar",
+          "size": 80179
+        }
+      ]
+    },
+    {
+      "slug": "collectedcolors",
+      "name": "Collected Colors Power Attacks",
+      "description": "Breaking differently colored blocks collects color charges; combine colors, then release them to trigger a different attack. Open settings with /collectedcolors.",
+      "folder": "color-mixing-weapons",
+      "category": "Fun & Utility",
+      "command": "/collectedcolors",
+      "files": [
+        {
+          "name": "collectedcolors-1.0.0+mc26.3.jar",
+          "size": 79926
+        },
+        {
+          "name": "collectedcolors-1.0.0+mc26.4.jar",
+          "size": 79958
+        }
+      ]
+    },
+    {
+      "slug": "mobstealmovement",
+      "name": "Mobs Steal Your Movement",
+      "description": "Hostile mobs that hit you steal some of your speed and jump strength; defeat those mobs or land a charged hit to take it back. Open settings with /mobstealmovement.",
+      "folder": "mobs-steal-your-jump",
+      "category": "Fun & Utility",
+      "command": "/mobstealmovement",
+      "files": [
+        {
+          "name": "mobstealmovement-1.0.0+mc26.3.jar",
+          "size": 80803
+        },
+        {
+          "name": "mobstealmovement-1.0.0+mc26.4.jar",
+          "size": 80833
+        }
+      ]
+    },
+    {
+      "slug": "mobpuzzle",
+      "name": "Mobs Lay Puzzle Tiles",
+      "description": "Hostile mobs lay marked tiles around you; step on every tile of a pattern before time runs out to clear it, or the pattern erupts. Open settings with /mobpuzzle.",
+      "folder": "mobs-lay-puzzle-tiles",
+      "category": "Fun & Utility",
+      "command": "/mobpuzzle",
+      "files": [
+        {
+          "name": "mobpuzzle-1.0.0+mc26.3.jar",
+          "size": 80285
+        },
+        {
+          "name": "mobpuzzle-1.0.0+mc26.4.jar",
+          "size": 80279
+        }
+      ]
+    },
+    {
+      "slug": "animaltrain",
+      "name": "Animals Follow You in a Train",
+      "description": "Walking near animals adds them to a growing train behind you; the train powers you up, but sharp turns and hostile attacks break it apart. Open settings with /animaltrain.",
+      "folder": "walking-builds-a-train",
+      "category": "Fun & Utility",
+      "command": "/animaltrain",
+      "files": [
+        {
+          "name": "animaltrain-1.0.0+mc26.3.jar",
+          "size": 80341
+        },
+        {
+          "name": "animaltrain-1.0.0+mc26.4.jar",
+          "size": 80372
+        }
+      ]
+    },
+    {
+      "slug": "momentummining",
+      "name": "Momentum Mining Challenge",
+      "description": "Running builds momentum that makes mining and attacks faster; stopping suddenly releases the leftover momentum as a gust. Open settings with /momentummining.",
+      "folder": "momentum-mining-challenge",
+      "category": "Fun & Utility",
+      "command": "/momentummining",
+      "files": [
+        {
+          "name": "momentummining-1.0.0+mc26.3.jar",
+          "size": 79509
+        },
+        {
+          "name": "momentummining-1.0.0+mc26.4.jar",
+          "size": 79508
+        }
+      ]
+    },
+    {
+      "slug": "mobterritory",
+      "name": "Mobs Claim Territory",
+      "description": "Hostile mobs plant flags and claim areas; stand inside a claimed area to recapture it and gain a temporary power boost. Open settings with /mobterritory.",
+      "folder": "mobs-hold-territory",
+      "category": "Fun & Utility",
+      "command": "/mobterritory",
+      "files": [
+        {
+          "name": "mobterritory-1.0.0+mc26.3.jar",
+          "size": 80403
+        },
+        {
+          "name": "mobterritory-1.0.0+mc26.4.jar",
+          "size": 80435
+        }
+      ]
     }
   ]
 }

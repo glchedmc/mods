@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "blockbubbles",
+  "version": "${version}",
+  "name": "Broken Blocks Become Bubbles",
+  "description": "Breaking some blocks releases rising bubbles; touch a bubble to float upward, but hostile mobs can ride bubbles too.",
+  "authors": [
+    "GLCHD",
+    "Grok"
+  ],
+  "license": "MIT",
+  "icon": "assets/blockbubbles/icon.png",
+  "environment": "*",
+  "custom": {
+    "mod_hub:control": {
+      "version": 1,
+      "name": "Broken Blocks Become Bubbles",
+      "class": "dev.glchd.blockbubbles.client.HubControl"
+    }
+  },
+  "entrypoints": {
+    "main": [
+      "dev.glchd.blockbubbles.ChallengeMod"
+    ],
+    "client": [
+      "dev.glchd.blockbubbles.client.ModClient"
+    ],
+    "modmenu": [
+      "dev.glchd.blockbubbles.client.ModMenuCompat"
+    ]
+  },
+  "suggests": {
+    "modmenu": "*"
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "${mc}",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
