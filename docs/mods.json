@@ -2151,6 +2151,186 @@
           "size": 80435
         }
       ]
+    },
+    {
+      "slug": "catchprojectiles",
+      "name": "Catch and Return Projectiles",
+      "description": "Sneaking just as a hostile projectile reaches you catches it; your next attack fires all caught projectiles back at mobs. Open settings with /catchprojectiles.",
+      "folder": "projectile-recycling-challenge",
+      "category": "Fun & Utility",
+      "command": "/catchprojectiles",
+      "files": [
+        {
+          "name": "catchprojectiles-1.0.0+mc26.3.jar",
+          "size": 79074
+        },
+        {
+          "name": "catchprojectiles-1.0.0+mc26.4.jar",
+          "size": 79107
+        }
+      ]
+    },
+    {
+      "slug": "mobleaders",
+      "name": "Mobs Follow a Leader",
+      "description": "Hostile mobs gather behind a marked leader and split its speed; defeat the leader to scatter the group before a new leader takes over. Open settings with /mobleaders.",
+      "folder": "mob-conga-line",
+      "category": "Fun & Utility",
+      "command": "/mobleaders",
+      "files": [
+        {
+          "name": "mobleaders-1.0.0+mc26.3.jar",
+          "size": 78301
+        },
+        {
+          "name": "mobleaders-1.0.0+mc26.4.jar",
+          "size": 78331
+        }
+      ]
+    },
+    {
+      "slug": "breathgust",
+      "name": "Breath Gust Challenge",
+      "description": "Your breath builds while you stand still; press sneak to blow a gust that pushes hostile mobs away, but sneaking for too long leaves you out of breath. Open settings with /breathgust.",
+      "folder": "breath-gust-challenge",
+      "category": "Fun & Utility",
+      "command": "/breathgust",
+      "files": [
+        {
+          "name": "breathgust-1.0.0+mc26.3.jar",
+          "size": 78743
+        },
+        {
+          "name": "breathgust-1.0.0+mc26.4.jar",
+          "size": 78773
+        }
+      ]
+    },
+    {
+      "slug": "mobweakness",
+      "name": "Mobs Show Their Weakness",
+      "description": "Each hostile mob displays a required counter move, such as attacking from behind or jumping nearby; perform it to stagger the mob. Open settings with /mobweakness.",
+      "folder": "mobs-show-their-weakness",
+      "category": "Fun & Utility",
+      "command": "/mobweakness",
+      "files": [
+        {
+          "name": "mobweakness-1.0.0+mc26.3.jar",
+          "size": 78277
+        },
+        {
+          "name": "mobweakness-1.0.0+mc26.4.jar",
+          "size": 78310
+        }
+      ]
+    },
+    {
+      "slug": "thirdaction",
+      "name": "Every Third Action Changes",
+      "description": "Every third action of the same kind triggers a special effect: the third mined block breaks nearby blocks, the third hit launches a wave, and repeated jumps launch you higher. Open settings with /thirdaction.",
+      "folder": "every-third-action-explodes",
+      "category": "Fun & Utility",
+      "command": "/thirdaction",
+      "files": [
+        {
+          "name": "thirdaction-1.0.0+mc26.3.jar",
+          "size": 78699
+        },
+        {
+          "name": "thirdaction-1.0.0+mc26.4.jar",
+          "size": 78698
+        }
+      ]
+    },
+    {
+      "slug": "groundpainting",
+      "name": "Ground Painting Battle",
+      "description": "Walking paints natural ground in your color while hostile mobs paint it in theirs; your paint speeds you up, and mob paint empowers nearby mobs. Open settings with /groundpainting.",
+      "folder": "ground-painting-battle",
+      "category": "Fun & Utility",
+      "command": "/groundpainting",
+      "files": [
+        {
+          "name": "groundpainting-1.0.0+mc26.3.jar",
+          "size": 78521
+        },
+        {
+          "name": "groundpainting-1.0.0+mc26.4.jar",
+          "size": 78549
+        }
+      ]
+    },
+    {
+      "slug": "ringrace",
+      "name": "Ring Race Survival",
+      "description": "Fly or run through a chain of floating rings before each one expires; completed chains reward you, and missed rings make nearby hostile mobs faster. Open settings with /ringrace.",
+      "folder": "ring-race-challenge",
+      "category": "Fun & Utility",
+      "command": "/ringrace",
+      "files": [
+        {
+          "name": "ringrace-1.0.0+mc26.3.jar",
+          "size": 78429
+        },
+        {
+          "name": "ringrace-1.0.0+mc26.4.jar",
+          "size": 78429
+        }
+      ]
+    },
+    {
+      "slug": "mobblockrace",
+      "name": "Mobs Race to Collect Blocks",
+      "description": "Mobs and you race to collect glowing supply points; collect one to gain supplies and speed, or let a mob take it and become stronger. Open settings with /mobblockrace.",
+      "folder": "mobs-race-for-blocks",
+      "category": "Fun & Utility",
+      "command": "/mobblockrace",
+      "files": [
+        {
+          "name": "mobblockrace-1.0.0+mc26.3.jar",
+          "size": 79121
+        },
+        {
+          "name": "mobblockrace-1.0.0+mc26.4.jar",
+          "size": 79153
+        }
+      ]
+    },
+    {
+      "slug": "worldtilt",
+      "name": "World Tilt Challenge",
+      "description": "The world periodically tilts in a warned direction, sliding you, mobs, and items along; anchor yourself by sneaking or standing against a wall. Open settings with /worldtilt.",
+      "folder": "world-tilts-challenge",
+      "category": "Fun & Utility",
+      "command": "/worldtilt",
+      "files": [
+        {
+          "name": "worldtilt-1.0.0+mc26.3.jar",
+          "size": 79023
+        },
+        {
+          "name": "worldtilt-1.0.0+mc26.4.jar",
+          "size": 79023
+        }
+      ]
+    },
+    {
+      "slug": "foodweather",
+      "name": "Eating Food Creates Weather Clouds",
+      "description": "Each kind of food creates a small weather cloud where you eat it: fish bring icy clouds, fruit brings healing rain, and meat brings lightning. Open settings with /foodweather.",
+      "folder": "food-weather-clouds",
+      "category": "Fun & Utility",
+      "command": "/foodweather",
+      "files": [
+        {
+          "name": "foodweather-1.0.0+mc26.3.jar",
+          "size": 80262
+        },
+        {
+          "name": "foodweather-1.0.0+mc26.4.jar",
+          "size": 80294
+        }
+      ]
     }
   ]
 }

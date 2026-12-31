@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "ringrace",
+  "version": "${version}",
+  "name": "Ring Race Survival",
+  "description": "Fly or run through a chain of floating rings before each one expires; completed chains reward you, and missed rings make nearby hostile mobs faster.",
+  "authors": [
+    "GLCHD",
+    "Grok"
+  ],
+  "license": "MIT",
+  "icon": "assets/ringrace/icon.png",
+  "environment": "*",
+  "custom": {
+    "mod_hub:control": {
+      "version": 1,
+      "name": "Ring Race Survival",
+      "class": "dev.glchd.ringrace.client.HubControl"
+    }
+  },
+  "entrypoints": {
+    "main": [
+      "dev.glchd.ringrace.ChallengeMod"
+    ],
+    "client": [
+      "dev.glchd.ringrace.client.ModClient"
+    ],
+    "modmenu": [
+      "dev.glchd.ringrace.client.ModMenuCompat"
+    ]
+  },
+  "suggests": {
+    "modmenu": "*"
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "${mc}",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

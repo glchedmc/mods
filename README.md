@@ -127,6 +127,16 @@ Requirements: Java 25, Fabric Loader 0.20.1 or newer, Fabric API, and optionally
 | [Animals Follow You in a Train](walking-builds-a-train/) | Walking near animals adds them to a growing train behind you; the train powers you up, but sharp turns and hostile attacks break it apart. Commands: /animaltrain. | 26.3, 26.4 |
 | [Momentum Mining Challenge](momentum-mining-challenge/) | Running builds momentum that makes mining and attacks faster; stopping suddenly releases the leftover momentum as a gust. Commands: /momentummining. | 26.3, 26.4 |
 | [Mobs Claim Territory](mobs-hold-territory/) | Hostile mobs plant flags and claim areas; stand inside a claimed area to recapture it and gain a temporary power boost. Commands: /mobterritory. | 26.3, 26.4 |
+| [Catch and Return Projectiles](projectile-recycling-challenge/) | Sneaking just as a hostile projectile reaches you catches it; your next attack fires all caught projectiles back at mobs. Commands: /catchprojectiles. | 26.3, 26.4 |
+| [Mobs Follow a Leader](mob-conga-line/) | Hostile mobs gather behind a marked leader and split its speed; defeat the leader to scatter the group before a new leader takes over. Commands: /mobleaders. | 26.3, 26.4 |
+| [Breath Gust Challenge](breath-gust-challenge/) | Your breath builds while you stand still; press sneak to blow a gust that pushes hostile mobs away, but sneaking for too long leaves you out of breath. Commands: /breathgust. | 26.3, 26.4 |
+| [Mobs Show Their Weakness](mobs-show-their-weakness/) | Each hostile mob displays a required counter move, such as attacking from behind or jumping nearby; perform it to stagger the mob. Commands: /mobweakness. | 26.3, 26.4 |
+| [Every Third Action Changes](every-third-action-explodes/) | Every third action of the same kind triggers a special effect: the third mined block breaks nearby blocks, the third hit launches a wave, and repeated jumps launch you higher. Commands: /thirdaction. | 26.3, 26.4 |
+| [Ground Painting Battle](ground-painting-battle/) | Walking paints natural ground in your color while hostile mobs paint it in theirs; your paint speeds you up, and mob paint empowers nearby mobs. Commands: /groundpainting. | 26.3, 26.4 |
+| [Ring Race Survival](ring-race-challenge/) | Fly or run through a chain of floating rings before each one expires; completed chains reward you, and missed rings make nearby hostile mobs faster. Commands: /ringrace. | 26.3, 26.4 |
+| [Mobs Race to Collect Blocks](mobs-race-for-blocks/) | Mobs and you race to collect glowing supply points; collect one to gain supplies and speed, or let a mob take it and become stronger. Commands: /mobblockrace. | 26.3, 26.4 |
+| [World Tilt Challenge](world-tilts-challenge/) | The world periodically tilts in a warned direction, sliding you, mobs, and items along; anchor yourself by sneaking or standing against a wall. Commands: /worldtilt. | 26.3, 26.4 |
+| [Eating Food Creates Weather Clouds](food-weather-clouds/) | Each kind of food creates a small weather cloud where you eat it: fish bring icy clouds, fruit brings healing rain, and meat brings lightning. Commands: /foodweather. | 26.3, 26.4 |
 
 ## Older mods and experiments
 

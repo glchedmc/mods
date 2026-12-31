@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "foodweather",
+  "version": "${version}",
+  "name": "Eating Food Creates Weather Clouds",
+  "description": "Each kind of food creates a small weather cloud where you eat it: fish bring icy clouds, fruit brings healing rain, and meat brings lightning.",
+  "authors": [
+    "GLCHD",
+    "Grok"
+  ],
+  "license": "MIT",
+  "icon": "assets/foodweather/icon.png",
+  "environment": "*",
+  "custom": {
+    "mod_hub:control": {
+      "version": 1,
+      "name": "Eating Food Creates Weather Clouds",
+      "class": "dev.glchd.foodweather.client.HubControl"
+    }
+  },
+  "entrypoints": {
+    "main": [
+      "dev.glchd.foodweather.ChallengeMod"
+    ],
+    "client": [
+      "dev.glchd.foodweather.client.ModClient"
+    ],
+    "modmenu": [
+      "dev.glchd.foodweather.client.ModMenuCompat"
+    ]
+  },
+  "suggests": {
+    "modmenu": "*"
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "${mc}",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

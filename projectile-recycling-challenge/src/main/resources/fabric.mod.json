@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "catchprojectiles",
+  "version": "${version}",
+  "name": "Catch and Return Projectiles",
+  "description": "Sneaking just as a hostile projectile reaches you catches it; your next attack fires all caught projectiles back at mobs.",
+  "authors": [
+    "GLCHD",
+    "Grok"
+  ],
+  "license": "MIT",
+  "icon": "assets/catchprojectiles/icon.png",
+  "environment": "*",
+  "custom": {
+    "mod_hub:control": {
+      "version": 1,
+      "name": "Catch and Return Projectiles",
+      "class": "dev.glchd.catchprojectiles.client.HubControl"
+    }
+  },
+  "entrypoints": {
+    "main": [
+      "dev.glchd.catchprojectiles.ChallengeMod"
+    ],
+    "client": [
+      "dev.glchd.catchprojectiles.client.ModClient"
+    ],
+    "modmenu": [
+      "dev.glchd.catchprojectiles.client.ModMenuCompat"
+    ]
+  },
+  "suggests": {
+    "modmenu": "*"
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "${mc}",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

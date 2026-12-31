@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "groundpainting",
+  "version": "${version}",
+  "name": "Ground Painting Battle",
+  "description": "Walking paints natural ground in your color while hostile mobs paint it in theirs; your paint speeds you up, and mob paint empowers nearby mobs.",
+  "authors": [
+    "GLCHD",
+    "Grok"
+  ],
+  "license": "MIT",
+  "icon": "assets/groundpainting/icon.png",
+  "environment": "*",
+  "custom": {
+    "mod_hub:control": {
+      "version": 1,
+      "name": "Ground Painting Battle",
+      "class": "dev.glchd.groundpainting.client.HubControl"
+    }
+  },
+  "entrypoints": {
+    "main": [
+      "dev.glchd.groundpainting.ChallengeMod"
+    ],
+    "client": [
+      "dev.glchd.groundpainting.client.ModClient"
+    ],
+    "modmenu": [
+      "dev.glchd.groundpainting.client.ModMenuCompat"
+    ]
+  },
+  "suggests": {
+    "modmenu": "*"
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "${mc}",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
