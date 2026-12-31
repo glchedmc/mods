@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "mobforts",
+  "version": "${version}",
+  "name": "Mobs Build Forts",
+  "description": "Groups of hostile mobs build temporary forts that make them stronger; break the marked center block to collapse a fort and stun its defenders.",
+  "authors": [
+    "GLCHD",
+    "Grok"
+  ],
+  "license": "MIT",
+  "icon": "assets/mobforts/icon.png",
+  "environment": "*",
+  "custom": {
+    "mod_hub:control": {
+      "version": 1,
+      "name": "Mobs Build Forts",
+      "class": "dev.glchd.mobforts.client.HubControl"
+    }
+  },
+  "entrypoints": {
+    "main": [
+      "dev.glchd.mobforts.ChallengeMod"
+    ],
+    "client": [
+      "dev.glchd.mobforts.client.ModClient"
+    ],
+    "modmenu": [
+      "dev.glchd.mobforts.client.ModMenuCompat"
+    ]
+  },
+  "suggests": {
+    "modmenu": "*"
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "${mc}",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

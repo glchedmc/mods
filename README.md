@@ -107,6 +107,16 @@ Requirements: Java 25, Fabric Loader 0.20.1 or newer, Fabric API, and optionally
 | [Color Cycle Challenge](color-cycle-world/) | A cycle highlights one block color; breaking or standing on that color gives a benefit, while breaking its opposite color causes trouble. Commands: /colorcycle. | 26.3, 26.4 |
 | [Damage Transfer Challenge](damage-transfer-choice/) | Taking damage marks nearby mobs; attacking before the mark expires transfers stored damage, while waiting makes you absorb it. Commands: /damagetransfer. | 26.3, 26.4 |
 | [Footprint Echo Challenge](world-echo-footprints/) | Your footsteps leave glowing footprints that lead hostile mobs along your trail until the footprints fade. Commands: /footprintecho. | 26.3, 26.4 |
+| [Walking Draws a Capture Area](capture-trail-challenge/) | Walking leaves a glowing trail; cross your own trail to close a loop and trap every hostile mob inside, but mobs that cross an open trail erase it. Commands: /capturetrail. | 26.3, 26.4 |
+| [Hot Potato Spark Challenge](hot-potato-spark/) | A lit spark sticks to you; hit a mob to pass it on before its fuse runs out, or take the blast yourself. Commands: /hotspark. | 26.3, 26.4 |
+| [Alternating Actions Charge Fireworks](actions-charge-fireworks/) | Alternate between mining, building, jumping, and fighting to charge a firework; releasing a full charge launches a burst, while hoarding it makes the firework blow back on you. Commands: /actionfireworks. | 26.3, 26.4 |
+| [Mobs Stack Into Towers](mobs-stack-into-towers/) | Nearby hostile mobs climb onto each other to form tall towers; hit the bottom mob to topple the whole tower. Commands: /mobtowers. | 26.3, 26.4 |
+| [Rope Tether Challenge With Mobs](rope-tether-challenge/) | A hostile mob periodically ties a rope to you; break the rope by running in circles around it, or it drags you closer. Commands: /mobtether. | 26.3, 26.4 |
+| [Mobs Build Forts](mobs-build-forts/) | Groups of hostile mobs build temporary forts that make them stronger; break the marked center block to collapse a fort and stun its defenders. Commands: /mobforts. | 26.3, 26.4 |
+| [Bouncy Combat Combo](bouncy-combat-combo/) | Hitting a mob bounces you upward and forward; stay airborne and hit another mob to keep a growing combo alive. Commands: /bouncycombat. | 26.3, 26.4 |
+| [Mobs Copy Your Buildings](mobs-copy-your-buildings/) | Hostile mobs near blocks you place copy them into temporary structures that trap you; destroy the copied structure to stun its builder. Commands: /mobbuildingcopies. | 26.3, 26.4 |
+| [Mobs Plant Monster Seeds](mobs-plant-seeds/) | Hostile mobs plant seeds that hatch into new monsters; destroy the seeds before they hatch to get supplies instead. Commands: /mobseeds. | 26.3, 26.4 |
+| [Healing Leaves Decoys](healing-leaves-decoys/) | Healing creates a decoy where you stand that draws hostile mobs toward it, but overhealing turns the decoy into a monster. Commands: /healingdecoys. | 26.3, 26.4 |
 
 ## Older mods and experiments
 

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "mobseeds",
+  "version": "${version}",
+  "name": "Mobs Plant Monster Seeds",
+  "description": "Hostile mobs plant seeds that hatch into new monsters; destroy the seeds before they hatch to get supplies instead.",
+  "authors": [
+    "GLCHD",
+    "Grok"
+  ],
+  "license": "MIT",
+  "icon": "assets/mobseeds/icon.png",
+  "environment": "*",
+  "custom": {
+    "mod_hub:control": {
+      "version": 1,
+      "name": "Mobs Plant Monster Seeds",
+      "class": "dev.glchd.mobseeds.client.HubControl"
+    }
+  },
+  "entrypoints": {
+    "main": [
+      "dev.glchd.mobseeds.ChallengeMod"
+    ],
+    "client": [
+      "dev.glchd.mobseeds.client.ModClient"
+    ],
+    "modmenu": [
+      "dev.glchd.mobseeds.client.ModMenuCompat"
+    ]
+  },
+  "suggests": {
+    "modmenu": "*"
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "${mc}",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "healingdecoys",
+  "version": "${version}",
+  "name": "Healing Leaves Decoys",
+  "description": "Healing creates a decoy where you stand that draws hostile mobs toward it, but overhealing turns the decoy into a monster.",
+  "authors": [
+    "GLCHD",
+    "Grok"
+  ],
+  "license": "MIT",
+  "icon": "assets/healingdecoys/icon.png",
+  "environment": "*",
+  "custom": {
+    "mod_hub:control": {
+      "version": 1,
+      "name": "Healing Leaves Decoys",
+      "class": "dev.glchd.healingdecoys.client.HubControl"
+    }
+  },
+  "entrypoints": {
+    "main": [
+      "dev.glchd.healingdecoys.ChallengeMod"
+    ],
+    "client": [
+      "dev.glchd.healingdecoys.client.ModClient"
+    ],
+    "modmenu": [
+      "dev.glchd.healingdecoys.client.ModMenuCompat"
+    ]
+  },
+  "suggests": {
+    "modmenu": "*"
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "${mc}",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "actionfireworks",
+  "version": "${version}",
+  "name": "Alternating Actions Charge Fireworks",
+  "description": "Alternate between mining, building, jumping, and fighting to charge a firework; releasing a full charge launches a burst, while hoarding it makes the firework blow back on you.",
+  "authors": [
+    "GLCHD",
+    "Grok"
+  ],
+  "license": "MIT",
+  "icon": "assets/actionfireworks/icon.png",
+  "environment": "*",
+  "custom": {
+    "mod_hub:control": {
+      "version": 1,
+      "name": "Alternating Actions Charge Fireworks",
+      "class": "dev.glchd.actionfireworks.client.HubControl"
+    }
+  },
+  "entrypoints": {
+    "main": [
+      "dev.glchd.actionfireworks.ChallengeMod"
+    ],
+    "client": [
+      "dev.glchd.actionfireworks.client.ModClient"
+    ],
+    "modmenu": [
+      "dev.glchd.actionfireworks.client.ModMenuCompat"
+    ]
+  },
+  "suggests": {
+    "modmenu": "*"
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "${mc}",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

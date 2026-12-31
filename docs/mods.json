@@ -1791,6 +1791,186 @@
           "size": 78314
         }
       ]
+    },
+    {
+      "slug": "capturetrail",
+      "name": "Walking Draws a Capture Area",
+      "description": "Walking leaves a glowing trail; cross your own trail to close a loop and trap every hostile mob inside, but mobs that cross an open trail erase it. Open settings with /capturetrail.",
+      "folder": "capture-trail-challenge",
+      "category": "Fun & Utility",
+      "command": "/capturetrail",
+      "files": [
+        {
+          "name": "capturetrail-1.0.0+mc26.3.jar",
+          "size": 79963
+        },
+        {
+          "name": "capturetrail-1.0.0+mc26.4.jar",
+          "size": 79995
+        }
+      ]
+    },
+    {
+      "slug": "hotspark",
+      "name": "Hot Potato Spark Challenge",
+      "description": "A lit spark sticks to you; hit a mob to pass it on before its fuse runs out, or take the blast yourself. Open settings with /hotspark.",
+      "folder": "hot-potato-spark",
+      "category": "Fun & Utility",
+      "command": "/hotspark",
+      "files": [
+        {
+          "name": "hotspark-1.0.0+mc26.3.jar",
+          "size": 79135
+        },
+        {
+          "name": "hotspark-1.0.0+mc26.4.jar",
+          "size": 79133
+        }
+      ]
+    },
+    {
+      "slug": "actionfireworks",
+      "name": "Alternating Actions Charge Fireworks",
+      "description": "Alternate between mining, building, jumping, and fighting to charge a firework; releasing a full charge launches a burst, while hoarding it makes the firework blow back on you. Open settings with /actionfireworks.",
+      "folder": "actions-charge-fireworks",
+      "category": "Fun & Utility",
+      "command": "/actionfireworks",
+      "files": [
+        {
+          "name": "actionfireworks-1.0.0+mc26.3.jar",
+          "size": 83087
+        },
+        {
+          "name": "actionfireworks-1.0.0+mc26.4.jar",
+          "size": 83094
+        }
+      ]
+    },
+    {
+      "slug": "mobtowers",
+      "name": "Mobs Stack Into Towers",
+      "description": "Nearby hostile mobs climb onto each other to form tall towers; hit the bottom mob to topple the whole tower. Open settings with /mobtowers.",
+      "folder": "mobs-stack-into-towers",
+      "category": "Fun & Utility",
+      "command": "/mobtowers",
+      "files": [
+        {
+          "name": "mobtowers-1.0.0+mc26.3.jar",
+          "size": 79540
+        },
+        {
+          "name": "mobtowers-1.0.0+mc26.4.jar",
+          "size": 79568
+        }
+      ]
+    },
+    {
+      "slug": "mobtether",
+      "name": "Rope Tether Challenge With Mobs",
+      "description": "A hostile mob periodically ties a rope to you; break the rope by running in circles around it, or it drags you closer. Open settings with /mobtether.",
+      "folder": "rope-tether-challenge",
+      "category": "Fun & Utility",
+      "command": "/mobtether",
+      "files": [
+        {
+          "name": "mobtether-1.0.0+mc26.3.jar",
+          "size": 78372
+        },
+        {
+          "name": "mobtether-1.0.0+mc26.4.jar",
+          "size": 78399
+        }
+      ]
+    },
+    {
+      "slug": "mobforts",
+      "name": "Mobs Build Forts",
+      "description": "Groups of hostile mobs build temporary forts that make them stronger; break the marked center block to collapse a fort and stun its defenders. Open settings with /mobforts.",
+      "folder": "mobs-build-forts",
+      "category": "Fun & Utility",
+      "command": "/mobforts",
+      "files": [
+        {
+          "name": "mobforts-1.0.0+mc26.3.jar",
+          "size": 80254
+        },
+        {
+          "name": "mobforts-1.0.0+mc26.4.jar",
+          "size": 80285
+        }
+      ]
+    },
+    {
+      "slug": "bouncycombat",
+      "name": "Bouncy Combat Combo",
+      "description": "Hitting a mob bounces you upward and forward; stay airborne and hit another mob to keep a growing combo alive. Open settings with /bouncycombat.",
+      "folder": "bouncy-combat-combo",
+      "category": "Fun & Utility",
+      "command": "/bouncycombat",
+      "files": [
+        {
+          "name": "bouncycombat-1.0.0+mc26.3.jar",
+          "size": 79280
+        },
+        {
+          "name": "bouncycombat-1.0.0+mc26.4.jar",
+          "size": 79315
+        }
+      ]
+    },
+    {
+      "slug": "mobbuildingcopies",
+      "name": "Mobs Copy Your Buildings",
+      "description": "Hostile mobs near blocks you place copy them into temporary structures that trap you; destroy the copied structure to stun its builder. Open settings with /mobbuildingcopies.",
+      "folder": "mobs-copy-your-buildings",
+      "category": "Fun & Utility",
+      "command": "/mobbuildingcopies",
+      "files": [
+        {
+          "name": "mobbuildingcopies-1.0.0+mc26.3.jar",
+          "size": 83542
+        },
+        {
+          "name": "mobbuildingcopies-1.0.0+mc26.4.jar",
+          "size": 83547
+        }
+      ]
+    },
+    {
+      "slug": "mobseeds",
+      "name": "Mobs Plant Monster Seeds",
+      "description": "Hostile mobs plant seeds that hatch into new monsters; destroy the seeds before they hatch to get supplies instead. Open settings with /mobseeds.",
+      "folder": "mobs-plant-seeds",
+      "category": "Fun & Utility",
+      "command": "/mobseeds",
+      "files": [
+        {
+          "name": "mobseeds-1.0.0+mc26.3.jar",
+          "size": 79697
+        },
+        {
+          "name": "mobseeds-1.0.0+mc26.4.jar",
+          "size": 79728
+        }
+      ]
+    },
+    {
+      "slug": "healingdecoys",
+      "name": "Healing Leaves Decoys",
+      "description": "Healing creates a decoy where you stand that draws hostile mobs toward it, but overhealing turns the decoy into a monster. Open settings with /healingdecoys.",
+      "folder": "healing-leaves-decoys",
+      "category": "Fun & Utility",
+      "command": "/healingdecoys",
+      "files": [
+        {
+          "name": "healingdecoys-1.0.0+mc26.3.jar",
+          "size": 80018
+        },
+        {
+          "name": "healingdecoys-1.0.0+mc26.4.jar",
+          "size": 80044
+        }
+      ]
     }
   ]
 }
