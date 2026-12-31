@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "alternatingarmor",
+  "version": "${version}",
+  "name": "Alternating Armor Challenge",
+  "description": "Armor slots take turns being active, and only the active pieces protect you; the cycle is shown on a countdown.",
+  "authors": [
+    "GLCHD",
+    "Grok"
+  ],
+  "license": "MIT",
+  "icon": "assets/alternatingarmor/icon.png",
+  "environment": "*",
+  "custom": {
+    "mod_hub:control": {
+      "version": 1,
+      "name": "Alternating Armor Challenge",
+      "class": "dev.glchd.alternatingarmor.client.HubControl"
+    }
+  },
+  "entrypoints": {
+    "main": [
+      "dev.glchd.alternatingarmor.ChallengeMod"
+    ],
+    "client": [
+      "dev.glchd.alternatingarmor.client.ModClient"
+    ],
+    "modmenu": [
+      "dev.glchd.alternatingarmor.client.ModMenuCompat"
+    ]
+  },
+  "suggests": {
+    "modmenu": "*"
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "${mc}",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

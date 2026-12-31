@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "craftingwaves",
+  "version": "${version}",
+  "name": "Crafting Creates Energy Waves",
+  "description": "Crafting items releases energy based on the ingredients, attracting mobs or granting a short bonus for useful creations.",
+  "authors": [
+    "GLCHD",
+    "Grok"
+  ],
+  "license": "MIT",
+  "icon": "assets/craftingwaves/icon.png",
+  "environment": "*",
+  "custom": {
+    "mod_hub:control": {
+      "version": 1,
+      "name": "Crafting Creates Energy Waves",
+      "class": "dev.glchd.craftingwaves.client.HubControl"
+    }
+  },
+  "entrypoints": {
+    "main": [
+      "dev.glchd.craftingwaves.ChallengeMod"
+    ],
+    "client": [
+      "dev.glchd.craftingwaves.client.ModClient"
+    ],
+    "modmenu": [
+      "dev.glchd.craftingwaves.client.ModMenuCompat"
+    ]
+  },
+  "suggests": {
+    "modmenu": "*"
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "${mc}",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

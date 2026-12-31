@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "mobblockswitch",
+  "version": "${version}",
+  "name": "Hitting Mobs Switches Your Position",
+  "description": "Hitting a mob charges a switch that exchanges your position with that mob after a visible countdown.",
+  "authors": [
+    "GLCHD",
+    "Grok"
+  ],
+  "license": "MIT",
+  "icon": "assets/mobblockswitch/icon.png",
+  "environment": "*",
+  "custom": {
+    "mod_hub:control": {
+      "version": 1,
+      "name": "Hitting Mobs Switches Your Position",
+      "class": "dev.glchd.mobblockswitch.client.HubControl"
+    }
+  },
+  "entrypoints": {
+    "main": [
+      "dev.glchd.mobblockswitch.ChallengeMod"
+    ],
+    "client": [
+      "dev.glchd.mobblockswitch.client.ModClient"
+    ],
+    "modmenu": [
+      "dev.glchd.mobblockswitch.client.ModMenuCompat"
+    ]
+  },
+  "suggests": {
+    "modmenu": "*"
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "${mc}",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

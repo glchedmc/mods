@@ -1431,6 +1431,186 @@
           "size": 78544
         }
       ]
+    },
+    {
+      "slug": "depthpressure",
+      "name": "Pressure Changes With Depth",
+      "description": "Going deeper builds pressure that slows you down; returning upward or defeating mobs releases the pressure. Open settings with /depthpressure.",
+      "folder": "breathing-changes-with-depth",
+      "category": "Fun & Utility",
+      "command": "/depthpressure",
+      "files": [
+        {
+          "name": "depthpressure-1.0.0+mc26.3.jar",
+          "size": 75974
+        },
+        {
+          "name": "depthpressure-1.0.0+mc26.4.jar",
+          "size": 76004
+        }
+      ]
+    },
+    {
+      "slug": "healingplants",
+      "name": "Healing Grows Plants",
+      "description": "Healing spreads flowers and plants around you, but overgrown areas hide and speed up hostile mobs. Open settings with /healingplants.",
+      "folder": "healing-grows-plants",
+      "category": "Fun & Utility",
+      "command": "/healingplants",
+      "files": [
+        {
+          "name": "healingplants-1.0.0+mc26.3.jar",
+          "size": 78545
+        },
+        {
+          "name": "healingplants-1.0.0+mc26.4.jar",
+          "size": 78576
+        }
+      ]
+    },
+    {
+      "slug": "mobblockswitch",
+      "name": "Hitting Mobs Switches Your Position",
+      "description": "Hitting a mob charges a switch that exchanges your position with that mob after a visible countdown. Open settings with /mobblockswitch.",
+      "folder": "mob-switching-with-blocks",
+      "category": "Fun & Utility",
+      "command": "/mobblockswitch",
+      "files": [
+        {
+          "name": "mobblockswitch-1.0.0+mc26.3.jar",
+          "size": 76231
+        },
+        {
+          "name": "mobblockswitch-1.0.0+mc26.4.jar",
+          "size": 76223
+        }
+      ]
+    },
+    {
+      "slug": "traveldirection",
+      "name": "Changing Travel Direction",
+      "description": "A compass direction changes periodically; moving with it gives speed, while moving against it drains stamina. Open settings with /traveldirection.",
+      "folder": "directional-travel-challenge",
+      "category": "Fun & Utility",
+      "command": "/traveldirection",
+      "files": [
+        {
+          "name": "traveldirection-1.0.0+mc26.3.jar",
+          "size": 76900
+        },
+        {
+          "name": "traveldirection-1.0.0+mc26.4.jar",
+          "size": 76929
+        }
+      ]
+    },
+    {
+      "slug": "lightstorage",
+      "name": "Blocks Store Light",
+      "description": "Breaking blocks in bright light stores energy that can power a burst of speed; breaking blocks in darkness releases hostile energy. Open settings with /lightstorage.",
+      "folder": "blocks-store-light",
+      "category": "Fun & Utility",
+      "command": "/lightstorage",
+      "files": [
+        {
+          "name": "lightstorage-1.0.0+mc26.3.jar",
+          "size": 76932
+        },
+        {
+          "name": "lightstorage-1.0.0+mc26.4.jar",
+          "size": 76964
+        }
+      ]
+    },
+    {
+      "slug": "pairswappingmobs",
+      "name": "Mobs Swap Places in Pairs",
+      "description": "Paired hostile mobs periodically swap positions, making their approach unpredictable but visibly telegraphed. Open settings with /pairswappingmobs.",
+      "folder": "mob-swapping-elements",
+      "category": "Fun & Utility",
+      "command": "/pairswappingmobs",
+      "files": [
+        {
+          "name": "pairswappingmobs-1.0.0+mc26.3.jar",
+          "size": 76465
+        },
+        {
+          "name": "pairswappingmobs-1.0.0+mc26.4.jar",
+          "size": 76460
+        }
+      ]
+    },
+    {
+      "slug": "craftingwaves",
+      "name": "Crafting Creates Energy Waves",
+      "description": "Crafting items releases energy based on the ingredients, attracting mobs or granting a short bonus for useful creations. Open settings with /craftingwaves.",
+      "folder": "crafting-creates-waves",
+      "category": "Fun & Utility",
+      "command": "/craftingwaves",
+      "files": [
+        {
+          "name": "craftingwaves-1.0.0+mc26.3.jar",
+          "size": 78736
+        },
+        {
+          "name": "craftingwaves-1.0.0+mc26.4.jar",
+          "size": 78767
+        }
+      ]
+    },
+    {
+      "slug": "unwatchedmobs",
+      "name": "Mobs Freeze When Not Watched",
+      "description": "Hostile mobs move normally only while you face them; mobs behind you creep slowly and then rush when you turn. Open settings with /unwatchedmobs.",
+      "folder": "mob-freeze-when-watched",
+      "category": "Fun & Utility",
+      "command": "/unwatchedmobs",
+      "files": [
+        {
+          "name": "unwatchedmobs-1.0.0+mc26.3.jar",
+          "size": 76657
+        },
+        {
+          "name": "unwatchedmobs-1.0.0+mc26.4.jar",
+          "size": 76649
+        }
+      ]
+    },
+    {
+      "slug": "jumptraces",
+      "name": "Terrain Remembers Jumps",
+      "description": "Jumping leaves a temporary bounce spot that launches the next creature stepping on it. Open settings with /jumptraces.",
+      "folder": "terrain-remembers-jumps",
+      "category": "Fun & Utility",
+      "command": "/jumptraces",
+      "files": [
+        {
+          "name": "jumptraces-1.0.0+mc26.3.jar",
+          "size": 76579
+        },
+        {
+          "name": "jumptraces-1.0.0+mc26.4.jar",
+          "size": 76611
+        }
+      ]
+    },
+    {
+      "slug": "alternatingarmor",
+      "name": "Alternating Armor Challenge",
+      "description": "Armor slots take turns being active, and only the active pieces protect you; the cycle is shown on a countdown. Open settings with /alternatingarmor.",
+      "folder": "alternating-armor-slots",
+      "category": "Fun & Utility",
+      "command": "/alternatingarmor",
+      "files": [
+        {
+          "name": "alternatingarmor-1.0.0+mc26.3.jar",
+          "size": 76145
+        },
+        {
+          "name": "alternatingarmor-1.0.0+mc26.4.jar",
+          "size": 76176
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "jumptraces",
+  "version": "${version}",
+  "name": "Terrain Remembers Jumps",
+  "description": "Jumping leaves a temporary bounce spot that launches the next creature stepping on it.",
+  "authors": [
+    "GLCHD",
+    "Grok"
+  ],
+  "license": "MIT",
+  "icon": "assets/jumptraces/icon.png",
+  "environment": "*",
+  "custom": {
+    "mod_hub:control": {
+      "version": 1,
+      "name": "Terrain Remembers Jumps",
+      "class": "dev.glchd.jumptraces.client.HubControl"
+    }
+  },
+  "entrypoints": {
+    "main": [
+      "dev.glchd.jumptraces.ChallengeMod"
+    ],
+    "client": [
+      "dev.glchd.jumptraces.client.ModClient"
+    ],
+    "modmenu": [
+      "dev.glchd.jumptraces.client.ModMenuCompat"
+    ]
+  },
+  "suggests": {
+    "modmenu": "*"
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "${mc}",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

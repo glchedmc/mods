@@ -87,6 +87,16 @@ Requirements: Java 25, Fabric Loader 0.20.1 or newer, Fabric API, and optionally
 | [Echoing Attacks Challenge](echoing-attacks-challenge/) | Your attacks repeat a few seconds later in the same place, striking anything that is still there. Commands: /echoingattacks. | 26.3, 26.4 |
 | [Throwing Items Distracts Mobs](throwing-items-distracts-mobs/) | Hostile mobs investigate dropped items and fight over them; chosen items can be used as a temporary distraction. Commands: /mobdistractions. | 26.3, 26.4 |
 | [Rising and Falling Floors](vertical-world-shift/) | Marked patches of terrain briefly lift and lower players and mobs in a wave pattern, with warnings before each wave. Commands: /movingfloors. | 26.3, 26.4 |
+| [Pressure Changes With Depth](breathing-changes-with-depth/) | Going deeper builds pressure that slows you down; returning upward or defeating mobs releases the pressure. Commands: /depthpressure. | 26.3, 26.4 |
+| [Healing Grows Plants](healing-grows-plants/) | Healing spreads flowers and plants around you, but overgrown areas hide and speed up hostile mobs. Commands: /healingplants. | 26.3, 26.4 |
+| [Hitting Mobs Switches Your Position](mob-switching-with-blocks/) | Hitting a mob charges a switch that exchanges your position with that mob after a visible countdown. Commands: /mobblockswitch. | 26.3, 26.4 |
+| [Changing Travel Direction](directional-travel-challenge/) | A compass direction changes periodically; moving with it gives speed, while moving against it drains stamina. Commands: /traveldirection. | 26.3, 26.4 |
+| [Blocks Store Light](blocks-store-light/) | Breaking blocks in bright light stores energy that can power a burst of speed; breaking blocks in darkness releases hostile energy. Commands: /lightstorage. | 26.3, 26.4 |
+| [Mobs Swap Places in Pairs](mob-swapping-elements/) | Paired hostile mobs periodically swap positions, making their approach unpredictable but visibly telegraphed. Commands: /pairswappingmobs. | 26.3, 26.4 |
+| [Crafting Creates Energy Waves](crafting-creates-waves/) | Crafting items releases energy based on the ingredients, attracting mobs or granting a short bonus for useful creations. Commands: /craftingwaves. | 26.3, 26.4 |
+| [Mobs Freeze When Not Watched](mob-freeze-when-watched/) | Hostile mobs move normally only while you face them; mobs behind you creep slowly and then rush when you turn. Commands: /unwatchedmobs. | 26.3, 26.4 |
+| [Terrain Remembers Jumps](terrain-remembers-jumps/) | Jumping leaves a temporary bounce spot that launches the next creature stepping on it. Commands: /jumptraces. | 26.3, 26.4 |
+| [Alternating Armor Challenge](alternating-armor-slots/) | Armor slots take turns being active, and only the active pieces protect you; the cycle is shown on a countdown. Commands: /alternatingarmor. | 26.3, 26.4 |
 
 ## Older mods and experiments
 
