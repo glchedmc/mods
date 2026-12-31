@@ -1611,6 +1611,186 @@
           "size": 76176
         }
       ]
+    },
+    {
+      "slug": "killmagnet",
+      "name": "Kills Pull Nearby Mobs",
+      "description": "Defeating a mob pulls nearby hostile mobs toward the spot, creating a chain reaction if several die close together. Open settings with /killmagnet.",
+      "folder": "mob-magnet-kills",
+      "category": "Fun & Utility",
+      "command": "/killmagnet",
+      "files": [
+        {
+          "name": "killmagnet-1.0.0+mc26.3.jar",
+          "size": 76070
+        },
+        {
+          "name": "killmagnet-1.0.0+mc26.4.jar",
+          "size": 76105
+        }
+      ]
+    },
+    {
+      "slug": "timebank",
+      "name": "Time Bank Challenge",
+      "description": "Actions spend from a visible time bank; defeating mobs and discovering new places refill it, while emptying it slows you down. Open settings with /timebank.",
+      "folder": "time-bank-challenge",
+      "category": "Fun & Utility",
+      "command": "/timebank",
+      "files": [
+        {
+          "name": "timebank-1.0.0+mc26.3.jar",
+          "size": 78813
+        },
+        {
+          "name": "timebank-1.0.0+mc26.4.jar",
+          "size": 78850
+        }
+      ]
+    },
+    {
+      "slug": "healthground",
+      "name": "Standing Blocks Reflect Health",
+      "description": "The temporary appearance of the ground around you changes with your health and grants different movement effects. Open settings with /healthground.",
+      "folder": "blocks-change-with-health",
+      "category": "Fun & Utility",
+      "command": "/healthground",
+      "files": [
+        {
+          "name": "healthground-1.0.0+mc26.3.jar",
+          "size": 76972
+        },
+        {
+          "name": "healthground-1.0.0+mc26.4.jar",
+          "size": 77223
+        }
+      ]
+    },
+    {
+      "slug": "mobgathering",
+      "name": "Mobs Gather Around Resources",
+      "description": "Hostile mobs gather around placed crafting tables, furnaces, and other workstations, forcing you to defend your workspace. Open settings with /mobgathering.",
+      "folder": "mob-herding-challenge",
+      "category": "Fun & Utility",
+      "command": "/mobgathering",
+      "files": [
+        {
+          "name": "mobgathering-1.0.0+mc26.3.jar",
+          "size": 80680
+        },
+        {
+          "name": "mobgathering-1.0.0+mc26.4.jar",
+          "size": 80718
+        }
+      ]
+    },
+    {
+      "slug": "wallbounce",
+      "name": "Bouncing Off Walls Challenge",
+      "description": "Running into walls bounces you away; chain bounces together to build speed and damage hostile mobs you hit. Open settings with /wallbounce.",
+      "folder": "wall-bounce-challenge",
+      "category": "Fun & Utility",
+      "command": "/wallbounce",
+      "files": [
+        {
+          "name": "wallbounce-1.0.0+mc26.3.jar",
+          "size": 76676
+        },
+        {
+          "name": "wallbounce-1.0.0+mc26.4.jar",
+          "size": 76711
+        }
+      ]
+    },
+    {
+      "slug": "inventorygravity",
+      "name": "Inventory Items Redistribute",
+      "description": "Your inventory gradually shifts items between hotbar and storage, while locked favorite slots remain stable. Open settings with /inventorygravity.",
+      "folder": "inventory-gravity-challenge",
+      "category": "Fun & Utility",
+      "command": "/inventorygravity",
+      "files": [
+        {
+          "name": "inventorygravity-1.0.0+mc26.3.jar",
+          "size": 77121
+        },
+        {
+          "name": "inventorygravity-1.0.0+mc26.4.jar",
+          "size": 77117
+        }
+      ]
+    },
+    {
+      "slug": "pathbuildingmobs",
+      "name": "Mobs Build Paths Toward You",
+      "description": "Hostile mobs build temporary bridges over small gaps and remove them afterward to keep chasing you. Open settings with /pathbuildingmobs.",
+      "folder": "mobs-build-bridges",
+      "category": "Fun & Utility",
+      "command": "/pathbuildingmobs",
+      "files": [
+        {
+          "name": "pathbuildingmobs-1.0.0+mc26.3.jar",
+          "size": 78171
+        },
+        {
+          "name": "pathbuildingmobs-1.0.0+mc26.4.jar",
+          "size": 78464
+        }
+      ]
+    },
+    {
+      "slug": "colorcycle",
+      "name": "Color Cycle Challenge",
+      "description": "A cycle highlights one block color; breaking or standing on that color gives a benefit, while breaking its opposite color causes trouble. Open settings with /colorcycle.",
+      "folder": "color-cycle-world",
+      "category": "Fun & Utility",
+      "command": "/colorcycle",
+      "files": [
+        {
+          "name": "colorcycle-1.0.0+mc26.3.jar",
+          "size": 76772
+        },
+        {
+          "name": "colorcycle-1.0.0+mc26.4.jar",
+          "size": 76808
+        }
+      ]
+    },
+    {
+      "slug": "damagetransfer",
+      "name": "Damage Transfer Challenge",
+      "description": "Taking damage marks nearby mobs; attacking before the mark expires transfers stored damage, while waiting makes you absorb it. Open settings with /damagetransfer.",
+      "folder": "damage-transfer-choice",
+      "category": "Fun & Utility",
+      "command": "/damagetransfer",
+      "files": [
+        {
+          "name": "damagetransfer-1.0.0+mc26.3.jar",
+          "size": 77092
+        },
+        {
+          "name": "damagetransfer-1.0.0+mc26.4.jar",
+          "size": 77125
+        }
+      ]
+    },
+    {
+      "slug": "footprintecho",
+      "name": "Footprint Echo Challenge",
+      "description": "Your footsteps leave glowing footprints that lead hostile mobs along your trail until the footprints fade. Open settings with /footprintecho.",
+      "folder": "world-echo-footprints",
+      "category": "Fun & Utility",
+      "command": "/footprintecho",
+      "files": [
+        {
+          "name": "footprintecho-1.0.0+mc26.3.jar",
+          "size": 78281
+        },
+        {
+          "name": "footprintecho-1.0.0+mc26.4.jar",
+          "size": 78314
+        }
+      ]
     }
   ]
 }

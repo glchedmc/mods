@@ -97,6 +97,16 @@ Requirements: Java 25, Fabric Loader 0.20.1 or newer, Fabric API, and optionally
 | [Mobs Freeze When Not Watched](mob-freeze-when-watched/) | Hostile mobs move normally only while you face them; mobs behind you creep slowly and then rush when you turn. Commands: /unwatchedmobs. | 26.3, 26.4 |
 | [Terrain Remembers Jumps](terrain-remembers-jumps/) | Jumping leaves a temporary bounce spot that launches the next creature stepping on it. Commands: /jumptraces. | 26.3, 26.4 |
 | [Alternating Armor Challenge](alternating-armor-slots/) | Armor slots take turns being active, and only the active pieces protect you; the cycle is shown on a countdown. Commands: /alternatingarmor. | 26.3, 26.4 |
+| [Kills Pull Nearby Mobs](mob-magnet-kills/) | Defeating a mob pulls nearby hostile mobs toward the spot, creating a chain reaction if several die close together. Commands: /killmagnet. | 26.3, 26.4 |
+| [Time Bank Challenge](time-bank-challenge/) | Actions spend from a visible time bank; defeating mobs and discovering new places refill it, while emptying it slows you down. Commands: /timebank. | 26.3, 26.4 |
+| [Standing Blocks Reflect Health](blocks-change-with-health/) | The temporary appearance of the ground around you changes with your health and grants different movement effects. Commands: /healthground. | 26.3, 26.4 |
+| [Mobs Gather Around Resources](mob-herding-challenge/) | Hostile mobs gather around placed crafting tables, furnaces, and other workstations, forcing you to defend your workspace. Commands: /mobgathering. | 26.3, 26.4 |
+| [Bouncing Off Walls Challenge](wall-bounce-challenge/) | Running into walls bounces you away; chain bounces together to build speed and damage hostile mobs you hit. Commands: /wallbounce. | 26.3, 26.4 |
+| [Inventory Items Redistribute](inventory-gravity-challenge/) | Your inventory gradually shifts items between hotbar and storage, while locked favorite slots remain stable. Commands: /inventorygravity. | 26.3, 26.4 |
+| [Mobs Build Paths Toward You](mobs-build-bridges/) | Hostile mobs build temporary bridges over small gaps and remove them afterward to keep chasing you. Commands: /pathbuildingmobs. | 26.3, 26.4 |
+| [Color Cycle Challenge](color-cycle-world/) | A cycle highlights one block color; breaking or standing on that color gives a benefit, while breaking its opposite color causes trouble. Commands: /colorcycle. | 26.3, 26.4 |
+| [Damage Transfer Challenge](damage-transfer-choice/) | Taking damage marks nearby mobs; attacking before the mark expires transfers stored damage, while waiting makes you absorb it. Commands: /damagetransfer. | 26.3, 26.4 |
+| [Footprint Echo Challenge](world-echo-footprints/) | Your footsteps leave glowing footprints that lead hostile mobs along your trail until the footprints fade. Commands: /footprintecho. | 26.3, 26.4 |
 
 ## Older mods and experiments
 

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "footprintecho",
+  "version": "${version}",
+  "name": "Footprint Echo Challenge",
+  "description": "Your footsteps leave glowing footprints that lead hostile mobs along your trail until the footprints fade.",
+  "authors": [
+    "GLCHD",
+    "Grok"
+  ],
+  "license": "MIT",
+  "icon": "assets/footprintecho/icon.png",
+  "environment": "*",
+  "custom": {
+    "mod_hub:control": {
+      "version": 1,
+      "name": "Footprint Echo Challenge",
+      "class": "dev.glchd.footprintecho.client.HubControl"
+    }
+  },
+  "entrypoints": {
+    "main": [
+      "dev.glchd.footprintecho.ChallengeMod"
+    ],
+    "client": [
+      "dev.glchd.footprintecho.client.ModClient"
+    ],
+    "modmenu": [
+      "dev.glchd.footprintecho.client.ModMenuCompat"
+    ]
+  },
+  "suggests": {
+    "modmenu": "*"
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "${mc}",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
